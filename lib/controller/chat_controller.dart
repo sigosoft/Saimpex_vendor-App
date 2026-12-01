@@ -179,6 +179,11 @@ class ChatController extends GetxController {
 
       final channelName = PusherConfig.getNotificationChannel(userId ?? 0);
       await pusher!.subscribe(channelName: channelName);
+      // Order status changes made elsewhere (kitchen, driver, customer): the
+      // home only refreshed after this app's own actions, so a kitchen
+      // Prepare / Ready never showed while the vendor stayed on the home
+      // screen (test report, 1 Dec 2026).
+      await pusher!.subscribe(channelName: PusherConfig.vendorOrderChannel);
 
       // Initialize local notifications
       try {
@@ -251,8 +256,42 @@ class ChatController extends GetxController {
     }
   }
 
+  DateTime? _lastOrderStatusRefresh;
+
+  /// `vendor.order.status` on the public vendor channel: refresh the home
+  /// list and tab counts when the event is for this vendor. At most once a
+  /// second, so a burst of events reloads once.
+  void _onVendorOrderStatus(PusherEvent event) {
+    Map<String, dynamic>? data;
+    try {
+      final raw = event.data;
+      data = raw is String
+          ? jsonDecode(raw) as Map<String, dynamic>?
+          : (raw is Map ? Map<String, dynamic>.from(raw) : null);
+    } catch (_) {
+      data = null;
+    }
+    final forUser = data?['vendor_user_id']?.toString();
+    if (forUser == null || userId == null || forUser != userId.toString()) {
+      return;
+    }
+    final now = DateTime.now();
+    final last = _lastOrderStatusRefresh;
+    if (last != null && now.difference(last) < const Duration(seconds: 1)) {
+      return;
+    }
+    _lastOrderStatusRefresh = now;
+    if (Get.isRegistered<HomeController>()) {
+      Get.find<HomeController>().triggerFullRefresh();
+    }
+  }
+
   void _onPusherEvent(PusherEvent event) {
     if (event.eventName.startsWith('pusher:')) return;
+    if (event.eventName == PusherConfig.vendorOrderStatusEvent) {
+      _onVendorOrderStatus(event);
+      return;
+    }
 
     debugPrint("========================================");
     debugPrint("📨 PUSHER EVENT RECEIVED");

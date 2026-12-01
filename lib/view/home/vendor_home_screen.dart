@@ -191,7 +191,13 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
           .where((o) => !FCM.alertedOrderIds.contains(o.id?.toString() ?? ''))
           .where((o) => (o.id?.toString() ?? '').isNotEmpty)
           .toList();
-      if (fresh.isEmpty) return;
+      if (fresh.isEmpty) {
+        // No new order, but statuses may have moved elsewhere (kitchen
+        // Prepare / Ready, driver, cancel): reload the list and the tab
+        // counts too, in case the live Pusher event was missed.
+        await _fetchOrders(quiet: true);
+        return;
+      }
       for (final o in fresh) {
         FCM.showInAppNewOrderAlert({
           'type': 'new_order_request',
@@ -561,22 +567,10 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                   horizontalPadding: layout.horizontalPadding,
                   userName: userName,
                 ),
-                const SizedBox(height: 28),
-                VendorMembershipCard(
-                  horizontalPadding: layout.horizontalPadding,
-                  width: size.width,
-                  height: layout.membershipCardHeight,
-                  membershipName: membershipName,
-                  expiryText: expiryText,
-                  isWarning: (membership?.expiresInDays ?? 0) <= 10,
-                ),
-                const SizedBox(height: 24),
-                VendorStatsSection(
-                  horizontalPadding: layout.horizontalPadding,
-                  todayOrders: (summary?.todayOrders ?? 0).toString(),
-                  totalOrders: (summary?.totalOrders ?? 0).toString(),
-                  totalProducts: (summary?.totalProducts ?? 0).toString(),
-                ),
+                // Only the top bar stays fixed. The membership card and the
+                // stats used to be fixed too and took about half of a phone
+                // screen, leaving little room for the orders (test report,
+                // 1 Dec 2026); they now scroll away with the list.
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () async {
@@ -587,6 +581,23 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                       physics: const AlwaysScrollableScrollPhysics(),
                       child: Column(
                         children: [
+                          const SizedBox(height: 28),
+                          VendorMembershipCard(
+                            horizontalPadding: layout.horizontalPadding,
+                            width: size.width,
+                            height: layout.membershipCardHeight,
+                            membershipName: membershipName,
+                            expiryText: expiryText,
+                            isWarning: (membership?.expiresInDays ?? 0) <= 10,
+                          ),
+                          const SizedBox(height: 24),
+                          VendorStatsSection(
+                            horizontalPadding: layout.horizontalPadding,
+                            todayOrders: (summary?.todayOrders ?? 0).toString(),
+                            totalOrders: (summary?.totalOrders ?? 0).toString(),
+                            totalProducts:
+                                (summary?.totalProducts ?? 0).toString(),
+                          ),
                           const SizedBox(height: 24),
                           VendorDashboardButton(
                             horizontalPadding: layout.horizontalPadding,
@@ -594,102 +605,39 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                             height: layout.dashboardButtonHeight,
                           ),
                           const SizedBox(height: 16),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: layout.horizontalPadding,
-                            ),
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 14,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(12),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: Colors.black.withOpacity(0.04),
-                                    blurRadius: 8,
-                                    offset: const Offset(0, 2),
-                                  ),
-                                ],
+                          // The large Auto-Accept card is gone from the home
+                          // (its switch is now in Settings > Business
+                          // settings). While it is on, one slim line says so,
+                          // because it hides the Pending tab.
+                          if (controller.isAutoAcceptOrders) ...[
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: layout.horizontalPadding,
                               ),
                               child: Row(
                                 children: [
-                                  // Follows the switch: the card said
-                                  // "will be accepted automatically" with a
-                                  // green check while it was off (test 9 Nov).
-                                  Icon(
-                                    controller.isAutoAcceptOrders
-                                        ? Icons.check_circle
-                                        : Icons.pan_tool_alt_outlined,
-                                    color: controller.isAutoAcceptOrders
-                                        ? const Color(0xFF16A34A)
-                                        : const Color(0xFF9CA3AF),
-                                    size: 18,
+                                  const Icon(
+                                    Icons.check_circle,
+                                    color: Color(0xFF16A34A),
+                                    size: 16,
                                   ),
-                                  const SizedBox(width: 10),
+                                  const SizedBox(width: 8),
                                   Expanded(
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          S.of(context).autoAcceptOrdersTitle,
-                                          style: TextStyle(
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w700,
-                                            color: const Color(0xFF1F2937),
-                                          ),
-                                        ),
-                                        const SizedBox(height: 2),
-                                        Text(
-                                          controller.isAutoAcceptOrders
-                                              ? S
-                                                  .of(context)
-                                                  .autoAcceptOrdersSubtitle
-                                              : S
-                                                  .of(context)
-                                                  .autoAcceptOrdersOffSubtitle,
-                                          style: TextStyle(
-                                            fontSize: 12,
-                                            color: const Color(0xFF9CA3AF),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  Transform.scale(
-                                    scale: 0.85,
-                                    child: CupertinoSwitch(
-                                      value: controller.isAutoAcceptOrders,
-                                      onChanged: (value) async {
-                                        // API mapping: 1 = auto accept ON, 2 = OFF
-                                        final statusToSend = value ? 1 : 2;
-                                        await controller.updateAutoAcceptOrders(
-                                          context,
-                                          statusToSend,
-                                        );
-                                        if (mounted) {
-                                          if (value &&
-                                              selectedTab == "Pending") {
-                                            setState(() {
-                                              selectedTab = "Accepted";
-                                            });
-                                          }
-                                          await _fetchOrders();
-                                        }
-                                      },
-                                      activeTrackColor: const Color(0xFF16A34A),
-                                      thumbColor: Colors.white,
-                                      trackColor: const Color(0xFFD1D5DB),
+                                    child: Text(
+                                      S.of(context).autoAcceptOrdersSubtitle,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                        fontSize: 12,
+                                        color: Color(0xFF4B5563),
+                                      ),
                                     ),
                                   ),
                                 ],
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 10),
+                            const SizedBox(height: 10),
+                          ],
                           if (preordersController.preorders.isNotEmpty)
                             Padding(
                               padding: EdgeInsets.fromLTRB(
