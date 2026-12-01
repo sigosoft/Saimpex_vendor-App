@@ -18,6 +18,7 @@ import 'package:saimpex_vendor/home_cleaning/view/home_cleaning_account_view.dar
 import 'package:saimpex_vendor/home_cleaning/view/my_services_view.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart';
 import 'package:saimpex_vendor/water/view/notifications/notifications_view.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 // HomeCleaningController lives in controller/; re-exported so the other
 // home cleaning tabs keep importing it from here.
@@ -285,14 +286,17 @@ class _BookingsTab extends StatelessWidget {
 
 List<Widget> _bookingListChildren(BuildContext context, HomeCleaningController c) {
   if (c.bookingsLoading && c.bookings.isEmpty) {
-    return const [
-      Padding(
-        padding: EdgeInsets.only(top: 28),
-        child: Center(
-          child: SizedBox(
-            width: 28,
-            height: 28,
-            child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFFFF5216)),
+    return [
+      LoadingTimeout(
+        onRetry: c.loadBookings,
+        child: const Padding(
+          padding: EdgeInsets.only(top: 28),
+          child: Center(
+            child: SizedBox(
+              width: 28,
+              height: 28,
+              child: CircularProgressIndicator(strokeWidth: 2.5, color: Color(0xFFFF5216)),
+            ),
           ),
         ),
       ),

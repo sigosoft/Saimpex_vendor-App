@@ -5,6 +5,7 @@ import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/cleaner_form_view.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/cleaner_widgets.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 /// My Cleaners (task V16), Figma 10868:11391: All / Available / Busy /
 /// Inactive filters with counts, each cleaner with rating and status,
@@ -166,7 +167,10 @@ class _MyCleanersViewState extends State<MyCleanersView> {
             ),
             Expanded(
               child: _loading && _page == null
-                  ? const Center(child: CircularProgressIndicator(color: cleanerOrange))
+                  ? LoadingTimeout(
+                      onRetry: _load,
+                      child: const Center(child: CircularProgressIndicator(color: cleanerOrange)),
+                    )
                   : RefreshIndicator(
                       color: cleanerOrange,
                       onRefresh: _load,
@@ -176,7 +180,7 @@ class _MyCleanersViewState extends State<MyCleanersView> {
                           if (_error != null && _page == null)
                             Padding(
                               padding: const EdgeInsets.only(top: 40),
-                              child: Text(_error!, textAlign: TextAlign.center, style: cleanerText(14, FontWeight.w400, cleanerMuted)),
+                              child: ErrorRetryView(message: _error, onRetry: _load),
                             )
                           else if (_visible.isEmpty)
                             Padding(
