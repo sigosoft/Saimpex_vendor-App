@@ -2888,7 +2888,7 @@ class _SubscriptionOrderCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 16, 16, 20),
+            padding: const EdgeInsets.fromLTRB(20, 12, 16, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -2898,6 +2898,9 @@ class _SubscriptionOrderCard extends StatelessWidget {
                     onTap: () => Navigator.of(ctx).pop(false),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
+                      // 40 x 40 tap area (was 30); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsetsDirectional.fromSTEB(10, 4, 0, 6),
                       width: 30,
                       height: 30,
                       alignment: Alignment.center,
@@ -2914,7 +2917,6 @@ class _SubscriptionOrderCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                const SizedBox(height: 6),
                 Text(
                   S.of(ctx).waterResumeSubscription,
                   style: const TextStyle(

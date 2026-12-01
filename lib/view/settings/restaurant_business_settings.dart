@@ -6,6 +6,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/controller/profile_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/notification_preference.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
@@ -707,7 +708,8 @@ class _RangeDialogState extends State<_RangeDialog> {
         insetPadding: const EdgeInsets.symmetric(horizontal: 20),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          // Top is 16 minus the close button's extra 9 px.
+          padding: const EdgeInsets.fromLTRB(16, 7, 16, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,17 +727,15 @@ class _RangeDialogState extends State<_RangeDialog> {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () => Navigator.of(context).pop(),
-                    borderRadius: BorderRadius.circular(8),
-                    child: const Padding(
-                      padding: EdgeInsets.all(4),
-                      child: Icon(Icons.close, size: 18, color: _muted),
-                    ),
+                  // 44 x 44 tap area (was 26).
+                  DialogCloseButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    color: _muted,
+                    iconSize: 18,
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 7),
               Row(
                 children: [
                   Expanded(

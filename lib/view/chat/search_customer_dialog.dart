@@ -38,7 +38,8 @@ class SearchCustomerDialog extends StatelessWidget {
                     ),
                     IconButton(
                       icon: const Icon(Icons.close, color: Colors.grey),
-                      onPressed: () => Get.back(),
+                      // Not Get.back(): in GetX 4.7 that closes an open snackbar instead.
+                      onPressed: () => Navigator.of(context).pop(),
                     ),
                   ],
                 ),

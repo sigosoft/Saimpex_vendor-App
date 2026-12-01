@@ -66,7 +66,7 @@ class _EditPriceDialogState extends State<EditPriceDialog> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(20, 18, 16, 20),
+        padding: const EdgeInsets.fromLTRB(20, 14, 16, 20),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
@@ -98,6 +98,9 @@ class _EditPriceDialogState extends State<EditPriceDialog> {
                   onTap: () => Navigator.of(context).pop(),
                   borderRadius: BorderRadius.circular(10),
                   child: Container(
+                    // 40 x 40 tap area (was 32); the margin is outside the border, so the
+                    // box stays where it was (top padding and the gap below give it back).
+                    margin: const EdgeInsetsDirectional.fromSTEB(8, 4, 0, 4),
                     width: 32,
                     height: 32,
                     alignment: Alignment.center,
@@ -115,7 +118,7 @@ class _EditPriceDialogState extends State<EditPriceDialog> {
                 ),
               ],
             ),
-            const SizedBox(height: 18),
+            const SizedBox(height: 14),
             Text(
               S.of(context).enterPrice,
               style: TextStyle(

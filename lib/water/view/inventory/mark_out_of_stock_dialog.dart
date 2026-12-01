@@ -1,5 +1,6 @@
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 
 Future<bool> showMarkOutOfStockDialog(BuildContext context) {
@@ -66,7 +67,7 @@ class InventoryStatusDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       child: Container(
         width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(20, 16, 16, 20),
+        padding: const EdgeInsets.fromLTRB(20, 9, 16, 20),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
@@ -83,21 +84,16 @@ class InventoryStatusDialog extends StatelessWidget {
           children: [
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: InkWell(
-                onTap: () => Navigator.of(context).pop(false),
-                borderRadius: BorderRadius.circular(20),
-                child: const Padding(
-                  padding: EdgeInsets.all(4),
-                  child: Icon(
-                    Icons.close_rounded,
-                    color: AppColors.textMuted,
-                    size: 22,
-                  ),
-                ),
+              // 44 x 44 tap area (was 30).
+              child: DialogCloseButton(
+                onPressed: () => Navigator.of(context).pop(false),
+                icon: Icons.close_rounded,
+                color: AppColors.textMuted,
+                iconSize: 22,
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(8, 4, 12, 0),
+              padding: const EdgeInsets.fromLTRB(8, 0, 12, 0),
               child: Text(
                 message,
                 textAlign: TextAlign.center,

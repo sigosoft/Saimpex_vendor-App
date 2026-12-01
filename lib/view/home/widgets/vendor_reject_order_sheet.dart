@@ -104,7 +104,7 @@ class _VendorRejectOrderSheetState extends State<VendorRejectOrderSheet> {
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        padding: EdgeInsets.fromLTRB(20, 20, 20, 18 + bottomInset),
+        padding: EdgeInsets.fromLTRB(20, 17, 20, 18 + bottomInset),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -132,6 +132,9 @@ class _VendorRejectOrderSheetState extends State<VendorRejectOrderSheet> {
                     onTap: () => Navigator.of(context).pop(),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
+                      // 40 x 40 tap area (was 34); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsetsDirectional.fromSTEB(6, 3, 0, 3),
                       width: 34,
                       height: 34,
                       alignment: Alignment.center,
@@ -152,7 +155,7 @@ class _VendorRejectOrderSheetState extends State<VendorRejectOrderSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 9),
               Text(
                 S.of(context).waterRejectOrderHint,
                 style: appFont('Rubik', 
