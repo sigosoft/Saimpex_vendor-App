@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:saimpex_vendor/model/profile_model.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
+import 'package:saimpex_vendor/generated/l10n.dart';
 
 import '../utils/utils.dart';
 import '../model/home_model.dart';
@@ -340,8 +341,8 @@ class HomeController extends GetxController {
         if (context.mounted) {
           showToast(
             context,
-            response.data['message']?.toString() ??
-                "Failed to update auto accept orders",
+            serverMessage(response.data) ??
+                S.current.somethingWentWrong,
           );
         }
       }

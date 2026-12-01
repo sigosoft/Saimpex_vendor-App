@@ -9,6 +9,7 @@ import 'package:dio/dio.dart' show FormData;
 import 'package:saimpex_vendor/water/core/water_api.dart';
 import 'package:saimpex_vendor/water/core/water_state_view.dart';
 import 'package:saimpex_vendor/water/view/account/add_coupon_view.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class CouponsView extends StatefulWidget {
   const CouponsView({super.key});
@@ -358,11 +359,14 @@ class _CouponsViewState extends State<CouponsView> {
                       if (!_isLoading && _error != null && _coupons.isEmpty)
                         WaterStateView.error(message: _error!, onRetry: _fetchCoupons)
                       else if (_isLoading)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 40),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: CouponsView.orange,
+                        LoadingTimeout(
+                          onRetry: _fetchCoupons,
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 40),
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: CouponsView.orange,
+                              ),
                             ),
                           ),
                         )

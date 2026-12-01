@@ -22,10 +22,9 @@ class ErrorRetryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
-        child: Column(
+    final content = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 24),
+      child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Icon(icon, size: 56, color: Colors.grey.shade400),
@@ -53,6 +52,14 @@ class ErrorRetryView extends StatelessWidget {
             ],
           ],
         ),
+    );
+    // Scrolls when the space is short; inside a list (unbounded height) it
+    // simply takes its own height.
+    return LayoutBuilder(
+      builder: (context, constraints) => Center(
+        child: constraints.hasBoundedHeight
+            ? SingleChildScrollView(child: content)
+            : content,
       ),
     );
   }

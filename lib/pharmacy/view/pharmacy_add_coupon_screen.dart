@@ -400,10 +400,10 @@ class _PharmacyAddCouponScreenState extends State<PharmacyAddCouponScreen> {
       if (isSuccess) {
         HapticFeedback.lightImpact();
         if (mounted) {
-          final message = resData['message']?.toString() ??
+          final message = serverMessage(resData) ??
               (_isEditing
-                  ? 'Coupon updated successfully'
-                  : 'Coupon added successfully');
+                  ? S.current.rmCouponUpdated
+                  : S.current.rmCouponAdded);
           try {
             showToast(context, message);
           } catch (_) {}
@@ -424,13 +424,13 @@ class _PharmacyAddCouponScreenState extends State<PharmacyAddCouponScreen> {
       } else {
         if (mounted) {
           final errorMsg = resData is Map
-              ? resData['message']?.toString() ??
+              ? serverMessage(resData) ??
                   (_isEditing
-                      ? 'Failed to update coupon'
-                      : 'Failed to add coupon')
+                      ? S.current.somethingWentWrong
+                      : S.current.somethingWentWrong)
               : (_isEditing
-                  ? 'Failed to update coupon'
-                  : 'Failed to add coupon');
+                  ? S.current.somethingWentWrong
+                  : S.current.somethingWentWrong);
           setState(() {
             _isSubmitting = false;
             _error = errorMsg;

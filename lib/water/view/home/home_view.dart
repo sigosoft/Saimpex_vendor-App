@@ -18,6 +18,7 @@ import 'package:saimpex_vendor/water/view/subscription_calendar/subscription_cal
 import 'package:saimpex_vendor/water/view/subscription_details/subscription_details_view.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 import 'package:saimpex_vendor/view/home/widgets/vendor_membership_card.dart';
 
 class HomeView extends StatefulWidget {
@@ -208,9 +209,10 @@ class _HomeViewState extends State<HomeView> {
                 const SizedBox(height: 12),
                 if (controller.isSubscriptionTab)
                   if (controller.filteredSubscriptionOrders.isEmpty)
-                    _EmptyOrders(
-                      message: S.of(context).waterNoSubscriptionOrdersHere,
-                    )
+                    _loadState() ??
+                        _EmptyOrders(
+                          message: S.of(context).waterNoSubscriptionOrdersHere,
+                        )
                   else
                     for (final order
                         in controller.filteredSubscriptionOrders.take(3))
@@ -219,7 +221,8 @@ class _HomeViewState extends State<HomeView> {
                         child: _SubscriptionOrderCard(order: order),
                       )
                 else if (controller.filteredOrders.isEmpty)
-                  _EmptyOrders(message: S.of(context).waterNoOrdersHere)
+                  _loadState() ??
+                      _EmptyOrders(message: S.of(context).waterNoOrdersHere)
                 else
                   for (final order in controller.filteredOrders.take(3))
                     Padding(
@@ -239,6 +242,29 @@ class _HomeViewState extends State<HomeView> {
         ? controller.filteredSubscriptionOrders.length
         : controller.filteredOrders.length;
     return count.toString().padLeft(2, '0');
+  }
+
+  /// In place of an empty order list: Retry when the home load failed, the
+  /// loader (with a time limit) while it runs; null otherwise.
+  Widget? _loadState() {
+    if (controller.homeError != null) {
+      return ErrorRetryView(
+        message: controller.homeError,
+        onRetry: () => controller.fetchHome(),
+      );
+    }
+    if (controller.isLoading) {
+      return LoadingTimeout(
+        onRetry: () => controller.fetchHome(),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(vertical: 32),
+          child: Center(
+            child: CircularProgressIndicator(color: AppColors.primaryOrange),
+          ),
+        ),
+      );
+    }
+    return null;
   }
 
   Widget _buildOrdersTab(BuildContext context) {
@@ -362,7 +388,7 @@ class _HomeViewState extends State<HomeView> {
                 ? (subscriptions.isEmpty
                       ? Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-                          child: _EmptyOrders(
+                          child: _loadState() ?? _EmptyOrders(
                             message: S
                                 .of(context)
                                 .waterNoSubscriptionOrdersHere,
@@ -382,7 +408,7 @@ class _HomeViewState extends State<HomeView> {
                 : (oneTime.isEmpty
                       ? Padding(
                           padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-                          child: _EmptyOrders(
+                          child: _loadState() ?? _EmptyOrders(
                             message: S.of(context).waterNoOrdersHere,
                           ),
                         )

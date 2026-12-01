@@ -11,6 +11,9 @@ import 'package:saimpex_vendor/water/model/inventory_product.dart';
 
 class WaterInventoryController extends GetxController {
   bool isLoading = false;
+
+  /// Set when the last list load failed; shown with Retry.
+  String? loadError;
   int selectedFilter = 0;
   String selectedCategory = 'All Categories';
   List<String> categories = ['All Categories'];
@@ -94,6 +97,7 @@ class WaterInventoryController extends GetxController {
 
   Future<void> fetchWaterMenuItems({int limit = 50}) async {
     isLoading = true;
+    loadError = null;
     update();
 
     try {
@@ -172,6 +176,8 @@ class WaterInventoryController extends GetxController {
           }
           categories = catSet.toList();
         }
+      } else {
+        loadError = serverMessage(dataMap) ?? S.current.errorLoadFailed;
       }
     } catch (e) {
       debugPrint(
@@ -181,6 +187,7 @@ class WaterInventoryController extends GetxController {
       debugPrint(
         '===================================================================',
       );
+      loadError = friendlyError(e);
     } finally {
       isLoading = false;
       update();

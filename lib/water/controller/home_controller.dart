@@ -18,6 +18,10 @@ class WaterHomeController extends GetxController {
   int selectedFilterIndex = 0;
   int bottomNavIndex = 0;
   bool isLoading = false;
+
+  /// Set when the last home load failed (shown with Retry instead of the
+  /// "no orders" text); null after a successful load.
+  String? homeError;
   final searchController = TextEditingController();
 
   HomeModel? homeData;
@@ -269,6 +273,7 @@ class WaterHomeController extends GetxController {
   }) async {
     try {
       isLoading = true;
+      homeError = null;
       update();
 
       final token = await getSavedObject('token');
@@ -412,6 +417,7 @@ class WaterHomeController extends GetxController {
         rawScreen = null;
         orders = [];
         subscriptionOrders = [];
+        homeError = serverMessage(dataMap) ?? S.current.errorLoadFailed;
       }
     } catch (e) {
       debugPrint(
@@ -421,6 +427,7 @@ class WaterHomeController extends GetxController {
       debugPrint(
         '==============================================================',
       );
+      homeError = friendlyError(e);
       homeData = null;
       rawSummary = null;
       rawVendor = null;

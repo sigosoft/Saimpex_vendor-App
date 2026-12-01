@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/water/view/home/reject_order_sheet.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
 import 'package:saimpex_vendor/utils/printing/print_order_ticket.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class OrderDetailsView extends StatefulWidget {
   const OrderDetailsView({super.key, required this.order, this.orderId});
@@ -158,7 +159,7 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
           _orderDetail = raw;
         }
       } else {
-        _errorMessage = raw?['message']?.toString() ?? S.current.orderDetailsNotFound;
+        _errorMessage = serverMessage(raw) ?? S.current.orderDetailsNotFound;
       }
     } catch (e) {
       debugPrint("==================== GET WATER ORDER DETAIL ERROR ====================");
@@ -404,8 +405,11 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
 
   Widget _buildBody(BuildContext context) {
     if (_isLoading) {
-      return const Center(
-        child: CircularProgressIndicator(color: OrderDetailsView._orange),
+      return LoadingTimeout(
+        onRetry: _fetchOrderDetail,
+        child: const Center(
+          child: CircularProgressIndicator(color: OrderDetailsView._orange),
+        ),
       );
     }
 

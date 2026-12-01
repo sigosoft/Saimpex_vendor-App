@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/water/view/inventory/edit_price_dialog.dart';
 import 'package:saimpex_vendor/water/view/inventory/inventory_details_view.dart';
 import 'package:saimpex_vendor/water/view/inventory/mark_out_of_stock_dialog.dart';
 import 'package:saimpex_vendor/water/view/inventory/update_stock_dialog.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class InventoryView extends StatefulWidget {
   const InventoryView({super.key, this.embedded = false});
@@ -221,13 +222,22 @@ class _InventoryViewState extends State<InventoryView> {
                 ),
                 const SizedBox(height: 14),
                 if (controller.isLoading && controller.allProducts.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 40),
-                    child: Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.primaryOrange,
+                  LoadingTimeout(
+                    onRetry: () => controller.fetchWaterMenuItems(),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 40),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: AppColors.primaryOrange,
+                        ),
                       ),
                     ),
+                  )
+                else if (controller.loadError != null &&
+                    controller.allProducts.isEmpty)
+                  ErrorRetryView(
+                    message: controller.loadError,
+                    onRetry: () => controller.fetchWaterMenuItems(),
                   )
                 else if (controller.products.isEmpty)
                   Padding(
