@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/view/home/widgets/vendor_reject_order_sheet.dart'
 
 import '../../utils/widgets/custom_app_bar.dart';
 import '../../utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class OrdersViewAll extends StatefulWidget {
   const OrdersViewAll({super.key});
@@ -385,7 +386,12 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
                 const SizedBox(height: 16),
                 Expanded(
                   child: controller.isFirstLoadRunning
-                      ? const AppLoader()
+                      ? LoadingTimeout(onRetry: _fetchOrders)
+                      : orders.isEmpty && controller.homeError != null
+                      ? ErrorRetryView(
+                          message: controller.homeError,
+                          onRetry: _fetchOrders,
+                        )
                       : orders.isEmpty
                       ? NoDataWidget(
                           context,

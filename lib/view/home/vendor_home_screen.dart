@@ -14,7 +14,6 @@ import 'package:saimpex_vendor/controller/vendor_home_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/model/home_model.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
-import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 import 'package:saimpex_vendor/utils/widgets/custom_search_box.dart';
 import 'package:saimpex_vendor/utils/widgets/no_data_widget.dart';
@@ -37,6 +36,7 @@ import '../../configs/Dioclient.dart';
 import '../../model/settings_model.dart';
 import '../settings/maintenance.dart';
 import '../settings/need_an_update.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class VendorHomeScreen extends StatefulWidget {
   const VendorHomeScreen({super.key});
@@ -748,7 +748,12 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                           ),
                           const SizedBox(height: 16),
                           controller.isFirstLoadRunning
-                              ? const AppLoader()
+                              ? LoadingTimeout(onRetry: _fetchOrders)
+                              : orders.isEmpty && controller.homeError != null
+                              ? ErrorRetryView(
+                                  message: controller.homeError,
+                                  onRetry: _fetchOrders,
+                                )
                               : orders.isEmpty
                               ? NoDataWidget(
                                   context,

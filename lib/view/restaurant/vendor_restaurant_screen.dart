@@ -33,6 +33,7 @@ import '../../configs/ApiConfigs.dart';
 import '../../utils/utils.dart';
 import '../../utils/widgets/app_loader.dart';
 import '../../utils/widgets/no_data_widget.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class VendorRestaurantScreen extends StatefulWidget {
   const VendorRestaurantScreen({super.key});
@@ -1361,7 +1362,7 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
     final profileController = Get.find<ProfileController>();
     if (profileController.isGroceryMenuItemsLoading ||
         profileController.isRestaurantMenuItemsLoading) {
-      return const AppLoader();
+      return LoadingTimeout(onRetry: _onRefresh);
     }
     final query = _searchKeyword.trim().toLowerCase();
     final filteredGroceryItems = profileController.groceryMenuItems.where((
@@ -1388,6 +1389,14 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
       },
     ).toList();
 
+    if (filteredGroceryItems.isEmpty &&
+        filteredRestaurantItems.isEmpty &&
+        profileController.menuItemsLoadError != null) {
+      return ErrorRetryView(
+        message: profileController.menuItemsLoadError,
+        onRetry: _onRefresh,
+      );
+    }
     if (filteredGroceryItems.isEmpty && filteredRestaurantItems.isEmpty) {
       return Column(
         children: [

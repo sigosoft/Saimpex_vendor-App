@@ -115,6 +115,9 @@ class ProfileController extends GetxController {
   List<GroceryMenuItem> groceryMenuItems = [];
   bool isGroceryMenuItemsLoading = false;
 
+  /// Set when the items list failed to load; shown with Retry.
+  String? menuItemsLoadError;
+
   List<RestaurantMenuItemData> restaurantMenuItems = [];
   bool isRestaurantMenuItemsLoading = false;
 
@@ -403,6 +406,7 @@ class ProfileController extends GetxController {
   }) async {
     try {
       isGroceryMenuItemsLoading = true;
+      menuItemsLoadError = null;
       update();
 
       var token = await getSavedObject("token");
@@ -494,6 +498,7 @@ class ProfileController extends GetxController {
       }
     } catch (error) {
       debugPrint("fetchGroceryMenuItems Error: $error");
+      menuItemsLoadError = friendlyError(error);
     } finally {
       isGroceryMenuItemsLoading = false;
       update();
