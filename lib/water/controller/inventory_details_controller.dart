@@ -357,7 +357,7 @@ class WaterInventoryDetailsController extends GetxController {
         '=======================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorUpdatingStock(e.toString()));
+        showToast(context, S.current.waterErrorUpdatingStock(friendlyError(e)));
       }
       return false;
     }
@@ -504,7 +504,7 @@ class WaterInventoryDetailsController extends GetxController {
         '======================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorUpdatingPrice(e.toString()));
+        showToast(context, S.current.waterErrorUpdatingPrice(friendlyError(e)));
       }
       return false;
     }

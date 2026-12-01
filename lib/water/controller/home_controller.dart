@@ -736,7 +736,7 @@ class WaterHomeController extends GetxController {
         '========================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorAcceptingSubscription('$e'));
+        showToast(context, S.current.waterErrorAcceptingSubscription(friendlyError(e)));
       }
     } finally {
       update();
@@ -861,7 +861,7 @@ class WaterHomeController extends GetxController {
         '========================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorRejectingSubscription('$e'));
+        showToast(context, S.current.waterErrorRejectingSubscription(friendlyError(e)));
       }
     } finally {
       update();
@@ -986,7 +986,7 @@ class WaterHomeController extends GetxController {
         '========================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorPausingSubscription('$e'));
+        showToast(context, S.current.waterErrorPausingSubscription(friendlyError(e)));
       }
     } finally {
       update();
@@ -1107,7 +1107,7 @@ class WaterHomeController extends GetxController {
         '========================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorResumingSubscription('$e'));
+        showToast(context, S.current.waterErrorResumingSubscription(friendlyError(e)));
       }
     } finally {
       update();
@@ -1225,7 +1225,7 @@ class WaterHomeController extends GetxController {
         '================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorAcceptingOrder('$e'));
+        showToast(context, S.current.waterErrorAcceptingOrder(friendlyError(e)));
       }
     } finally {
       update();
@@ -1345,7 +1345,7 @@ class WaterHomeController extends GetxController {
         '==================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorPreparingOrder('$e'));
+        showToast(context, S.current.waterErrorPreparingOrder(friendlyError(e)));
       }
     } finally {
       update();
@@ -1465,7 +1465,7 @@ class WaterHomeController extends GetxController {
         '========================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorMarkingOrderAsReady('$e'));
+        showToast(context, S.current.waterErrorMarkingOrderAsReady(friendlyError(e)));
       }
     } finally {
       update();
@@ -1661,7 +1661,7 @@ class WaterHomeController extends GetxController {
         '================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorCancellingOrder('$e'));
+        showToast(context, S.current.waterErrorCancellingOrder(friendlyError(e)));
       }
     } finally {
       update();

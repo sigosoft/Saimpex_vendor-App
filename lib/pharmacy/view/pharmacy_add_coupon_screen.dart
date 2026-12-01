@@ -451,7 +451,7 @@ class _PharmacyAddCouponScreenState extends State<PharmacyAddCouponScreen> {
       print("===============================================================");
 
       if (mounted) {
-        final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+        final errorMsg = friendlyError(e);
         setState(() {
           _isSubmitting = false;
           _error = errorMsg;

@@ -282,7 +282,7 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
       debugPrint(payload.preview);
     } catch (error) {
       if (!mounted) return;
-      showToast(context, error.toString());
+      showToast(context, friendlyError(error));
     }
   }
 

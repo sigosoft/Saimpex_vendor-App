@@ -165,7 +165,7 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
       debugPrint("Error: $e");
       print("==================== GET WATER ORDER DETAIL ERROR ====================");
       print("Error: $e");
-      _errorMessage = e.toString();
+      _errorMessage = friendlyError(e);
     } finally {
       if (mounted) {
         setState(() {

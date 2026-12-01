@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -53,7 +54,7 @@ class _AssignCleanerViewState extends State<AssignCleanerView> {
       final page = await CleanersApi.list(keyword: _search.text, orderId: widget.booking.id);
       if (mounted) setState(() => _cleaners = page.cleaners.where((c) => c.active).toList());
     } catch (e) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(e.toString())));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(friendlyError(e))));
     } finally {
       if (mounted) setState(() => _loading = false);
     }

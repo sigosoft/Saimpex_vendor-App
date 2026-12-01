@@ -152,7 +152,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
         _type = types.where((t) => t.id == id).firstOrNull ?? (_type != null ? types.where((t) => t.id == _type!.id).firstOrNull : null);
       });
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      Fluttertoast.showToast(msg: friendlyError(e));
     } finally {
       if (mounted) setState(() => _loadingTypes = false);
     }
@@ -276,7 +276,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
       if (msg != null) Fluttertoast.showToast(msg: msg);
       if (ok && mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      Fluttertoast.showToast(msg: friendlyError(e));
     } finally {
       if (mounted) setState(() => _saving = false);
     }

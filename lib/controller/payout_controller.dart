@@ -159,7 +159,7 @@ class PayoutController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(LoginScreen());
       }else{
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }

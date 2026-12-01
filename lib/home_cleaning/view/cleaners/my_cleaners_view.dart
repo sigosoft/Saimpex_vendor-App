@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
@@ -41,7 +42,7 @@ class _MyCleanersViewState extends State<MyCleanersView> {
       final page = await (widget.loader ?? () => CleanersApi.list())();
       if (mounted) setState(() => _page = page);
     } catch (e) {
-      if (mounted) setState(() => _error = e.toString());
+      if (mounted) setState(() => _error = friendlyError(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -116,7 +117,7 @@ class _MyCleanersViewState extends State<MyCleanersView> {
       await _load();
     } catch (e) {
       // e.g. 422 "has an open booking" while busy.
-      messenger.showSnackBar(SnackBar(content: Text(e.toString())));
+      messenger.showSnackBar(SnackBar(content: Text(friendlyError(e))));
     } finally {
       if (mounted) setState(() => _busy.remove(c.id));
     }

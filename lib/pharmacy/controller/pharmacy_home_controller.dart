@@ -1364,7 +1364,7 @@ class PharmacyHomeController extends GetxController {
         "===========================================================================",
       );
 
-      final errorMsg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -1526,7 +1526,7 @@ class PharmacyHomeController extends GetxController {
         "==================================================================================",
       );
 
-      final errorMsg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -1703,7 +1703,7 @@ class PharmacyHomeController extends GetxController {
         "===========================================================================",
       );
 
-      final errorMsg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -1880,7 +1880,7 @@ class PharmacyHomeController extends GetxController {
         "==================================================================================",
       );
 
-      final errorMsg = e.toString().replaceFirst(RegExp(r'^Exception:\s*'), '');
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -2039,7 +2039,7 @@ class PharmacyHomeController extends GetxController {
         "====================================================================",
       );
 
-      final errorMsg = e.toString();
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -2218,7 +2218,7 @@ class PharmacyHomeController extends GetxController {
         "====================================================================",
       );
 
-      final errorMsg = e.toString();
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -2375,7 +2375,7 @@ class PharmacyHomeController extends GetxController {
         "====================================================================",
       );
 
-      final errorMsg = e.toString();
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {
@@ -2536,7 +2536,7 @@ class PharmacyHomeController extends GetxController {
         "====================================================================",
       );
 
-      final errorMsg = e.toString();
+      final errorMsg = friendlyError(e);
       if (context != null && context.mounted) {
         showToast(context, errorMsg);
       } else {

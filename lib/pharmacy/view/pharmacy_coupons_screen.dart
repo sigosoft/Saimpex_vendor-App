@@ -382,7 +382,7 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       );
 
       if (mounted) {
-        final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+        final errorMsg = friendlyError(e);
         try {
           showToast(context, errorMsg);
         } catch (_) {}
@@ -490,7 +490,7 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       print("==================================================================");
 
       if (mounted) {
-        final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+        final errorMsg = friendlyError(e);
         try {
           showToast(context, errorMsg);
         } catch (_) {}

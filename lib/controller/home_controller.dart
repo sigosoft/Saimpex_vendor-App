@@ -351,7 +351,7 @@ class HomeController extends GetxController {
       update();
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }

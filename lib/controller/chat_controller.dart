@@ -609,7 +609,7 @@ class ChatController extends GetxController {
     } catch (error) {
       debugPrint("_sendImage Error: $error");
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isSendingMessage = false;

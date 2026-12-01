@@ -1122,7 +1122,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                               if (ctx.mounted) Navigator.pop(ctx);
                             }
                           } catch (e) {
-                            Fluttertoast.showToast(msg: e.toString());
+                            Fluttertoast.showToast(msg: friendlyError(e));
                           }
                         },
                         style: ElevatedButton.styleFrom(

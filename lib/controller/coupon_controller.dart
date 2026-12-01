@@ -141,7 +141,7 @@ class CouponController extends GetxController {
       }
     } catch (error) {
       Get.back();
-      _showResponseToast(error.toString());
+      _showResponseToast(friendlyError(error));
       debugPrint("addCoupon Error: $error");
     }
   }
@@ -205,7 +205,7 @@ class CouponController extends GetxController {
       }
     } catch (error) {
       Get.back();
-      _showResponseToast(error.toString());
+      _showResponseToast(friendlyError(error));
       debugPrint("updateCoupon Error: $error");
     }
   }
@@ -254,7 +254,7 @@ class CouponController extends GetxController {
       }
     } catch (error) {
       Get.back();
-      _showResponseToast(error.toString());
+      _showResponseToast(friendlyError(error));
       debugPrint("deleteCoupon Error: $error");
     }
   }
@@ -301,7 +301,7 @@ class CouponController extends GetxController {
       }
     } catch (error) {
       Get.back();
-      _showResponseToast(error.toString());
+      _showResponseToast(friendlyError(error));
       debugPrint("updateCouponStatus Error: $error");
     } finally {
       update();

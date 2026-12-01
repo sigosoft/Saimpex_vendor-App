@@ -359,7 +359,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
       print("=========================================================================");
 
       if (mounted) {
-        showToast(context, e.toString());
+        showToast(context, friendlyError(e));
       }
       return false;
     }

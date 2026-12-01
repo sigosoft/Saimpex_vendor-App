@@ -665,7 +665,7 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
       }
     } catch (e) {
       debugPrint("Error deleting pharmacy menu item: $e");
-      final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+      final errorMsg = friendlyError(e);
       Fluttertoast.showToast(
         msg: errorMsg.isNotEmpty ? errorMsg : S.current.waterFailedToDeleteProduct,
       );

@@ -343,7 +343,7 @@ class WaterInventoryController extends GetxController {
         '================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorUpdatingItemStatus(e.toString()));
+        showToast(context, S.current.waterErrorUpdatingItemStatus(friendlyError(e)));
       }
       return false;
     }
@@ -499,7 +499,7 @@ class WaterInventoryController extends GetxController {
         '=======================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorUpdatingStock(e.toString()));
+        showToast(context, S.current.waterErrorUpdatingStock(friendlyError(e)));
       }
       return false;
     }
@@ -656,7 +656,7 @@ class WaterInventoryController extends GetxController {
         '=======================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorUpdatingPrice(e.toString()));
+        showToast(context, S.current.waterErrorUpdatingPrice(friendlyError(e)));
       }
       return false;
     }
@@ -796,7 +796,7 @@ class WaterInventoryController extends GetxController {
         '=======================================================================',
       );
       if (context != null && context.mounted) {
-        showToast(context, S.current.waterErrorDeletingProduct(e.toString()));
+        showToast(context, S.current.waterErrorDeletingProduct(friendlyError(e)));
       }
       return false;
     }

@@ -526,7 +526,7 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
       debugPrint(payload.preview);
     } catch (error) {
       if (!mounted) return;
-      showToast(context, error.toString());
+      showToast(context, friendlyError(error));
     }
   }
 

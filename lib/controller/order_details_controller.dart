@@ -90,7 +90,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isLoading = false;
@@ -157,7 +157,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isLoading = false;
@@ -228,7 +228,7 @@ class OrderDetailsController extends GetxController {
         Get.offAll(() => const LoginScreen());
         return false;
       }
-      failure = error.toString();
+      failure = friendlyError(error);
     }
 
     // Refused: put the card back where it was, then reload the real list.
@@ -339,7 +339,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -399,7 +399,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -454,7 +454,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -509,7 +509,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -564,7 +564,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -619,7 +619,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -671,7 +671,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }

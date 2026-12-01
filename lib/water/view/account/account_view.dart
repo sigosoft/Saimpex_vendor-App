@@ -256,7 +256,7 @@ class _AccountViewState extends State<AccountView> {
       );
       print("Error: $e");
       if (mounted) {
-        showToast(context, e.toString());
+        showToast(context, friendlyError(e));
       }
     }
   }
@@ -358,7 +358,7 @@ class _AccountViewState extends State<AccountView> {
       print("Error: $e");
       print("===========================================================");
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }

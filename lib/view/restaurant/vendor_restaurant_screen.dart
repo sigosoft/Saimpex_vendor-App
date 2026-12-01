@@ -156,7 +156,7 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
       }
     } catch (e) {
       if (mounted) {
-        showToast(context, e.toString());
+        showToast(context, friendlyError(e));
       }
     }
   }
