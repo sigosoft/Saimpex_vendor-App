@@ -100,14 +100,13 @@ class OtpVerficationAlertDialog extends StatelessWidget {
                 ],
               ),
             ),
+            // Inside the Stack (at -8 the outer strip could not be tapped) with a
+            // 44 x 44 tap area; the padding keeps the 15 px glyph about where it was.
             Positioned(
-              top: -8,
-              right: -8,
+              top: 0,
+              right: 0,
               child: IconButton(
-                padding: EdgeInsets.only(
-                  right: media.size.width * 0.03,
-                  top: media.size.height * 0.02,
-                ),
+                padding: const EdgeInsets.fromLTRB(26, 8, 3, 21),
                 constraints: const BoxConstraints(),
                 icon: Image.asset(
                   'lib/assets/images/close_icon_big.png',

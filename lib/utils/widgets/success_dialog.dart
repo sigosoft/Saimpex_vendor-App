@@ -1,6 +1,7 @@
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 
 class SuccessDialog extends StatelessWidget {
   final String message;
@@ -15,26 +16,18 @@ class SuccessDialog extends StatelessWidget {
       child: Container(
         width: MediaQuery.of(context).size.width * 0.8,
         height: MediaQuery.of(context).size.height * 0.22,
-        padding: const EdgeInsets.all(16),
+        // 4 + the close button's 22 px half-size keeps the × where it was
+        // (16 + 10) while its whole tap area stays inside the dialog.
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
           children: [
-            Positioned(
-              right: 0,
-              top: 0,
-              child: GestureDetector(
-                onTap: () => Get.back(),
-                child: const Icon(
-                  Icons.close,
-                  color: Color(0xFF94A3B8),
-                  size: 20,
-                ),
-              ),
-            ),
-            Center(
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Center(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -56,6 +49,14 @@ class SuccessDialog extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+            ),
+            // Last in the Stack so it is on top of the message and gets the
+            // tap; 44 × 44 tap area (it was a bare 20 px icon).
+            const Positioned(
+              right: 0,
+              top: 0,
+              child: DialogCloseButton(),
             ),
           ],
         ),

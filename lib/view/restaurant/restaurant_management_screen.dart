@@ -643,7 +643,7 @@ class _RestaurantManagementScreenState
               ),
               backgroundColor: Colors.white,
               child: Container(
-                padding: const EdgeInsets.all(20),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
                 width: MediaQuery.of(context).size.width * 0.9,
                 child: SingleChildScrollView(
                   child: Column(
@@ -666,6 +666,9 @@ class _RestaurantManagementScreenState
                           InkWell(
                             onTap: () => Navigator.pop(context),
                             child: Container(
+                              // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                              // box stays where it was (top padding and the gap below give it back).
+                              margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                               padding: const EdgeInsets.all(4),
                               decoration: BoxDecoration(
                                 border: Border.all(color: Colors.grey[300]!),
@@ -680,7 +683,7 @@ class _RestaurantManagementScreenState
                           ),
                         ],
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 14),
                       Text(
                         S.of(context).name,
                         style: appFont('Rubik', 
@@ -865,7 +868,7 @@ class _RestaurantManagementScreenState
           ),
           backgroundColor: Colors.white,
           child: Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
             width: MediaQuery.of(context).size.width * 0.9,
             child: SingleChildScrollView(
               child: Column(
@@ -888,6 +891,9 @@ class _RestaurantManagementScreenState
                       InkWell(
                         onTap: () => Navigator.pop(context),
                         child: Container(
+                          // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                          // box stays where it was (top padding and the gap below give it back).
+                          margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             border: Border.all(color: Colors.grey[300]!),
@@ -902,7 +908,7 @@ class _RestaurantManagementScreenState
                       ),
                     ],
                   ),
-                  const SizedBox(height: 20),
+                  const SizedBox(height: 14),
                   Text(
                     S.of(context).name,
                     style: appFont('Rubik', 

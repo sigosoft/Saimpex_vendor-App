@@ -910,7 +910,7 @@ class _AddDistanceSheetState extends State<_AddDistanceSheet> {
           ),
           padding: EdgeInsets.fromLTRB(
             16,
-            16,
+            10,
             16,
             16 + MediaQuery.paddingOf(context).bottom,
           ),
@@ -935,6 +935,9 @@ class _AddDistanceSheetState extends State<_AddDistanceSheet> {
                     onTap: () => Navigator.of(context).pop(),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
+                      // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(
@@ -951,7 +954,7 @@ class _AddDistanceSheetState extends State<_AddDistanceSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 10),
               Row(
                 children: [
                   Expanded(

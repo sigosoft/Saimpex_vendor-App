@@ -2091,7 +2091,7 @@ class VendorRichCard extends StatelessWidget {
                                     ),
                                     padding: const EdgeInsets.fromLTRB(
                                       14,
-                                      14,
+                                      8,
                                       14,
                                       14,
                                     ),
@@ -2115,10 +2115,16 @@ class VendorRichCard extends StatelessWidget {
                                               ),
                                             ),
                                             GestureDetector(
+                                              // 40 x 40 tap area (was 28): opaque so the margin around the box
+                                              // takes the tap too.
+                                              behavior: HitTestBehavior.opaque,
                                               onTap: () => Navigator.of(
                                                 dialogContext,
                                               ).pop(),
                                               child: Container(
+                                                // The margin is outside the border, so the box looks the same; the
+                                                // top padding gives it back.
+                                                margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                                                 width: 28,
                                                 height: 28,
                                                 decoration: BoxDecoration(
@@ -2654,14 +2660,20 @@ class VendorRichCard extends StatelessWidget {
                                                                         ),
                                                                       ),
                                                                       Positioned(
-                                                                        top: 10,
+                                                                        top: 4,
                                                                         right:
-                                                                            10,
+                                                                            4,
                                                                         child: GestureDetector(
+                                                                          // 40 x 40 tap area (was 28): opaque so the margin around the box
+                                                                          // takes the tap too.
+                                                                          behavior: HitTestBehavior.opaque,
                                                                           onTap: () => Navigator.of(
                                                                             successDialogContext,
                                                                           ).pop(),
                                                                           child: Container(
+                                                                            // The margin is outside the border, so the box looks the same; the
+                                                                            // Positioned offset gives it back.
+                                                                            margin: const EdgeInsets.all(6),
                                                                             width:
                                                                                 28,
                                                                             height:
@@ -2725,12 +2737,18 @@ class VendorRichCard extends StatelessWidget {
                                     ),
                                   ),
                                   Positioned(
-                                    top: 10,
-                                    right: 10,
+                                    top: 4,
+                                    right: 4,
                                     child: GestureDetector(
+                                      // 40 x 40 tap area (was 28): opaque so the margin around the box
+                                      // takes the tap too.
+                                      behavior: HitTestBehavior.opaque,
                                       onTap: () =>
                                           Navigator.of(dialogContext).pop(),
                                       child: Container(
+                                        // The margin is outside the border, so the box looks the same; the
+                                        // Positioned offset gives it back.
+                                        margin: const EdgeInsets.all(6),
                                         width: 28,
                                         height: 28,
                                         decoration: BoxDecoration(
