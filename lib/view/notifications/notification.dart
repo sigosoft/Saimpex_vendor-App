@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/view/support/support_chat.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
@@ -199,8 +200,19 @@ class FCM {
       // a new order: it only refreshes the lists.
       final bool isBookingCancelled =
           notificationType == serviceBookingCancelledType;
+      // A customer's cancellation comes with type "other_order_request" (the
+      // same as a new order) and the title "Order Cancelled!", so it rang a
+      // "New order!" popup for an order that no longer exists (phone test,
+      // 1 Dec 2026, ORD-001588/1589). Treated as a cancellation: it only
+      // refreshes the lists.
+      final bool isOrderCancelled = isCancellationPush(
+        title: title,
+        body: body,
+        status: effectiveData['status'] ?? effectiveData['order_status'],
+      );
       final bool isOrderRequestType = !isPreorderReminder &&
                                       !isBookingCancelled &&
+                                      !isOrderCancelled &&
                                       notificationType != adminMessageType &&
                                       (notificationType == 'order_request' || 
                                        notificationType == 'new_order_request' || 
@@ -239,7 +251,7 @@ class FCM {
         "Foreground notification type: $notificationType, data empty: ${message.data.isEmpty}",
       );
 
-      if (isPreorderReminder || isBookingCancelled) {
+      if (isPreorderReminder || isBookingCancelled || isOrderCancelled) {
         await refreshHomeUI();
       } else if (isOrderRequestType) {
         // Refresh Home UI & Show In-App Dialog Alert in real-time
