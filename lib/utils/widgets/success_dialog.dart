@@ -70,10 +70,15 @@ class _SuccessDialogState extends State<SuccessDialog> {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Stack(
+          // The popup is as tall as its message (at least the old height),
+          // with the message centred: a Center here took the whole screen
+          // height (phone check, 1 Dec 2026).
+          alignment: Alignment.center,
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 28, 12, 20),
-              child: Center(
+              child: Align(
+                heightFactor: 1,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   mainAxisAlignment: MainAxisAlignment.center,
