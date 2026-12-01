@@ -21,6 +21,7 @@ import 'package:saimpex_vendor/water/core/constants/app_assets.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/view/home/widgets/vendor_membership_card.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 /// Membership name in the app language from GET home `membership`, or null
 /// when the vendor has no membership (the card is then hidden).
@@ -616,23 +617,35 @@ class _PharmacyHomeState extends State<PharmacyHome> {
     return _buildDynamicOrderCards(context);
   }
 
+  /// Loader for the visible order list; "Taking too long" + Retry after the
+  /// time limit.
+  Widget _ordersLoader() => LoadingTimeout(
+        onRetry: () => controller.refreshVisibleList(),
+        child: const Padding(
+          padding: EdgeInsets.symmetric(vertical: 40),
+          child: Center(
+            child: CircularProgressIndicator(color: AppColors.primaryOrange),
+          ),
+        ),
+      );
+
+  /// Shown instead of "No orders found" when the list failed to load.
+  Widget _ordersError() => ErrorRetryView(
+        message: controller.ordersLoadError,
+        onRetry: () => controller.refreshVisibleList(),
+      );
+
   List<Widget> _buildDynamicOrderCards(BuildContext context) {
     final isPrescriptionNew =
         !controller.isOtcTab && controller.selectedFilterIndex == 0;
 
     if (isPrescriptionNew) {
       if (controller.isLoadingPrescriptions) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.prescriptionsList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -699,17 +712,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionUnderReview) {
       if (controller.isLoadingUnderReviewPrescriptions) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.underReviewPrescriptionsList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -776,17 +783,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionReviewed) {
       if (controller.isLoadingReviewedPrescriptions) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.reviewedPrescriptionsList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -844,17 +845,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionQuoted) {
       if (controller.isLoadingQuotedPrescriptions) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.quotedPrescriptionsList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -898,17 +893,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionToPrepare) {
       if (controller.isLoadingPrescriptionToPrepareOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.prescriptionToPrepareOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -945,17 +934,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionPreparing) {
       if (controller.isLoadingPrescriptionPreparingOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.prescriptionPreparingOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -992,17 +975,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionReady) {
       if (controller.isLoadingPrescriptionReadyOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.prescriptionReadyOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1048,17 +1025,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isPrescriptionDelivered) {
       if (controller.isLoadingPrescriptionDeliveredOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.prescriptionDeliveredOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1106,17 +1077,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcNew) {
       if (controller.isLoadingOtcOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1184,17 +1149,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcAccepted) {
       if (controller.isLoadingOtcAcceptedOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcAcceptedOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1249,17 +1208,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcPreparing) {
       if (controller.isLoadingOtcPreparingOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcPreparingOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1317,17 +1270,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcReady) {
       if (controller.isLoadingOtcReadyOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcReadyOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1375,17 +1322,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcDelivered) {
       if (controller.isLoadingOtcDeliveredOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcDeliveredOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1433,17 +1374,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
 
     if (isOtcCancelled) {
       if (controller.isLoadingOtcCancelledOrders) {
-        return const [
-          Padding(
-            padding: EdgeInsets.symmetric(vertical: 40),
-            child: Center(
-              child: CircularProgressIndicator(color: AppColors.primaryOrange),
-            ),
-          ),
-        ];
+        return [_ordersLoader()];
       }
 
       if (controller.otcCancelledOrdersList.isEmpty) {
+        if (controller.ordersLoadError != null) return [_ordersError()];
         return [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1488,17 +1423,11 @@ class _PharmacyHomeState extends State<PharmacyHome> {
     }
 
     if (controller.isLoadingHome) {
-      return const [
-        Padding(
-          padding: EdgeInsets.symmetric(vertical: 40),
-          child: Center(
-            child: CircularProgressIndicator(color: AppColors.primaryOrange),
-          ),
-        ),
-      ];
+      return [_ordersLoader()];
     }
 
     if (controller.ordersList.isEmpty) {
+      if (controller.ordersLoadError != null) return [_ordersError()];
       return [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 24),

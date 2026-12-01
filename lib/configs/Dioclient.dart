@@ -9,8 +9,7 @@ import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/RetryInterceptor.dart';
 import 'package:saimpex_vendor/configs/store_endpoints.dart';
-import 'package:saimpex_vendor/generated/l10n.dart';
-import 'package:saimpex_vendor/utils/api_message.dart';
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 class DioClient {
@@ -221,144 +220,14 @@ class DioClient {
   }
 
   // GLOBAL ERROR HANDLING
+  /// A clean, localized message for the failed call (see app_error.dart):
+  /// the server's text in the app language, else no internet / timed out /
+  /// server problem / generic. Never the URL or the exception text.
+  /// 401 stays the "Unauthorized" sentinel the screens check for.
   String _handleError(DioException e) {
-    if (e.response != null) {
-      final data = e.response!.data;
-      final statusCode = e.response!.statusCode;
-
-      // Server text in the app language first: login and validation errors
-      // come as {field_en, field_fr, field_ar}, and taking the first entry
-      // showed English in the Arabic app (VA-03).
-      if (data is Map && statusCode != 401 && statusCode != 500) {
-        final local = ApiMessage.fromMessage(data['message']);
-        if (local != null) return local;
-      }
-
-      if (statusCode == 422 && data is Map) {
-        final msg = data['message'];
-
-        if (msg is Map) {
-          final langCode = localization.currentLocale?.languageCode ?? 'en';
-          final langKey = langCode == 'ar'
-              ? 'message_ar'
-              : langCode == 'fr'
-              ? 'message_fr'
-              : 'message_en';
-          // Nested structure: message.request_id.message_en (or message_fr, message_ar)
-          for (final entry in msg.entries) {
-            final value = entry.value;
-            if (value is Map) {
-              final list = value[langKey];
-              if (list is List && list.isNotEmpty) {
-                return list.first.toString();
-              }
-              final en = value['message_en'];
-              if (en is List && en.isNotEmpty) return en.first.toString();
-            } else if (value is List && value.isNotEmpty) {
-              return value.first.toString();
-            }
-          }
-          // Fallback: first key's value as list
-          final keys = msg.keys.toList();
-          if (keys.isNotEmpty) {
-            final firstValue = msg[keys[0]];
-            if (firstValue is List && firstValue.isNotEmpty) {
-              return firstValue.first.toString();
-            }
-          }
-        }
-
-        if (msg is String) {
-          return msg;
-        }
-
-        return S.current.somethingWentWrong;
-      } else if (statusCode == 500) {
-        return S.current.somethingWentWrong;
-      } else if (statusCode == 401) {
-        return "Unauthorized";
-      } else {
-        // Log more details about the error
-        log("Error Status Code: $statusCode");
-        log("Error Data: $data");
-        if (data is Map && data['message'] != null) {
-          final msg = data['message'];
-          if (msg is String) return msg;
-          if (msg is Map) {
-            final langCode = localization.currentLocale?.languageCode ?? 'en';
-            final langKey = langCode == 'ar'
-                ? 'message_ar'
-                : langCode == 'fr'
-                ? 'message_fr'
-                : 'message_en';
-            for (final entry in msg.entries) {
-              final value = entry.value;
-              if (value is Map) {
-                final list = value[langKey];
-                if (list is List && list.isNotEmpty) {
-                  return list.first.toString();
-                }
-                final en = value['message_en'];
-                if (en is List && en.isNotEmpty) return en.first.toString();
-              } else if (value is List && value.isNotEmpty) {
-                return value.first.toString();
-              }
-            }
-            final keys = msg.keys.toList();
-            if (keys.isNotEmpty) {
-              final firstValue = msg[keys[0]];
-              if (firstValue is List && firstValue.isNotEmpty) {
-                return firstValue.first.toString();
-              }
-              if (firstValue is String) return firstValue;
-            }
-          }
-        }
-        return S.current.somethingWentWrong;
-      }
-
-      // if (data['message'] != null) {
-      //   if (data['message'] is String) return data['message'];
-      //
-      //   if (data['message'] is Map) {
-      //     final msg = data['message'] as Map;
-      //     final firstKey = msg.keys.first;
-      //     final firstValue = msg[firstKey];
-      //
-      //     if (firstValue is List && firstValue.isNotEmpty) {
-      //       return firstValue.first;
-      //     }
-      //   }
-      // }
-      //
-      // return "Something went wrong. Code: $statusCode";
-    }
-
-    if (e.type == DioExceptionType.connectionError) {
-      return S.current.noInternetConnection;
-    }
-
-    if (e.type == DioExceptionType.connectionTimeout) {
-      return S.current.requestTimedOut;
-    }
-
-    if (e.type == DioExceptionType.receiveTimeout) {
-      return S.current.requestTimedOut;
-    }
-
-    if (e.type == DioExceptionType.sendTimeout) {
-      return S.current.requestTimedOut;
-    }
-
-    // Log the error type and message for debugging
-    log("DioException Type: ${e.type}");
-    log("DioException Message: ${e.message}");
-    if (e.response != null) {
-      log("Response Status: ${e.response!.statusCode}");
-      log("Response Data: ${e.response!.data}");
-    }
-
-    return S.current.somethingWentWrong;
+    log("DioException type: ${e.type}, status: ${e.response?.statusCode}");
+    if (e.response?.statusCode == 401) return kUnauthorizedError;
+    return friendlyError(e);
   }
 
   /// Enhance an image using the imageEnhance endpoint.

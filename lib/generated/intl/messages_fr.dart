@@ -1250,6 +1250,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterYourWhatsappNumber": MessageLookupByLibrary.simpleMessage(
       "Entrez votre numéro WhatsApp",
     ),
+    "errorLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible de charger cette page. Veuillez réessayer.",
+    ),
+    "errorScreenFailed": MessageLookupByLibrary.simpleMessage(
+      "Un problème est survenu lors de l\'affichage de cet écran.",
+    ),
+    "errorServer": MessageLookupByLibrary.simpleMessage(
+      "Le serveur rencontre un problème. Veuillez réessayer dans un instant.",
+    ),
+    "errorSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Votre session a expiré. Veuillez vous reconnecter.",
+    ),
+    "errorTakingTooLong": MessageLookupByLibrary.simpleMessage(
+      "Le chargement prend plus de temps que prévu. Vérifiez votre connexion et réessayez.",
+    ),
     "expiresInDays": m23,
     "failedToUpdateItem": MessageLookupByLibrary.simpleMessage(
       "Échec de la mise à jour de l\'article",
@@ -2802,6 +2817,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restaurantStatus": MessageLookupByLibrary.simpleMessage(
       "Statut du restaurant",
     ),
+    "retry": MessageLookupByLibrary.simpleMessage("Réessayer"),
     "revenue": MessageLookupByLibrary.simpleMessage("Revenu"),
     "revenueLabel": MessageLookupByLibrary.simpleMessage("Revenu"),
     "revenueReport": MessageLookupByLibrary.simpleMessage("Rapport de revenus"),

@@ -337,7 +337,7 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       if (isSuccess) {
         if (mounted) {
           final message =
-              resData['message']?.toString() ??
+              serverMessage(resData) ??
               (blocking
                   ? 'Coupon blocked successfully.'
                   : 'Coupon unblocked successfully.');
@@ -350,9 +350,9 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       } else {
         if (mounted) {
           final message = resData is Map
-              ? resData['message']?.toString() ??
-                    'Failed to update coupon status'
-              : 'Failed to update coupon status';
+              ? serverMessage(resData) ??
+                    S.current.somethingWentWrong
+              : S.current.somethingWentWrong;
           try {
             showToast(context, message);
           } catch (_) {}
@@ -382,7 +382,7 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       );
 
       if (mounted) {
-        final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+        final errorMsg = friendlyError(e);
         try {
           showToast(context, errorMsg);
         } catch (_) {}
@@ -454,8 +454,8 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       if (isSuccess) {
         HapticFeedback.lightImpact();
         if (mounted) {
-          final message = resData['message']?.toString() ??
-              'Coupon deleted successfully';
+          final message = serverMessage(resData) ??
+              S.current.rmCouponDeleted;
           try {
             showToast(context, message);
           } catch (_) {}
@@ -467,8 +467,8 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       } else {
         if (mounted) {
           final message = resData is Map
-              ? resData['message']?.toString() ?? 'Failed to delete coupon'
-              : 'Failed to delete coupon';
+              ? serverMessage(resData) ?? S.current.somethingWentWrong
+              : S.current.somethingWentWrong;
           try {
             showToast(context, message);
           } catch (_) {}
@@ -490,7 +490,7 @@ class _PharmacyCouponsScreenState extends State<PharmacyCouponsScreen> {
       print("==================================================================");
 
       if (mounted) {
-        final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+        final errorMsg = friendlyError(e);
         try {
           showToast(context, errorMsg);
         } catch (_) {}

@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 
 /// Loading / empty / error block used inside the Water list screens.
 class WaterStateView extends StatelessWidget {
-  const WaterStateView.loading({super.key})
+  /// With [onRetry], the loader turns into "Taking too long" + Retry after
+  /// the loading time limit.
+  const WaterStateView.loading({super.key, this.onRetry})
       : loading = true,
         title = null,
         message = null,
-        icon = null,
-        onRetry = null;
+        icon = null;
 
   const WaterStateView.empty({
     super.key,
@@ -36,12 +38,14 @@ class WaterStateView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (loading) {
-      return const Padding(
+      const loader = Padding(
         padding: EdgeInsets.symmetric(vertical: 48),
         child: Center(
           child: CircularProgressIndicator(color: AppColors.primaryOrange),
         ),
       );
+      if (onRetry == null) return loader;
+      return LoadingTimeout(onRetry: onRetry!, child: loader);
     }
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 24),

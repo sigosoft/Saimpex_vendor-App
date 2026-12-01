@@ -242,7 +242,7 @@ class _RestaurantManagementScreenState
         });
       }
     } catch (error) {
-      if (mounted) showToast(context, error.toString());
+      if (mounted) showToast(context, friendlyError(error));
     } finally {
       if (mounted) setState(() => _isLoadingCategories = false);
     }
@@ -290,7 +290,7 @@ class _RestaurantManagementScreenState
         });
       }
     } catch (error) {
-      if (mounted) showToast(context, error.toString());
+      if (mounted) showToast(context, friendlyError(error));
     } finally {
       if (mounted) setState(() => _isLoadingTags = false);
     }
@@ -377,7 +377,7 @@ class _RestaurantManagementScreenState
     } catch (error) {
       if (mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -413,7 +413,7 @@ class _RestaurantManagementScreenState
     } catch (error) {
       if (mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -443,7 +443,7 @@ class _RestaurantManagementScreenState
     } catch (error) {
       if (mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -473,7 +473,7 @@ class _RestaurantManagementScreenState
     } catch (error) {
       if (mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -503,7 +503,7 @@ class _RestaurantManagementScreenState
       }
       if (success) await _fetchCategories();
     } catch (error) {
-      if (mounted) showToast(context, error.toString());
+      if (mounted) showToast(context, friendlyError(error));
     }
   }
 
@@ -532,7 +532,7 @@ class _RestaurantManagementScreenState
       }
       if (success) await _fetchTags();
     } catch (error) {
-      if (mounted) showToast(context, error.toString());
+      if (mounted) showToast(context, friendlyError(error));
     }
   }
 

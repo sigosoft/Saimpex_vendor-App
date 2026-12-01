@@ -20,6 +20,9 @@ class OrderDetailsController extends GetxController {
   bool isLoading = false;
   Data? orderData;
 
+  /// Set when the order details failed to load; shown with Retry.
+  String? loadError;
+
   /// 0 = Order Overview (timeline), 1 = Order Duration Breakdown
   int selectedOrderTabIndex = 0;
   List<({String label, String value})> durationBreakdownItems = [];
@@ -36,6 +39,7 @@ class OrderDetailsController extends GetxController {
     try {
       print(order_id);
       isLoading = true;
+      loadError = null;
       update();
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
@@ -90,7 +94,8 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
+        loadError = friendlyError(error);
       }
     } finally {
       isLoading = false;
@@ -104,6 +109,7 @@ class OrderDetailsController extends GetxController {
   ) async {
     try {
       isLoading = true;
+      loadError = null;
       update();
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
@@ -157,7 +163,8 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
+        loadError = friendlyError(error);
       }
     } finally {
       isLoading = false;
@@ -228,7 +235,7 @@ class OrderDetailsController extends GetxController {
         Get.offAll(() => const LoginScreen());
         return false;
       }
-      failure = error.toString();
+      failure = friendlyError(error);
     }
 
     // Refused: put the card back where it was, then reload the real list.
@@ -339,7 +346,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -399,7 +406,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -454,7 +461,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -509,7 +516,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -564,7 +571,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -619,7 +626,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -671,7 +678,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }

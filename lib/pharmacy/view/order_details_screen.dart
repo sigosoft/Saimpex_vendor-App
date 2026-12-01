@@ -27,6 +27,7 @@ import 'package:saimpex_vendor/pharmacy/view/reject_order_sheet.dart';
 import 'package:saimpex_vendor/view/home/substitution/order_substitutions.dart' show groceryUnitLabel;
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 part 'create_quotation_screen.dart';
 part '../controller/create_quotation_controller.dart';
@@ -927,6 +928,7 @@ class _PharmacyOrderDetailsScreenState
             orderId: orderId,
             orderRawId: orderId,
             isLoading: detailsCtrl.isLoadingOrderDetail,
+            onRetryLoad: _loadOrderAndPrescription,
             orderDetailData: detailsCtrl.orderDetailData,
             name: widget.customerName.isNotEmpty
                 ? widget.customerName
@@ -970,7 +972,10 @@ class _PharmacyOrderDetailsScreenState
           elevation: 0,
           title: Text(S.of(context).orderDetails),
         ),
-        body: const Center(child: CircularProgressIndicator(color: _orange)),
+        body: LoadingTimeout(
+          onRetry: _loadOrderAndPrescription,
+          child: const Center(child: CircularProgressIndicator(color: _orange)),
+        ),
       );
     }
     return GetBuilder<PharmacyOrderDetailsController>(
@@ -1143,9 +1148,12 @@ class _PharmacyOrderDetailsScreenState
                         const SizedBox(height: 12),
                         if (controller.isLoadingPrescriptionDetail &&
                             controller.prescriptionDetailData == null)
-                          const Expanded(
-                            child: Center(
-                              child: CircularProgressIndicator(color: _orange),
+                          Expanded(
+                            child: LoadingTimeout(
+                              onRetry: _loadOrderAndPrescription,
+                              child: const Center(
+                                child: CircularProgressIndicator(color: _orange),
+                              ),
                             ),
                           )
                         else

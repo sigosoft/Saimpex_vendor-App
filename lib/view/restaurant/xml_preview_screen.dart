@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 
@@ -46,7 +47,7 @@ class _XmlPreviewScreenState extends State<XmlPreviewScreen> {
       });
     } catch (e) {
       setState(() {
-        _error = e.toString();
+        _error = friendlyError(e);
         _loading = false;
       });
     }

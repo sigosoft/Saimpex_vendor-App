@@ -379,7 +379,7 @@ class _AddProductViewState extends State<AddProductView> {
       }
       debugPrint('Error adding water menu item: $e');
       if (mounted) {
-        showToast(context, S.of(context).waterErrorAddingProduct(e.toString()));
+        showToast(context, S.of(context).waterErrorAddingProduct(friendlyError(e)));
       }
     }
   }

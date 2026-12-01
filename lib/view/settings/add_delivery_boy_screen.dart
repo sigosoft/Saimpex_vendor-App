@@ -641,7 +641,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
         "========================================================================",
       );
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }
@@ -892,7 +892,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
 
       if (mounted) {
         try {
-          showToast(context, e.toString());
+          showToast(context, friendlyError(e));
         } catch (_) {}
       }
     } finally {

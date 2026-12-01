@@ -48,7 +48,7 @@ Future<ProductVisibilityState?> updateProductVisibility({
       return ProductVisibilityState.fromJson(Map<String, dynamic>.from(data));
     }
   } catch (e) {
-    Fluttertoast.showToast(msg: e.toString());
+    Fluttertoast.showToast(msg: friendlyError(e));
   }
   return null;
 }

@@ -59,7 +59,7 @@ class _CategoryRequestsScreenState extends State<CategoryRequestsScreen> {
       final list = data is Map ? data['requests'] : null;
       _requests = list is List ? list.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList() : [];
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      Fluttertoast.showToast(msg: friendlyError(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -256,7 +256,7 @@ Future<bool?> showRequestSheet(
                           try {
                             ok = await send(nameCtrl.text.trim(), reasonCtrl.text.trim());
                           } catch (e) {
-                            Fluttertoast.showToast(msg: e.toString());
+                            Fluttertoast.showToast(msg: friendlyError(e));
                           }
                           if (!ctx.mounted) return;
                           if (ok) {

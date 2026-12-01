@@ -15,6 +15,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
     this.delivered = false,
     this.cancelled = false,
     this.isLoading = false,
+    this.onRetryLoad,
     this.orderDetailData,
     this.orderId,
     this.orderRawId,
@@ -26,6 +27,9 @@ class _OtcOrderDetailsPage extends StatelessWidget {
   /// Accept / Prepare / Mark as Ready for the current status, and Reject;
   /// the same calls as the Home order cards.
   final bool actionRunning;
+
+  /// Reloads the order; offered when the loader takes too long.
+  final VoidCallback? onRetryLoad;
   final VoidCallback? onPrimary;
   final VoidCallback? onReject;
 
@@ -429,8 +433,11 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                     const SizedBox(height: 12),
                     Expanded(
                       child: isLoading && orderDetailData == null
-                          ? const Center(
-                              child: CircularProgressIndicator(color: _orange),
+                          ? LoadingTimeout(
+                              onRetry: onRetryLoad ?? () {},
+                              child: const Center(
+                                child: CircularProgressIndicator(color: _orange),
+                              ),
                             )
                           : ListView(
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

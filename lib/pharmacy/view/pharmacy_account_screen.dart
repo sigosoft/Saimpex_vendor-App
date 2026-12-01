@@ -643,7 +643,7 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
         "==================================================================",
       );
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }
@@ -749,7 +749,7 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
       print("Error: $e");
       print("===========================================================");
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }

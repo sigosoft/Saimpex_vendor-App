@@ -701,7 +701,7 @@ class MenuController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -1153,7 +1153,7 @@ class MenuController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -1495,7 +1495,7 @@ class MenuController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -1608,13 +1608,13 @@ class MenuController extends GetxController {
         );
       } catch (e) {
         debugPrint('OpenFilex open error: $e');
-        if (context.mounted) showToast(context, e.toString());
+        if (context.mounted) showToast(context, friendlyError(e));
       }
       return;
     } catch (error) {
       debugPrint('downloadItemTemplate Error: $error');
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -1692,7 +1692,7 @@ class MenuController extends GetxController {
       }
     } catch (error) {
       debugPrint("uploadItemTemplate Error: $error");
-      showToast(context, error.toString());
+      showToast(context, friendlyError(error));
     } finally {
       // Close the loading dialog.
       if (context.mounted) {

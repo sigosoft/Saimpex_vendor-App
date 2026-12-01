@@ -78,7 +78,7 @@ class SupportMessagesController extends GetxController {
       if (sent is Map) messages.add(Map<String, dynamic>.from(sent));
       return res.data is Map && res.data['status'] == true;
     } catch (e) {
-      if (context.mounted) showToast(context, e.toString());
+      if (context.mounted) showToast(context, friendlyError(e));
       return false;
     } finally {
       sending = false;

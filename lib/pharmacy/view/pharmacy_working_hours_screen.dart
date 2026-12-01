@@ -340,7 +340,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
       } else {
         if (mounted) {
           final message = resData is Map
-              ? resData['message']?.toString() ?? S.current.waterFailedToUpdateWorkingHours
+              ? serverMessage(resData) ?? S.current.waterFailedToUpdateWorkingHours
               : S.current.waterFailedToUpdateWorkingHours;
           showToast(context, message);
         }
@@ -359,7 +359,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
       print("=========================================================================");
 
       if (mounted) {
-        showToast(context, e.toString());
+        showToast(context, friendlyError(e));
       }
       return false;
     }

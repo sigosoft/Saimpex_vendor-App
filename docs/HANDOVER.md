@@ -199,7 +199,9 @@ GetX (`get: ^4.7.2`). Controllers extend `GetxController` and call `update()`; v
 ### 3.3 Networking
 
 - `lib/configs/Dioclient.dart`: singleton `DioClient` around Dio. 20 s timeouts. Adds `Authorization: Bearer <token>` from storage on every non-login request. Has a logging interceptor (logs requests, headers and bodies in debug). Also compresses images before upload.
-- `lib/configs/RetryInterceptor.dart`: retries and silent re-login. On a 401 it logs in again with the saved username and the password from secure storage.
+- `lib/configs/RetryInterceptor.dart`: retries and silent re-login. On a 401 it logs in again with the saved username and the password from secure storage. When offline it waits at most 12 s for the connection, then lets the error through (it used to wait forever, so loaders never stopped).
+- **Errors shown to the user** (`fix/error-handling`): show only `friendlyError(e)` (`lib/utils/app_error.dart`, also exported from `utils.dart`): the server message in the app language, else localized no internet / timed out / server problem / generic. Never `e.toString()`, the URL or exception text; keep `debugPrint` of the raw error for developers. `serverMessage(body)` reads the envelope message by language key.
+- **Loading and failed loads**: wrap a screen's loader in `LoadingTimeout(onRetry: load)` (`lib/utils/widgets/error_retry_view.dart`): after 30 s it shows "Taking too long" + Retry. When a load fails, show `ErrorRetryView(message:, onRetry:)` instead of the empty state ("No orders found" only when the list is really empty). Release builds show a friendly box with Retry instead of the red/grey error screen (`main.dart`).
 - `lib/configs/secure_credentials.dart`: password kept in `flutter_secure_storage` (Keychain/Keystore). Older plain-text copies are migrated and deleted.
 - Endpoint names: all in `ApiEndPoints` in `lib/configs/ApiConfigs.dart`. Add new endpoints there, never inline.
 - Response format: `{ status, data, message: { message_en: [..], message_fr: [..], message_ar: [..] } }`. Some endpoints return `status` as the string `"true"`; code checks both.
