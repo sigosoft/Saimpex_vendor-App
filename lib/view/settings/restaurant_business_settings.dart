@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
+import 'package:saimpex_vendor/controller/home_controller.dart';
 import 'package:saimpex_vendor/controller/profile_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
@@ -267,6 +268,25 @@ class _RestaurantBusinessSettingsState
                                     label: s.waterAcceptingOrders,
                                     value: _acceptingOrders,
                                     onChanged: _setAccepting,
+                                  ),
+                                  const _Divider(),
+                                  // Moved here from the home screen, where
+                                  // the large card pushed the orders down
+                                  // (test report, 1 Dec 2026).
+                                  GetBuilder<HomeController>(
+                                    init: Get.isRegistered<HomeController>()
+                                        ? null
+                                        : HomeController(),
+                                    builder: (home) => _SwitchRow(
+                                      label: s.autoAcceptOrdersTitle,
+                                      value: home.isAutoAcceptOrders,
+                                      // API: 1 = auto accept on, 2 = off.
+                                      onChanged: (v) => home
+                                          .updateAutoAcceptOrders(
+                                            context,
+                                            v ? 1 : 2,
+                                          ),
+                                    ),
                                   ),
                                 ],
                               ),

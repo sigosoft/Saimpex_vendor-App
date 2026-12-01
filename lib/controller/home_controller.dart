@@ -331,17 +331,12 @@ class HomeController extends GetxController {
       if (response.data['status'] == 'true' ||
           response.data['status'] == true) {
         if (context.mounted) {
-          String successMessage = "Auto accept orders updated successfully";
-          final msg = response.data['message'];
-          if (msg is String && msg.trim().isNotEmpty) {
-            successMessage = msg.trim();
-          } else if (msg is Map &&
-              msg.containsKey('message_en') &&
-              msg['message_en'] is List &&
-              (msg['message_en'] as List).isNotEmpty) {
-            successMessage = (msg['message_en'] as List).first.toString();
-          }
-          showToast(context, successMessage);
+          // In the app's language (it always showed message_en).
+          showToast(
+            context,
+            serverMessage(response.data) ??
+                S.current.waterBusinessSettingsUpdated,
+          );
         }
       } else {
         autoAcceptMode = prev;
