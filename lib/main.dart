@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:ui' show PlatformDispatcher;
 import 'package:country_picker/country_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart' show kDebugMode, kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +36,7 @@ Future<void> _main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _installErrorHandlers();
   await Firebase.initializeApp();
+  await _startCrashlytics();
   await FlutterLocalization.instance.ensureInitialized();
 
   if (Platform.isAndroid && (await Permission.notification.isDenied)) {
@@ -99,11 +101,33 @@ void _installErrorHandlers() {
     } else {
       debugPrint('Flutter error: ${details.exceptionAsString()}');
     }
+    if (_crashlyticsReady) {
+      FirebaseCrashlytics.instance.recordFlutterError(details);
+    }
   };
   PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
     debugPrint('Uncaught error: $error');
+    if (_crashlyticsReady) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    }
     return true;
   };
+}
+
+/// Crash reporting (Firebase Crashlytics). The package was a dependency but
+/// nothing sent it errors, so no crash was ever reported (test report,
+/// 1 Dec 2026). Collection is on in release builds only, so debug crashes
+/// on developers' phones do not fill the dashboard.
+bool _crashlyticsReady = false;
+
+Future<void> _startCrashlytics() async {
+  try {
+    await FirebaseCrashlytics.instance
+        .setCrashlyticsCollectionEnabled(!kDebugMode);
+    _crashlyticsReady = true;
+  } catch (e) {
+    debugPrint('Crashlytics not started: $e');
+  }
 }
 
 /// Shown in place of a widget that threw while building (release builds).
