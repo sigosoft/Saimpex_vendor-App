@@ -1361,6 +1361,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
+                                              // A failed print said nothing; now it says why (test report).
+                                              if (context.mounted) {
+                                                showToast(context, S.of(context).printFailed);
+                                              }
                                             }
                                           },
                                           style: OutlinedButton.styleFrom(
@@ -1446,6 +1450,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                       );
                                                 } catch (e) {
                                                   debugPrint("Print error: $e");
+                                                  // A failed print said nothing; now it says why (test report).
+                                                  if (context.mounted) {
+                                                    showToast(context, S.of(context).printFailed);
+                                                  }
                                                 }
                                               },
                                               style: OutlinedButton.styleFrom(
@@ -1540,6 +1548,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
+                                              // A failed print said nothing; now it says why (test report).
+                                              if (context.mounted) {
+                                                showToast(context, S.of(context).printFailed);
+                                              }
                                             }
                                           },
                                           style: OutlinedButton.styleFrom(

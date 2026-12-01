@@ -220,7 +220,12 @@ class OrderDetailsController extends GetxController {
         if (printAfter) {
           OrderPrintService()
               .printOrder(orderId: orderid, orderType: orderType)
-              .catchError((e) => debugPrint("Print error: $e"));
+              .catchError((e) {
+                debugPrint("Print error: $e");
+                // Accepted, but the ticket did not print: say so.
+                final ctx = Get.overlayContext;
+                if (ctx != null) showToast(ctx, S.current.printFailed);
+              });
         }
         return true;
       }

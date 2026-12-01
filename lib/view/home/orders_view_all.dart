@@ -282,8 +282,11 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
       showToast(context, S.of(context).rsPrintedSuccessfully);
       debugPrint(payload.preview);
     } catch (error) {
+      // No printer, no Bluetooth permission… : one clear message (it showed
+      // the raw "PlatformException(…)" text, test report 1 Dec 2026).
+      debugPrint('Print error: $error');
       if (!mounted) return;
-      showToast(context, friendlyError(error));
+      showToast(context, S.of(context).printFailed);
     }
   }
 
