@@ -1103,6 +1103,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterYourWhatsappNumber": MessageLookupByLibrary.simpleMessage(
       "أدخل رقم واتساب الخاص بك",
     ),
+    "errorLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل هذه الصفحة. يرجى المحاولة مرة أخرى.",
+    ),
+    "errorScreenFailed": MessageLookupByLibrary.simpleMessage(
+      "حدث خطأ أثناء عرض هذه الشاشة.",
+    ),
+    "errorServer": MessageLookupByLibrary.simpleMessage(
+      "يواجه الخادم مشكلة حاليًا. يرجى المحاولة مرة أخرى بعد قليل.",
+    ),
+    "errorSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+    ),
+    "errorTakingTooLong": MessageLookupByLibrary.simpleMessage(
+      "يستغرق التحميل وقتًا أطول من المعتاد. تحقق من اتصالك وحاول مرة أخرى.",
+    ),
     "expiresInDays": m23,
     "failedToUpdateItem": MessageLookupByLibrary.simpleMessage(
       "فشل تحديث المنتج",
@@ -2515,6 +2530,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restaurantOne": MessageLookupByLibrary.simpleMessage("المطعم 1"),
     "restaurantReports": MessageLookupByLibrary.simpleMessage("تقارير المطعم"),
     "restaurantStatus": MessageLookupByLibrary.simpleMessage("حالة المطعم"),
+    "retry": MessageLookupByLibrary.simpleMessage("إعادة المحاولة"),
     "revenue": MessageLookupByLibrary.simpleMessage("الإيرادات"),
     "revenueLabel": MessageLookupByLibrary.simpleMessage("الإيرادات"),
     "revenueReport": MessageLookupByLibrary.simpleMessage("تقرير الإيرادات"),

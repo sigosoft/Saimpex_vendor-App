@@ -3841,5 +3841,17 @@
   "autoAcceptOrdersOffSubtitle": "You accept or reject each new order yourself",
   "@autoAcceptOrdersOffSubtitle": {},
   "bookingStatusCompleted": "COMPLETED",
-  "@bookingStatusCompleted": {}
+  "@bookingStatusCompleted": {},
+  "retry": "Retry",
+  "@retry": {},
+  "errorServer": "The server is having a problem right now. Please try again shortly.",
+  "@errorServer": {},
+  "errorTakingTooLong": "This is taking longer than usual. Please check your connection and try again.",
+  "@errorTakingTooLong": {},
+  "errorLoadFailed": "Couldn't load this page. Please try again.",
+  "@errorLoadFailed": {},
+  "errorScreenFailed": "Something went wrong while showing this screen.",
+  "@errorScreenFailed": {},
+  "errorSessionExpired": "Your session has expired. Please log in again.",
+  "@errorSessionExpired": {}
 }

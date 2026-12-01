@@ -16212,6 +16212,61 @@ class S {
       args: [],
     );
   }
+
+  /// `Retry`
+  String get retry {
+    return Intl.message('Retry', name: 'retry', desc: '', args: []);
+  }
+
+  /// `The server is having a problem right now. Please try again shortly.`
+  String get errorServer {
+    return Intl.message(
+      'The server is having a problem right now. Please try again shortly.',
+      name: 'errorServer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This is taking longer than usual. Please check your connection and try again.`
+  String get errorTakingTooLong {
+    return Intl.message(
+      'This is taking longer than usual. Please check your connection and try again.',
+      name: 'errorTakingTooLong',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Couldn't load this page. Please try again.`
+  String get errorLoadFailed {
+    return Intl.message(
+      'Couldn\'t load this page. Please try again.',
+      name: 'errorLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Something went wrong while showing this screen.`
+  String get errorScreenFailed {
+    return Intl.message(
+      'Something went wrong while showing this screen.',
+      name: 'errorScreenFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Your session has expired. Please log in again.`
+  String get errorSessionExpired {
+    return Intl.message(
+      'Your session has expired. Please log in again.',
+      name: 'errorSessionExpired',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

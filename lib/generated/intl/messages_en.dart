@@ -1140,6 +1140,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterYourWhatsappNumber": MessageLookupByLibrary.simpleMessage(
       "Enter your whatsapp number",
     ),
+    "errorLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Couldn\'t load this page. Please try again.",
+    ),
+    "errorScreenFailed": MessageLookupByLibrary.simpleMessage(
+      "Something went wrong while showing this screen.",
+    ),
+    "errorServer": MessageLookupByLibrary.simpleMessage(
+      "The server is having a problem right now. Please try again shortly.",
+    ),
+    "errorSessionExpired": MessageLookupByLibrary.simpleMessage(
+      "Your session has expired. Please log in again.",
+    ),
+    "errorTakingTooLong": MessageLookupByLibrary.simpleMessage(
+      "This is taking longer than usual. Please check your connection and try again.",
+    ),
     "expiresInDays": m23,
     "failedToUpdateItem": MessageLookupByLibrary.simpleMessage(
       "Failed to update item",
@@ -2554,6 +2569,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "restaurantStatus": MessageLookupByLibrary.simpleMessage(
       "Restaurant Status",
     ),
+    "retry": MessageLookupByLibrary.simpleMessage("Retry"),
     "revenue": MessageLookupByLibrary.simpleMessage("Revenue"),
     "revenueLabel": MessageLookupByLibrary.simpleMessage("Revenue"),
     "revenueReport": MessageLookupByLibrary.simpleMessage("Revenue Report"),

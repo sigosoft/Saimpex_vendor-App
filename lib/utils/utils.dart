@@ -15,6 +15,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'widgets/app_loader.dart';
 import 'localization_service.dart';
 import '../generated/l10n.dart';
+import 'app_error.dart';
+
+// friendlyError / serverMessage wherever showToast is available.
+export 'app_error.dart' show friendlyError, serverMessage, kUnauthorizedError;
 
 String getCurrencySymbol() {
   return "MRU ";
@@ -69,17 +73,8 @@ showErrorMessage(error) {
   }
   if (!error.toString().contains("setState()")) {
     if (error is DioException) {
-      DioException e = error;
-      debugPrint("Error is :${error.response!.data}");
-      var message = e.response!.data["message"];
-      if (message == null) {
-        message = e.response!.data["message"];
-        message ??= "Oops Something went wrong try again !!";
-      } else {
-        message = e.response!.data["message"];
-      }
       Fluttertoast.showToast(
-        msg: message.toString(),
+        msg: friendlyError(error),
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,
@@ -89,7 +84,7 @@ showErrorMessage(error) {
       );
     } else {
       Fluttertoast.showToast(
-        msg: error?.toString() ?? "Oops Something went wrong try again !!",
+        msg: friendlyError(error),
         toastLength: Toast.LENGTH_LONG,
         gravity: ToastGravity.BOTTOM,
         timeInSecForIosWeb: 1,
