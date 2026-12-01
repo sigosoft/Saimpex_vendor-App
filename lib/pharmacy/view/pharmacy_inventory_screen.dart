@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/pharmacy/view/pharmacy_add_product_screen.dart';
 import 'package:saimpex_vendor/pharmacy/view/pharmacy_inventory_details_screen.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 enum _StockStatus { inStock, lowStock, outOfStock }
 
@@ -251,6 +252,9 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
   final _searchController = TextEditingController();
   int _filter = 0;
   bool _isLoading = false;
+
+  /// Set when the list failed to load; shown with Retry.
+  String? _loadError;
   _InventorySummary _summary = const _InventorySummary();
   List<_InventoryItem> _items = [];
 
@@ -281,7 +285,10 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
 
   Future<void> _fetchInventory() async {
     if (!mounted) return;
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _loadError = null;
+    });
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
@@ -339,9 +346,12 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
             });
           }
         }
+      } else {
+        _loadError = serverMessage(response.data) ?? S.current.errorLoadFailed;
       }
     } catch (e) {
       debugPrint("Error fetching pharmacy menu items: $e");
+      _loadError = friendlyError(e);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -740,13 +750,21 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
                   _CategoryRow(onRefresh: _fetchInventory),
                   const SizedBox(height: 14),
                   if (_isLoading && _items.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFFFF5216),
+                    LoadingTimeout(
+                      onRetry: _fetchInventory,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 40),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: Color(0xFFFF5216),
+                          ),
                         ),
                       ),
+                    )
+                  else if (_loadError != null && _items.isEmpty)
+                    ErrorRetryView(
+                      message: _loadError,
+                      onRetry: _fetchInventory,
                     )
                   else if (_visibleItems.isEmpty)
                     Padding(
