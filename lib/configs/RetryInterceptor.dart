@@ -201,7 +201,7 @@ class RetryInterceptor extends Interceptor {
         // Wait a short while for the connection to come back. Waiting forever
         // left screens on an endless loader; after the limit the error goes
         // through so the screen can show "No internet" with Retry.
-        if (await _waitForInternet()) {
+        if (await _waitOnce()) {
           try {
             final retryResponse = await _retry(err.requestOptions);
             return handler.resolve(retryResponse!);
@@ -216,7 +216,28 @@ class RetryInterceptor extends Interceptor {
   }
 
   /// How long a request waits for the connection to return before failing.
-  static const Duration _internetWaitLimit = Duration(seconds: 12);
+  static const Duration _internetWaitLimit = Duration(seconds: 10);
+
+  /// One wait shared by every request that fails while offline, and none for
+  /// 30 s after a wait ran out. Requests that each waited on their own, one
+  /// after another, made a screen take about a minute to say "No internet"
+  /// (kitchen app phone test, 1 Dec 2026).
+  static Future<bool>? _sharedWait;
+  static DateTime? _gaveUpAt;
+  static const Duration _skipWaitAfterGivingUp = Duration(seconds: 30);
+
+  Future<bool> _waitOnce() {
+    final gaveUp = _gaveUpAt;
+    if (gaveUp != null &&
+        DateTime.now().difference(gaveUp) < _skipWaitAfterGivingUp) {
+      return Future.value(false);
+    }
+    return _sharedWait ??= _waitForInternet().then((back) {
+      _sharedWait = null;
+      _gaveUpAt = back ? null : DateTime.now();
+      return back;
+    });
+  }
 
   /// True when the connection came back within [_internetWaitLimit].
   Future<bool> _waitForInternet() async {
