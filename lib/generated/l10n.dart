@@ -16267,6 +16267,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Order rejected`
+  String get orderRejectedSuccessfully {
+    return Intl.message(
+      'Order rejected',
+      name: 'orderRejectedSuccessfully',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

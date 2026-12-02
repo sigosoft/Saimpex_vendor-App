@@ -3759,5 +3759,7 @@
   "errorScreenFailed": "حدث خطأ أثناء عرض هذه الشاشة.",
   "@errorScreenFailed": {},
   "errorSessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
-  "@errorSessionExpired": {}
+  "@errorSessionExpired": {},
+  "orderRejectedSuccessfully": "تم رفض الطلب",
+  "@orderRejectedSuccessfully": {}
 }
