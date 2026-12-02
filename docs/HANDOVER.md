@@ -459,7 +459,7 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 
 **Full notes:** `HANDOVER-vendor-kitchen-2026-12-01-final.md`.
 
-**Not pushed:** the branch `fix/mauritania-time` (worktree `../Saimpex_vendor-App-fixes`) has 3 local commits ("Times: always Mauritania time (Africa/Nouakchott)…"). They are not in `main` and have no PR yet. Their author should push them or drop them.
+**Also merged on 2 Dec:** "Times: always Mauritania time (Africa/Nouakchott)" (`fix/mauritania-time`, [#154](https://github.com/sigosoft/Saimpex_vendor-App/pull/154)).
 
 ---
 
