@@ -1765,6 +1765,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Order preparation started",
     ),
     "orderReady": MessageLookupByLibrary.simpleMessage("Order Ready"),
+    "orderRejectedSuccessfully": MessageLookupByLibrary.simpleMessage(
+      "Order rejected",
+    ),
     "orderRules": MessageLookupByLibrary.simpleMessage("Order rules"),
     "orderRulesSetBySaimpex": MessageLookupByLibrary.simpleMessage(
       "SAIMPEX sets these rules. To change them, write to SAIMPEX from Support messages or Help & Support.",

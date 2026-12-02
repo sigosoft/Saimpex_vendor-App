@@ -3853,5 +3853,7 @@
   "errorScreenFailed": "Something went wrong while showing this screen.",
   "@errorScreenFailed": {},
   "errorSessionExpired": "Your session has expired. Please log in again.",
-  "@errorSessionExpired": {}
+  "@errorSessionExpired": {},
+  "orderRejectedSuccessfully": "Order rejected",
+  "@orderRejectedSuccessfully": {}
 }
