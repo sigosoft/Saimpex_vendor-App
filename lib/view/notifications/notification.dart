@@ -4,7 +4,6 @@ import 'package:saimpex_vendor/view/support/support_chat.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'dart:async';
-import 'package:saimpex_vendor/configs/secure_credentials.dart';
 import 'dart:convert';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -116,27 +115,26 @@ class FCM {
     return match?.group(0);
   }
 
+  /// Saves this phone's push token on the current login (backend: one push
+  /// token per login, 2 Dec, issue #205). It used to log in again in the
+  /// background with the saved password: each of those logins made a new
+  /// login row holding the token, so a logout (which now removes only the
+  /// current row) left the phone still getting pushes. Called at every app
+  /// start while logged in, so phones logged in before the change register
+  /// their token too.
   static Future<void> syncFcmToken(String token) async {
     try {
       final isLoggedIn = await isUserLoggedIn();
-      if (!isLoggedIn) return;
-      final savedUsername = await getSavedObject("username");
-      final savedPassword = await SecureCredentials.readPassword();
-      if (savedUsername != null && savedPassword != null) {
-        print("Background FCM token sync started...");
-        final response = await DioClient().post(
-          ApiEndPoints.login,
-          body: {
-            "username": savedUsername.toString(),
-            "password": savedPassword.toString(),
-            "fcm": token,
-            "language": await LocalizationService.savedLanguageCode(),
-          },
-        );
-        print("Background FCM token sync completed: ${response.data}");
-      }
+      if (!isLoggedIn || token.isEmpty) return;
+      final savedToken = await getSavedObject("token");
+      if (savedToken != null) DioClient().updateToken(savedToken.toString());
+      await DioClient().post(
+        ApiEndPoints.updateFcmToken,
+        body: {"fcm_token": token},
+      );
+      debugPrint("FCM token saved on this login");
     } catch (e) {
-      print("Background FCM token sync failed: $e");
+      debugPrint("FCM token sync failed: $e");
     }
   }
 

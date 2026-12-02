@@ -21,6 +21,7 @@ class ApiConfigs {
 }
 
 class ApiEndPoints {
+  static String updateFcmToken = "updateFcmToken";
   static String login = "login";
   /// POST {language: en|fr|ar}: the language of this vendor's pushes.
   static String updateLanguage = "updateLanguage";
