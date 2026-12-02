@@ -85,7 +85,7 @@ class _PharmacyRejectOrderSheetState extends State<PharmacyRejectOrderSheet> {
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        padding: EdgeInsets.fromLTRB(20, 20, 20, 18 + bottomInset),
+        padding: EdgeInsets.fromLTRB(20, 16, 20, 18 + bottomInset),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -113,9 +113,10 @@ class _PharmacyRejectOrderSheetState extends State<PharmacyRejectOrderSheet> {
                     onPressed: () => Navigator.of(context).pop(),
                     visualDensity: VisualDensity.compact,
                     padding: EdgeInsets.zero,
+                    // 40 x 40 tap area (was 32).
                     constraints: const BoxConstraints(
-                      minWidth: 32,
-                      minHeight: 32,
+                      minWidth: 40,
+                      minHeight: 40,
                     ),
                     icon: const Icon(
                       Icons.close_rounded,
@@ -125,7 +126,7 @@ class _PharmacyRejectOrderSheetState extends State<PharmacyRejectOrderSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 8),
               Text(
                 S.of(context).pharmacyOtcRejectHint,
                 style: const TextStyle(

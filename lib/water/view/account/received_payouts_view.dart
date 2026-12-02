@@ -225,7 +225,7 @@ class _ReceivedPayoutsViewState extends State<ReceivedPayoutsView> {
                     ),
                     const SizedBox(height: 14),
                     if (_loading && payouts.isEmpty)
-                      const WaterStateView.loading()
+                      WaterStateView.loading(onRetry: _load)
                     else if (_error != null && payouts.isEmpty)
                       WaterStateView.error(message: _error!, onRetry: _load)
                     else if (payouts.isEmpty)

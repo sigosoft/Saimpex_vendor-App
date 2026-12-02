@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:saimpex_vendor/model/profile_model.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
+import 'package:saimpex_vendor/generated/l10n.dart';
 
 import '../utils/utils.dart';
 import '../model/home_model.dart';
@@ -36,6 +37,10 @@ class HomeController extends GetxController {
   HomeModel? homeData;
   int? autoAcceptMode; // API mapping: 1 = ON, 2 = OFF
   bool isFirstLoadRunning = true;
+
+  /// Set when the last home load failed (shown with Retry instead of
+  /// "No orders found"); null after a successful load.
+  String? homeError;
   bool isLoadMoreRunning = false;
   ScrollController scrollController = ScrollController();
 
@@ -192,6 +197,7 @@ class HomeController extends GetxController {
 
       if (response.data != null &&
           response.data['status']?.toString() == "true") {
+        if (!isLoadMore) homeError = null;
         HomeModel newHomeModel = HomeModel.fromJson(
           response.data as Map<String, dynamic>?,
         );
@@ -227,10 +233,13 @@ class HomeController extends GetxController {
         } else {
           homeData = newHomeModel;
         }
+      } else if (!isLoadMore) {
+        homeError = serverMessage(response.data) ?? S.current.errorLoadFailed;
       }
       debugPrint("home model: ${response.data}");
     } catch (error) {
       debugPrint("home Error: $error");
+      if (!isLoadMore) homeError = friendlyError(error);
       fetchUnreadChatCount();
     } finally {
       if (!isLoadMore) {
@@ -322,17 +331,12 @@ class HomeController extends GetxController {
       if (response.data['status'] == 'true' ||
           response.data['status'] == true) {
         if (context.mounted) {
-          String successMessage = "Auto accept orders updated successfully";
-          final msg = response.data['message'];
-          if (msg is String && msg.trim().isNotEmpty) {
-            successMessage = msg.trim();
-          } else if (msg is Map &&
-              msg.containsKey('message_en') &&
-              msg['message_en'] is List &&
-              (msg['message_en'] as List).isNotEmpty) {
-            successMessage = (msg['message_en'] as List).first.toString();
-          }
-          showToast(context, successMessage);
+          // In the app's language (it always showed message_en).
+          showToast(
+            context,
+            serverMessage(response.data) ??
+                S.current.waterBusinessSettingsUpdated,
+          );
         }
       } else {
         autoAcceptMode = prev;
@@ -340,8 +344,8 @@ class HomeController extends GetxController {
         if (context.mounted) {
           showToast(
             context,
-            response.data['message']?.toString() ??
-                "Failed to update auto accept orders",
+            serverMessage(response.data) ??
+                S.current.somethingWentWrong,
           );
         }
       }
@@ -351,7 +355,7 @@ class HomeController extends GetxController {
       update();
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }

@@ -89,9 +89,11 @@ class VendorStatusTabs extends StatelessWidget {
                     ),
                   ),
                 ),
-                // No badge at 0: it read "00" (test day V-B2).
-                if (isSelected &&
-                    tab != "Delivered" &&
+                // Every tab shows its count, selected or not, so new work in
+                // another status is visible without opening that tab. No badge
+                // at 0: it read "00" (test day V-B2). On an unselected (white)
+                // tab the badge is filled with the tab colour to stand out.
+                if (tab != "Delivered" &&
                     tab != "Cancelled" &&
                     (tabCounts[tab] ?? 0) > 0)
                   Positioned(
@@ -103,7 +105,7 @@ class VendorStatusTabs extends StatelessWidget {
                         vertical: 2,
                       ),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: isSelected ? Colors.white : tabColor,
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(color: Colors.white, width: 1.5),
                         boxShadow: [
@@ -116,8 +118,8 @@ class VendorStatusTabs extends StatelessWidget {
                       ),
                       child: Text(
                         _tabCount(tab),
-                        style: appFont('Rubik', 
-                          color: tabColor,
+                        style: appFont('Rubik',
+                          color: isSelected ? tabColor : Colors.white,
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
                           height: 1,

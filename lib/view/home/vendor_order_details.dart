@@ -34,6 +34,7 @@ import 'widgets/customer_voice_note_widget.dart';
 import 'widgets/order_fulfillment_badge.dart';
 import 'widgets/vendor_reject_order_sheet.dart';
 import 'substitution/order_substitutions.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class VendorOrderDetails extends StatefulWidget {
   final String orderId;
@@ -47,6 +48,9 @@ class VendorOrderDetails extends StatefulWidget {
 
 class _VendorOrderDetailsState extends State<VendorOrderDetails> {
   final FlutterLocalization localization = FlutterLocalization.instance;
+
+  /// Reloads the order details (Retry after a failed or slow load).
+  Future<void> Function()? _loadDetails;
 
   // Order details carry no scheduled_for; pre-orders come from GET preorders.
   final PreordersController _preorders =
@@ -112,6 +116,17 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
       child: GetBuilder<OrderDetailsController>(
         init: OrderDetailsController(),
         didChangeDependencies: (state) async {
+          _loadDetails = () async {
+            final c = state.controller;
+            if (c == null || !state.mounted) return;
+            String vendorType = await getSavedObject("vendorType");
+            if (!state.mounted) return;
+            if (vendorType == "1") {
+              c.getRestaurantOrderDetails(state.context, widget.orderId);
+            } else {
+              c.getGroceryOrderDetails(state.context, widget.orderId);
+            }
+          };
           String vendorType = await getSavedObject("vendorType");
           if (vendorType == "1") {
             state.controller?.getRestaurantOrderDetails(
@@ -146,7 +161,12 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                   Get.back();
                 },
               ),
-              body: Center(
+              body: controller.loadError != null
+                  ? ErrorRetryView(
+                      message: controller.loadError,
+                      onRetry: () => _loadDetails?.call(),
+                    )
+                  : Center(
                 child: NoDataWidget(
                   context,
                   S.of(context).orderDetails,
@@ -166,7 +186,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
               children: [
                 SingleChildScrollView(
                   child: controller.isLoading && controller.orderData == null
-                      ? ShimmerTextContent()
+                      ? LoadingTimeout(
+                          onRetry: () => _loadDetails?.call(),
+                          child: ShimmerTextContent(),
+                        )
                       : Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 10.0),
                           child: Column(
@@ -1342,6 +1365,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
+                                              // A failed print said nothing; now it says why (test report).
+                                              if (context.mounted) {
+                                                showToast(context, S.of(context).printFailed);
+                                              }
                                             }
                                           },
                                           style: OutlinedButton.styleFrom(
@@ -1427,6 +1454,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                       );
                                                 } catch (e) {
                                                   debugPrint("Print error: $e");
+                                                  // A failed print said nothing; now it says why (test report).
+                                                  if (context.mounted) {
+                                                    showToast(context, S.of(context).printFailed);
+                                                  }
                                                 }
                                               },
                                               style: OutlinedButton.styleFrom(
@@ -1521,6 +1552,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
+                                              // A failed print said nothing; now it says why (test report).
+                                              if (context.mounted) {
+                                                showToast(context, S.of(context).printFailed);
+                                              }
                                             }
                                           },
                                           style: OutlinedButton.styleFrom(

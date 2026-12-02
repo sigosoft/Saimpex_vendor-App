@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/home_cleaning/view/home_cleaning_home.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart' show laundryProcessingLabel;
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class MyServicesView extends StatefulWidget {
   const MyServicesView({super.key, required this.controller});
@@ -156,8 +157,11 @@ class _MyServicesViewState extends State<MyServicesView> {
 
   Widget _buildBody(List<CleaningServiceItem> services) {
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(color: MyServicesView._orange),
+      return LoadingTimeout(
+        onRetry: _load,
+        child: const Center(
+          child: CircularProgressIndicator(color: MyServicesView._orange),
+        ),
       );
     }
     if (_error != null && _services.isEmpty) {

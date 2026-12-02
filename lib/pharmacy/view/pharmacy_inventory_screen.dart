@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/pharmacy/view/pharmacy_add_product_screen.dart';
 import 'package:saimpex_vendor/pharmacy/view/pharmacy_inventory_details_screen.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 enum _StockStatus { inStock, lowStock, outOfStock }
 
@@ -251,6 +252,9 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
   final _searchController = TextEditingController();
   int _filter = 0;
   bool _isLoading = false;
+
+  /// Set when the list failed to load; shown with Retry.
+  String? _loadError;
   _InventorySummary _summary = const _InventorySummary();
   List<_InventoryItem> _items = [];
 
@@ -281,7 +285,10 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
 
   Future<void> _fetchInventory() async {
     if (!mounted) return;
-    setState(() => _isLoading = true);
+    setState(() {
+      _isLoading = true;
+      _loadError = null;
+    });
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
@@ -339,9 +346,12 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
             });
           }
         }
+      } else {
+        _loadError = serverMessage(response.data) ?? S.current.errorLoadFailed;
       }
     } catch (e) {
       debugPrint("Error fetching pharmacy menu items: $e");
+      _loadError = friendlyError(e);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);
@@ -665,7 +675,7 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
       }
     } catch (e) {
       debugPrint("Error deleting pharmacy menu item: $e");
-      final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+      final errorMsg = friendlyError(e);
       Fluttertoast.showToast(
         msg: errorMsg.isNotEmpty ? errorMsg : S.current.waterFailedToDeleteProduct,
       );
@@ -740,13 +750,21 @@ class _PharmacyInventoryTabState extends State<PharmacyInventoryTab> {
                   _CategoryRow(onRefresh: _fetchInventory),
                   const SizedBox(height: 14),
                   if (_isLoading && _items.isEmpty)
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 40),
-                      child: Center(
-                        child: CircularProgressIndicator(
-                          color: Color(0xFFFF5216),
+                    LoadingTimeout(
+                      onRetry: _fetchInventory,
+                      child: const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 40),
+                        child: Center(
+                          child: CircularProgressIndicator(
+                            color: Color(0xFFFF5216),
+                          ),
                         ),
                       ),
+                    )
+                  else if (_loadError != null && _items.isEmpty)
+                    ErrorRetryView(
+                      message: _loadError,
+                      onRetry: _fetchInventory,
                     )
                   else if (_visibleItems.isEmpty)
                     Padding(
@@ -1324,7 +1342,7 @@ class _StockConfirmDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 10, 10, 18),
+        padding: const EdgeInsets.fromLTRB(16, 2, 10, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -1334,6 +1352,9 @@ class _StockConfirmDialog extends StatelessWidget {
                 onTap: () => Navigator.of(context).pop(false),
                 borderRadius: BorderRadius.circular(14),
                 child: Container(
+                  // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                  // box stays where it was (the paddings above and below give it back).
+                  margin: const EdgeInsets.fromLTRB(12, 8, 0, 4),
                   width: 28,
                   height: 28,
                   decoration: BoxDecoration(
@@ -1350,7 +1371,7 @@ class _StockConfirmDialog extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(14, 2, 18, 18),
+              padding: const EdgeInsets.fromLTRB(14, 0, 18, 18),
               child: Text(
                 message,
                 textAlign: TextAlign.center,
@@ -1432,7 +1453,7 @@ class _UpdateStockDialogState extends State<_UpdateStockDialog> {
       insetPadding: const EdgeInsets.symmetric(horizontal: 28),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 12, 16),
+        padding: const EdgeInsets.fromLTRB(16, 8, 12, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1454,6 +1475,9 @@ class _UpdateStockDialogState extends State<_UpdateStockDialog> {
                   onTap: () => Navigator.of(context).pop(),
                   borderRadius: BorderRadius.circular(8),
                   child: Container(
+                    // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                    // box stays where it was (top padding and the gap below give it back).
+                    margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                     width: 28,
                     height: 28,
                     decoration: BoxDecoration(
@@ -1470,7 +1494,7 @@ class _UpdateStockDialogState extends State<_UpdateStockDialog> {
                 ),
               ],
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: 10),
             Text(
               S.of(context).waterEnterQuantity,
               style: appFont('Inter', 

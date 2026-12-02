@@ -380,7 +380,7 @@ class _AddServiceViewState extends State<AddServiceView> {
             return Container(
               padding: EdgeInsets.fromLTRB(
                 16,
-                16,
+                8,
                 16,
                 MediaQuery.viewInsetsOf(context).bottom + 20,
               ),
@@ -409,6 +409,9 @@ class _AddServiceViewState extends State<AddServiceView> {
                         onTap: () => Navigator.pop(ctx),
                         borderRadius: BorderRadius.circular(8),
                         child: Container(
+                          // 42 x 42 tap area (was 26); the margin is outside the border, so
+                          // the box looks the same. Top padding and the gap below give it back.
+                          margin: const EdgeInsetsDirectional.fromSTEB(16, 8, 0, 8),
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -423,7 +426,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 6),
                   Text(
                     S.of(context).cleaningSpaceName,
                     style: appFont('Inter', 
@@ -680,7 +683,7 @@ class _AddServiceViewState extends State<AddServiceView> {
             return Container(
               padding: EdgeInsets.fromLTRB(
                 16,
-                16,
+                8,
                 16,
                 MediaQuery.viewInsetsOf(context).bottom + 20,
               ),
@@ -709,6 +712,9 @@ class _AddServiceViewState extends State<AddServiceView> {
                         onTap: () => Navigator.pop(ctx),
                         borderRadius: BorderRadius.circular(8),
                         child: Container(
+                          // 42 x 42 tap area (was 26); the margin is outside the border, so
+                          // the box looks the same. Top padding and the gap below give it back.
+                          margin: const EdgeInsetsDirectional.fromSTEB(16, 8, 0, 8),
                           padding: const EdgeInsets.all(4),
                           decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -723,7 +729,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                       ),
                     ],
                   ),
-                  const SizedBox(height: 14),
+                  const SizedBox(height: 6),
                   Text(
                     S.of(context).cleaningAddonName,
                     style: appFont('Inter', 
@@ -947,7 +953,7 @@ class _AddServiceViewState extends State<AddServiceView> {
         return Container(
           padding: EdgeInsets.fromLTRB(
             16,
-            16,
+            8,
             16,
             MediaQuery.viewInsetsOf(context).bottom + 20,
           ),
@@ -980,6 +986,9 @@ class _AddServiceViewState extends State<AddServiceView> {
                     onTap: () => Navigator.pop(ctx),
                     borderRadius: BorderRadius.circular(8),
                     child: Container(
+                      // 42 x 42 tap area (was 26); the margin is outside the border, so
+                      // the box looks the same. Top padding and the gap below give it back.
+                      margin: const EdgeInsetsDirectional.fromSTEB(16, 8, 0, 8),
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         border: Border.all(color: const Color(0xFFE0E0E0)),
@@ -994,7 +1003,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                   ),
                 ],
               ),
-              const SizedBox(height: 14),
+              const SizedBox(height: 6),
               Text(
                 S.of(context).cleaningServiceTypeName,
                 style: appFont('Inter', 
@@ -1122,7 +1131,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                               if (ctx.mounted) Navigator.pop(ctx);
                             }
                           } catch (e) {
-                            Fluttertoast.showToast(msg: e.toString());
+                            Fluttertoast.showToast(msg: friendlyError(e));
                           }
                         },
                         style: ElevatedButton.styleFrom(

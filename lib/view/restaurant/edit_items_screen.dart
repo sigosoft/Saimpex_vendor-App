@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:saimpex_vendor/controller/item_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 import 'package:saimpex_vendor/view/restaurant/Widgets/edit_items_screen_widgets.dart';
 
 class EditItemsScreen extends StatefulWidget {
@@ -480,7 +481,8 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(20),
+                // Top is 20 minus the close button's extra 12 px.
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -498,17 +500,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                           ),
                         ),
                         const Spacer(),
-                        GestureDetector(
-                          onTap: () => Navigator.pop(dialogCtx),
-                          child: const Icon(
-                            Icons.close,
-                            size: 20,
-                            color: Color(0xFF6B7280),
-                          ),
+                        // 44 x 44 tap area (was a bare 20 px icon).
+                        DialogCloseButton(
+                          onPressed: () => Navigator.pop(dialogCtx),
+                          color: const Color(0xFF6B7280),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 4),
                     EditItemsFieldLabel(S.of(context).itemFormOptionName),
                     const SizedBox(height: 6),
                     EditItemsTextField(

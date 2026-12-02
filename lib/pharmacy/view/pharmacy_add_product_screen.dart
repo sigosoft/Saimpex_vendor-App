@@ -166,7 +166,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
         },
       );
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      Fluttertoast.showToast(msg: friendlyError(e));
     }
   }
 
@@ -768,7 +768,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
       }
     } catch (e) {
       debugPrint("Error updating pharmacy menu item: $e");
-      final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+      final errorMsg = friendlyError(e);
       Fluttertoast.showToast(
         msg: errorMsg.isNotEmpty ? errorMsg : S.current.failedToUpdateItem,
       );
@@ -920,7 +920,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
       }
     } catch (e) {
       debugPrint("Error adding pharmacy menu item: $e");
-      final errorMsg = e.toString().replaceFirst('Exception: ', '').trim();
+      final errorMsg = friendlyError(e);
       Fluttertoast.showToast(
         msg: errorMsg.isNotEmpty ? errorMsg : S.current.waterFailedToAddProduct,
       );

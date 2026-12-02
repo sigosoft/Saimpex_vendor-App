@@ -115,7 +115,7 @@ class _ViewStockHistoryScreenState extends State<ViewStockHistoryScreen> {
               child: Container(
                 width: double.infinity,
                 constraints: const BoxConstraints(minHeight: 280),
-                padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+                padding: const EdgeInsets.fromLTRB(14, 8, 14, 14),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -133,8 +133,14 @@ class _ViewStockHistoryScreenState extends State<ViewStockHistoryScreen> {
                           ),
                         ),
                         GestureDetector(
+                          // 40 x 40 tap area (was 28): opaque so the margin around the box
+                          // takes the tap too.
+                          behavior: HitTestBehavior.opaque,
                           onTap: () => Navigator.of(dialogContext).pop(),
                           child: Container(
+                            // The margin is outside the border, so the box looks the same; the
+                            // top padding gives it back.
+                            margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                             width: 28,
                             height: 28,
                             decoration: BoxDecoration(

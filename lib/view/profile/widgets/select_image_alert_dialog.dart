@@ -46,7 +46,8 @@ class SelectImageAlertDialog extends StatelessWidget {
                   children: [
                     IconButton(
                       padding: EdgeInsets.zero,
-                      constraints: const BoxConstraints(),
+                      // At least 40 x 40 to tap (it was only as big as the bordered icon).
+                      constraints: const BoxConstraints(minWidth: 40, minHeight: 40),
                       icon: Container(
                         decoration: BoxDecoration(
                           border: Border.all(color: Colors.grey),

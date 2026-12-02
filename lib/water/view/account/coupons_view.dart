@@ -9,6 +9,7 @@ import 'package:dio/dio.dart' show FormData;
 import 'package:saimpex_vendor/water/core/water_api.dart';
 import 'package:saimpex_vendor/water/core/water_state_view.dart';
 import 'package:saimpex_vendor/water/view/account/add_coupon_view.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class CouponsView extends StatefulWidget {
   const CouponsView({super.key});
@@ -358,11 +359,14 @@ class _CouponsViewState extends State<CouponsView> {
                       if (!_isLoading && _error != null && _coupons.isEmpty)
                         WaterStateView.error(message: _error!, onRetry: _fetchCoupons)
                       else if (_isLoading)
-                        const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 40),
-                          child: Center(
-                            child: CircularProgressIndicator(
-                              color: CouponsView.orange,
+                        LoadingTimeout(
+                          onRetry: _fetchCoupons,
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(vertical: 40),
+                            child: Center(
+                              child: CircularProgressIndicator(
+                                color: CouponsView.orange,
+                              ),
                             ),
                           ),
                         )
@@ -783,7 +787,7 @@ class _CouponConfirmDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.symmetric(horizontal: 36),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 12, 12, 18),
+        padding: const EdgeInsets.fromLTRB(16, 6, 12, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -793,6 +797,9 @@ class _CouponConfirmDialog extends StatelessWidget {
                 onTap: () => Navigator.of(context).pop(false),
                 borderRadius: BorderRadius.circular(6),
                 child: Container(
+                  // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                  // box stays where it was (top padding and the gap below give it back).
+                  margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                   width: 28,
                   height: 28,
                   alignment: Alignment.center,
@@ -805,7 +812,6 @@ class _CouponConfirmDialog extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 6),
             Text(
               message,
               textAlign: TextAlign.center,

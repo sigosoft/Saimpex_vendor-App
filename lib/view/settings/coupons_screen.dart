@@ -563,7 +563,7 @@ class _CouponsScreenState extends State<CouponsScreen> {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 15, 20, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -572,6 +572,9 @@ class _CouponsScreenState extends State<CouponsScreen> {
                   child: InkWell(
                     onTap: () => Navigator.pop(context),
                     child: Container(
+                      // 40 x 40 tap area (was 30); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsets.fromLTRB(10, 5, 0, 5),
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey.withAlpha(51)),
@@ -585,7 +588,7 @@ class _CouponsScreenState extends State<CouponsScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
                 Text(
                   S.of(context).areYouSureYouWantToDeleteThisCoupon,
                   textAlign: TextAlign.center,
@@ -672,7 +675,7 @@ class _CouponsScreenState extends State<CouponsScreen> {
             borderRadius: BorderRadius.circular(20),
           ),
           child: Container(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.fromLTRB(20, 15, 20, 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -681,6 +684,9 @@ class _CouponsScreenState extends State<CouponsScreen> {
                   child: InkWell(
                     onTap: () => Navigator.pop(context),
                     child: Container(
+                      // 40 x 40 tap area (was 30); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsets.fromLTRB(10, 5, 0, 5),
                       padding: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
                         border: Border.all(color: Colors.grey.withAlpha(51)),
@@ -694,7 +700,7 @@ class _CouponsScreenState extends State<CouponsScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 15),
                 Text(
                   currentStatus == 1
                       ? S.of(context).areYouSureYouWantToBlockThisCoupon

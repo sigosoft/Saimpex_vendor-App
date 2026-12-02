@@ -115,6 +115,9 @@ class ProfileController extends GetxController {
   List<GroceryMenuItem> groceryMenuItems = [];
   bool isGroceryMenuItemsLoading = false;
 
+  /// Set when the items list failed to load; shown with Retry.
+  String? menuItemsLoadError;
+
   List<RestaurantMenuItemData> restaurantMenuItems = [];
   bool isRestaurantMenuItemsLoading = false;
 
@@ -203,7 +206,7 @@ class ProfileController extends GetxController {
       }
     } catch (error) {
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isRatingReviewLoading = false;
@@ -403,6 +406,7 @@ class ProfileController extends GetxController {
   }) async {
     try {
       isGroceryMenuItemsLoading = true;
+      menuItemsLoadError = null;
       update();
 
       var token = await getSavedObject("token");
@@ -494,6 +498,7 @@ class ProfileController extends GetxController {
       }
     } catch (error) {
       debugPrint("fetchGroceryMenuItems Error: $error");
+      menuItemsLoadError = friendlyError(error);
     } finally {
       isGroceryMenuItemsLoading = false;
       update();
@@ -600,7 +605,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -644,7 +649,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -697,7 +702,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -761,7 +766,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -904,7 +909,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       debugPrint("sendOtp error: $error");
     }
@@ -998,7 +1003,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       debugPrint("saveProfile error: $error");
       update();
@@ -1046,7 +1051,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       debugPrint("deleteAccount Error: $error");
     }
@@ -1385,7 +1390,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       debugPrint('downloadRestaurantCatalogTemplate Error: $error');
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isRestaurantBulkTemplateDownloading = false;
@@ -1493,7 +1498,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       debugPrint('importRestaurantCatalogItems Error: $error');
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       if (context.mounted) {
@@ -1623,7 +1628,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       debugPrint("uploadImages Error: $error");
       if (context.mounted) {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     } finally {
       isRestaurantCategoriesLoading = false;
@@ -1733,7 +1738,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       debugPrint("updateWorkingHours error: $error");
     }
@@ -1777,7 +1782,7 @@ class ProfileController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       return false;
     }

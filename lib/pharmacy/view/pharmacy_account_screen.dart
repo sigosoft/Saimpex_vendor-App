@@ -643,7 +643,7 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
         "==================================================================",
       );
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }
@@ -749,7 +749,7 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
       print("Error: $e");
       print("===========================================================");
       if (mounted) {
-        showToast(context, e.toString().replaceFirst('Exception: ', '').trim());
+        showToast(context, friendlyError(e));
       }
     }
   }
@@ -1691,7 +1691,7 @@ class _DeleteAccountConfirmDialog extends StatelessWidget {
         insetPadding: const EdgeInsets.symmetric(horizontal: 36),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 18),
+          padding: const EdgeInsets.fromLTRB(16, 6, 12, 18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1701,6 +1701,9 @@ class _DeleteAccountConfirmDialog extends StatelessWidget {
                   onTap: () => Navigator.of(context).pop(false),
                   borderRadius: BorderRadius.circular(6),
                   child: Container(
+                    // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                    // box stays where it was (top padding and the gap below give it back).
+                    margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                     width: 28,
                     height: 28,
                     alignment: Alignment.center,
@@ -1717,7 +1720,6 @@ class _DeleteAccountConfirmDialog extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
               Text(
                 _t('Are you sure you want to delete your\naccount?'),
                 textAlign: TextAlign.center,
@@ -1803,7 +1805,7 @@ class _LogoutConfirmDialog extends StatelessWidget {
         insetPadding: const EdgeInsets.symmetric(horizontal: 36),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 18),
+          padding: const EdgeInsets.fromLTRB(16, 6, 12, 18),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
@@ -1813,6 +1815,9 @@ class _LogoutConfirmDialog extends StatelessWidget {
                   onTap: () => Navigator.of(context).pop(false),
                   borderRadius: BorderRadius.circular(6),
                   child: Container(
+                    // 40 x 40 tap area (was 28); the margin is outside the border, so the
+                    // box stays where it was (top padding and the gap below give it back).
+                    margin: const EdgeInsetsDirectional.fromSTEB(12, 6, 0, 6),
                     width: 28,
                     height: 28,
                     alignment: Alignment.center,
@@ -1829,7 +1834,6 @@ class _LogoutConfirmDialog extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: 6),
               Text(
                 _t('Are you sure you want to log out?'),
                 textAlign: TextAlign.center,

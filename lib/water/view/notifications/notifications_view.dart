@@ -154,7 +154,7 @@ class _NotificationsViewState extends State<NotificationsView> {
     if (_loading && _items.isEmpty) {
       return ListView(
         physics: const AlwaysScrollableScrollPhysics(),
-        children: const [WaterStateView.loading()],
+        children: [WaterStateView.loading(onRetry: _load)],
       );
     }
     if (_error != null && _items.isEmpty) {

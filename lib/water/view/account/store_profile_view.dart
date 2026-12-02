@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/model/rating_review_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/vendor_app_router.dart';
 import 'package:saimpex_vendor/view/restaurant/rating_reviews_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class StoreProfileView extends StatefulWidget {
   const StoreProfileView({super.key, this.title});
@@ -337,9 +338,12 @@ class _StoreProfileViewState extends State<StoreProfileView> {
               _Header(title: widget.title, onBack: () => Navigator.of(context).maybePop()),
               Expanded(
                 child: _isLoading
-                    ? const Center(
-                        child: CircularProgressIndicator(
-                          color: StoreProfileView._orange,
+                    ? LoadingTimeout(
+                        onRetry: _fetchData,
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                            color: StoreProfileView._orange,
+                          ),
                         ),
                       )
                     : RefreshIndicator(
