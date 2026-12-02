@@ -52,8 +52,8 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
   final HomeController homeController = Get.find<HomeController>();
   final PreordersController preordersController =
       Get.isRegistered<PreordersController>()
-          ? Get.find<PreordersController>()
-          : Get.put(PreordersController());
+      ? Get.find<PreordersController>()
+      : Get.put(PreordersController());
   final OrderDetailsController detailsController = Get.put(
     OrderDetailsController(),
   );
@@ -327,7 +327,9 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    S.of(context).upcomingPreordersCount(
+                    S
+                        .of(context)
+                        .upcomingPreordersCount(
                           '${preordersController.preorders.length}',
                         ),
                     style: const TextStyle(
@@ -450,8 +452,7 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
         _tabCounts[tab] = n < 0 ? 0 : n;
       });
       final vendorType =
-          homeController.homeData?.data?.vendor?.vendorType?.toString() ??
-          "0";
+          homeController.homeData?.data?.vendor?.vendorType?.toString() ?? "0";
       final ok = vendorType == "1"
           ? await detailsController.acceptRestaurantOrder(
               context,
@@ -580,205 +581,245 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                       await _fetchOrders();
                     },
                     color: colorPrimary,
-                    child: SingleChildScrollView(
+                    // The search box and status tabs stay pinned under the
+                    // top bar while the list scrolls; they scrolled away
+                    // with it (BUG-072, 1 Dec 2026).
+                    child: CustomScrollView(
                       physics: const AlwaysScrollableScrollPhysics(),
-                      child: Column(
-                        children: [
-                          const SizedBox(height: 28),
-                          VendorMembershipCard(
-                            horizontalPadding: layout.horizontalPadding,
-                            width: size.width,
-                            height: layout.membershipCardHeight,
-                            membershipName: membershipName,
-                            expiryText: expiryText,
-                            isWarning: (membership?.expiresInDays ?? 0) <= 10,
-                          ),
-                          const SizedBox(height: 24),
-                          VendorStatsSection(
-                            horizontalPadding: layout.horizontalPadding,
-                            todayOrders: (summary?.todayOrders ?? 0).toString(),
-                            totalOrders: (summary?.totalOrders ?? 0).toString(),
-                            totalProducts:
-                                (summary?.totalProducts ?? 0).toString(),
-                          ),
-                          const SizedBox(height: 24),
-                          VendorDashboardButton(
-                            horizontalPadding: layout.horizontalPadding,
-                            width: size.width,
-                            height: layout.dashboardButtonHeight,
-                          ),
-                          const SizedBox(height: 16),
-                          // The large Auto-Accept card is gone from the home
-                          // (its switch is now in Settings > Business
-                          // settings). While it is on, one slim line says so,
-                          // because it hides the Pending tab.
-                          if (controller.isAutoAcceptOrders) ...[
-                            Padding(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: layout.horizontalPadding,
+                      slivers: [
+                        SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              const SizedBox(height: 28),
+                              VendorMembershipCard(
+                                horizontalPadding: layout.horizontalPadding,
+                                width: size.width,
+                                height: layout.membershipCardHeight,
+                                membershipName: membershipName,
+                                expiryText: expiryText,
+                                isWarning:
+                                    (membership?.expiresInDays ?? 0) <= 10,
                               ),
-                              child: Row(
-                                children: [
-                                  const Icon(
-                                    Icons.check_circle,
-                                    color: Color(0xFF16A34A),
-                                    size: 16,
+                              const SizedBox(height: 24),
+                              VendorStatsSection(
+                                horizontalPadding: layout.horizontalPadding,
+                                todayOrders: (summary?.todayOrders ?? 0)
+                                    .toString(),
+                                totalOrders: (summary?.totalOrders ?? 0)
+                                    .toString(),
+                                totalProducts: (summary?.totalProducts ?? 0)
+                                    .toString(),
+                              ),
+                              const SizedBox(height: 24),
+                              VendorDashboardButton(
+                                horizontalPadding: layout.horizontalPadding,
+                                width: size.width,
+                                height: layout.dashboardButtonHeight,
+                              ),
+                              const SizedBox(height: 16),
+                              // The large Auto-Accept card is gone from the home
+                              // (its switch is now in Settings > Business
+                              // settings). While it is on, one slim line says so,
+                              // because it hides the Pending tab.
+                              if (controller.isAutoAcceptOrders) ...[
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: layout.horizontalPadding,
                                   ),
-                                  const SizedBox(width: 8),
-                                  Expanded(
-                                    child: Text(
-                                      S.of(context).autoAcceptOrdersSubtitle,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontSize: 12,
-                                        color: Color(0xFF4B5563),
+                                  child: Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.check_circle,
+                                        color: Color(0xFF16A34A),
+                                        size: 16,
                                       ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                          ],
-                          if (preordersController.preorders.isNotEmpty)
-                            Padding(
-                              padding: EdgeInsets.fromLTRB(
-                                layout.horizontalPadding,
-                                0,
-                                layout.horizontalPadding,
-                                10,
-                              ),
-                              child: _preordersTile(),
-                            ),
-                          VendorOrdersHeader(
-                            horizontalPadding: layout.horizontalPadding,
-                            onViewAllPressed: () {
-                              Get.to(() => const OrdersViewAll());
-                            },
-                          ),
-                          const SizedBox(height: 5),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: layout.horizontalPadding,
-                            ),
-                            child: CustomSearchBox(
-                              hintText: S.of(context).searchByIdName,
-                              controller: controller.searchController,
-                              onChanged: (value) async {
-                                await controller.fetchHome(
-                                  context,
-                                  orderStatus: _statusValue(selectedTab),
-                                  keyword: value.trim(),
-                                  limit: _defaultLimit,
-                                );
-                                _refreshSelectedTabCount();
-                              },
-                              boxColor: Colors.white,
-                              showSearchIcon: true,
-                              width: layout.searchBoxWidth,
-                              height: 44,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          VendorStatusTabs(
-                            height: layout.tabsHeight,
-                            leftPadding: layout.horizontalPadding,
-                            tabWidth: layout.tabWidth,
-                            tabs: controller.isAutoAcceptOrders
-                                ? tabs.where((t) => t != "Pending").toList()
-                                : tabs,
-                            tabCounts: _tabCounts,
-                            selectedTab: selectedTab,
-                            onTabChanged: (tab) {
-                              setState(() {
-                                selectedTab = tab;
-                              });
-                              _fetchOrders();
-                            },
-                          ),
-                          const SizedBox(height: 16),
-                          controller.isFirstLoadRunning
-                              ? LoadingTimeout(onRetry: _fetchOrders)
-                              : orders.isEmpty && controller.homeError != null
-                              ? ErrorRetryView(
-                                  message: controller.homeError,
-                                  onRetry: _fetchOrders,
-                                )
-                              : orders.isEmpty
-                              ? NoDataWidget(
-                                  context,
-                                  S.of(context).noOrdersFound,
-                                  "",
-                                  "lib/assets/images/nodata.png",
-                                )
-                              : ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  padding: const EdgeInsets.only(
-                                    top: 8,
-                                    bottom: 20,
-                                  ),
-                                  itemCount: orders.length > 5
-                                      ? 5
-                                      : orders.length,
-                                  itemBuilder: (context, index) {
-                                    final order = orders[index];
-                                    final price =
-                                        double.tryParse(order.total ?? "0") ??
-                                        0;
-                                    return Padding(
-                                      padding: const EdgeInsets.only(
-                                        bottom: 16,
-                                      ),
-                                      child: VendorOrderListItem(
-                                        horizontalPadding:
-                                            layout.horizontalPadding,
-                                        orderId: order.id?.toString() ?? "NA",
-                                        orderCode: order.orderCode,
-                                        customerName:
-                                            order.userName ??
-                                            S.of(context).unknown,
-                                        itemsCount: order.orderItemsCount ?? 0,
-                                        price: price,
-                                        dateTime: order.displayPlacedAt,
-                                        status: _statusLabel(order.status),
-                                        deliveryBoyName: order.deliveryBoyName,
-                                        cancelReason: order.cancelReason,
-                                        type: order.type,
-                                        deliveryType: order.deliveryType,
-                                        isSelfPickup: order.isSelfPickup,
-                                        scheduledFor: preordersController
-                                            .forOrder(order.id?.toString())
-                                            ?.scheduledFor,
-                                        onMarkSelfPickupCompleted: () =>
-                                            _handleMarkSelfPickupCompleted(
-                                              order.id?.toString() ?? "",
-                                            ),
-                                        onAccept: () => _handleAcceptOrder(
-                                          order.id?.toString() ?? "",
-                                        ),
-                                        onAcceptAndPrint: () => _handleAcceptOrder(
-                                          order.id?.toString() ?? "",
-                                          print: true,
-                                        ),
-                                        onReject: () => _handleCancelOrder(
-                                          order.id?.toString() ?? "",
-                                        ),
-                                        onMarkAsReady: () => _handleMarkAsReady(
-                                          order.id?.toString() ?? "",
-                                        ),
-                                        onPrint: () => _handlePrintOrder(
-                                          order.id?.toString() ?? "",
-                                          order.type,
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Text(
+                                          S
+                                              .of(context)
+                                              .autoAcceptOrdersSubtitle,
+                                          maxLines: 2,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Color(0xFF4B5563),
+                                          ),
                                         ),
                                       ),
-                                    );
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                              ],
+                              if (preordersController.preorders.isNotEmpty)
+                                Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    layout.horizontalPadding,
+                                    0,
+                                    layout.horizontalPadding,
+                                    10,
+                                  ),
+                                  child: _preordersTile(),
+                                ),
+                              VendorOrdersHeader(
+                                horizontalPadding: layout.horizontalPadding,
+                                onViewAllPressed: () {
+                                  Get.to(() => const OrdersViewAll());
+                                },
+                              ),
+                              const SizedBox(height: 5),
+                            ],
+                          ),
+                        ),
+                        SliverPersistentHeader(
+                          pinned: true,
+                          delegate: _PinnedOrdersBar(
+                            height: 44 + 16 + layout.tabsHeight + 16,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: layout.horizontalPadding,
+                                  ),
+                                  child: CustomSearchBox(
+                                    hintText: S.of(context).searchByIdName,
+                                    controller: controller.searchController,
+                                    onChanged: (value) async {
+                                      await controller.fetchHome(
+                                        context,
+                                        orderStatus: _statusValue(selectedTab),
+                                        keyword: value.trim(),
+                                        limit: _defaultLimit,
+                                      );
+                                      _refreshSelectedTabCount();
+                                    },
+                                    boxColor: Colors.white,
+                                    showSearchIcon: true,
+                                    width: layout.searchBoxWidth,
+                                    height: 44,
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                VendorStatusTabs(
+                                  height: layout.tabsHeight,
+                                  leftPadding: layout.horizontalPadding,
+                                  tabWidth: layout.tabWidth,
+                                  tabs: controller.isAutoAcceptOrders
+                                      ? tabs
+                                            .where((t) => t != "Pending")
+                                            .toList()
+                                      : tabs,
+                                  tabCounts: _tabCounts,
+                                  selectedTab: selectedTab,
+                                  onTabChanged: (tab) {
+                                    setState(() {
+                                      selectedTab = tab;
+                                    });
+                                    _fetchOrders();
                                   },
                                 ),
-                          const SizedBox(height: 100),
-                        ],
-                      ),
+                                const SizedBox(height: 16),
+                              ],
+                            ),
+                          ),
+                        ),
+                        SliverToBoxAdapter(
+                          child: Column(
+                            children: [
+                              controller.isFirstLoadRunning
+                                  ? LoadingTimeout(onRetry: _fetchOrders)
+                                  : orders.isEmpty &&
+                                        controller.homeError != null
+                                  ? ErrorRetryView(
+                                      message: controller.homeError,
+                                      onRetry: _fetchOrders,
+                                    )
+                                  : orders.isEmpty
+                                  ? NoDataWidget(
+                                      context,
+                                      S.of(context).noOrdersFound,
+                                      "",
+                                      "lib/assets/images/nodata.png",
+                                    )
+                                  : ListView.builder(
+                                      shrinkWrap: true,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      padding: const EdgeInsets.only(
+                                        top: 8,
+                                        bottom: 20,
+                                      ),
+                                      itemCount: orders.length > 5
+                                          ? 5
+                                          : orders.length,
+                                      itemBuilder: (context, index) {
+                                        final order = orders[index];
+                                        final price =
+                                            double.tryParse(
+                                              order.total ?? "0",
+                                            ) ??
+                                            0;
+                                        return Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 16,
+                                          ),
+                                          child: VendorOrderListItem(
+                                            horizontalPadding:
+                                                layout.horizontalPadding,
+                                            orderId:
+                                                order.id?.toString() ?? "NA",
+                                            orderCode: order.orderCode,
+                                            customerName:
+                                                order.userName ??
+                                                S.of(context).unknown,
+                                            itemsCount:
+                                                order.orderItemsCount ?? 0,
+                                            price: price,
+                                            dateTime: order.displayPlacedAt,
+                                            status: _statusLabel(order.status),
+                                            deliveryBoyName:
+                                                order.deliveryBoyName,
+                                            cancelReason: order.cancelReason,
+                                            type: order.type,
+                                            deliveryType: order.deliveryType,
+                                            isSelfPickup: order.isSelfPickup,
+                                            scheduledFor: preordersController
+                                                .forOrder(order.id?.toString())
+                                                ?.scheduledFor,
+                                            onMarkSelfPickupCompleted: () =>
+                                                _handleMarkSelfPickupCompleted(
+                                                  order.id?.toString() ?? "",
+                                                ),
+                                            onAccept: () => _handleAcceptOrder(
+                                              order.id?.toString() ?? "",
+                                            ),
+                                            onAcceptAndPrint: () =>
+                                                _handleAcceptOrder(
+                                                  order.id?.toString() ?? "",
+                                                  print: true,
+                                                ),
+                                            onReject: () => _handleCancelOrder(
+                                              order.id?.toString() ?? "",
+                                            ),
+                                            onMarkAsReady: () =>
+                                                _handleMarkAsReady(
+                                                  order.id?.toString() ?? "",
+                                                ),
+                                            onPrint: () => _handlePrintOrder(
+                                              order.id?.toString() ?? "",
+                                              order.type,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    ),
+                              const SizedBox(height: 100),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -789,4 +830,48 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
       },
     );
   }
+}
+
+/// Search box + status tabs, pinned under the top bar while the orders
+/// scroll (BUG-072). Same background as the page, with a thin shadow once
+/// the list runs under it.
+class _PinnedOrdersBar extends SliverPersistentHeaderDelegate {
+  _PinnedOrdersBar({required this.height, required this.child});
+
+  final double height;
+  final Widget child;
+
+  @override
+  double get minExtent => height;
+
+  @override
+  double get maxExtent => height;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return Container(
+      height: height,
+      alignment: Alignment.topCenter,
+      decoration: BoxDecoration(
+        color: const Color(0xFFFDFDFD),
+        boxShadow: overlapsContent
+            ? const [
+                BoxShadow(
+                  color: Color(0x14000000),
+                  blurRadius: 6,
+                  offset: Offset(0, 2),
+                ),
+              ]
+            : null,
+      ),
+      child: child,
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant _PinnedOrdersBar oldDelegate) => true;
 }
