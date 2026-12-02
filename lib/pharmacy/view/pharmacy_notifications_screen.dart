@@ -414,7 +414,7 @@ class _NotificationItemCard extends StatelessWidget {
 
       if (dt != null) {
         final s = S.current;
-        final now = DateTime.now();
+        final now = mauritaniaNow();
         final diff = now.difference(dt);
         if (diff.inSeconds < 60 && diff.inSeconds >= 0) {
           return s.cleaningJustNow;

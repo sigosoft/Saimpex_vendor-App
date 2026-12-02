@@ -122,7 +122,7 @@ class WaterApi {
   static String timeAgo(dynamic value) {
     final dt = parseDate(value);
     if (dt == null) return '';
-    final diff = DateTime.now().difference(dt);
+    final diff = mauritaniaNow().difference(dt);
     if (diff.inMinutes < 1) return S.current.cleaningJustNow;
     // Whole phrases: "5" + mAgo read "5il y a" / "5منذ" in French and Arabic.
     if (diff.inHours < 1) return S.current.cleaningBookingMinutesAgo('${diff.inMinutes}');

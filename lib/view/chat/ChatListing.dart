@@ -158,8 +158,8 @@ class _ChatListingState extends State<ChatListing> {
     if (timeStr == null || timeStr.isEmpty) return "";
     try {
       // Server UTC without an offset, shown in phone time.
-      DateTime dt = parseServerTime(timeStr) ?? DateTime.now();
-      DateTime now = DateTime.now();
+      DateTime dt = parseServerTime(timeStr) ?? mauritaniaNow();
+      DateTime now = mauritaniaNow();
       if (dt.day == now.day && dt.month == now.month && dt.year == now.year) {
         return appDateFormat('hh:mm a').format(dt);
       } else {

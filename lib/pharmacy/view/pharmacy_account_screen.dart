@@ -155,7 +155,7 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
                 ? savedAppType.toString()
                 : "3");
 
-      final now = DateTime.now();
+      final now = mauritaniaNow();
       final fromDate =
           "${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
       final toDate = fromDate;

@@ -19,8 +19,8 @@ String cleaningChatTime(BuildContext context, String? raw) {
   if (raw == null || raw.isEmpty) return '';
   final parsed = DateTime.tryParse(raw);
   if (parsed == null) return '';
-  final dt = serverTimeToLocal(parsed);
-  final now = DateTime.now();
+  final dt = toMauritaniaTime(parsed);
+  final now = mauritaniaNow();
   if (dt.year == now.year && dt.month == now.month && dt.day == now.day) {
     return appDateFormat('hh:mm a').format(dt);
   }

@@ -128,7 +128,7 @@ class _AddCouponViewState extends State<AddCouponView> {
     // Else the picker gives focus back to the last field and the keyboard
     // opens over the form (test 10 Nov).
     FocusManager.instance.primaryFocus?.unfocus();
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final today = DateTime(now.year, now.month, now.day);
     final current = _validUntil;
     final picked = await showDatePicker(

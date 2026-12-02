@@ -187,7 +187,7 @@ class _RestaurantManagementScreenState
   String _formatDateFromJson(Map<String, dynamic> map) {
     final raw = map['created_at'] ?? map['updated_at'] ?? map['date'];
     // Server time (UTC, no offset) in phone time; month and AM/PM in the app language.
-    final dt = parseServerTime(raw) ?? DateTime.now();
+    final dt = parseServerTime(raw) ?? mauritaniaNow();
     return appDateFormat('dd MMM yyyy, hh:mm a').format(dt);
   }
 

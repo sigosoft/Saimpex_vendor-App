@@ -447,7 +447,7 @@ class PrescriptionItem {
       // Server time is UTC without an offset: compared in phone time.
       final dt = parseServerTime(quoteExpiresAt);
       if (dt == null) return '';
-      final diff = dt.difference(DateTime.now());
+      final diff = dt.difference(mauritaniaNow());
       if (diff.isNegative) return S.current.quoteExpired;
       if (diff.inDays > 0) return S.current.expiresInDays(diff.inDays.toString());
       if (diff.inHours > 0) {

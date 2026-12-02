@@ -76,7 +76,7 @@ class WaterHomeController extends GetxController {
   Future<void> fetchTodayDeliveries() async {
     if (WaterApi.isGas) return;
     try {
-      final n = DateTime.now();
+      final n = mauritaniaNow();
       final day = '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
       final res = await DioClient().get(ApiEndPoints.waterDeliveryCalendar,
           query: {'from': day, 'to': day, 'date': day});

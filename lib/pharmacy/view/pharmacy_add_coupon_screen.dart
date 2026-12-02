@@ -203,7 +203,7 @@ class _PharmacyAddCouponScreenState extends State<PharmacyAddCouponScreen> {
     // Else the picker gives focus back to the last field and the keyboard
     // opens over the form (test 10 Nov).
     FocusManager.instance.primaryFocus?.unfocus();
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final effectiveFirstDate = (_validUntil != null && _validUntil!.isBefore(now))
         ? _validUntil!
         : now.subtract(const Duration(days: 365));
@@ -417,7 +417,7 @@ class _PharmacyAddCouponScreenState extends State<PharmacyAddCouponScreen> {
               discount: '${discount.toStringAsFixed(2)}$suffix',
               count: '$count',
               validUntil: _formatShort(_validUntil!),
-              createdOn: _formatStamp(DateTime.now()),
+              createdOn: _formatStamp(mauritaniaNow()),
             ),
           );
         }
