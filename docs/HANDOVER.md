@@ -429,6 +429,38 @@ Already fixed on earlier PRs: VA-20 (#49), VA-25 (#50, server must also send `me
 Backend gaps (no app change possible): VA-12 per-order commission / net; order Express flag; item Popular tag; service booking push (VA-28); laundry `slot_label`; pharmacy list `payment_type` / `is_self_pickup` / rider.
 Backend #179 (7 Nov): restaurant item veg / new-arrival flags and notification links, needed for the Figma tags and notification action buttons. Not done: a booking push handler in `lib/view/notifications/notification.dart` (call `HomeCleaningController.refreshQuietly()`) waits for the backend to define the push type.
 
+### 4.7 Test report 1 Dec (vendor + kitchen), merged 2 Dec
+
+Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy RN). Tested on a Samsung M11 against dev as food.01; the kitchen app ran on the same phone in tablet mode (`adb shell wm density 180`, restored to 300).
+
+**Merged:**
+- **Vendor [#153](https://github.com/sigosoft/Saimpex_vendor-App/pull/153).** It also carried `fix/status-tab-counts-always`, `fix/dialog-close-buttons` and `fix/error-handling`.
+- **Kitchen [sigosoft/Saimpex-Kitchen-App#27](https://github.com/sigosoft/Saimpex-Kitchen-App/pull/27).** It brought `fix/v2-dev-server` (66 commits that had never reached `master`) to `master`.
+
+| Asana item | Status |
+|---|---|
+| Home doesn't refresh order status / tab counts | ✅ Live Pusher event `vendor.order.status` on `saimpex-vendor-order`, filtered by `vendor_user_id`, in `chat_controller.dart`; the 30 s check reloads the counts; every tab shows its count. Phone: a customer cancel left Pending in ~3 s. |
+| Home top should scroll; hide the auto-accept section | ✅ Only the top bar is fixed. The Auto-Accept switch moved to Settings › Business settings. "Mark as busy" stays on My Restaurant (decided). |
+| Failed accept closes the spinner without a message | ✅ `showFailureDialog` with the server's reason, on every order action (`lib/utils/widgets/success_dialog.dart`). Phone: "Order not found or already accepted". |
+| Pop-ups don't close after an action | ✅ Success popups close after 2.5 s (phone: ORD-001593); failure popups stay. Every × has a 40–44 px tap area (`DialogCloseButton`). |
+| No printer shows a raw "platform exception" | ✅ `printFailed` (EN/FR/AR) everywhere a print can fail. |
+| Firebase Crashlytics | ✅ Vendor: Gradle plugin + `recordFlutterError` / `recordError`, release builds only. Kitchen: wired in but **off until `com.saimpex.kitchen` is registered in Firebase and its `google-services.json` is added**. Customer / delivery apps: their owners. |
+| Replace the leftover template view icon | ❌ Not identified. Unused template images (`Burger.jpg`, `Soups.png`, `profile_mypoints_icon.png`…) are in `lib/assets/images`, but none shows on screen. A screenshot of the icon is needed. |
+| New-order alert only on the last logged-in device / web | ❌ Backend: one token per user (`users.fcm`). See Known issues 16. |
+
+**Also fixed:**
+- **Error handling:** clean messages via `lib/utils/app_error.dart`; 30 s loader limit with Retry (`LoadingTimeout`, `ErrorRetryView`); one shared 10 s offline wait; a crash screen with Retry.
+- **A cancel push no longer rings "New order!"** (`lib/utils/push_kind.dart`, tested), and later neither do the kitchen's Prepare / Ready pushes.
+- **Kitchen:** P0 Prepare started a different order; the pre-order card had no number; Prepare waited for the printer; a refused Prepare/Ready was silent.
+
+**Requests for the backend:** `BACKEND-requests-2026-12-01.md` (repo root, untracked).
+
+**Screenshots:** `test-day-screenshots/2026-12-01/` (untracked).
+
+**Full notes:** `HANDOVER-vendor-kitchen-2026-12-01-final.md`.
+
+**Not pushed:** the branch `fix/mauritania-time` (worktree `../Saimpex_vendor-App-fixes`) has 3 local commits ("Times: always Mauritania time (Africa/Nouakchott)…"). They are not in `main` and have no PR yet. Their author should push them or drop them.
+
 ---
 
 ## 5. API map
@@ -621,6 +653,12 @@ AC: `flutter analyze` clean of errors; `flutter test` passes; signed release AAB
 13. **Login dropdown** for app type is still shown but ignored. Consider hiding it to avoid confusion.
 14. Unused heavy dependencies (`tflite_flutter`, `camera`) increase app size.
 15. ~~Vendor pushes arrive in French while the app is in English (DEV test 1 Dec, BUG-081; "Livraison commencée !" after the driver's Start Delivery)~~ **Fixed (`fix/push-language-sync`)**: the server sends each vendor's pushes in `users.preffered_locale`, which the app never set. Now `login` sends `language` (all three login calls), and `POST vendorapp/updateLanguage` runs on every language change and once per app start while logged in (`LocalizationService.syncToServer`).
+16. **Push reaches only the last logged-in device (backend).**
+    - The server keeps one push token per user (`users.fcm`): each login overwrites it, and logout empties it.
+    - The vendor app and the kitchen app log in as the same user, so they take the token from each other, and the web panel gets nothing.
+    - Needs a per-device token table and multicast; see `BACKEND-requests-2026-12-01.md` §1.
+    - No app change can fix it.
+17. **Order updates use the new-order push type (backend).** Customer cancellations and the kitchen's Prepare / Ready pushes come as `other_order_request`. The app tells them apart (`lib/utils/push_kind.dart`); the backend should still send a type per event (§2 of that file).
 
 ---
 
