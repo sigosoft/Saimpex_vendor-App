@@ -455,6 +455,12 @@ DateTime toMauritaniaTime(DateTime t) {
 /// file names and pure timers may use the phone clock.)
 DateTime mauritaniaNow() => DateTime.now().toUtc();
 
+/// Old name of [toMauritaniaTime], kept so branches written before the
+/// rename (e.g. #147, water payment summary) still build. Same result:
+/// Mauritania time, never the phone zone.
+@Deprecated('Use toMauritaniaTime')
+DateTime serverTimeToLocal(DateTime t) => toMauritaniaTime(t);
+
 String formatRatingCount(int? value) {
   if (value == null) return "0";
 
