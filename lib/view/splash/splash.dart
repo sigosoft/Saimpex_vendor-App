@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
@@ -32,6 +33,9 @@ class _SplashState extends State<Splash> {
       if (token != null && token.toString().isNotEmpty) {
         DioClient().updateToken(token.toString());
       }
+      // Push notifications in the app language (BUG-081), also for
+      // accounts saved in another language before this fix.
+      LocalizationService.syncServerLanguage();
       await VendorAppRouter.goToSelectedApp();
     } else {
       Get.offAll(() => LoginScreen());

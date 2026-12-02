@@ -32,6 +32,8 @@ class ApiEndPoints {
   static String profile = "profile";
   static String deliveryBoys = "deliveryBoys";
   static String logout = "logout";
+  // Language of this vendor's push notifications (en / fr / ar).
+  static String updateLanguage = "updateLanguage";
   static String dashboard = "dashboard";
   static String deleteAccount = "deleteAccount";
   static String profileSendOtp = "profile/sendOtp";
