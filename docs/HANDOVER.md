@@ -618,6 +618,7 @@ AC: `flutter analyze` clean of errors; `flutter test` passes; signed release AAB
 12. **Scope conflict**: the FRD says vendors must not manage drivers; the V2 decisions file says they can. Follow the decisions file.
 13. **Login dropdown** for app type is still shown but ignored. Consider hiding it to avoid confusion.
 14. Unused heavy dependencies (`tflite_flutter`, `camera`) increase app size.
+15. ~~Vendor pushes arrive in French while the app is in English (DEV test 1 Dec, BUG-081; "Livraison commencée !" after the driver's Start Delivery)~~ **Fixed (`fix/push-language-sync`)**: the server sends each vendor's pushes in `users.preffered_locale`, which the app never set. Now `login` sends `language` (all three login calls), and `POST vendorapp/updateLanguage` runs on every language change and once per app start while logged in (`LocalizationService.syncToServer`).
 
 ---
 

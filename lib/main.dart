@@ -43,6 +43,9 @@ Future<void> _main() async {
   String? langCode = await getSavedObject("selected_locale") ?? "ar";
   Locale locale = Locale(langCode!);
   LocalizationService.init(langCode);
+  // Vendors logged in before this fix never sent their language, so the
+  // server may still push in French; tell it once per start.
+  LocalizationService.syncToServer();
   try {
     await S.load(locale);
   } catch (_) {}
