@@ -168,6 +168,17 @@ Checks: analyzer 0 errors, **80 tests pass** (PC on India time).
 
 **Status of the earlier vendor tasks (all on #153):** failed Accept error, home top scroll + Auto-Accept hidden ("Mark as busy" untouched), pop-ups closing, printer message, home refresh and tab counts, Crashlytics (vendor). All are done and checked on the phone on 1 Dec.
 
+**Round 2 test report (`Saimpex_V2_Round2_Bugs_By_Developer.pdf`, 2 Dec): one vendor app bug.**
+- **R2-BUG-059, "Accept two pending orders in a row":**
+  - **Stale list:** already fixed by #153 (the accepted card is removed at once, then a quiet reload) plus #157 (tabs pinned). The tester used the older 1.0.10 build.
+  - **Phone ✅ (build with #153–#157):** ORD-001647 accepted, ORD-001648's card stayed under the tabs and was accepted right away. Pending emptied, Accepted 02. Screenshots: `vendor-accept-two-*.png`.
+  - **"No prep-time choice on Accept":** not built. `acceptRestaurantOrder` takes only `order_id`, and the scope sets prep time per item and per vendor (default), not at Accept. A product question for Praveen.
+- **Other vendor-related items in the updated report:**
+  - **No push in the background (E2E-07-06):** works now. ORD-001629's new-order push arrived with the app in the background on 2 Dec.
+  - **Accept timeout:** server rule, 24 h.
+  - **food.01 login failing:** that's vendor web, not the app. food.01 has its own password.
+- **Test orders added on 2 Dec (food.01, demo customer):** ORD-001629 (rejected), ORD-001647 and -001648 (Accepted). Cancel them from Admin if they get in the way.
+
 ## 4c. For the backend team
 
 **`BACKEND-requests-2026-12-01.md`** (repo root) is ready to send. It covers:
