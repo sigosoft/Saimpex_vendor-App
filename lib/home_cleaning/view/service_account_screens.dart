@@ -268,7 +268,7 @@ class _ServiceWorkingHoursViewState extends State<ServiceWorkingHoursView> {
   /// "Current status · Today: 08:00 - 22:00" (or Closed) from today's row.
   Widget _todayCard(S s) {
     const names = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-    final todayName = names[DateTime.now().weekday - 1];
+    final todayName = names[mauritaniaNow().weekday - 1];
     final today = _days.cast<Map<String, dynamic>?>().firstWhere(
           (d) => '${d?['day']}'.toLowerCase() == todayName,
           orElse: () => null,

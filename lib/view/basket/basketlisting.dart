@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/resources/fonts.dart';
+import 'package:saimpex_vendor/utils/utils.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -103,7 +104,7 @@ class _BasketListingState extends State<BasketListing> {
       final d = e.value;
       return _BasketRowData(
         id: d.id?.toString() ?? '',
-        createdAt: d.createdAt ?? DateTime.now(),
+        createdAt: d.createdAt ?? mauritaniaNow(),
         itemsCount: (d.basketItemsCount ?? d.quantity ?? 0).toInt(),
         redeemPoints: (d.redeemPoints ?? 0).toInt(),
         isActive: (d.status ?? 0) == 1,

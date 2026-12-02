@@ -419,9 +419,9 @@ class _SalesReportsScreenState extends State<SalesReportsScreen> {
                   onTap: () async {
                     final picked = await _showThemedDatePicker(
                       context: context,
-                      initialDate: _fromDate ?? DateTime.now(),
+                      initialDate: _fromDate ?? mauritaniaNow(),
                       firstDate: DateTime(2020),
-                      lastDate: DateTime.now().add(const Duration(days: 365)),
+                      lastDate: mauritaniaNow().add(const Duration(days: 365)),
                     );
                     if (picked != null) setState(() => _fromDate = picked);
                   },
@@ -435,9 +435,9 @@ class _SalesReportsScreenState extends State<SalesReportsScreen> {
                   onTap: () async {
                     final picked = await _showThemedDatePicker(
                       context: context,
-                      initialDate: _toDate ?? DateTime.now(),
+                      initialDate: _toDate ?? mauritaniaNow(),
                       firstDate: _fromDate ?? DateTime(2020),
-                      lastDate: DateTime.now().add(const Duration(days: 365)),
+                      lastDate: mauritaniaNow().add(const Duration(days: 365)),
                     );
                     if (picked != null) setState(() => _toDate = picked);
                   },

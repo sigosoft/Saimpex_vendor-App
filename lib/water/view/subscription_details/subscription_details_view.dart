@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/no_image_box.dart';
 import 'package:flutter/services.dart';
 import 'package:saimpex_vendor/water/core/constants/app_assets.dart';
@@ -144,7 +145,7 @@ class _Details {
   }
 
   static bool _isTomorrow(DateTime dt) {
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
     return dt.year == tomorrow.year && dt.month == tomorrow.month && dt.day == tomorrow.day;
   }

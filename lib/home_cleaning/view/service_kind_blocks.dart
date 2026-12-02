@@ -4,6 +4,7 @@ import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
+import 'package:saimpex_vendor/utils/utils.dart' show parseServerTime;
 
 // Laundry and car wash parts of Booking Details (task V14), Figma "Vendor
 // Apps": laundry Waiting Order Detail Page (9714:87154), After checking
@@ -333,8 +334,8 @@ class LaundryBookingBlock extends StatelessWidget {
     // the Figma DELIVERY TURNAROUND chips show phone time in the app
     // language; the formatted text is the fallback.
     final deliveryWindow = r['delivery_window'] is Map ? r['delivery_window'] as Map : null;
-    final deliveryStart = DateTime.tryParse('${deliveryWindow?['start_iso'] ?? ''}')?.toLocal();
-    final deliveryEnd = DateTime.tryParse('${deliveryWindow?['end_iso'] ?? ''}')?.toLocal();
+    final deliveryStart = parseServerTime(deliveryWindow?['start_iso']);
+    final deliveryEnd = parseServerTime(deliveryWindow?['end_iso']);
     final pickupAddress = _str(r['pickup_address']);
     final deliveryAddress = _str(r['delivery_address']);
     final pending = r['additional_payment_pending'] == true;

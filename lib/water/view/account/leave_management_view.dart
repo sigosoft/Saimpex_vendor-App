@@ -274,7 +274,7 @@ class _LeaveManagementViewState extends State<LeaveManagementView> {
   }
 
   Future<void> _pickDate({required bool from}) async {
-    final initial = (from ? _from : _to) ?? DateTime.now();
+    final initial = (from ? _from : _to) ?? mauritaniaNow();
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,

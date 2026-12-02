@@ -391,8 +391,8 @@ class _AddCouponScreenState extends State<AddCouponScreen> {
         FocusManager.instance.primaryFocus?.unfocus();
         DateTime? pickedDate = await showDatePicker(
           context: context,
-          initialDate: DateTime.now(),
-          firstDate: DateTime.now(),
+          initialDate: mauritaniaNow(),
+          firstDate: mauritaniaNow(),
           lastDate: DateTime(2100),
           builder: (context, child) {
             return Theme(

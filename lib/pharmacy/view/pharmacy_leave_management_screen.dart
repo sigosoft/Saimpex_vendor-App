@@ -149,7 +149,7 @@ class _PharmacyLeaveManagementScreenState extends State<PharmacyLeaveManagementS
               ? savedAppType.toString()
               : "3");
 
-      final now = DateTime.now();
+      final now = mauritaniaNow();
       final fromDate =
           "${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
 
@@ -222,7 +222,7 @@ class _PharmacyLeaveManagementScreenState extends State<PharmacyLeaveManagementS
   }
 
   Future<void> _pickDate({required bool from}) async {
-    final initial = (from ? _from : _to) ?? DateTime.now();
+    final initial = (from ? _from : _to) ?? mauritaniaNow();
     final picked = await showDatePicker(
       context: context,
       initialDate: initial,

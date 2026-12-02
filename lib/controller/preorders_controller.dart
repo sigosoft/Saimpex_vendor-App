@@ -35,7 +35,7 @@ class PreOrder {
       orderCode: json['order_code']?.toString() ?? id,
       status: int.tryParse(json['status']?.toString() ?? '') ?? 0,
       total: double.tryParse(json['total']?.toString() ?? '') ?? 0,
-      scheduledFor: serverTimeToLocal(scheduled),
+      scheduledFor: toMauritaniaTime(scheduled),
       isSelfPickup: json['is_self_pickup']?.toString() == '1',
       driverRequested: json['driver_requested'] == true,
       driverAssigned: json['driver_assigned'] == true,

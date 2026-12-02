@@ -302,8 +302,8 @@ String formatDurationToMinutes(String? value) {
 /// Returns "Feb 07, 2026 10:45 AM" or "Today, 10:45 AM" when same day.
 String formatOrderPlacedAt(DateTime? dateTime) {
   if (dateTime == null) return '';
-  dateTime = serverTimeToLocal(dateTime);
-  final now = DateTime.now();
+  dateTime = toMauritaniaTime(dateTime);
+  final now = mauritaniaNow();
   final isToday =
       dateTime.year == now.year &&
       dateTime.month == now.month &&
@@ -360,8 +360,8 @@ String localizeDatePattern(String pattern, String lang) {
   return p;
 }
 
-/// Parses a server time (ISO or "Y-m-d H:i:s") into phone-local time with
-/// [serverTimeToLocal]; null when missing or unparseable. Date-only values
+/// Parses a server time (ISO or "Y-m-d H:i:s") into Mauritania time with
+/// [toMauritaniaTime]; null when missing or unparseable. Date-only values
 /// ("2026-11-30") have no time to convert and are returned as that day.
 DateTime? parseServerTime(Object? raw) {
   final s = raw?.toString().trim() ?? '';
@@ -369,14 +369,14 @@ DateTime? parseServerTime(Object? raw) {
   final t = DateTime.tryParse(s);
   if (t == null) return _parseServerFormatted(s);
   if (s.length <= 10) return t;
-  return serverTimeToLocal(t);
+  return toMauritaniaTime(t);
 }
 
 /// Times the server already formatted in English and UTC, e.g. order
 /// status logs "07 Nov 2026 07:39 AM" / "07 Nov 2026, 07:39 AM". They were
 /// shown as sent: UTC (07:39 for an order placed at 13:09 phone time) with
-/// an English month, scrambled in Arabic (phone check 7 Nov). Read as UTC
-/// and returned in phone time; null for any other text.
+/// an English month, scrambled in Arabic (phone check 7 Nov). Read as
+/// Mauritania time (GMT); null for any other text.
 DateTime? _parseServerFormatted(String s) {
   const patterns = [
     'dd MMM yyyy hh:mm a',
@@ -385,13 +385,13 @@ DateTime? _parseServerFormatted(String s) {
   for (final p in patterns) {
     try {
       final t = DateFormat(p, 'en').parseStrict(s);
-      return serverTimeToLocal(t);
+      return toMauritaniaTime(t);
     } catch (_) {}
   }
   return null;
 }
 
-/// "Nov 03, 2026 10:45 AM" in phone time and the app language from a raw
+/// "Nov 03, 2026 10:45 AM" in Mauritania time and the app language from a raw
 /// server time; text that isn't a date (already formatted) is returned as is.
 String formatServerDateTime(
   Object? raw, {
@@ -409,7 +409,7 @@ String formatServerDateTime(
 String formatServerTimeAgo(Object? raw, {DateTime? now}) {
   final dt = parseServerTime(raw);
   if (dt == null) return raw?.toString() ?? '';
-  final diff = (now ?? DateTime.now()).difference(dt);
+  final diff = (now ?? mauritaniaNow()).difference(dt);
   if (diff.inMinutes < 1) return S.current.cleaningJustNow;
   if (diff.inHours < 1) {
     return S.current.cleaningBookingMinutesAgo(diff.inMinutes.toString());
@@ -423,14 +423,21 @@ String formatServerTimeAgo(Object? raw, {DateTime? now}) {
   return appDateFormat('dd MMM, yyyy').format(dt);
 }
 
-/// Server times are UTC but usually come without an offset, so
-/// DateTime.parse reads them as phone-local: a phone not on UTC showed
-/// 07:14 for an order placed at 12:44, and "5 hours ago" on bookings (test
-/// day V-B9). Reads an offset-less time as UTC and returns it in local time;
-/// times that carry an offset are only converted. No change on UTC+0
-/// (Mauritania).
-DateTime serverTimeToLocal(DateTime t) {
-  if (t.isUtc) return t.toLocal();
+/// Every time in the app is shown in Mauritania time (Africa/Nouakchott,
+/// UTC+0, no daylight saving), never in the phone's own zone.
+///
+/// The server stores times in GMT (`APP_TIMEZONE=GMT`), which is Mauritania
+/// time. The app used to convert them to the phone's zone, so a phone set to
+/// India showed an order placed at 06:03 PM as 11:33 PM while the customer
+/// app showed 06:03 PM (test 1 Dec 2026; the admin panel had the same 5h30
+/// bug, praveensigo/saimpex-admin-phase2#63).
+///
+/// A Mauritania time is a UTC [DateTime]: its fields are the Nouakchott
+/// wall clock, and differences with other instants stay correct.
+DateTime toMauritaniaTime(DateTime t) {
+  if (t.isUtc) return t;
+  // An offset-less server time ("2026-12-01 18:03:00") is parsed as
+  // phone-local; its fields are already GMT, so keep them as they are.
   return DateTime.utc(
     t.year,
     t.month,
@@ -440,8 +447,14 @@ DateTime serverTimeToLocal(DateTime t) {
     t.second,
     t.millisecond,
     t.microsecond,
-  ).toLocal();
+  );
 }
+
+/// The current moment as Mauritania wall-clock time. Use it instead of
+/// [DateTime.now] for anything about dates or clock times: "Today" labels,
+/// today's working hours, date pickers, countdowns to a time of day. (Only
+/// file names and pure timers may use the phone clock.)
+DateTime mauritaniaNow() => DateTime.now().toUtc();
 
 String formatRatingCount(int? value) {
   if (value == null) return "0";

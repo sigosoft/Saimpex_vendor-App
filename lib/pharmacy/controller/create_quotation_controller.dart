@@ -190,7 +190,7 @@ class CreateQuotationController extends GetxController {
           days = int.tryParse(match.group(0) ?? '') ?? 1;
         }
       }
-      final expiryDate = DateTime.now().add(Duration(days: days));
+      final expiryDate = mauritaniaNow().add(Duration(days: days));
       final quoteExpiresAt = DateFormat('yyyy-MM-dd HH:mm:ss', 'en').format(expiryDate);
       final itemsList = buildItems();
 

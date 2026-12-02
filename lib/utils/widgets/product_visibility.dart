@@ -89,7 +89,7 @@ class _ProductVisibilityBarState extends State<ProductVisibilityBar> {
     if (!_state.isHidden) return s.productVisible;
     final until = _state.hiddenUntil;
     if (_state.hiddenForever || until == null) return s.productHiddenForever;
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final sameDay = until.year == now.year && until.month == now.month && until.day == now.day;
     String two(int v) => v.toString().padLeft(2, '0');
     final time = '${two(until.hour)}:${two(until.minute)}';

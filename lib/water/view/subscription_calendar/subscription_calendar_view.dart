@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saimpex_vendor/utils/utils.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -29,7 +30,7 @@ class _SubscriptionCalendarViewState extends State<SubscriptionCalendarView> {
   static const _ink = Color(0xFF1A1A1A);
   static const _muted = Color(0xFF6B7280);
 
-  late DateTime _selected = _dateOnly(DateTime.now());
+  late DateTime _selected = _dateOnly(mauritaniaNow());
   late DateTime _weekStart = _monday(_selected);
   String _filter = 'all'; // all | morning | afternoon | evening | paused
   final _search = TextEditingController();

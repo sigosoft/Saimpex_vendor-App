@@ -83,7 +83,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
     _DayHours('Sunday', closed: true),
   ];
 
-  _DayHours get _today => _days[DateTime.now().weekday - 1];
+  _DayHours get _today => _days[mauritaniaNow().weekday - 1];
 
   String get _todayHours {
     if (_open24) return _DayHours.allDayHours;
@@ -115,7 +115,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
               ? savedAppType.toString()
               : "3");
 
-      final now = DateTime.now();
+      final now = mauritaniaNow();
       final fromDate =
           "${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
 

@@ -390,7 +390,7 @@ class _HomeCleaningConversationViewState
 
   String _dayLabel(DateTime? dt) {
     if (dt == null) return '';
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final today = DateTime(now.year, now.month, now.day);
     final day = DateTime(dt.year, dt.month, dt.day);
     final diff = today.difference(day).inDays;
