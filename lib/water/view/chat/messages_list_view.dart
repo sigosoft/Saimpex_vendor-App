@@ -139,14 +139,14 @@ class _MessagesListViewState extends State<MessagesListView> {
   String _formatChatTime(String? timeStr) {
     if (timeStr == null || timeStr.isEmpty) return '';
     try {
-      DateTime dt = DateTime.tryParse(timeStr) ?? DateTime.now();
+      DateTime dt = DateTime.tryParse(timeStr) ?? mauritaniaNow();
       if (timeStr.contains('-') && !timeStr.contains('T')) {
         try {
           dt = DateFormat("yyyy-MM-dd HH:mm:ss").parse(timeStr);
         } catch (_) {}
       }
-      dt = serverTimeToLocal(dt);
-      final now = DateTime.now();
+      dt = toMauritaniaTime(dt);
+      final now = mauritaniaNow();
       if (dt.year == now.year && dt.month == now.month && dt.day == now.day) {
         return appDateFormat('hh:mm a').format(dt);
       }

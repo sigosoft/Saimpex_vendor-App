@@ -82,7 +82,7 @@ class _StoreProfileViewState extends State<StoreProfileView> {
               ? savedAppType.toString()
               : "1");
 
-      final now = DateTime.now();
+      final now = mauritaniaNow();
       final fromDate =
           "${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}";
 
@@ -715,7 +715,7 @@ class _ReviewCard extends StatelessWidget {
     if (dt != null) {
       try {
         return appDateFormat('MMM dd yyyy, hh:mm a')
-            .format(serverTimeToLocal(dt))
+            .format(toMauritaniaTime(dt))
             .replaceAll('AM', 'am')
             .replaceAll('PM', 'pm');
       } catch (_) {

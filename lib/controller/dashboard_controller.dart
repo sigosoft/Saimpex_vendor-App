@@ -8,11 +8,11 @@ import 'package:saimpex_vendor/utils/utils.dart';
 class DashboardController extends GetxController {
   bool isLoading = false;
   DashboardData? dashboardData;
-  String selectedYear = DateTime.now().year.toString();
+  String selectedYear = mauritaniaNow().year.toString();
 
   // From 2024 to this year (the list stopped at 2026).
   final List<String> years = [
-    for (var y = 2024; y <= DateTime.now().year; y++) y.toString(),
+    for (var y = 2024; y <= mauritaniaNow().year; y++) y.toString(),
   ];
 
   @override
@@ -71,7 +71,7 @@ class DashboardController extends GetxController {
     if (endDate == null) return 0;
     try {
       final end = DateTime.parse(endDate);
-      final diff = end.difference(DateTime.now()).inDays;
+      final diff = end.difference(mauritaniaNow()).inDays;
       return diff < 0 ? 0 : diff;
     } catch (_) {
       return 0;

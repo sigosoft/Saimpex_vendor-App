@@ -1016,7 +1016,7 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
       return _availabilityRow(S.of(context).today, "0%");
     }
 
-    final todayWeekday = DateTime.now().weekday; // 1..7 (Mon..Sun)
+    final todayWeekday = mauritaniaNow().weekday; // 1..7 (Mon..Sun)
     final sorted = [...hours]
       ..sort((a, b) => (a.dayOfWeek ?? 0).compareTo(b.dayOfWeek ?? 0));
 
@@ -1219,7 +1219,7 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
     if (date == null || date.isEmpty) return "-";
     try {
       final dt = DateTime.parse(date);
-      final diff = DateTime.now().difference(dt);
+      final diff = mauritaniaNow().difference(dt);
       if (diff.inSeconds < 0) return "-";
       if (diff.inMinutes < 1) return S.of(context).itemDetailJustNow;
       if (diff.inHours < 1) return S.of(context).itemDetailMinutesAgo("${diff.inMinutes}");
@@ -1273,7 +1273,7 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
     try {
       final dt = DateTime.parse(date);
       final formatted = appDateFormat('MMM dd, yyyy, hh:mm a').format(dt);
-      final now = DateTime.now();
+      final now = mauritaniaNow();
       final isToday =
           dt.year == now.year && dt.month == now.month && dt.day == now.day;
       return isToday ? "$formatted, Today" : formatted;

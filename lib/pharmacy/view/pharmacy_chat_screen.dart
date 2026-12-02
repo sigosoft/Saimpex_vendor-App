@@ -170,15 +170,15 @@ class _PharmacyMessagesTabState extends State<PharmacyMessagesTab> {
   String _formatChatTime(String? timeStr) {
     if (timeStr == null || timeStr.trim().isEmpty) return '';
     try {
-      DateTime dt = DateTime.tryParse(timeStr) ?? DateTime.now();
+      DateTime dt = DateTime.tryParse(timeStr) ?? mauritaniaNow();
       if (timeStr.contains('-') && !timeStr.contains('T')) {
         try {
           dt = DateFormat("yyyy-MM-dd HH:mm:ss").parse(timeStr);
         } catch (_) {}
       }
       // Server times are UTC without an offset: shown in phone time.
-      dt = serverTimeToLocal(dt);
-      final now = DateTime.now();
+      dt = toMauritaniaTime(dt);
+      final now = mauritaniaNow();
       if (dt.day == now.day && dt.month == now.month && dt.year == now.year) {
         return appDateFormat('hh:mm a').format(dt);
       } else {
@@ -975,7 +975,7 @@ class _PharmacyChatScreenState extends State<PharmacyChatScreen> {
   }
 
   String _formatCurrentTime() {
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final hour = now.hour % 12 == 0 ? 12 : now.hour % 12;
     final minute = now.minute.toString().padLeft(2, '0');
     final period = now.hour >= 12 ? 'PM' : 'AM';

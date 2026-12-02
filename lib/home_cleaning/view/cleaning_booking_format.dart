@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
-import 'package:saimpex_vendor/utils/utils.dart' show localizeDatePattern;
+import 'package:saimpex_vendor/utils/utils.dart'
+    show localizeDatePattern, mauritaniaNow;
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/controller/cleaning_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
@@ -73,7 +74,7 @@ class CleaningBookingFormat {
   static String timeAgo(BuildContext context, DateTime? created) {
     if (created == null) return '';
     // created is already in phone time (CleaningBooking reads server UTC).
-    final diff = DateTime.now().difference(created);
+    final diff = mauritaniaNow().difference(created);
     if (diff.inMinutes < 1) return S.of(context).cleaningJustNow;
     // Plural forms: Arabic needs 1 / 2 / 3-10 / 11+ ("منذ 5 ساعات", V18).
     if (diff.inHours < 1) {

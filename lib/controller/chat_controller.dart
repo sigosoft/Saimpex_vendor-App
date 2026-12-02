@@ -275,7 +275,7 @@ class ChatController extends GetxController {
     if (forUser == null || userId == null || forUser != userId.toString()) {
       return;
     }
-    final now = DateTime.now();
+    final now = mauritaniaNow();
     final last = _lastOrderStatusRefresh;
     if (last != null && now.difference(last) < const Duration(seconds: 1)) {
       return;
@@ -709,10 +709,10 @@ class ChatController extends GetxController {
     if (s == null || s.isEmpty) return DateTime(0);
     try {
       DateTime? dt = DateTime.tryParse(s);
-      if (dt != null) return serverTimeToLocal(dt);
+      if (dt != null) return toMauritaniaTime(dt);
       // Try common Laravel/Saimpex formats
       if (s.contains('-')) {
-        return serverTimeToLocal(DateFormat("yyyy-MM-dd HH:mm:ss").parse(s));
+        return toMauritaniaTime(DateFormat("yyyy-MM-dd HH:mm:ss").parse(s));
       }
     } catch (_) {}
     return DateTime(0);

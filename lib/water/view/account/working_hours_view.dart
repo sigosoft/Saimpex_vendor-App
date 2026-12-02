@@ -384,7 +384,7 @@ class _WorkingHoursViewState extends State<WorkingHoursView> {
 
   @override
   Widget build(BuildContext context) {
-    final today = schedule[DateTime.now().weekday - 1];
+    final today = schedule[mauritaniaNow().weekday - 1];
     final todayHours = open24Hours
         ? _ltr(WorkingHoursView.allDayHours)
         : _hoursLabel(context, today);

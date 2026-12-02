@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
@@ -110,7 +111,7 @@ Future<CleaningBooking?> runCleaningBookingAction(
 bool _scheduledAfterToday(CleaningBooking booking) {
   final at = booking.scheduledFor;
   if (at == null || booking.isNew) return false;
-  return DateUtils.dateOnly(at).isAfter(DateUtils.dateOnly(DateTime.now()));
+  return DateUtils.dateOnly(at).isAfter(DateUtils.dateOnly(mauritaniaNow()));
 }
 
 /// "Confirm Pickup: Confirm this step for booking LND85SQ4?" with Cancel /

@@ -174,7 +174,7 @@ class _NotificationsState extends State<Notifications> {
       // First, try to use notificationsCreatedAt (full datetime string)
       if (createdAt.isNotEmpty) {
         try {
-          dateTime = serverTimeToLocal(DateTime.parse(createdAt));
+          dateTime = toMauritaniaTime(DateTime.parse(createdAt));
           return appDateFormat('h:mm a').format(dateTime);
         } catch (e) {
           debugPrint("Failed to parse createdAt: $e");
@@ -184,12 +184,12 @@ class _NotificationsState extends State<Notifications> {
       // Fallback: Try combining date and time
       if (date.isNotEmpty && time.isNotEmpty) {
         try {
-          dateTime = serverTimeToLocal(DateTime.parse("$date $time"));
+          dateTime = toMauritaniaTime(DateTime.parse("$date $time"));
           return appDateFormat('h:mm a').format(dateTime);
         } catch (e) {
           // If that fails, try parsing just the time with today's date
           try {
-            final now = DateTime.now();
+            final now = mauritaniaNow();
             final parsedTime = DateFormat("HH:mm").parse(time);
             dateTime = DateTime(
               now.year,
@@ -212,7 +212,7 @@ class _NotificationsState extends State<Notifications> {
       } else if (time.isNotEmpty) {
         // If only time is available, parse it with today's date
         try {
-          final now = DateTime.now();
+          final now = mauritaniaNow();
           final parsedTime = DateFormat("HH:mm").parse(time);
           dateTime = DateTime(
             now.year,

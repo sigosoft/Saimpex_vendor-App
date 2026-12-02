@@ -475,7 +475,7 @@ class _ChatViewState extends State<ChatView> {
     String time = '';
     if (m.createdAt != null && m.createdAt!.isNotEmpty) {
       try {
-        final dt = serverTimeToLocal(DateTime.parse(m.createdAt!));
+        final dt = toMauritaniaTime(DateTime.parse(m.createdAt!));
         time = appDateFormat('hh:mm a').format(dt);
       } catch (_) {
         time = m.createdAt!;
@@ -507,8 +507,8 @@ class _ChatViewState extends State<ChatView> {
   String _getDateLabel(String? dateStr) {
     if (dateStr == null || dateStr.isEmpty) return S.of(context).today;
     try {
-      final dt = serverTimeToLocal(DateTime.parse(dateStr));
-      final now = DateTime.now();
+      final dt = toMauritaniaTime(DateTime.parse(dateStr));
+      final now = mauritaniaNow();
       if (dt.year == now.year && dt.month == now.month && dt.day == now.day) {
         return S.of(context).today;
       }

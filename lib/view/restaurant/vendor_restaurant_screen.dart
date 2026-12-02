@@ -82,8 +82,8 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
   Future<void> _selectDate(BuildContext context, bool isFromDate) async {
     final DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime.now(),
+      initialDate: mauritaniaNow(),
+      firstDate: mauritaniaNow(),
       lastDate: DateTime(2101),
       builder: (context, child) {
         return Theme(
@@ -979,7 +979,7 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
         Expanded(
           child: OutlinedButton(
             onPressed: () {
-              final now = DateTime.now();
+              final now = mauritaniaNow();
               final last = _lastDownloadTemplateAt;
               if (last != null &&
                   now.difference(last) < const Duration(seconds: 20)) {

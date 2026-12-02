@@ -28,7 +28,8 @@ void main() {
     expect(find.text('All 3'), findsOneWidget);
     expect(find.text('Busy 1'), findsOneWidget);
     expect(find.text('4.8 ★ · 126 reviews'), findsOneWidget);
-    final busy = DateTime.utc(2026, 11, 2, 10).toLocal();
+    // Mauritania time (GMT), not the phone zone.
+    final busy = DateTime.utc(2026, 11, 2, 10);
     String two(int v) => v.toString().padLeft(2, '0');
     expect(find.text('Busy · ${two(busy.hour)}:${two(busy.minute)}'), findsOneWidget);
     expect(find.text('Deactivated'), findsOneWidget);
