@@ -833,7 +833,7 @@ class ItemController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
         debugPrint("addItem Error: $error");
       }
     }
@@ -1023,7 +1023,7 @@ class ItemController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
     }
   }
@@ -1440,7 +1440,7 @@ class ItemController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
       }
       debugPrint("updateCatalogItem Error: $error");
     }
@@ -1597,7 +1597,7 @@ class ItemController extends GetxController {
     } catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
         debugPrint("updateItemAfterEdit Error: $error");
       }
     }
@@ -1871,7 +1871,7 @@ class ItemController extends GetxController {
     } catch (error, stackTrace) {
       debugPrint("updateMenuItemStock Error: $error");
       debugPrintStack(stackTrace: stackTrace);
-      if (context.mounted) showToast(context, error.toString());
+      if (context.mounted) showToast(context, friendlyError(error));
     } finally {
       isStockLogsLoading = false;
       update();

@@ -20,6 +20,9 @@ class OrderDetailsController extends GetxController {
   bool isLoading = false;
   Data? orderData;
 
+  /// Set when the order details failed to load; shown with Retry.
+  String? loadError;
+
   /// 0 = Order Overview (timeline), 1 = Order Duration Breakdown
   int selectedOrderTabIndex = 0;
   List<({String label, String value})> durationBreakdownItems = [];
@@ -36,6 +39,7 @@ class OrderDetailsController extends GetxController {
     try {
       print(order_id);
       isLoading = true;
+      loadError = null;
       update();
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
@@ -90,7 +94,8 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
+        loadError = friendlyError(error);
       }
     } finally {
       isLoading = false;
@@ -104,6 +109,7 @@ class OrderDetailsController extends GetxController {
   ) async {
     try {
       isLoading = true;
+      loadError = null;
       update();
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
@@ -157,7 +163,8 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showToast(context, friendlyError(error));
+        loadError = friendlyError(error);
       }
     } finally {
       isLoading = false;
@@ -213,11 +220,17 @@ class OrderDetailsController extends GetxController {
         if (printAfter) {
           OrderPrintService()
               .printOrder(orderId: orderid, orderType: orderType)
-              .catchError((e) => debugPrint("Print error: $e"));
+              .catchError((e) {
+                debugPrint("Print error: $e");
+                // Accepted, but the ticket did not print: say so.
+                final ctx = Get.overlayContext;
+                if (ctx != null) showToast(ctx, S.current.printFailed);
+              });
         }
         return true;
       }
-      failure = S.current.somethingWentWrong;
+      // The server's reason (it showed a generic message).
+      failure = serverMessage(response.data) ?? S.current.somethingWentWrong;
     } catch (error, stackTrace) {
       debugPrint("stackTrace: $stackTrace");
       debugPrint("accept order Error $orderType: $error");
@@ -228,7 +241,7 @@ class OrderDetailsController extends GetxController {
         Get.offAll(() => const LoginScreen());
         return false;
       }
-      failure = error.toString();
+      failure = friendlyError(error);
     }
 
     // Refused: put the card back where it was, then reload the real list.
@@ -242,7 +255,9 @@ class OrderDetailsController extends GetxController {
       homeCtrl?.update();
       homeCtrl?.triggerFullRefresh();
     } catch (_) {}
-    _toast(failure);
+    // A popup, not a toast: Fluttertoast did not show on Android 16, so a
+    // refused Accept closed its spinner with no message (test report).
+    showFailureDialog(failure);
     return false;
   }
 
@@ -324,7 +339,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -339,7 +356,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -384,7 +401,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -399,7 +418,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -439,7 +458,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -454,7 +475,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -494,7 +515,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -509,7 +532,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -549,7 +572,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -564,7 +589,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -604,7 +629,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -619,7 +646,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(() => const LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }
@@ -656,7 +683,9 @@ class OrderDetailsController extends GetxController {
         // The server refused: close the loader and say so (it stayed open
         // with no message).
         Get.back();
-        showToast(context, S.current.somethingWentWrong);
+        showFailureDialog(
+          serverMessage(response.data) ?? S.current.somethingWentWrong,
+        );
         try {
           Get.find<HomeController>().triggerFullRefresh();
         } catch (_) {}
@@ -671,7 +700,7 @@ class OrderDetailsController extends GetxController {
         showToast(context, S.of(context).youAreLoggedOutSuccessfully);
         Get.offAll(LoginScreen());
       } else {
-        showToast(context, error.toString());
+        showFailureDialog(friendlyError(error));
       }
     }
   }

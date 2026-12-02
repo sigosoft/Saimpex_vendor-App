@@ -80,7 +80,7 @@ class _PauseSubscriptionSheetState extends State<PauseSubscriptionSheet> {
           color: Colors.white,
           borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
         ),
-        padding: EdgeInsets.fromLTRB(20, 18, 20, 18 + bottomInset),
+        padding: EdgeInsets.fromLTRB(20, 15, 20, 18 + bottomInset),
         child: SingleChildScrollView(
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -108,6 +108,9 @@ class _PauseSubscriptionSheetState extends State<PauseSubscriptionSheet> {
                     onTap: () => Navigator.of(context).pop(),
                     borderRadius: BorderRadius.circular(10),
                     child: Container(
+                      // 40 x 40 tap area (was 34); the margin is outside the border, so the
+                      // box stays where it was (top padding and the gap below give it back).
+                      margin: const EdgeInsetsDirectional.fromSTEB(6, 3, 0, 3),
                       width: 34,
                       height: 34,
                       decoration: BoxDecoration(
@@ -124,7 +127,7 @@ class _PauseSubscriptionSheetState extends State<PauseSubscriptionSheet> {
                   ),
                 ],
               ),
-              const SizedBox(height: 10),
+              const SizedBox(height: 7),
               Text(
                 S.of(context).waterPauseSubscriptionHint,
                 style: const TextStyle(

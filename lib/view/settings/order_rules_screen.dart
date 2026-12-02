@@ -48,7 +48,7 @@ class _OrderRulesScreenState extends State<OrderRulesScreen> {
       final data = res.data is Map ? res.data['data'] : null;
       if (data is Map) _rules = Map<String, dynamic>.from(data);
     } catch (e) {
-      _error = e.toString();
+      _error = friendlyError(e);
     } finally {
       if (mounted) setState(() => _loading = false);
     }

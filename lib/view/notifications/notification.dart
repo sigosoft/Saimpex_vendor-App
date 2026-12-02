@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/view/support/support_chat.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
@@ -199,15 +200,31 @@ class FCM {
       // a new order: it only refreshes the lists.
       final bool isBookingCancelled =
           notificationType == serviceBookingCancelledType;
+      // A customer's cancellation comes with type "other_order_request" (the
+      // same as a new order) and the title "Order Cancelled!", so it rang a
+      // "New order!" popup for an order that no longer exists (phone test,
+      // 1 Dec 2026, ORD-001588/1589). Treated as a cancellation: it only
+      // refreshes the lists.
+      final bool isOrderCancelled = isCancellationPush(
+        title: title,
+        body: body,
+        status: effectiveData['status'] ?? effectiveData['order_status'],
+      );
+      // Kitchen "preparation started" / "ready" pushes (type
+      // other_order_request) are updates, not new orders: they rang
+      // "New order!" for accepted orders (phone test, 1 Dec, ORD-001593).
       final bool isOrderRequestType = !isPreorderReminder &&
                                       !isBookingCancelled &&
+                                      !isOrderCancelled &&
                                       notificationType != adminMessageType &&
-                                      (notificationType == 'order_request' || 
-                                       notificationType == 'new_order_request' || 
-                                       notificationType == 'other_order_request' ||
-                                       hasOrderInfo ||
-                                       title.toLowerCase().contains('order') ||
-                                       body.toLowerCase().contains('order'));
+                                      isNewOrderPush(
+                                        type: notificationType,
+                                        title: title,
+                                        body: body,
+                                        status: effectiveData['status'] ??
+                                            effectiveData['order_status'],
+                                        hasOrderInfo: hasOrderInfo,
+                                      );
 
       if (message.data.containsKey('data')) {
         streamCtlr.sink.add(message.data['data'].toString());
@@ -239,7 +256,7 @@ class FCM {
         "Foreground notification type: $notificationType, data empty: ${message.data.isEmpty}",
       );
 
-      if (isPreorderReminder || isBookingCancelled) {
+      if (isPreorderReminder || isBookingCancelled || isOrderCancelled) {
         await refreshHomeUI();
       } else if (isOrderRequestType) {
         // Refresh Home UI & Show In-App Dialog Alert in real-time
@@ -1015,14 +1032,19 @@ class FCM {
     final bool hasOrderInfo = (orderId != null && orderId.isNotEmpty) || (orderNumberVal != null && orderNumberVal.isNotEmpty);
 
     final bool isPreorderReminder = notificationType == preorderReminderType;
+    // Status updates (cancel, kitchen Prepare / Ready) keep the server's text
+    // and the normal sound; they were rewritten as "A new order!" with the
+    // new-order ring.
     final bool isOrderRequest = !isPreorderReminder &&
         notificationType != adminMessageType &&
-        (notificationType == 'new_order_request' ||
-            notificationType == 'order_request' ||
-            notificationType == 'other_order_request' ||
-            hasOrderInfo ||
-            title.toLowerCase().contains('order') ||
-            body.toLowerCase().contains('order'));
+        notificationType != serviceBookingCancelledType &&
+        isNewOrderPush(
+          type: notificationType,
+          title: title,
+          body: body,
+          status: effectiveData['status'] ?? effectiveData['order_status'],
+          hasOrderInfo: hasOrderInfo,
+        );
     String? payloadJson;
     if (isPreorderReminder) {
       // The server sends English text; show it in the app's language.
@@ -1039,12 +1061,13 @@ class FCM {
 
     if (isOrderRequest) {
       var orderNumber = orderNumberVal ?? orderId ?? '';
-      title = "A new order!";
+      // In the app language (was English only).
+      title = _t('title');
       if (orderNumber.isNotEmpty) {
         final formattedOrderNumber = cleanOrderNumber(orderNumber);
-        body = "New order received: $formattedOrderNumber";
+        body = '${_t('received')} $formattedOrderNumber';
       } else {
-        body = "New order received";
+        body = _t('title');
       }
     }
 

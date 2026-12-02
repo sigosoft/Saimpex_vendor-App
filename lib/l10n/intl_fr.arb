@@ -3748,5 +3748,17 @@
   "autoAcceptOrdersOffSubtitle": "Vous acceptez ou refusez vous-même chaque nouvelle commande",
   "@autoAcceptOrdersOffSubtitle": {},
   "bookingStatusCompleted": "TERMINÉE",
-  "@bookingStatusCompleted": {}
+  "@bookingStatusCompleted": {},
+  "retry": "Réessayer",
+  "@retry": {},
+  "errorServer": "Le serveur rencontre un problème. Veuillez réessayer dans un instant.",
+  "@errorServer": {},
+  "errorTakingTooLong": "Le chargement prend plus de temps que prévu. Vérifiez votre connexion et réessayez.",
+  "@errorTakingTooLong": {},
+  "errorLoadFailed": "Impossible de charger cette page. Veuillez réessayer.",
+  "@errorLoadFailed": {},
+  "errorScreenFailed": "Un problème est survenu lors de l'affichage de cet écran.",
+  "@errorScreenFailed": {},
+  "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
+  "@errorSessionExpired": {}
 }

@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/view/home/widgets/vendor_reject_order_sheet.dart'
 
 import '../../utils/widgets/custom_app_bar.dart';
 import '../../utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class OrdersViewAll extends StatefulWidget {
   const OrdersViewAll({super.key});
@@ -281,8 +282,11 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
       showToast(context, S.of(context).rsPrintedSuccessfully);
       debugPrint(payload.preview);
     } catch (error) {
+      // No printer, no Bluetooth permission… : one clear message (it showed
+      // the raw "PlatformException(…)" text, test report 1 Dec 2026).
+      debugPrint('Print error: $error');
       if (!mounted) return;
-      showToast(context, error.toString());
+      showToast(context, S.of(context).printFailed);
     }
   }
 
@@ -385,7 +389,12 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
                 const SizedBox(height: 16),
                 Expanded(
                   child: controller.isFirstLoadRunning
-                      ? const AppLoader()
+                      ? LoadingTimeout(onRetry: _fetchOrders)
+                      : orders.isEmpty && controller.homeError != null
+                      ? ErrorRetryView(
+                          message: controller.homeError,
+                          onRetry: _fetchOrders,
+                        )
                       : orders.isEmpty
                       ? NoDataWidget(
                           context,

@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -60,7 +61,7 @@ class _CleanerFormViewState extends State<CleanerFormView> {
       if (msg != null) messenger.showSnackBar(SnackBar(content: Text(msg)));
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
-      messenger.showSnackBar(SnackBar(content: Text(e.toString())));
+      messenger.showSnackBar(SnackBar(content: Text(friendlyError(e))));
     } finally {
       if (mounted) setState(() => _saving = false);
     }

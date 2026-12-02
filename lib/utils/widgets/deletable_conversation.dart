@@ -56,7 +56,7 @@ class DeletableConversation extends StatelessWidget {
       if (!done) Fluttertoast.showToast(msg: s.somethingWentWrong);
       return done;
     } catch (e) {
-      Fluttertoast.showToast(msg: e.toString());
+      Fluttertoast.showToast(msg: friendlyError(e));
       return false;
     }
   }

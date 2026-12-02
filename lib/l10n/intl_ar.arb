@@ -3747,5 +3747,17 @@
   "autoAcceptOrdersOffSubtitle": "تقبل أو ترفض كل طلب جديد بنفسك",
   "@autoAcceptOrdersOffSubtitle": {},
   "bookingStatusCompleted": "مكتمل",
-  "@bookingStatusCompleted": {}
+  "@bookingStatusCompleted": {},
+  "retry": "إعادة المحاولة",
+  "@retry": {},
+  "errorServer": "يواجه الخادم مشكلة حاليًا. يرجى المحاولة مرة أخرى بعد قليل.",
+  "@errorServer": {},
+  "errorTakingTooLong": "يستغرق التحميل وقتًا أطول من المعتاد. تحقق من اتصالك وحاول مرة أخرى.",
+  "@errorTakingTooLong": {},
+  "errorLoadFailed": "تعذّر تحميل هذه الصفحة. يرجى المحاولة مرة أخرى.",
+  "@errorLoadFailed": {},
+  "errorScreenFailed": "حدث خطأ أثناء عرض هذه الشاشة.",
+  "@errorScreenFailed": {},
+  "errorSessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
+  "@errorSessionExpired": {}
 }

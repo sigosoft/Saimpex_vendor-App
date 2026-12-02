@@ -307,7 +307,7 @@ class _SubscriptionDetailsViewState extends State<SubscriptionDetailsView> {
                             physics: const AlwaysScrollableScrollPhysics(),
                             children: [
                               if (_loading)
-                                const WaterStateView.loading()
+                                WaterStateView.loading(onRetry: _load)
                               else
                                 WaterStateView.error(
                                   message: _error ?? S.of(context).waterSomethingWentWrong,

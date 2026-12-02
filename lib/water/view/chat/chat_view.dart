@@ -294,7 +294,7 @@ class _ChatViewState extends State<ChatView> {
       debugPrint("Error: $e");
       print("==================== GET CONVERSATION ERROR ====================");
       print("Error: $e");
-      _errorMessage = e.toString();
+      _errorMessage = friendlyError(e);
     } finally {
       if (mounted) {
         setState(() => _isLoading = false);

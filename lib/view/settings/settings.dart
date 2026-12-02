@@ -535,7 +535,7 @@ class _SettingsState extends State<Settings> {
       }
     } catch (e) {
       if (context.mounted) {
-        showToast(context, e.toString());
+        showToast(context, friendlyError(e));
       }
     }
   }

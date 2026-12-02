@@ -130,7 +130,7 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
         '[ViewItemDetails] parsed status=${_detailsModel?.status} message=${_detailsModel?.message} dataPresent=${_detailsModel?.data != null}',
       );
     } catch (e, stackTrace) {
-      _error = e.toString();
+      _error = friendlyError(e);
       debugPrint("Error: $e");
       debugPrint("StackTrace: $stackTrace");
     } finally {

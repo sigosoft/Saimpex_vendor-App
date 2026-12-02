@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:ui' show PlatformDispatcher;
 import 'package:country_picker/country_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/foundation.dart' show kReleaseMode;
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:flutter/foundation.dart' show kDebugMode, kReleaseMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -32,7 +34,9 @@ void main() {
 
 Future<void> _main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  _installErrorHandlers();
   await Firebase.initializeApp();
+  await _startCrashlytics();
   await FlutterLocalization.instance.ensureInitialized();
 
   if (Platform.isAndroid && (await Permission.notification.isDenied)) {
@@ -80,6 +84,112 @@ Future<void> _main() async {
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   runApp(MyApp(initialLocale: locale));
+}
+
+/// Uncaught errors are logged (debug console only) instead of killing the
+/// app, and a widget that fails to build shows a friendly box with Retry
+/// instead of the red/grey error screen. Debug builds keep the red screen.
+void _installErrorHandlers() {
+  final defaultErrorWidget = ErrorWidget.builder;
+  ErrorWidget.builder = (FlutterErrorDetails details) {
+    if (kDebugMode) return defaultErrorWidget(details);
+    return const _FriendlyErrorBox();
+  };
+  FlutterError.onError = (FlutterErrorDetails details) {
+    if (kDebugMode) {
+      FlutterError.presentError(details);
+    } else {
+      debugPrint('Flutter error: ${details.exceptionAsString()}');
+    }
+    if (_crashlyticsReady) {
+      FirebaseCrashlytics.instance.recordFlutterError(details);
+    }
+  };
+  PlatformDispatcher.instance.onError = (Object error, StackTrace stack) {
+    debugPrint('Uncaught error: $error');
+    if (_crashlyticsReady) {
+      FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    }
+    return true;
+  };
+}
+
+/// Crash reporting (Firebase Crashlytics). The package was a dependency but
+/// nothing sent it errors, so no crash was ever reported (test report,
+/// 1 Dec 2026). Collection is on in release builds only, so debug crashes
+/// on developers' phones do not fill the dashboard.
+bool _crashlyticsReady = false;
+
+Future<void> _startCrashlytics() async {
+  try {
+    await FirebaseCrashlytics.instance
+        .setCrashlyticsCollectionEnabled(!kDebugMode);
+    _crashlyticsReady = true;
+  } catch (e) {
+    debugPrint('Crashlytics not started: $e');
+  }
+}
+
+/// Shown in place of a widget that threw while building (release builds).
+/// Retry builds the screen again.
+class _FriendlyErrorBox extends StatelessWidget {
+  const _FriendlyErrorBox();
+
+  static void _rebuild(Element element) {
+    element.markNeedsBuild();
+    element.visitChildren(_rebuild);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rtl = LocalizationService.currentLanguageCode == 'ar';
+    return Directionality(
+      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
+      child: ClipRect(
+        child: Material(
+          color: Colors.white,
+          child: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.error_outline_rounded,
+                      size: 48, color: Colors.grey.shade400),
+                  const SizedBox(height: 12),
+                  Text(
+                    S.current.errorScreenFailed,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 15, color: Colors.grey.shade700),
+                  ),
+                  const SizedBox(height: 16),
+                  GestureDetector(
+                    onTap: () {
+                      final root = WidgetsBinding.instance.rootElement;
+                      if (root != null) _rebuild(root);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 24, vertical: 10),
+                      decoration: BoxDecoration(
+                        color: colorPrimary,
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Text(
+                        S.current.retry,
+                        style:
+                            const TextStyle(color: Colors.white, fontSize: 15),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class MyApp extends StatefulWidget {

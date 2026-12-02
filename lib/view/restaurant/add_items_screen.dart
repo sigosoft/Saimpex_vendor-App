@@ -7,6 +7,7 @@ import 'package:saimpex_vendor/controller/item_controller.dart';
 import 'package:saimpex_vendor/controller/profile_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 import 'package:saimpex_vendor/view/restaurant/Widgets/add_items_screen_widgets.dart';
 
 class AddItemsScreen extends StatefulWidget {
@@ -233,7 +234,8 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                 borderRadius: BorderRadius.circular(16),
               ),
               child: Padding(
-                padding: const EdgeInsets.all(18),
+                // Top is 18 minus the close button's extra 12 px.
+                padding: const EdgeInsets.fromLTRB(18, 6, 18, 18),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -249,17 +251,14 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                           ),
                         ),
                         const Spacer(),
-                        GestureDetector(
-                          onTap: () => Navigator.pop(dialogCtx),
-                          child: const Icon(
-                            Icons.close,
-                            size: 20,
-                            color: Color(0xFF6B7280),
-                          ),
+                        // 44 x 44 tap area (was a bare 20 px icon).
+                        DialogCloseButton(
+                          onPressed: () => Navigator.pop(dialogCtx),
+                          color: const Color(0xFF6B7280),
                         ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 4),
                     AddItemsFieldLabel(S.of(context).itemFormOptionName),
                     const SizedBox(height: 6),
                     AddItemsTextField(

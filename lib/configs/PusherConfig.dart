@@ -20,6 +20,12 @@ class PusherConfig {
     return 'saimpex-order-status';
   }
 
+  /// Order status changes made outside this app (kitchen Prepare / Ready,
+  /// driver, customer cancel): backend `VendorOrderStatusUpdated` broadcasts
+  /// `vendor.order.status` here with {order_id, status, vendor_user_id}.
+  static const String vendorOrderChannel = 'saimpex-vendor-order';
+  static const String vendorOrderStatusEvent = 'vendor.order.status';
+
   static const String newNotificationEvent = 'message.sent';
   static const String newChatMessageEvent = 'message.sent';
   static const String newLocationUpdated = 'location.updated';

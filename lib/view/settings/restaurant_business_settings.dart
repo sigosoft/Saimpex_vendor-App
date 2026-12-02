@@ -3,9 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
+import 'package:saimpex_vendor/controller/home_controller.dart';
 import 'package:saimpex_vendor/controller/profile_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
+import 'package:saimpex_vendor/utils/widgets/dialog_close_button.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/notification_preference.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
@@ -266,6 +268,25 @@ class _RestaurantBusinessSettingsState
                                     label: s.waterAcceptingOrders,
                                     value: _acceptingOrders,
                                     onChanged: _setAccepting,
+                                  ),
+                                  const _Divider(),
+                                  // Moved here from the home screen, where
+                                  // the large card pushed the orders down
+                                  // (test report, 1 Dec 2026).
+                                  GetBuilder<HomeController>(
+                                    init: Get.isRegistered<HomeController>()
+                                        ? null
+                                        : HomeController(),
+                                    builder: (home) => _SwitchRow(
+                                      label: s.autoAcceptOrdersTitle,
+                                      value: home.isAutoAcceptOrders,
+                                      // API: 1 = auto accept on, 2 = off.
+                                      onChanged: (v) => home
+                                          .updateAutoAcceptOrders(
+                                            context,
+                                            v ? 1 : 2,
+                                          ),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -707,7 +728,8 @@ class _RangeDialogState extends State<_RangeDialog> {
         insetPadding: const EdgeInsets.symmetric(horizontal: 20),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
+          // Top is 16 minus the close button's extra 9 px.
+          padding: const EdgeInsets.fromLTRB(16, 7, 16, 16),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -725,17 +747,15 @@ class _RangeDialogState extends State<_RangeDialog> {
                       ),
                     ),
                   ),
-                  InkWell(
-                    onTap: () => Navigator.of(context).pop(),
-                    borderRadius: BorderRadius.circular(8),
-                    child: const Padding(
-                      padding: EdgeInsets.all(4),
-                      child: Icon(Icons.close, size: 18, color: _muted),
-                    ),
+                  // 44 x 44 tap area (was 26).
+                  DialogCloseButton(
+                    onPressed: () => Navigator.of(context).pop(),
+                    color: _muted,
+                    iconSize: 18,
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 7),
               Row(
                 children: [
                   Expanded(

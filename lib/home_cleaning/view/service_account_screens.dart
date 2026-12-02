@@ -6,6 +6,7 @@ import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart' show isolated;
+import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 // Account screens of the service section (laundry, car wash, home cleaning;
 // task V15). They used to open the Water screens, which call the water
@@ -116,6 +117,14 @@ class _ServiceWorkingHoursViewState extends State<ServiceWorkingHoursView> {
     _load();
   }
 
+  void _retryLoad() {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    _load();
+  }
+
   Future<void> _load() async {
     final res = await CleaningApi.get(ApiEndPoints.serviceHours);
     if (!mounted) return;
@@ -183,9 +192,16 @@ class _ServiceWorkingHoursViewState extends State<ServiceWorkingHoursView> {
       title: s.cleaningWorkingHoursBookingSlots,
       bottom: _loading || _error != null ? null : _primary(s.saveChanges, _save, busy: _saving),
       body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _orange))
+          ? LoadingTimeout(
+              onRetry: _retryLoad,
+              child: const Center(child: CircularProgressIndicator(color: _orange)),
+            )
           : _error != null
-              ? Center(child: Text(_error!, style: _t(14, FontWeight.w400, _muted)))
+              // The message was '' when the server sent none: a blank page.
+              ? ErrorRetryView(
+                  message: _error!.isEmpty ? null : _error,
+                  onRetry: _retryLoad,
+                )
               : ListView(padding: const EdgeInsets.all(16), children: [
                   // Figma "Working Hours & Booking Slots": current status card.
                   _todayCard(s),
@@ -458,7 +474,7 @@ class _ServiceEarningsViewState extends State<ServiceEarningsView> {
           if (_failed && !_loading)
             Padding(
               padding: const EdgeInsets.only(top: 80),
-              child: Text(s.somethingWentWrong, textAlign: TextAlign.center, style: _t(14, FontWeight.w500, _muted)),
+              child: ErrorRetryView(message: s.somethingWentWrong, onRetry: _load),
             )
           else ...[
           // Figma "Earnings": tab pill, orange summary card, one row of chips.

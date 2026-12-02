@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart' hide Response, FormData;
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
+import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/model/login_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/login/login.dart';
@@ -129,7 +130,7 @@ class RetryInterceptor extends Interceptor {
       await savename("@isFirstLaunch", "true");
       
       Fluttertoast.showToast(
-        msg: "Session expired. Please login again.",
+        msg: S.current.errorSessionExpired,
         toastLength: Toast.LENGTH_SHORT,
         gravity: ToastGravity.BOTTOM,
         backgroundColor: Colors.black,
@@ -197,28 +198,64 @@ class RetryInterceptor extends Interceptor {
     if (err.type == DioExceptionType.unknown ||
         err.type == DioExceptionType.connectionError) {
       if (!await _hasInternet()) {
-        // Wait until internet is restored
-        await _waitForInternet();
-        final retryResponse = await _retry(err.requestOptions);
-        return handler.resolve(retryResponse!);
+        // Wait a short while for the connection to come back. Waiting forever
+        // left screens on an endless loader; after the limit the error goes
+        // through so the screen can show "No internet" with Retry.
+        if (await _waitOnce()) {
+          try {
+            final retryResponse = await _retry(err.requestOptions);
+            return handler.resolve(retryResponse!);
+          } on DioException catch (retryErr) {
+            return handler.next(retryErr);
+          }
+        }
       }
     }
 
     return handler.next(err);
   }
 
-  Future<void> _waitForInternet() async {
-    final completer = Completer<void>();
+  /// How long a request waits for the connection to return before failing.
+  static const Duration _internetWaitLimit = Duration(seconds: 10);
+
+  /// One wait shared by every request that fails while offline, and none for
+  /// 30 s after a wait ran out. Requests that each waited on their own, one
+  /// after another, made a screen take about a minute to say "No internet"
+  /// (kitchen app phone test, 1 Dec 2026).
+  static Future<bool>? _sharedWait;
+  static DateTime? _gaveUpAt;
+  static const Duration _skipWaitAfterGivingUp = Duration(seconds: 30);
+
+  Future<bool> _waitOnce() {
+    final gaveUp = _gaveUpAt;
+    if (gaveUp != null &&
+        DateTime.now().difference(gaveUp) < _skipWaitAfterGivingUp) {
+      return Future.value(false);
+    }
+    return _sharedWait ??= _waitForInternet().then((back) {
+      _sharedWait = null;
+      _gaveUpAt = back ? null : DateTime.now();
+      return back;
+    });
+  }
+
+  /// True when the connection came back within [_internetWaitLimit].
+  Future<bool> _waitForInternet() async {
+    final completer = Completer<bool>();
 
     final subscription = Connectivity()
         .onConnectivityChanged
         .listen((List<ConnectivityResult> result) {
-      if (result.isNotEmpty && result.any((r) => r != ConnectivityResult.none)) {
-        completer.complete();
+      if (!completer.isCompleted &&
+          result.isNotEmpty &&
+          result.any((r) => r != ConnectivityResult.none)) {
+        completer.complete(true);
       }
     });
 
-    await completer.future;
+    final back = await completer.future
+        .timeout(_internetWaitLimit, onTimeout: () => false);
     await subscription.cancel();
+    return back;
   }
 }

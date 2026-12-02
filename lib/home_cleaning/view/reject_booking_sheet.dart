@@ -89,7 +89,7 @@ class _RejectBookingSheetState extends State<RejectBookingSheet> {
         color: Colors.white,
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      padding: EdgeInsets.fromLTRB(20, 18, 20, 16 + bottom),
+      padding: EdgeInsets.fromLTRB(20, 14, 20, 16 + bottom),
       child: SingleChildScrollView(
         child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -113,6 +113,9 @@ class _RejectBookingSheetState extends State<RejectBookingSheet> {
                 onTap: () => Navigator.of(context).pop(),
                 borderRadius: BorderRadius.circular(8),
                 child: Container(
+                  // 40 x 40 tap area (was 32); the margin is outside the border, so
+                  // the box looks the same.
+                  margin: const EdgeInsetsDirectional.fromSTEB(8, 4, 0, 4),
                   width: 32,
                   height: 32,
                   decoration: BoxDecoration(
@@ -125,7 +128,7 @@ class _RejectBookingSheetState extends State<RejectBookingSheet> {
               ),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 6),
           Text(
             S.of(context).cleaningRejectSheetSubtitle,
             style: appFont('Inter', 
