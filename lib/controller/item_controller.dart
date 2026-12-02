@@ -459,11 +459,13 @@ class ItemController extends GetxController {
         if (max != null && max > group.options.length) {
           showToast(
             context,
-            S.of(context).itemValidationTooFewOptions(
-              group.name,
-              '$max',
-              '${group.options.length}',
-            ),
+            S
+                .of(context)
+                .itemValidationTooFewOptions(
+                  group.name,
+                  '$max',
+                  '${group.options.length}',
+                ),
           );
           return false;
         }
@@ -471,8 +473,8 @@ class ItemController extends GetxController {
       final name = (itemName != null && itemName.trim().isNotEmpty)
           ? itemName.trim()
           : (menuItemId != null && menuItemId.trim().isNotEmpty
-              ? menuItemId.trim()
-              : serialNumberCtrl.text.trim());
+                ? menuItemId.trim()
+                : serialNumberCtrl.text.trim());
       if (name.isEmpty) {
         showToast(context, S.of(context).itemValidationEnterName);
         return false;
@@ -573,8 +575,8 @@ class ItemController extends GetxController {
         final finalName = (itemName != null && itemName.trim().isNotEmpty)
             ? itemName.trim()
             : (menuItemId.trim().isNotEmpty
-                ? menuItemId.trim()
-                : serialNumberCtrl.text.trim());
+                  ? menuItemId.trim()
+                  : serialNumberCtrl.text.trim());
 
         final hasVariants = variants.isNotEmpty;
         final formDataMap = <String, dynamic>{
@@ -586,8 +588,7 @@ class ItemController extends GetxController {
             "discount_price": discountPriceCtrl.text.trim(),
           if (description != null && description.trim().isNotEmpty)
             "description_en": description.trim(),
-          if (isVeg != null)
-            "is_veg": isVeg == 'Yes' ? '1' : '0',
+          if (isVeg != null) "is_veg": isVeg == 'Yes' ? '1' : '0',
           if (prepTimeCtrl.text.trim().isNotEmpty)
             "preparation_time": formatPreparationTimeToHi(prepTimeCtrl.text),
           // The catalog API reads serial_no; serial_number was ignored.
@@ -634,7 +635,9 @@ class ItemController extends GetxController {
         for (int i = 0; i < variants.length; i++) {
           final path = variants[i].imagePath?.trim() ?? '';
           if (hasVariants && path.isNotEmpty) {
-            formData.files.add(MapEntry("variant_images[$i]", await upload(path)));
+            formData.files.add(
+              MapEntry("variant_images[$i]", await upload(path)),
+            );
           }
         }
         for (int g = 0; g < optionGroups.length; g++) {
@@ -653,8 +656,8 @@ class ItemController extends GetxController {
         final tagIds = selectedRestaurantTagIds.isNotEmpty
             ? selectedRestaurantTagIds
             : (selectedRestaurantTagId != null
-                ? [selectedRestaurantTagId!]
-                : const <int>[]);
+                  ? [selectedRestaurantTagId!]
+                  : const <int>[]);
         for (int i = 0; i < tagIds.length; i++) {
           formData.fields.add(MapEntry("tags[$i]", tagIds[i].toString()));
         }
@@ -667,21 +670,23 @@ class ItemController extends GetxController {
         if (validExtras.isNotEmpty) {
           final reqLower =
               (extraSelectionRequirement?.trim().toLowerCase() == 'required')
-                  ? 'required'
-                  : 'optional';
+              ? 'required'
+              : 'optional';
           final parsedMax = int.tryParse(extraMaxSelections?.trim() ?? '');
-          final maxSel = parsedMax ??
-              (reqLower == 'required' ? 1 : validExtras.length);
+          final maxSel =
+              parsedMax ?? (reqLower == 'required' ? 1 : validExtras.length);
 
           final extrasMap = <String, dynamic>{
             "selection_requirement": reqLower,
             "max_selections": maxSel,
             "items": validExtras
-                .map((e) => {
-                      "name": e.name.trim(),
-                      "additional_price": e.additionalPrice,
-                      "available_status": e.availableStatus,
-                    })
+                .map(
+                  (e) => {
+                    "name": e.name.trim(),
+                    "additional_price": e.additionalPrice,
+                    "available_status": e.availableStatus,
+                  },
+                )
                 .toList(),
           };
 
@@ -746,8 +751,8 @@ class ItemController extends GetxController {
         final tagIds = selectedRestaurantTagIds.isNotEmpty
             ? selectedRestaurantTagIds
             : (selectedRestaurantTagId != null
-                ? [selectedRestaurantTagId!]
-                : const <int>[]);
+                  ? [selectedRestaurantTagId!]
+                  : const <int>[]);
         for (int i = 0; i < tagIds.length; i++) {
           formData.fields.add(MapEntry("tags[$i]", tagIds[i].toString()));
         }
@@ -810,13 +815,19 @@ class ItemController extends GetxController {
         }
       } else {
         if (context.mounted) {
-          showToast(context, _serverMessage(response.data, S.current.addItemFailedToAdd));
+          showToast(
+            context,
+            _serverMessage(response.data, S.current.addItemFailedToAdd),
+          );
         }
       }
     } on dio.DioException catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, _serverMessage(error.response?.data, S.current.addItemFailedToAdd));
+        showToast(
+          context,
+          _serverMessage(error.response?.data, S.current.addItemFailedToAdd),
+        );
       }
       debugPrint("addItem Error: $error");
     } catch (error) {
@@ -843,20 +854,25 @@ class ItemController extends GetxController {
       if (vendorType == "1") {
         // Restaurant catalog items take restaurant_categories ids in
         // category_ids; getRestaurantMenus now lists the items themselves.
-        final response =
-            await DioClient().get(ApiEndPoints.getRestaurantCategories);
+        final response = await DioClient().get(
+          ApiEndPoints.getRestaurantCategories,
+        );
         final body = response.data;
-        if (body is Map && body['status'].toString() == 'true' && body['data'] is List) {
+        if (body is Map &&
+            body['status'].toString() == 'true' &&
+            body['data'] is List) {
           menuList = (body['data'] as List)
               .whereType<Map>()
-              .map((c) => MenuItem(
-                    id: int.tryParse(c['id'].toString()) ?? 0,
-                    nameEn: c['name_en']?.toString() ?? '',
-                    nameAr: c['name_ar']?.toString() ?? '',
-                    nameFr: c['name_fr']?.toString() ?? '',
-                    categoryId: [c['id'].toString()],
-                    image: c['image']?.toString() ?? '',
-                  ))
+              .map(
+                (c) => MenuItem(
+                  id: int.tryParse(c['id'].toString()) ?? 0,
+                  nameEn: c['name_en']?.toString() ?? '',
+                  nameAr: c['name_ar']?.toString() ?? '',
+                  nameFr: c['name_fr']?.toString() ?? '',
+                  categoryId: [c['id'].toString()],
+                  image: c['image']?.toString() ?? '',
+                ),
+              )
               .toList();
         }
       } else {
@@ -1255,7 +1271,12 @@ class ItemController extends GetxController {
         // This form only edits English; keep the loaded translations, or the
         // save cleared them (Garden Salad lost its Arabic/French names on test
         // day 2 Nov, V9). Same as Quick Edit.
-        for (final k in const ['name_ar', 'name_fr', 'description_ar', 'description_fr'])
+        for (final k in const [
+          'name_ar',
+          'name_fr',
+          'description_ar',
+          'description_fr',
+        ])
           if ((catalogItemDetail?[k]?.toString().trim() ?? '').isNotEmpty &&
               catalogItemDetail![k].toString() != 'null')
             k: catalogItemDetail![k].toString(),
@@ -1308,14 +1329,17 @@ class ItemController extends GetxController {
 
       final formData = dio.FormData.fromMap(formDataMap);
 
-      Future<dio.MultipartFile> upload(String path) => dio.MultipartFile.fromFile(
+      Future<dio.MultipartFile> upload(String path) =>
+          dio.MultipartFile.fromFile(
             path,
             filename: path.split(RegExp(r'[/\\]')).last,
           );
       for (int i = 0; i < variants.length; i++) {
         final path = variants[i].imagePath?.trim() ?? '';
         if (hasVariants && path.isNotEmpty) {
-          formData.files.add(MapEntry("variant_images[$i]", await upload(path)));
+          formData.files.add(
+            MapEntry("variant_images[$i]", await upload(path)),
+          );
         }
       }
       for (int g = 0; g < optionGroups.length; g++) {
@@ -1323,7 +1347,9 @@ class ItemController extends GetxController {
         for (int o = 0; o < options.length; o++) {
           final path = options[o].imagePath?.trim() ?? '';
           if (path.isNotEmpty) {
-            formData.files.add(MapEntry("option_images[$g][$o]", await upload(path)));
+            formData.files.add(
+              MapEntry("option_images[$g][$o]", await upload(path)),
+            );
           }
         }
       }
@@ -1331,36 +1357,39 @@ class ItemController extends GetxController {
       final tagIds = selectedRestaurantTagIds.isNotEmpty
           ? selectedRestaurantTagIds
           : (selectedRestaurantTagId != null
-              ? [selectedRestaurantTagId!]
-              : const <int>[]);
+                ? [selectedRestaurantTagId!]
+                : const <int>[]);
       for (int i = 0; i < tagIds.length; i++) {
         formData.fields.add(MapEntry("tags[$i]", tagIds[i].toString()));
       }
 
       // Extras: always sent on edit so removed extras are hidden on the server.
-      final validExtras =
-          (catalogExtras ?? []).where((e) => e.name.trim().isNotEmpty).toList();
+      final validExtras = (catalogExtras ?? [])
+          .where((e) => e.name.trim().isNotEmpty)
+          .toList();
       final reqLower =
           (extraSelectionRequirement?.trim().toLowerCase() == 'required')
-              ? 'required'
-              : 'optional';
+          ? 'required'
+          : 'optional';
       final parsedMax = int.tryParse(extraMaxSelections?.trim() ?? '');
-      formData.fields.add(MapEntry(
-        "extras",
-        jsonEncode({
-          "selection_requirement": reqLower,
-          "max_selections": ?parsedMax,
-          "items": [
-            for (final e in validExtras)
-              {
-                "id": ?e.id,
-                "name": e.name.trim(),
-                "additional_price": e.additionalPrice,
-                "available_status": e.availableStatus,
-              },
-          ],
-        }),
-      ));
+      formData.fields.add(
+        MapEntry(
+          "extras",
+          jsonEncode({
+            "selection_requirement": reqLower,
+            "max_selections": ?parsedMax,
+            "items": [
+              for (final e in validExtras)
+                {
+                  "id": ?e.id,
+                  "name": e.name.trim(),
+                  "additional_price": e.additionalPrice,
+                  "available_status": e.availableStatus,
+                },
+            ],
+          }),
+        ),
+      );
       for (int i = 0; i < validExtras.length; i++) {
         final path = validExtras[i].imagePath?.trim() ?? '';
         if (path.isNotEmpty) {
@@ -1370,7 +1399,9 @@ class ItemController extends GetxController {
 
       // A newly picked main image is added to the gallery (images[]).
       if (pickedImageFile != null) {
-        formData.files.add(MapEntry('images[]', await upload(pickedImageFile!.path)));
+        formData.files.add(
+          MapEntry('images[]', await upload(pickedImageFile!.path)),
+        );
       }
 
       printFormData(formData);
@@ -1380,7 +1411,8 @@ class ItemController extends GetxController {
       );
 
       if (context.mounted) Get.back();
-      final ok = response.data['status'] == 'true' || response.data['status'] == true;
+      final ok =
+          response.data['status'] == 'true' || response.data['status'] == true;
       if (!context.mounted) return;
       if (ok) {
         // App text: the server's "Restaurant catalog item updated
@@ -1391,12 +1423,18 @@ class ItemController extends GetxController {
         }
         if (context.mounted) Get.back();
       } else {
-        showToast(context, _serverMessage(response.data, S.current.failedToUpdateItem));
+        showToast(
+          context,
+          _serverMessage(response.data, S.current.failedToUpdateItem),
+        );
       }
     } on dio.DioException catch (error) {
       if (context.mounted) {
         Get.back();
-        showToast(context, _serverMessage(error.response?.data, S.current.failedToUpdateItem));
+        showToast(
+          context,
+          _serverMessage(error.response?.data, S.current.failedToUpdateItem),
+        );
       }
       debugPrint("updateCatalogItem Error: $error");
     } catch (error) {
@@ -1496,7 +1534,10 @@ class ItemController extends GetxController {
           // Server text only in the app language (it sent message_en).
           showToast(
             context,
-            ApiMessage.localOr(response.data, S.current.itemUpdatedSuccessfully),
+            ApiMessage.localOr(
+              response.data,
+              S.current.itemUpdatedSuccessfully,
+            ),
           );
 
           if (currentMenuData != null) {
@@ -1781,13 +1822,13 @@ class ItemController extends GetxController {
       debugPrint("updateMenuItemStock response: $response");
       // Read status directly: the menu-stock route returns `data` as an object
       // ({stock}), which SuccessModel (data as List) can't parse.
-      final ok = response.data is Map &&
-          response.data['status']?.toString() == 'true';
+      final ok =
+          response.data is Map && response.data['status']?.toString() == 'true';
       // App text on success (the server's message_en showed in Arabic mode).
       final toastMessage = ok
           ? (movementType == '1'
-              ? S.current.stockAddedSuccessfully
-              : S.current.stockRemovedSuccessfully)
+                ? S.current.stockAddedSuccessfully
+                : S.current.stockRemovedSuccessfully)
           : _serverMessage(response.data, S.current.waterFailedToUpdateStock);
 
       final ctx = Get.overlayContext ?? Get.context;
@@ -1816,8 +1857,9 @@ class ItemController extends GetxController {
         S.current.waterFailedToUpdateStock,
       );
       final rawText = body is Map ? body['message']?.toString() ?? '' : '';
-      final onlyN = RegExp(r'Only (\d+) items? (?:are|is) available to remove')
-          .firstMatch(rawText);
+      final onlyN = RegExp(
+        r'Only (\d+) items? (?:are|is) available to remove',
+      ).firstMatch(rawText);
       if (context.mounted) {
         showToast(
           context,
