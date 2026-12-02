@@ -129,6 +129,7 @@ class FCM {
             "username": savedUsername.toString(),
             "password": savedPassword.toString(),
             "fcm": token,
+            "language": await LocalizationService.savedLanguageCode(),
           },
         );
         print("Background FCM token sync completed: ${response.data}");

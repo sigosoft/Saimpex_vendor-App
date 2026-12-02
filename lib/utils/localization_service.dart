@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:get/get.dart';
+import 'package:saimpex_vendor/configs/ApiConfigs.dart';
+import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
@@ -57,6 +59,40 @@ class LocalizationService {
       Get.updateLocale(locale);
     } catch (_) {}
     localeNotifier.value = locale;
+    // Not awaited: the switch must not wait on the network.
+    syncToServer();
+  }
+
+  /// The vendor's chosen language as saved on the device (en/fr/ar). Read
+  /// from storage, not [currentLanguageCode], because the background push
+  /// handler runs where [init] was never called. Arabic is the default, as
+  /// in main().
+  static Future<String> savedLanguageCode() async {
+    try {
+      final saved = (await getSavedObject("selected_locale"))?.toString();
+      if (saved == 'en' || saved == 'fr' || saved == 'ar') return saved!;
+    } catch (_) {}
+    return 'ar';
+  }
+
+  /// Tells the server the app's language. The server sends this vendor's
+  /// pushes in users.preffered_locale, which the app never set, so pushes
+  /// came in French while the app was in English (BUG-081; "Livraison
+  /// commencée !" on the driver's Start Delivery). Does nothing when not
+  /// logged in; a failure is ignored (sent again at the next start or change).
+  static Future<void> syncToServer() async {
+    try {
+      final token = (await getSavedObject("token"))?.toString();
+      if (token == null || token.isEmpty || token == 'null' || token == 'false') {
+        return;
+      }
+      await DioClient().post(
+        ApiEndPoints.updateLanguage,
+        body: {"language": await savedLanguageCode()},
+      );
+    } catch (e) {
+      debugPrint("updateLanguage failed: $e");
+    }
   }
 
   /// Returns the readable language name based on the current locale code.
