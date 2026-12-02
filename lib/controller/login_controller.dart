@@ -10,6 +10,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/model/login_model.dart';
 import 'package:saimpex_vendor/utils/vendor_app_router.dart';
 import 'package:saimpex_vendor/utils/vendor_app_type.dart';
+import 'package:saimpex_vendor/utils/localization_service.dart';
 import '../utils/api_message.dart';
 import '../utils/utils.dart';
 
@@ -63,7 +64,13 @@ class LoginController extends GetxController {
       debugPrint("==================================================");
       final response = await DioClient().post(
         ApiEndPoints.login,
-        body: {"username": userName, "password": password,  "fcm": fcm_token,},
+        body: {
+          "username": userName,
+          "password": password,
+          "fcm": fcm_token,
+          // Language of this vendor's push notifications (BUG-081).
+          "language": LocalizationService.currentLanguageCode,
+        },
       );
       LoginModel loginModel = LoginModel.fromJson(response.data);
       Get.back();

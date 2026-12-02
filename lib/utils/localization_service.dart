@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:get/get.dart';
+import 'package:saimpex_vendor/configs/ApiConfigs.dart';
+import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
@@ -57,6 +59,23 @@ class LocalizationService {
       Get.updateLocale(locale);
     } catch (_) {}
     localeNotifier.value = locale;
+    syncServerLanguage();
+  }
+
+  /// Tells the server the app language, so this vendor's push notifications
+  /// come in it (`users.preffered_locale`). They arrived in French on an
+  /// English app because the app never sent it (BUG-081, 1 Dec 2026).
+  /// Only when logged in; a failure is ignored (it is sent again at the
+  /// next start or language change).
+  static Future<void> syncServerLanguage() async {
+    try {
+      final token = await getSavedObject("token");
+      if (token == null || token.toString().isEmpty) return;
+      await DioClient().post(
+        ApiEndPoints.updateLanguage,
+        body: {"language": currentLanguageCode},
+      );
+    } catch (_) {}
   }
 
   /// Returns the readable language name based on the current locale code.
