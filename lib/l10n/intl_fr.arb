@@ -3760,5 +3760,7 @@
   "errorScreenFailed": "Un problème est survenu lors de l'affichage de cet écran.",
   "@errorScreenFailed": {},
   "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
-  "@errorSessionExpired": {}
+  "@errorSessionExpired": {},
+  "orderRejectedSuccessfully": "Commande refusée",
+  "@orderRejectedSuccessfully": {}
 }

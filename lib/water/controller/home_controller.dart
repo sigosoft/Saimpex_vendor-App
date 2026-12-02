@@ -1627,7 +1627,7 @@ class WaterHomeController extends GetxController {
               dataMap['status'] == 1 ||
               dataMap['status'] == '1')) {
         final message =
-            S.current.waterOrderCancelledSuccessfully;
+            S.current.orderRejectedSuccessfully;
         if (context != null && context.mounted) {
           showToast(context, message);
         }
