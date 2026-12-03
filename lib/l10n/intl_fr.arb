@@ -3762,5 +3762,7 @@
   "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Commande refusée",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "readyAtLabel": "PRÊTE LE",
+  "@readyAtLabel": {}
 }

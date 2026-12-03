@@ -431,7 +431,14 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
                                           S.of(context).unknown,
                                       itemsCount: order.orderItemsCount ?? 0,
                                       price: price,
-                                      dateTime: order.displayPlacedAt,
+                                      // Ready tab: when the order became Ready (ready_at, backend #223),
+                                      // like vendor web; the placed time until the API sends it.
+                                      dateTime: selectedTab == "Ready" && order.displayReadyAt != null
+                                          ? order.displayReadyAt!
+                                          : order.displayPlacedAt,
+                                      dateLabel: selectedTab == "Ready" && order.displayReadyAt != null
+                                          ? S.of(context).readyAtLabel
+                                          : null,
                                       status: _statusLabel(order.status),
                                       deliveryBoyName: order.deliveryBoyName,
                                       cancelReason: order.cancelReason,
