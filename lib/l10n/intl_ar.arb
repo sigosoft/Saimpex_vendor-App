@@ -3761,5 +3761,7 @@
   "errorSessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "تم رفض الطلب",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "readyAtLabel": "وقت الجاهزية",
+  "@readyAtLabel": {}
 }

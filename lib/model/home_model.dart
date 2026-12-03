@@ -167,6 +167,13 @@ class OrderData {
     return t != null ? formatOrderPlacedAt(t) : (placedAtFormatted ?? '');
   }
 
+  /// Ready-tab card time: when the order became Ready (ready_at), in
+  /// Mauritania time; null when the API sends no ready_at.
+  String? get displayReadyAt {
+    final t = DateTime.tryParse(readyAt ?? '');
+    return t != null ? formatOrderPlacedAt(t) : null;
+  }
+
   final String? orderCode;
   final int? status;
   final String? placedAt;
@@ -179,6 +186,9 @@ class OrderData {
   final int? totalItems;
   final int? basketItemsCount;
   final String? placedAtFormatted;
+  /// When the order became Ready (status 4); backend #223. Null until the
+  /// API sends it.
+  final String? readyAt;
   final String? deliveryBoyName;
   final String? cancelReason;
   final String? type;
@@ -204,6 +214,7 @@ class OrderData {
     this.totalItems,
     this.basketItemsCount,
     this.placedAtFormatted,
+    this.readyAt,
     this.deliveryBoyName,
     this.cancelReason,
     this.type,
@@ -275,6 +286,7 @@ class OrderData {
           ? json['basket_items_count']
           : int.tryParse(json['basket_items_count']?.toString() ?? ''),
       placedAtFormatted: json['placed_at_formatted']?.toString(),
+      readyAt: json['ready_at']?.toString(),
       cancelReason: json['cancel_reason']?.toString(),
       type: (json['type'] ?? json['order_type'] ?? json['basket_type'])
           ?.toString(),
