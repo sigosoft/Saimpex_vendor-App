@@ -42,19 +42,44 @@ class VendorWorkingHoursList extends StatelessWidget {
               profileController.workingHours,
               dayIndex,
             );
-            return Padding(
+            // The whole day opens "Edit Working Hour". Only the small pencil
+            // on 24 h days did, so days with time slots (delete icon only)
+            // and closed days ("-") could not be changed at all (test
+            // report R3-BUG-015, 2 Dec 2026).
+            return InkWell(
+              borderRadius: BorderRadius.circular(8),
+              onTap: () => _openDayEditor(
+                context,
+                dayIndex: dayIndex,
+                dayLabel: dayLabel,
+                hour: hour,
+                profileController: profileController,
+              ),
+              child: Padding(
               padding: const EdgeInsets.only(bottom: 14),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
-                      dayLabel,
-                      style: appFont('Rubik', 
-                        fontSize: 14,
-                        fontWeight: FontWeight.w500,
-                        color: const Color(0xFF1F1F1F),
-                      ),
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            dayLabel,
+                            style: appFont('Rubik',
+                              fontSize: 14,
+                              fontWeight: FontWeight.w500,
+                              color: const Color(0xFF1F1F1F),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        const Icon(
+                          Icons.edit_outlined,
+                          size: 14,
+                          color: Color(0xFFFF5216),
+                        ),
+                      ],
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -73,10 +98,40 @@ class VendorWorkingHoursList extends StatelessWidget {
                   ),
                 ],
               ),
+              ),
             );
           }),
         );
       },
+    );
+  }
+
+  /// Opens "Edit Working Hour" for one day: its current 24 h / slots, or
+  /// empty for a closed day (saving opens it).
+  void _openDayEditor(
+    BuildContext context, {
+    required int dayIndex,
+    required String dayLabel,
+    required WorkingHour? hour,
+    required ProfileController profileController,
+  }) {
+    if (onEditDay != null && hour != null) {
+      onEditDay!(dayIndex, hour);
+      return;
+    }
+    final open = hour != null &&
+        hour.isClosed != true &&
+        !(hour.status != null && hour.status == 0);
+    _showEditWorkingHourDialog(
+      context,
+      dayLabel: dayLabel,
+      profileController: profileController,
+      dayId: dayIndex + 1,
+      initialIsOpen24: open && hour.isOpen24h == 1,
+      initialStartTime: open ? hour.openingTime : null,
+      initialEndTime: open ? hour.closingTime : null,
+      initialTimeSlots: open ? hour.timeSlots : null,
+      currentHour: hour,
     );
   }
 
