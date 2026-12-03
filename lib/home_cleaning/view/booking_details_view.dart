@@ -1451,7 +1451,7 @@ class _AssignedCleanerCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(cleaner.name, style: cleanerText(15, FontWeight.w600, cleanerInk)),
               Text(
-                [if (cleaner.rating != null) '${cleaner.rating!.toStringAsFixed(1)} ★', if ((cleaner.phone ?? '').isNotEmpty) ltrIsolate(cleaner.phone!)].join(' • '),
+                [if (cleaner.rating != null) '${cleaner.rating!.toStringAsFixed(1)} ★', if ((cleaner.phone ?? '').isNotEmpty) ltrIsolate(cleanerPhoneLabel(cleaner.phone))].join(' • '),
                 style: cleanerText(12, FontWeight.w400, cleanerMuted),
               ),
             ]),

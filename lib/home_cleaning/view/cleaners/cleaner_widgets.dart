@@ -18,6 +18,22 @@ TextStyle cleanerText(double size, FontWeight w, Color c) => appFont('Inter', fo
 
 String _two(int v) => v.toString().padLeft(2, '0');
 
+/// A Mauritanian number's 8 local digits: no +222 / 00222 / 222, no spaces.
+String cleanerLocalPhone(String? phone) {
+  var d = (phone ?? '').replaceAll(RegExp(r'\D'), '');
+  if (d.startsWith('00222')) d = d.substring(5);
+  if (d.length > 8 && d.startsWith('222')) d = d.substring(3);
+  return d;
+}
+
+/// "+222 22 11 11 11" (HS-16: numbers were shown as typed, e.g.
+/// "+22222111111"). Anything that isn't 8 local digits is shown as stored.
+String cleanerPhoneLabel(String? phone) {
+  final d = cleanerLocalPhone(phone);
+  if (d.length != 8) return phone ?? '';
+  return '+222 ${d.substring(0, 2)} ${d.substring(2, 4)} ${d.substring(4, 6)} ${d.substring(6)}';
+}
+
 /// "4.8 ★ · 12 reviews" or "New".
 String cleanerStats(BuildContext context, Cleaner c) {
   if (c.rating == null) return S.of(context).cleanerNew;

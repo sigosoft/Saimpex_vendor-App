@@ -205,8 +205,15 @@ class DioClient {
         _resolvePath(path),
         data: body,
         queryParameters: query,
+        // A save with a photo over mobile data can take longer than the
+        // general 20 s; it then said "timed out" though the server had
+        // saved it (HS-16). Uploads get 60 s.
         options: isMultipart
-            ? Options(contentType: Headers.multipartFormDataContentType)
+            ? Options(
+                contentType: Headers.multipartFormDataContentType,
+                sendTimeout: const Duration(seconds: 60),
+                receiveTimeout: const Duration(seconds: 60),
+              )
             : null,
       );
     } on DioException catch (e) {
