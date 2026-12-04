@@ -491,6 +491,9 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 | [#168](https://github.com/sigosoft/Saimpex_vendor-App/pull/168) | HS-12 | Car wash detail shows the service card when the booking has no `vehicles`. |
 | [#169](https://github.com/sigosoft/Saimpex_vendor-App/pull/169) | Asana | `test-day-screenshots/2026-12-01/ASANA-comments.md` (ready to paste, 1-4 Dec) and 4 phone screenshots. |
 | [#170](https://github.com/sigosoft/Saimpex_vendor-App/pull/170) | Push after logout | `lib/utils/end_session.dart` (`endVendorSession()`) on every logout, delete account and "session expired": it closes Pusher, deletes the FCM token at Firebase, and clears the saved password, prefs and auth header. The home-service logout kept the username and password, so a later 401 logged in again silently with the phone's token. |
+| [#172](https://github.com/sigosoft/Saimpex_vendor-App/pull/172) | Image optimization | Every photo picker caps uploads at 1600 px / quality 80; the 50 `Image.network` calls use `AppNetworkImage` (`lib/utils/widgets/app_network_image.dart`: disk cache, decoded at the shown size); 3 bundled photos re-saved smaller. |
+
+**Client APK, 4 Dec evening.** Debug build of `main` + #165 + #167 + #168 + #170 + #172 (the release key `playstore_key` is still missing, so it is a debug build like the earlier client APKs). 81 unit tests pass, `flutter analyze` 0 errors / 0 warnings. Built from a scratch export, not from a merged branch: the PRs still need review and merging into `main`. Not tested on the phone yet (the phone was busy with the Delivery and Kitchen tests); the phone checks are listed below.
 
 **Customer app PRs** (they affect vendor results):
 - [sigosoft/Saimpex-V2#73](https://github.com/sigosoft/Saimpex-V2/pull/73), HS-04: pre-orders are sent in Mauritania time; "8-10 AM" from a phone on India time used to arrive as 02:30 GMT.
