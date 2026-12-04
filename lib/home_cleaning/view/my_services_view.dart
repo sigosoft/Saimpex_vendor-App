@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart' show
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class MyServicesView extends StatefulWidget {
   const MyServicesView({super.key, required this.controller});
@@ -461,7 +462,7 @@ class _ServiceCard extends StatelessWidget {
         children: [
           service.imageUrl == null
               ? placeholder
-              : Image.network(
+              : AppNetworkImage(
                   service.imageUrl!,
                   height: 155,
                   width: double.infinity,

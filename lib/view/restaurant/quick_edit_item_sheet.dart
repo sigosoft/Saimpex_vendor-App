@@ -8,6 +8,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/water/core/water_api.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Quick ("easy") edit of a restaurant catalog item (scope §6 "easy and
 /// advanced editing", task V9): name, price (or each variant's price),
@@ -261,7 +262,7 @@ class _QuickEditItemSheetState extends State<QuickEditItemSheet> {
 
   Future<void> _pick() async {
     final path = await (widget.pickImage ??
-        () async => (await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 85))?.path)();
+        () async => (await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600, source: ImageSource.gallery, imageQuality: 85))?.path)();
     if (path != null && mounted) setState(() => _imagePath = path);
   }
 
@@ -288,7 +289,7 @@ class _QuickEditItemSheetState extends State<QuickEditItemSheet> {
     if (_imagePath != null) {
       img = const Icon(Icons.check_circle, color: Color(0xFF16A34A), size: 36);
     } else if (shown.isNotEmpty) {
-      img = Image.network(shown, fit: BoxFit.cover, width: 88, height: 88,
+      img = AppNetworkImage(shown, fit: BoxFit.cover, width: 88, height: 88,
           errorBuilder: (c, e, s) => const Icon(Icons.image_outlined, color: Color(0xFF9CA3AF)));
     } else {
       img = const Icon(Icons.add_a_photo_outlined, color: Color(0xFF9CA3AF));

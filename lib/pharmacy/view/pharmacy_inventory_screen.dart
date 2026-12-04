@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/pharmacy/view/pharmacy_inventory_details_screen.d
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 enum _StockStatus { inStock, lowStock, outOfStock }
 
@@ -2312,7 +2313,7 @@ Widget _buildProductImage(String image) {
     );
   }
   final fullUrl = _resolveImageUrl(image);
-  return Image.network(
+  return AppNetworkImage(
     fullUrl,
     width: 86,
     height: 86,

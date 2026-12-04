@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/home_cleaning/controller/services_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_item_model.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Localised label for a space unit stored as its English value.
 String cleaningUnitLabel(BuildContext context, String unit) {
@@ -263,7 +264,7 @@ class _AddServiceViewState extends State<AddServiceView> {
 
   Future<void> _pickImage() async {
     try {
-      final XFile? image = await _picker.pickImage(
+      final XFile? image = await _picker.pickImage(maxWidth: 1600, maxHeight: 1600,
         source: ImageSource.gallery,
         imageQuality: 85,
       );
@@ -1284,7 +1285,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                                             fit: BoxFit.cover,
                                           )
                                         else
-                                          Image.network(
+                                          AppNetworkImage(
                                             _existingImageUrl!,
                                             fit: BoxFit.cover,
                                             errorBuilder: (_, _, _) =>

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../../../generated/l10n.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class EditMenuFieldLabel extends StatelessWidget {
   final String label;
@@ -348,7 +349,7 @@ class EditMenuImageThumbnails extends StatelessWidget {
               ClipRRect(
                 borderRadius: BorderRadius.circular(8),
                 child: isNetwork
-                    ? Image.network(
+                    ? AppNetworkImage(
                         networkImageUrls[index],
                         width: 64,
                         height: 64,

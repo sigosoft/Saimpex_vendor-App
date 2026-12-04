@@ -16,6 +16,7 @@ import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/settings/category_requests_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 // Add / edit a laundry or car wash service (task V14 part B). Figma "Vendor
 // Apps": laundry Add Service (9714:86553), item pricing (9714:86733) and Add
@@ -532,7 +533,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
 Widget _thumb(File? file, String? url) {
   if (file != null) return Image.file(file, fit: BoxFit.cover);
   if (url != null && url.isNotEmpty) {
-    return Image.network(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: _field));
+    return AppNetworkImage(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: _field));
   }
   return const ColoredBox(color: _field, child: Icon(Icons.image_outlined, color: _muted));
 }

@@ -8,6 +8,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/pharmacy/view/pharmacy_add_product_screen.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class PharmacyInventoryDetailsScreen extends StatefulWidget {
   const PharmacyInventoryDetailsScreen({
@@ -1599,7 +1600,7 @@ Widget _buildDetailsImage(String image) {
     );
   }
   final fullUrl = _resolveImageUrl(image);
-  return Image.network(
+  return AppNetworkImage(
     fullUrl,
     width: double.infinity,
     height: 188,

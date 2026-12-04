@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/water/model/inventory_product.dart';
 import 'package:saimpex_vendor/water/view/inventory/add_product_view.dart';
 import 'package:saimpex_vendor/water/view/inventory/edit_price_dialog.dart';
 import 'package:saimpex_vendor/water/view/inventory/update_stock_dialog.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class InventoryDetailsView extends StatefulWidget {
   const InventoryDetailsView({super.key, required this.product});
@@ -355,7 +356,7 @@ String _resolveWaterImageUrl(String path) {
     if (path.isEmpty) return noImageBox();
     final resolved = _resolveWaterImageUrl(path);
     if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
-      return Image.network(resolved, fit: BoxFit.contain, errorBuilder: (_, __, ___) => noImageBox());
+      return AppNetworkImage(resolved, fit: BoxFit.contain, errorBuilder: (_, __, ___) => noImageBox());
     }
     return noImageBox();
   }
@@ -364,7 +365,7 @@ String _resolveWaterImageUrl(String path) {
     if (path.isEmpty) return noImageBox();
     final resolved = _resolveWaterImageUrl(path);
     if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
-      return Image.network(resolved, fit: BoxFit.cover, errorBuilder: (_, __, ___) => noImageBox());
+      return AppNetworkImage(resolved, fit: BoxFit.cover, errorBuilder: (_, __, ___) => noImageBox());
     }
     return noImageBox();
   }

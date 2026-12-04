@@ -10,6 +10,7 @@ import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/model/conversations_model.dart';
 import 'package:saimpex_vendor/pharmacy/controller/pharmacy_chat_controller.dart';
 import 'package:saimpex_vendor/utils/widgets/no_data_widget.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 String _formatAvatarUrl(String path) {
   final clean = path.trim();
@@ -636,7 +637,7 @@ class _ThreadAvatar extends StatelessWidget {
     Widget avatarWidget;
     if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
       avatarWidget = ClipOval(
-        child: Image.network(
+        child: AppNetworkImage(
           resolved,
           width: 52,
           height: 52,
@@ -1205,7 +1206,7 @@ class _Header extends StatelessWidget {
     Widget avatarWidget;
     if (resolved.startsWith('http://') || resolved.startsWith('https://')) {
       avatarWidget = ClipOval(
-        child: Image.network(
+        child: AppNetworkImage(
           resolved,
           width: 42,
           height: 42,

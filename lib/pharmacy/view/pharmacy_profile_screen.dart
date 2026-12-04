@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/model/rating_review_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/vendor_app_router.dart';
 import 'package:saimpex_vendor/view/restaurant/rating_reviews_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class PharmacyProfileScreen extends StatefulWidget {
   const PharmacyProfileScreen({super.key});
@@ -573,7 +574,7 @@ class _EmptyCard extends StatelessWidget {
       child: fullUrl != null
           ? ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: Image.network(
+              child: AppNetworkImage(
                 fullUrl,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) => const SizedBox(),

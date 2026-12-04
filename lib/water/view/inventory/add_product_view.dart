@@ -178,7 +178,7 @@ class _AddProductViewState extends State<AddProductView> {
 
     try {
       if (source == ImageSource.gallery) {
-        final List<XFile> pickedList = await _picker.pickMultiImage(
+        final List<XFile> pickedList = await _picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600,
           imageQuality: 85,
         );
         if (pickedList.isNotEmpty) {
@@ -187,7 +187,7 @@ class _AddProductViewState extends State<AddProductView> {
           });
         }
       } else {
-        final XFile? picked = await _picker.pickImage(
+        final XFile? picked = await _picker.pickImage(maxWidth: 1600, maxHeight: 1600,
           source: ImageSource.camera,
           imageQuality: 85,
         );

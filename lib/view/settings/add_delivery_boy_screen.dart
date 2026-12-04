@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:get/get.dart' hide MultipartFile, FormData;
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class AddDeliveryBoyScreen extends StatefulWidget {
   const AddDeliveryBoyScreen({super.key, this.deliveryBoy});
@@ -339,7 +340,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
 
     if (source == null) return;
     try {
-      final picked = await picker.pickImage(source: source, imageQuality: 85);
+      final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 85);
       if (picked != null) {
         setState(() {
           if (isProfile) {
@@ -1412,7 +1413,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(11),
-                    child: Image.network(
+                    child: AppNetworkImage(
                       existingUrl.startsWith('http')
                           ? existingUrl
                           : ApiConfigs.IMAGE_URL + existingUrl,

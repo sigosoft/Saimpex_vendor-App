@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/pharmacy/view/generic_equivalent_sheet.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/barcode_scan_page.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// The label shown for one of the fixed Category / Form / Unit options (and
 /// the same names when the server sends them in English). The option values
@@ -413,7 +414,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
 
     try {
       if (source == ImageSource.gallery) {
-        final List<XFile> pickedList = await picker.pickMultiImage(
+        final List<XFile> pickedList = await picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600,
           imageQuality: 85,
         );
         if (pickedList.isNotEmpty) {
@@ -422,7 +423,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
           });
         }
       } else {
-        final XFile? picked = await picker.pickImage(
+        final XFile? picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
           source: ImageSource.camera,
           imageQuality: 85,
         );
@@ -1571,7 +1572,7 @@ class _ImagesPreviewList extends StatelessWidget {
                 ),
               );
             } else {
-              imageWidget = Image.network(
+              imageWidget = AppNetworkImage(
                 _resolveImageUrl(netPath),
                 width: 95,
                 height: 110,

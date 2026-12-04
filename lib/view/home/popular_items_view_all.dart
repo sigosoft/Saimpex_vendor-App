@@ -8,6 +8,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 import '../../utils/widgets/custom_app_bar.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class PopularItemsViewAll extends StatefulWidget {
   const PopularItemsViewAll({super.key});
@@ -140,7 +141,7 @@ class _PopularItemsViewAllState extends State<PopularItemsViewAll> {
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: imageUrl.startsWith('http')
-                ? Image.network(
+                ? AppNetworkImage(
                     imageUrl,
                     width: MediaQuery.of(context).size.width * 0.12,
                     height: MediaQuery.of(context).size.width * 0.12,

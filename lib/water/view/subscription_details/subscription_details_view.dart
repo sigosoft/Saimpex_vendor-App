@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/utils/bidi_text.dart';
 import 'package:saimpex_vendor/water/controller/home_controller.dart';
 import 'package:saimpex_vendor/water/core/water_api.dart';
 import 'package:saimpex_vendor/water/core/water_state_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Values from `GET vendorapp/waterSubscriptionDetails?subscription_id=`
 /// (`data.subscription`). Only fields the backend returns are shown.
@@ -852,7 +853,7 @@ class _ProductCard extends StatelessWidget {
               color: AppColors.softGrayAlt,
               child: image.isEmpty
                   ? noImageBox()
-                  : Image.network(image, fit: BoxFit.contain, errorBuilder: (_, _, _) => noImageBox()),
+                  : AppNetworkImage(image, fit: BoxFit.contain, errorBuilder: (_, _, _) => noImageBox()),
             ),
           ),
           const SizedBox(width: 12),

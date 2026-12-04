@@ -1156,7 +1156,7 @@ class _OtcItemCard extends StatelessWidget {
 
   Widget _buildItemImage(String img) {
     if (img.startsWith('http://') || img.startsWith('https://')) {
-      return Image.network(
+      return AppNetworkImage(
         img,
         width: 56,
         height: 56,

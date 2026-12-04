@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/model/get_conversation_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 enum ChatMessageType { text, audio, image }
 
@@ -703,7 +704,7 @@ class _ChatHeader extends StatelessWidget {
             backgroundColor: AppColors.avatarPink,
             child: ClipOval(
               child: (avatarUrl != null && avatarUrl!.trim().isNotEmpty)
-                  ? Image.network(
+                  ? AppNetworkImage(
                       avatarUrl!.trim(),
                       width: 40,
                       height: 40,
@@ -1116,7 +1117,7 @@ class _ImageBubble extends StatelessWidget {
                     child: Icon(Icons.broken_image, color: Colors.grey),
                   ),
                 )
-              : Image.network(
+              : AppNetworkImage(
                   fullUrl,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => const Padding(

@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_conversatio
 import 'package:saimpex_vendor/home_cleaning/view/home_cleaning_home.dart';
 import 'package:saimpex_vendor/model/conversations_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Formats a chat timestamp: time today, "Yesterday", else the date.
 String cleaningChatTime(BuildContext context, String? raw) {
@@ -531,7 +532,7 @@ class CleaningChatAvatar extends StatelessWidget {
       child: imageUrl == null
           ? fallback
           : ClipOval(
-              child: Image.network(
+              child: AppNetworkImage(
                 imageUrl!,
                 width: radius * 2,
                 height: radius * 2,

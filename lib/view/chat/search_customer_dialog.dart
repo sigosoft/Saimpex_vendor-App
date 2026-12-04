@@ -8,6 +8,7 @@ import 'package:saimpex_vendor/utils/widgets/custom_search_box.dart';
 import 'package:saimpex_vendor/view/chat/ChatDetails.dart';
 import '../../configs/ApiConfigs.dart';
 import '../../resources/colors.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class SearchCustomerDialog extends StatelessWidget {
   const SearchCustomerDialog({super.key});
@@ -113,7 +114,7 @@ class SearchCustomerDialog extends StatelessWidget {
                                   child:
                                       customer.image != null &&
                                           customer.image!.isNotEmpty
-                                      ? Image.network(
+                                      ? AppNetworkImage(
                                           ApiConfigs.IMAGE_URL +
                                               customer.image!,
                                           width: 48,

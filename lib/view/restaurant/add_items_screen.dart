@@ -301,7 +301,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                         const SizedBox(width: 10),
                         InkWell(
                           onTap: () async {
-                            final picked = await ImagePicker().pickImage(
+                            final picked = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                               source: ImageSource.gallery,
                               imageQuality: 85,
                             );
@@ -841,7 +841,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   InkWell(
                                     onTap: () async {
                                       final picked = await ImagePicker()
-                                          .pickImage(
+                                          .pickImage(maxWidth: 1600, maxHeight: 1600,
                                             source: ImageSource.gallery,
                                             imageQuality: 85,
                                           );
@@ -892,7 +892,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                       GestureDetector(
                                         onTap: () async {
                                           final picked = await ImagePicker()
-                                              .pickImage(
+                                              .pickImage(maxWidth: 1600, maxHeight: 1600,
                                                 source: ImageSource.gallery,
                                                 imageQuality: 85,
                                               );
@@ -1442,7 +1442,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   InkWell(
                                     onTap: () async {
                                       final picked = await ImagePicker()
-                                          .pickImage(
+                                          .pickImage(maxWidth: 1600, maxHeight: 1600,
                                             source: ImageSource.gallery,
                                             imageQuality: 85,
                                           );
@@ -1529,7 +1529,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                         GestureDetector(
                                           onTap: () async {
                                             final picked = await ImagePicker()
-                                                .pickImage(
+                                                .pickImage(maxWidth: 1600, maxHeight: 1600,
                                                   source: ImageSource.gallery,
                                                   imageQuality: 85,
                                                 );

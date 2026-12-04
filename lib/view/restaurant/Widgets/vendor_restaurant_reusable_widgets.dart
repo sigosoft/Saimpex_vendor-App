@@ -15,6 +15,7 @@ import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:saimpex_vendor/utils/widgets/custom_search_box.dart';
 
 import '../../../utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class VendorWorkingHoursList extends StatelessWidget {
   final void Function(int dayIndex, WorkingHour hour)? onEditDay;
@@ -1382,7 +1383,7 @@ class VendorImageCard extends StatelessWidget {
       child: fullUrl != null
           ? ClipRRect(
               borderRadius: BorderRadius.circular(12),
-              child: Image.network(
+              child: AppNetworkImage(
                 fullUrl,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) => const Center(
@@ -1948,7 +1949,7 @@ class VendorRichCard extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(12),
                           child: imageUrl != null && imageUrl!.isNotEmpty
-                              ? Image.network(
+                              ? AppNetworkImage(
                                   imageUrl!.startsWith('http')
                                       ? imageUrl!
                                       : "${ApiConfigs.IMAGE_URL}$imageUrl",
@@ -3338,7 +3339,7 @@ class VendorProfileHeaderCard extends StatelessWidget {
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) => initials,
                         )
-                      : Image.network(
+                      : AppNetworkImage(
                           networkUrl!,
                           fit: BoxFit.cover,
                           errorBuilder: (_, _, _) => initials,
