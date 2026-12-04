@@ -413,7 +413,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
 
     try {
       if (source == ImageSource.gallery) {
-        final List<XFile> pickedList = await picker.pickMultiImage(
+        final List<XFile> pickedList = await picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600,
           imageQuality: 85,
         );
         if (pickedList.isNotEmpty) {
@@ -422,7 +422,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
           });
         }
       } else {
-        final XFile? picked = await picker.pickImage(
+        final XFile? picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
           source: ImageSource.camera,
           imageQuality: 85,
         );

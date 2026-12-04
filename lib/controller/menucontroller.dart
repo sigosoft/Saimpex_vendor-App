@@ -500,7 +500,7 @@ class MenuController extends GetxController {
 
   Future<void> pickImages() async {
     final ImagePicker picker = ImagePicker();
-    final List<XFile> picked = await picker.pickMultiImage(imageQuality: 80);
+    final List<XFile> picked = await picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600, imageQuality: 80);
     if (picked.isNotEmpty) {
       uploadedImages.addAll(picked);
       update();
@@ -509,7 +509,7 @@ class MenuController extends GetxController {
 
   Future<void> pickFromCamera() async {
     final ImagePicker picker = ImagePicker();
-    final XFile? photo = await picker.pickImage(
+    final XFile? photo = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
       source: ImageSource.camera,
       imageQuality: 80,
     );
@@ -738,7 +738,7 @@ class MenuController extends GetxController {
   ) async {
     try {
       final picker = ImagePicker();
-      final picked = await picker.pickImage(source: source, imageQuality: 80);
+      final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 80);
       if (picked == null) return;
 
       final cropped = await ImageCropper().cropImage(

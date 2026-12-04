@@ -263,7 +263,7 @@ class _AddServiceViewState extends State<AddServiceView> {
 
   Future<void> _pickImage() async {
     try {
-      final XFile? image = await _picker.pickImage(
+      final XFile? image = await _picker.pickImage(maxWidth: 1600, maxHeight: 1600,
         source: ImageSource.gallery,
         imageQuality: 85,
       );

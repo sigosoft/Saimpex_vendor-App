@@ -261,7 +261,7 @@ class _QuickEditItemSheetState extends State<QuickEditItemSheet> {
 
   Future<void> _pick() async {
     final path = await (widget.pickImage ??
-        () async => (await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 85))?.path)();
+        () async => (await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600, source: ImageSource.gallery, imageQuality: 85))?.path)();
     if (path != null && mounted) setState(() => _imagePath = path);
   }
 
