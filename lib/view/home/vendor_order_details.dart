@@ -732,12 +732,45 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                       context,
                                     );
                                     final sub = _subs[item.orderItemId];
-                                    if (sub == null) return tile;
+                                    final note = item.itemNote;
+                                    if (sub == null && note == null) return tile;
                                     return Column(
                                       crossAxisAlignment:
                                           CrossAxisAlignment.stretch,
                                       children: [
                                         tile,
+                                        // The customer's note for this dish (BUG-002).
+                                        if (note != null)
+                                          Padding(
+                                            padding: const EdgeInsetsDirectional.only(
+                                              start: 12,
+                                              end: 12,
+                                              bottom: 8,
+                                            ),
+                                            child: Row(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                const Icon(
+                                                  Icons.sticky_note_2_outlined,
+                                                  size: 16,
+                                                  color: Color(0xFFE65100),
+                                                ),
+                                                const SizedBox(width: 6),
+                                                Expanded(
+                                                  child: Text(
+                                                    note,
+                                                    style: const TextStyle(
+                                                      fontSize: 13,
+                                                      fontWeight: FontWeight.w600,
+                                                      color: Color(0xFFE65100),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                        if (sub != null)
                                         SubstitutionSummary(
                                           key: ValueKey('sub-${sub.id}'),
                                           sub: sub,
