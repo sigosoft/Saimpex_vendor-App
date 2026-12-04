@@ -10,6 +10,8 @@ Binding product decisions live in the backend repo:
 **`praveensigo/saimpex-backend-new/docs/V2_DECISIONS_AND_PLAN.md`**.
 Where that file differs from the V2 scope PDF, the FRD or V1 behaviour, that file wins.
 
+> **4 Dec 2026 (end of day):** tester report "I placed my order, but it hasn't appeared in the seller's app". The tester's orders ORD-001668 / 001669 / 001670 went to the store **Majlis** (the QA phone's seller app is logged in as Le Méchoui du Ksar, so check which store the tester uses). The phone log also showed the seller app's **background push handler was missing `@pragma('vm:entry-point')`** (`lib/view/notifications/notification.dart`): in release builds, new-order pushes can fail while the app is closed. Fixed on branch `fix/background-push-entry-point` (PR, not merged). **Before merging:** build a release APK, close the seller app, place an order for that store, and check the push arrives and the order is listed.
+
 Status words used in this document:
 
 - **Done**: screen exists and calls a real API end to end (read in code; not always tested on a device).
