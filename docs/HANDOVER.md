@@ -480,6 +480,53 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 
 **Backend message:** `BACKEND-requests-2026-12-03.md` (repo root).
 
+### 4.9 State at the end of 4 Dec (start here)
+
+**Open PRs.** All are mergeable. None is merged or tested on a phone yet.
+
+| PR | Item | What it does |
+|---|---|---|
+| [#165](https://github.com/sigosoft/Saimpex_vendor-App/pull/165) | HS-16 | My Cleaners search; cleaner phone 8 digits, shown `+222 XX XX XX XX`; 60 s timeout for uploads; this handover (§4.8, §4.9). |
+| [#167](https://github.com/sigosoft/Saimpex_vendor-App/pull/167) | HS-15 | A `new_service_booking` push rings, and the notification says "New booking!" (the type wasn't recognised). |
+| [#168](https://github.com/sigosoft/Saimpex_vendor-App/pull/168) | HS-12 | Car wash detail shows the service card when the booking has no `vehicles`. |
+| [#169](https://github.com/sigosoft/Saimpex_vendor-App/pull/169) | Asana | `test-day-screenshots/2026-12-01/ASANA-comments.md` (ready to paste, 1-4 Dec) and 4 phone screenshots. |
+| [#170](https://github.com/sigosoft/Saimpex_vendor-App/pull/170) | Push after logout | `lib/utils/end_session.dart` (`endVendorSession()`) on every logout, delete account and "session expired": it closes Pusher, deletes the FCM token at Firebase, and clears the saved password, prefs and auth header. The home-service logout kept the username and password, so a later 401 logged in again silently with the phone's token. |
+
+**Customer app PRs** (they affect vendor results):
+- [sigosoft/Saimpex-V2#73](https://github.com/sigosoft/Saimpex-V2/pull/73), HS-04: pre-orders are sent in Mauritania time; "8-10 AM" from a phone on India time used to arrive as 02:30 GMT.
+- [sigosoft/Saimpex-V2#74](https://github.com/sigosoft/Saimpex-V2/pull/74), HS-24: laundry, car wash and cleaning chats sent no vendor id, so the vendor never got the message.
+
+**Asana items: status**
+
+| Item | Status |
+|---|---|
+| HS-06 laundry weight step (LNWNZEUA) | Not an app bug. The app shows the weigh sheet when `requires_weight` is true; the server sets it only for units spelled exactly `kg` / `per kg`. Backend [#234](https://github.com/praveensigo/saimpex-backend-new/issues/234). |
+| HS-12 car wash detail (CWAHTRQL) | #168 for the service. The missing `vehicles` for this booking need a server check (carwash.27). |
+| HS-15 push and tab counts | #167 for the push. Tab count lost after Accept: no cause found in code (`serviceDashboard.status_mix` is reloaded after each action); needs a repro with a service login. |
+| HS-16 small issues | #165. Not done: *word wrap* ("Blanke / t"), whose screen wasn't found and needs the screenshot; *first-open language* (Arabic now), which needs a decision. |
+| HS-24 chat | Customer #74. Chat push: backend #219. |
+| HS-04 times | Vendor done (#154). Customer: Sharvin's fix plus #73. |
+| Crashlytics | Done in all four apps (vendor, customer #72, kitchen since 1 Dec on project `saimpex-kitchenapp`, delivery). Release builds only; not yet seen in the Firebase console. |
+| BUG-028 accept timeout | Needs a decision on the time limit, then a backend job and an app countdown. |
+| R2-BUG-059 accept two in a row | The list part is done (phone checked 2 Dec). Prep-time on Accept needs a decision. |
+| Earnings "View All" | Needs the team's OK to replace it with inline load-more; `earnings/orders` already pages. |
+
+**Backend issues waiting:**
+- #234: laundry unit.
+- #219: chat push.
+- #207: raw errors.
+- #208: demo data and **logins for laundry / car wash / cleaning / gas vendors**.
+- #148: kitchen.
+- #223: `ready_at`.
+- #205 / #206: fixed on `main`, to close. Still left: web panel alerts, and a status type for the kitchen's Prepare / Ready pushes.
+
+**Phone tests to do** (Samsung M11, adb `R9ZN807NGJX`, set to IST):
+1. **#170:** log in, log out, cancel an order for that vendor from the customer app. Nothing should arrive. Log in again, and pushes come back.
+2. **Customer #73 / #74:** order and pre-order times against the vendor app; a chat to Pressing Tevragh Zeina reaches laundry.24.
+3. **#165 / #167 / #168:** need the laundry.24, carwash.27 and a home-cleaning login. The tester types the passwords.
+
+The release keystore `playstore_key` isn't on the build PC, so test builds are debug builds (uninstall the release build, or `adb install -r -d`).
+
 ---
 
 ## 5. API map
