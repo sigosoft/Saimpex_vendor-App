@@ -202,6 +202,14 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
           const SizedBox(height: 8),
         ],
         _CarWashSlot(key: _serviceKey, booking: b),
+        // HS-12: with no `vehicles` from the server the vehicle cards (and
+        // the service name on them) are hidden, which left only customer,
+        // slot and payment. Show the service card then, so the booked
+        // package is never missing.
+        if (b.raw['vehicles'] is! List || (b.raw['vehicles'] as List).isEmpty) ...[
+          const SizedBox(height: 12),
+          _ServiceCard(booking: b),
+        ],
       ] else if (ServiceKinds.isLaundry) ...[
         // Laundry (Figma, 6 Nov): image, name, turnaround tag and the
         // estimated / actual weight with prices.
