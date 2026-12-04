@@ -45,7 +45,10 @@ Future<void> _storeNotificationData(Map<String, dynamic> data) async {
   }
 }
 
-/// Background handler
+/// Background handler. Runs in its own isolate, so release (AOT) builds need
+/// the entry-point mark or Firebase cannot call it ("To closurize ... it must
+/// be annotated", seen on vendor 1.0.10, 4 Dec).
+@pragma('vm:entry-point')
 Future<void> onBackgroundMessage(RemoteMessage message) async {
   await Firebase.initializeApp();
   await savename("noti_count", "1");
