@@ -29,6 +29,7 @@ import 'package:saimpex_vendor/water/view/account/terms_conditions_view.dart';
 import 'package:saimpex_vendor/water/view/account/privacy_security_view.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key, this.embedded = false});
@@ -757,7 +758,7 @@ class _ProfileCard extends StatelessWidget {
             child: image.isNotEmpty
                 ? ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Image.network(
+                    child: AppNetworkImage(
                       image,
                       fit: BoxFit.cover,
                       filterQuality: FilterQuality.high,

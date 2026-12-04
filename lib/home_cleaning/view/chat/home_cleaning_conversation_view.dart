@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/home_cleaning/controller/services_api.dart';
 import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_messages_view.dart';
 import 'package:saimpex_vendor/model/conversations_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 enum MessageType { text, audio, image }
 
@@ -676,7 +677,7 @@ class _HomeCleaningConversationViewState
       borderRadius: BorderRadius.circular(16),
       child: url == null
           ? broken
-          : Image.network(
+          : AppNetworkImage(
               url,
               width: 200,
               height: 200,

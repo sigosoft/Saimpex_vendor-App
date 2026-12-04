@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/pharmacy/view/generic_equivalent_sheet.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/barcode_scan_page.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// The label shown for one of the fixed Category / Form / Unit options (and
 /// the same names when the server sends them in English). The option values
@@ -1571,7 +1572,7 @@ class _ImagesPreviewList extends StatelessWidget {
                 ),
               );
             } else {
-              imageWidget = Image.network(
+              imageWidget = AppNetworkImage(
                 _resolveImageUrl(netPath),
                 width: 95,
                 height: 110,

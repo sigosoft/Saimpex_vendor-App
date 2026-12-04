@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/vendor_app_router.dart';
 import 'package:saimpex_vendor/view/restaurant/rating_reviews_screen.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class StoreProfileView extends StatefulWidget {
   const StoreProfileView({super.key, this.title});
@@ -654,7 +655,7 @@ class _EmptyCard extends StatelessWidget {
       child: fullUrl != null
           ? ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: Image.network(
+              child: AppNetworkImage(
                 fullUrl,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) => const SizedBox(),
@@ -789,7 +790,7 @@ class _ReviewCard extends StatelessWidget {
                 ),
                 child: userImageUrl != null
                     ? ClipOval(
-                        child: Image.network(
+                        child: AppNetworkImage(
                           userImageUrl,
                           width: 36,
                           height: 36,

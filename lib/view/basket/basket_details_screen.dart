@@ -10,6 +10,7 @@ import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 
 import '../../utils/localization_service.dart';
 import 'redeemed_customers.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class BasketDetailsScreen extends StatefulWidget {
   const BasketDetailsScreen({super.key, required this.basketId});
@@ -474,7 +475,7 @@ class _BasketDetailsScreenState extends State<BasketDetailsScreen> {
                     child: Icon(Icons.image_not_supported),
                   )
                 : (image.startsWith('http')
-                    ? Image.network(
+                    ? AppNetworkImage(
                         image,
                         width: 80,
                         height: 80,

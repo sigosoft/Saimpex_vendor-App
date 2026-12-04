@@ -7,6 +7,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/cleaner_widgets.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Add / edit a cleaner (task V16), Figma 10868:11643: photo, full name,
 /// phone (+222), Active. API `addServiceCleaner` / `updateServiceCleaner`.
@@ -102,7 +103,7 @@ class _CleanerFormViewState extends State<CleanerFormView> {
                         child: _photo != null
                             ? Image.file(_photo!, fit: BoxFit.cover)
                             : photoUrl != null
-                                ? Image.network(photoUrl, fit: BoxFit.cover)
+                                ? AppNetworkImage(photoUrl, fit: BoxFit.cover)
                                 : const Icon(Icons.photo_camera_outlined, size: 32, color: cleanerMuted),
                       ),
                     ),

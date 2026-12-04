@@ -17,6 +17,7 @@ import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_conversation_view.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_action.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Booking details: opens with the list row, then loads
 /// `GET serviceBookingDetail?order_id=ID` and acts through
@@ -763,7 +764,7 @@ class _ServiceCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
             child: (booking.raw['service_image']?.toString() ?? '').startsWith('http')
-                ? Image.network(
+                ? AppNetworkImage(
                     booking.raw['service_image'].toString(),
                     fit: BoxFit.cover,
                     errorBuilder: (_, __, ___) => const Icon(Icons.cleaning_services_outlined, color: BookingDetailsView._orange, size: 30),

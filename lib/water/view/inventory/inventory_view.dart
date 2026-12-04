@@ -18,6 +18,7 @@ import 'package:saimpex_vendor/water/view/inventory/inventory_details_view.dart'
 import 'package:saimpex_vendor/water/view/inventory/mark_out_of_stock_dialog.dart';
 import 'package:saimpex_vendor/water/view/inventory/update_stock_dialog.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class InventoryView extends StatefulWidget {
   const InventoryView({super.key, this.embedded = false});
@@ -1051,7 +1052,7 @@ Widget _buildItemImage(String? imagePath) {
   if (imagePath == null || imagePath.trim().isEmpty) {
     return noImageBox();
   }
-  return Image.network(
+  return AppNetworkImage(
     _resolveWaterImageUrl(imagePath),
     fit: BoxFit.contain,
     errorBuilder: (_, _, _) => noImageBox(),

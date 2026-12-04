@@ -25,6 +25,7 @@ import 'package:saimpex_vendor/controller/home_controller.dart';
 import '../../generated/l10n.dart';
 import 'package:saimpex_vendor/view/restaurant/restaurant_management_screen.dart';
 import 'package:saimpex_vendor/view/settings/order_rules_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class Settings extends StatefulWidget {
   const Settings({super.key});
@@ -153,7 +154,7 @@ class _SettingsState extends State<Settings> {
                                   ),
                                 )
                               : storeImageNetworkUrl(controller.profilePicture) != null
-                              ? Image.network(
+                              ? AppNetworkImage(
                                   storeImageNetworkUrl(controller.profilePicture)!,
                                   fit: BoxFit.cover,
                                   errorBuilder: (_, __, ___) => _initials(

@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/view/home/popular_items_view_all.dart';
 import 'package:saimpex_vendor/view/home/widgets/vendor_membership_card.dart';
 import '../../utils/widgets/custom_app_bar.dart';
 import '../../generated/l10n.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class Dashboard extends StatefulWidget {
   const Dashboard({super.key});
@@ -396,7 +397,7 @@ class _DashboardState extends State<Dashboard> {
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: imageUrl.startsWith('http')
-                ? Image.network(
+                ? AppNetworkImage(
                     imageUrl,
                     width: MediaQuery.of(context).size.width * 0.12,
                     height: MediaQuery.of(context).size.width * 0.12,

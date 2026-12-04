@@ -7,6 +7,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 import 'package:saimpex_vendor/view/restaurant/edit_items_screen.dart';
 import 'package:saimpex_vendor/view/restaurant/edit_menu_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class MenuItemDetailsScreen extends StatefulWidget {
   final String itemId;
@@ -88,7 +89,7 @@ class _MenuItemDetailsScreenState extends State<MenuItemDetailsScreen> {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(16),
                   child: imageUrl != null
-                      ? Image.network(
+                      ? AppNetworkImage(
                           imageUrl,
                           width: double.infinity,
                           height: screenHeight * 0.25,
