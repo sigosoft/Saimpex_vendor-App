@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
@@ -29,6 +28,7 @@ import 'package:saimpex_vendor/water/view/account/terms_conditions_view.dart';
 import 'package:saimpex_vendor/water/view/account/privacy_security_view.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/utils/end_session.dart';
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key, this.embedded = false});
@@ -227,11 +227,8 @@ class _AccountViewState extends State<AccountView> {
         if (mounted) {
           showToast(context, toastMessage);
         }
-        final prefs = await SharedPreferences.getInstance();
-        await clearPrefsKeepLanguage(prefs);
-        await savename("@isFirstLaunch", "true");
+        await endVendorSession();
         await savename('loginStatus', 'false');
-        await savename('token', '');
         Get.offAll(() => const LoginScreen());
       } else {
         final rawMsg = response.data is Map ? response.data['message'] : null;
@@ -331,11 +328,8 @@ class _AccountViewState extends State<AccountView> {
         if (mounted) {
           showToast(context, toastMessage);
         }
-        final prefs = await SharedPreferences.getInstance();
-        await clearPrefsKeepLanguage(prefs);
-        await savename("@isFirstLaunch", "true");
+        await endVendorSession();
         await savename('loginStatus', 'false');
-        await savename('token', '');
         Get.offAll(() => const LoginScreen());
       } else {
         final rawMsg = response.data is Map ? response.data['message'] : null;
