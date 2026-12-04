@@ -444,8 +444,8 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 | Failed accept closes the spinner without a message | ✅ `showFailureDialog` with the server's reason, on every order action (`lib/utils/widgets/success_dialog.dart`). Phone: "Order not found or already accepted". |
 | Pop-ups don't close after an action | ✅ Success popups close after 2.5 s (phone: ORD-001593); failure popups stay. Every × has a 40–44 px tap area (`DialogCloseButton`). |
 | No printer shows a raw "platform exception" | ✅ `printFailed` (EN/FR/AR) everywhere a print can fail. |
-| Firebase Crashlytics | ✅ Vendor: Gradle plugin + `recordFlutterError` / `recordError`, release builds only. Kitchen: wired in but **off until `com.saimpex.kitchen` is registered in Firebase and its `google-services.json` is added**. Customer / delivery apps: their owners. |
-| Replace the leftover template view icon | ❌ Not identified. Unused template images (`Burger.jpg`, `Soups.png`, `profile_mypoints_icon.png`…) are in `lib/assets/images`, but none shows on screen. A screenshot of the icon is needed. |
+| Firebase Crashlytics | ✅ Vendor: Gradle plugin + `recordFlutterError` / `recordError`, release builds only. Kitchen: on since 1 Dec (`android/app/google-services.json`, Firebase project `saimpex-kitchenapp`, commit 32a58f3; a second file for project `saimpex-kitchen` was also shared; which one is right is asked in `BACKEND-requests-2026-12-03.md`). Customer: [sigosoft/Saimpex-V2#72](https://github.com/sigosoft/Saimpex-V2/pull/72), merged 3 Dec. Delivery: already had it. |
+| Replace the leftover template view icon | ✅ [#163](https://github.com/sigosoft/Saimpex_vendor-App/pull/163), merged 3 Dec: the iOS app icon, web favicon and web icons were still Flutter's default logo; now the Saimpex icon (kitchen iOS icon: [sigosoft/Saimpex-Kitchen-App#31](https://github.com/sigosoft/Saimpex-Kitchen-App/pull/31)). A 1024 px master is still needed for a sharp App Store icon. |
 | New-order alert only on the last logged-in device / web | ❌ Backend: one token per user (`users.fcm`). See Known issues 16. |
 
 **Also fixed:**
@@ -460,6 +460,25 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 **Full notes:** `HANDOVER-vendor-kitchen-2026-12-01-final.md`.
 
 **Also merged on 2 Dec:** "Times: always Mauritania time (Africa/Nouakchott)" (`fix/mauritania-time`, [#154](https://github.com/sigosoft/Saimpex_vendor-App/pull/154)).
+
+### 4.8 Asana items, 3 Dec
+
+**Merged 3 Dec:**
+- [#160](https://github.com/sigosoft/Saimpex_vendor-App/pull/160): tap a day to edit working hours (R3-BUG-015). Phone: tapping the day name opens the editor.
+- [#163](https://github.com/sigosoft/Saimpex_vendor-App/pull/163): app icons.
+- [#164](https://github.com/sigosoft/Saimpex_vendor-App/pull/164): the push token is saved with `updateFcmToken` on the current login, with no second login. Phone: 200.
+
+| Asana item | Status |
+|---|---|
+| HS-16 home-service small issues | ✅ This PR ([#165](https://github.com/sigosoft/Saimpex_vendor-App/pull/165)). My Cleaners search (server `keyword`, Assign Cleaner style; no Figma frame for it). Cleaner phone: digits only, exactly 8 after +222, shown as `+222 XX XX XX XX`. Multipart uploads: 60 s timeout instead of 20 s. *Arabic default* already worked. *Word wrap* needs the screen from the report. Not run on a phone: needs a home-cleaning vendor login (backend #208). |
+| HS-04 times in the phone's zone | Vendor ✅ (#154). Customer: [sigosoft/Saimpex-V2#73](https://github.com/sigosoft/Saimpex-V2/pull/73) (open), Mauritania time everywhere, and pre-orders send `scheduled_for` with `+00:00` (a phone on India time sent "8-10 AM" as 02:30 GMT). |
+| HS-24 chat | Works while the app is open. No push in the background: backend #219. |
+| HS-06 laundry weight / HS-12 car wash detail | The app follows `requires_weight` and shows `service_name_*` / `vehicles`. The booking codes are needed to check. |
+| HS-15 new-booking push / refresh | Backend `main` sends `new_service_booking`; the app refreshes on push and every 30 s. Not re-tested: needs a service vendor login. |
+| Earnings "View All" | Waiting for a team decision. Proposal: drop View All and load more inline like Payouts; `earnings/orders` already takes `page` / `limit`. |
+| BUG-028 accept timeout | Product decision (server keeps a pending order 24 h). |
+
+**Backend message:** `BACKEND-requests-2026-12-03.md` (repo root).
 
 ---
 
