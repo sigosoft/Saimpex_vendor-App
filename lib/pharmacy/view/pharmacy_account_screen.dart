@@ -34,7 +34,7 @@ import 'package:saimpex_vendor/view/settings/help_and_support.dart';
 import 'package:saimpex_vendor/view/settings/privacy_policy.dart';
 import 'package:saimpex_vendor/view/settings/terms_and_conditions.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:saimpex_vendor/utils/end_session.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 String _t(String key) {
@@ -609,11 +609,8 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
         if (mounted) {
           showToast(context, toastMessage);
         }
-        final prefs = await SharedPreferences.getInstance();
-        await clearPrefsKeepLanguage(prefs);
-        await savename("@isFirstLaunch", "true");
+        await endVendorSession();
         await savename('loginStatus', 'false');
-        await savename('token', '');
         Get.offAll(() => const LoginScreen());
       } else {
         final rawMsg = response.data is Map ? response.data['message'] : null;
@@ -723,11 +720,8 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
         if (mounted) {
           showToast(context, toastMessage);
         }
-        final prefs = await SharedPreferences.getInstance();
-        await clearPrefsKeepLanguage(prefs);
-        await savename("@isFirstLaunch", "true");
+        await endVendorSession();
         await savename('loginStatus', 'false');
-        await savename('token', '');
         Get.offAll(() => const LoginScreen());
       } else {
         final rawMsg = response.data is Map ? response.data['message'] : null;
