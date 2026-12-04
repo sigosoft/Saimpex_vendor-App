@@ -80,4 +80,15 @@ void main() {
     expect(isNewOrderPush(hasOrderInfo: true), isTrue);
     expect(isNewOrderPush(title: 'Hello', body: 'Welcome'), isFalse);
   });
+
+  test('a new service booking rings, even without an order id or "order" (HS-15)', () {
+    expect(
+      isNewOrderPush(
+        type: 'new_service_booking',
+        title: 'New booking',
+        body: 'Laundry booking LNVKQRB8',
+      ),
+      isTrue,
+    );
+  });
 }
