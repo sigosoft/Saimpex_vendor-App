@@ -35,6 +35,7 @@ import 'package:saimpex_vendor/view/settings/privacy_policy.dart';
 import 'package:saimpex_vendor/view/settings/terms_and_conditions.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/end_session.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 String _t(String key) {
   return LocalizationService.tr(key);
@@ -1311,7 +1312,7 @@ class _LogoBadge extends StatelessWidget {
     if (fullUrl != null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(20),
-        child: Image.network(
+        child: AppNetworkImage(
           fullUrl,
           width: 112,
           height: 112,

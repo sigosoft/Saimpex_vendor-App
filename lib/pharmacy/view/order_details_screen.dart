@@ -29,6 +29,7 @@ import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 part 'create_quotation_screen.dart';
 part '../controller/create_quotation_controller.dart';
@@ -1689,7 +1690,7 @@ class _UploadedPrescriptionCard extends StatelessWidget {
                       child: (imageBytes != null && imageBytes!.isNotEmpty)
                           ? Image.memory(imageBytes!, fit: BoxFit.cover)
                           : (imageUrl != null && imageUrl!.trim().isNotEmpty)
-                          ? Image.network(
+                          ? AppNetworkImage(
                               imageUrl!,
                               fit: BoxFit.cover,
                               loadingBuilder: (context, child, progress) {
@@ -3867,7 +3868,7 @@ class _FullPrescriptionViewer extends StatelessWidget {
             child: (imageBytes != null && imageBytes!.isNotEmpty)
                 ? Image.memory(imageBytes!, fit: BoxFit.contain)
                 : (imageUrl != null && imageUrl!.trim().isNotEmpty)
-                ? Image.network(
+                ? AppNetworkImage(
                     imageUrl!,
                     fit: BoxFit.contain,
                     loadingBuilder: (context, child, progress) {

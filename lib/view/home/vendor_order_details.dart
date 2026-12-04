@@ -35,6 +35,7 @@ import 'widgets/order_fulfillment_badge.dart';
 import 'widgets/vendor_reject_order_sheet.dart';
 import 'substitution/order_substitutions.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class VendorOrderDetails extends StatefulWidget {
   final String orderId;
@@ -1804,7 +1805,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
-            child: Image.network(
+            child: AppNetworkImage(
               ApiConfigs.IMAGE_URL + image, // Using generic food image
               width: 74,
               height: 74,
@@ -2188,7 +2189,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(50),
-                child: Image.network(
+                child: AppNetworkImage(
                   ApiConfigs.IMAGE_URL + image!,
                   // Placeholder for driver avatar
                   width: 48,

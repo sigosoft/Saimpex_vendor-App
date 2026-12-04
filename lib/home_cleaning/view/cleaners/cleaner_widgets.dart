@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 // Shared pieces of the cleaner screens (task V16), Figma "V2 Additions
 // (1 Nov)": Home Cleaning – My Cleaners (10868:11391), Add Cleaner
@@ -40,7 +41,7 @@ class CleanerAvatar extends StatelessWidget {
         color: const Color(0xFFEAF2FF),
         alignment: Alignment.center,
         child: url != null
-            ? Image.network(url, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _letter())
+            ? AppNetworkImage(url, width: size, height: size, fit: BoxFit.cover, errorBuilder: (_, __, ___) => _letter())
             : _letter(),
       ),
     );

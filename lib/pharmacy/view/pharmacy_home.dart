@@ -22,6 +22,7 @@ import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/view/home/widgets/vendor_membership_card.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Membership name in the app language from GET home `membership`, or null
 /// when the vendor has no membership (the card is then hidden).
@@ -3090,7 +3091,7 @@ class _PrescriptionThumb extends StatelessWidget {
         child: ClipRRect(
           borderRadius: BorderRadius.circular(8),
           child: (validUrl != null && validUrl.isNotEmpty)
-              ? Image.network(
+              ? AppNetworkImage(
                   validUrl,
                   fit: BoxFit.contain,
                   errorBuilder: (_, __, ___) => const Center(

@@ -7,6 +7,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/model/delivery_boys_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/settings/add_delivery_boy_screen.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class DeliveryBoysView extends StatefulWidget {
   const DeliveryBoysView({super.key});
@@ -465,7 +466,7 @@ class _Avatar extends StatelessWidget {
     if (avatarUrl != null && avatarUrl!.isNotEmpty) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(15),
-        child: Image.network(
+        child: AppNetworkImage(
           avatarUrl!,
           width: 56,
           height: 56,

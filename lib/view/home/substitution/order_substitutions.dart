@@ -7,6 +7,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/water/core/water_api.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Grocery substitution per order line (API doc §6.11, task V2).
 /// Figma: "Edit Items" (9249:21918), "Change Quantity" (9249:21538),
@@ -248,7 +249,7 @@ Widget _thumb(String image, {double size = 64}) => ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: image.isEmpty || image == 'null'
           ? Container(width: size, height: size, color: const Color(0xFFF3F4F6))
-          : Image.network(
+          : AppNetworkImage(
               image.startsWith('http') ? image : ApiConfigs.IMAGE_URL + image,
               width: size,
               height: size,

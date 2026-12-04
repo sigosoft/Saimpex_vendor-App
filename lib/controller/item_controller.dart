@@ -150,7 +150,7 @@ class ItemController extends GetxController {
       );
       if (source == null) return;
 
-      final picked = await picker.pickImage(source: source, imageQuality: 90);
+      final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 90);
       if (picked == null) return;
 
       final cropped = await ImageCropper().cropImage(

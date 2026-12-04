@@ -1,6 +1,7 @@
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// A single chat entry in the chat listing: avatar, name, phone,
 /// last message preview, and timestamp.
@@ -141,7 +142,7 @@ class ChatListingItem extends StatelessWidget {
       alignment: Alignment.center,
       child: ClipOval(
         child: avatarUrl != null && avatarUrl!.isNotEmpty
-            ? Image.network(
+            ? AppNetworkImage(
                 avatarUrl!,
                 width: 48,
                 height: 48,

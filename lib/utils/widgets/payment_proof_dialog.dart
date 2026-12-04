@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 /// Full URL of a payout's payment proof, or null when Admin attached none.
 ///
@@ -60,7 +61,7 @@ void showPaymentProofDialog(BuildContext context, String url) {
               const SizedBox(height: 8),
               Flexible(
                 child: InteractiveViewer(
-                  child: Image.network(
+                  child: AppNetworkImage(
                     url,
                     fit: BoxFit.contain,
                     loadingBuilder: (_, child, progress) => progress == null

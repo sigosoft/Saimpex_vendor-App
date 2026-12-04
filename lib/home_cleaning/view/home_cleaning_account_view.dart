@@ -26,6 +26,7 @@ import 'package:saimpex_vendor/water/view/account/coupons_view.dart';
 import 'package:saimpex_vendor/water/view/account/received_payouts_view.dart';
 import 'package:saimpex_vendor/water/view/account/store_profile_view.dart';
 import 'package:saimpex_vendor/utils/end_session.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class HomeCleaningAccountView extends StatefulWidget {
   const HomeCleaningAccountView({super.key, required this.controller});
@@ -547,7 +548,7 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
                 clipBehavior: Clip.antiAlias,
                 child: imageUrl == null
                     ? imagePlaceholder
-                    : Image.network(
+                    : AppNetworkImage(
                         imageUrl,
                         fit: BoxFit.cover,
                         errorBuilder: (_, _, _) => imagePlaceholder,

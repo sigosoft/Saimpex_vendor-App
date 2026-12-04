@@ -5,6 +5,7 @@ import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
 import 'package:saimpex_vendor/utils/utils.dart' show parseServerTime;
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 // Laundry and car wash parts of Booking Details (task V14), Figma "Vendor
 // Apps": laundry Waiting Order Detail Page (9714:87154), After checking
@@ -181,7 +182,7 @@ class LaundryServiceCard extends StatelessWidget {
           Row(
             children: [
               tile(image != null && image.startsWith('http')
-                  ? Image.network(image, fit: BoxFit.cover, errorBuilder: (_, __, ___) => fallback)
+                  ? AppNetworkImage(image, fit: BoxFit.cover, errorBuilder: (_, __, ___) => fallback)
                   : fallback),
               const SizedBox(width: 12),
               Expanded(

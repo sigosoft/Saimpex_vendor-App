@@ -574,7 +574,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                         const SizedBox(width: 12),
                         InkWell(
                           onTap: () async {
-                            final picked = await ImagePicker().pickImage(
+                            final picked = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                               source: ImageSource.gallery,
                               imageQuality: 85,
                             );
@@ -1188,7 +1188,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                     InkWell(
                                       onTap: () async {
                                         final picked =
-                                            await ImagePicker().pickImage(
+                                            await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                           source: ImageSource.gallery,
                                           imageQuality: 85,
                                         );
@@ -1257,7 +1257,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                         GestureDetector(
                                           onTap: () async {
                                             final picked =
-                                                await ImagePicker().pickImage(
+                                                await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                               source: ImageSource.gallery,
                                               imageQuality: 85,
                                             );
@@ -1851,7 +1851,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                     InkWell(
                                       onTap: () async {
                                         final picked =
-                                            await ImagePicker().pickImage(
+                                            await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                           source: ImageSource.gallery,
                                           imageQuality: 85,
                                         );
@@ -1973,7 +1973,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                           GestureDetector(
                                             onTap: () async {
                                               final picked =
-                                                  await ImagePicker().pickImage(
+                                                  await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                                 source: ImageSource.gallery,
                                                 imageQuality: 85,
                                               );

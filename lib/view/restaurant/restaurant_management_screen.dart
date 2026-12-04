@@ -543,7 +543,7 @@ class _RestaurantManagementScreenState
   ) async {
     try {
       final picker = ImagePicker();
-      final XFile? pickedFile = await picker.pickImage(
+      final XFile? pickedFile = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
         source: source,
         imageQuality: 80,
       );

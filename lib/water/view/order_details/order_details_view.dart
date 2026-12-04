@@ -19,6 +19,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
 import 'package:saimpex_vendor/utils/printing/print_order_ticket.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
+import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class OrderDetailsView extends StatefulWidget {
   const OrderDetailsView({super.key, required this.order, this.orderId});
@@ -1393,7 +1394,7 @@ class _OrderItemCard extends StatelessWidget {
               color: const Color(0xFFE8E8E8),
               // No sample photo (a 19 L water can, also for gas cylinders).
               child: imageUrl.isNotEmpty
-                  ? Image.network(
+                  ? AppNetworkImage(
                       imageUrl,
                       fit: BoxFit.contain,
                       errorBuilder: (_, _, _) => noImageBox(),

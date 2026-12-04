@@ -555,7 +555,7 @@ class ChatController extends GetxController {
   }) async {
     try {
       final ImagePicker picker = ImagePicker();
-      final XFile? image = await picker.pickImage(
+      final XFile? image = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
         source: source,
         imageQuality: 70,
       );

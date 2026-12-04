@@ -838,7 +838,7 @@ class ProfileController extends GetxController {
 
   Future<void> onGalleryTapped() async {
     try {
-      final XFile? pickedFile = await imagePicker.pickImage(
+      final XFile? pickedFile = await imagePicker.pickImage(maxWidth: 1600, maxHeight: 1600, imageQuality: 80,
         source: ImageSource.gallery,
       );
       if (pickedFile != null) {
@@ -853,7 +853,7 @@ class ProfileController extends GetxController {
 
   Future<void> onCameraTapped() async {
     try {
-      final XFile? pickedFile = await imagePicker.pickImage(
+      final XFile? pickedFile = await imagePicker.pickImage(maxWidth: 1600, maxHeight: 1600, imageQuality: 80,
         source: ImageSource.camera,
       );
       if (pickedFile != null) {
@@ -1573,7 +1573,7 @@ class ProfileController extends GetxController {
       if (source == null) {
         return;
       }
-      final XFile? pickedFile = await imagePicker.pickImage(source: source);
+      final XFile? pickedFile = await imagePicker.pickImage(maxWidth: 1600, maxHeight: 1600, imageQuality: 80, source: source);
       if (pickedFile == null) {
         return;
       }
