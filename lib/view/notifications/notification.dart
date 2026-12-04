@@ -1060,13 +1060,17 @@ class FCM {
 
     if (isOrderRequest) {
       var orderNumber = orderNumberVal ?? orderId ?? '';
+      // A service booking says "New booking!", like the in-app popup (HS-15).
+      final isBooking = effectiveData['is_booking']?.toString() == '1' ||
+          notificationType == newServiceBookingType;
+      String tr(String key) => _t(isBooking ? '${key}Booking' : key);
       // In the app language (was English only).
-      title = _t('title');
+      title = tr('title');
       if (orderNumber.isNotEmpty) {
         final formattedOrderNumber = cleanOrderNumber(orderNumber);
-        body = '${_t('received')} $formattedOrderNumber';
+        body = '${tr('received')} $formattedOrderNumber';
       } else {
-        body = _t('title');
+        body = tr('title');
       }
     }
 
