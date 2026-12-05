@@ -510,9 +510,9 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 | HS-24 chat | Customer #74. Chat push: backend #219. |
 | HS-04 times | Vendor done (#154). Customer: Sharvin's fix plus #73. |
 | Crashlytics | Done in all four apps (vendor, customer #72, kitchen since 1 Dec on project `saimpex-kitchenapp`, delivery). Release builds only; not yet seen in the Firebase console. |
-| BUG-028 accept timeout | Needs a decision on the time limit, then a backend job and an app countdown. |
+| BUG-028 accept timeout | Needs a decision on the time limit (server keeps a pending order 24 h; asked again 5 Dec, no answer yet), then a backend job and an app countdown. Not started in the app. |
 | R2-BUG-059 accept two in a row | The list part is done (phone checked 2 Dec). Prep-time on Accept needs a decision. |
-| Earnings "View All" | Needs the team's OK to replace it with inline load-more; `earnings/orders` already pages. |
+| Earnings "View All" | Not done, waiting for the OK (asked again 5 Dec). Proposal: remove View All (`lib/view/settings/earnings.dart:385`) and load more on scroll like the Payouts tab; `earnings/orders` already pages, no backend change. Small change once approved. |
 
 **Backend issues waiting:**
 - #234: laundry unit.
