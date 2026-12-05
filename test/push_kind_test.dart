@@ -80,4 +80,24 @@ void main() {
     expect(isNewOrderPush(hasOrderInfo: true), isTrue);
     expect(isNewOrderPush(title: 'Hello', body: 'Welcome'), isFalse);
   });
+
+  test('order_status_changed and chat_message pushes are not new orders', () {
+    expect(
+      isNewOrderPush(
+        type: 'order_status_changed',
+        title: 'Order is ready for pickup!',
+        body: 'Order #ORD-001593 is ready.',
+        hasOrderInfo: true,
+      ),
+      isFalse,
+    );
+    expect(
+      isNewOrderPush(
+        type: 'chat_message',
+        title: 'Aminata Sow',
+        body: 'Where is my order?',
+      ),
+      isFalse,
+    );
+  });
 }
