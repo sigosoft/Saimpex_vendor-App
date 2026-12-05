@@ -122,7 +122,7 @@ class _HomeCleaningConversationViewState
     super.initState();
     _chat = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     _conversationId = widget.conversationId;
     _customerId = widget.customerId;
     _avatarUrl = widget.avatarUrl;

@@ -64,7 +64,7 @@ class _MessagesListViewState extends State<MessagesListView> {
     super.initState();
     final controller = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     _isFirstLoad = controller.conversations.isEmpty;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (Get.isRegistered<WaterHomeController>()) {
@@ -180,7 +180,7 @@ class _MessagesListViewState extends State<MessagesListView> {
     return GetBuilder<ChatController>(
       init: Get.isRegistered<ChatController>()
           ? Get.find<ChatController>()
-          : Get.put(ChatController()),
+          : Get.put(ChatController(), permanent: true),
       builder: (controller) {
         final isLoading = controller.isLoading ||
             (_isFirstLoad && controller.conversations.isEmpty);
