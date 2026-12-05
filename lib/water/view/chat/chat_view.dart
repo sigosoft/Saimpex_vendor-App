@@ -140,7 +140,7 @@ class _ChatViewState extends State<ChatView> {
 
       final chatCtrl = Get.isRegistered<ChatController>()
           ? Get.find<ChatController>()
-          : Get.put(ChatController());
+          : Get.put(ChatController(), permanent: true);
 
       // If active conversation ID is not known, lookup by customerId or customerName
       if (_activeConversationId == null || _activeConversationId! <= 0) {
@@ -324,7 +324,7 @@ class _ChatViewState extends State<ChatView> {
     try {
       final chatCtrl = Get.isRegistered<ChatController>()
           ? Get.find<ChatController>()
-          : Get.put(ChatController());
+          : Get.put(ChatController(), permanent: true);
 
       chatCtrl.messageController.text = text;
       await chatCtrl.sendMessage(
@@ -355,7 +355,7 @@ class _ChatViewState extends State<ChatView> {
   Future<void> _startRecording() async {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     await chatCtrl.startRecording();
     if (mounted) setState(() {});
   }
@@ -363,7 +363,7 @@ class _ChatViewState extends State<ChatView> {
   Future<void> _stopAndSendRecording() async {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     final duration = chatCtrl.recordingDuration;
     final path = await chatCtrl.stopRecording();
     if (path == null || path.isEmpty) return;
@@ -396,7 +396,7 @@ class _ChatViewState extends State<ChatView> {
   void _cancelRecording() {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     chatCtrl.cancelRecording();
     if (mounted) setState(() {});
   }
@@ -404,7 +404,7 @@ class _ChatViewState extends State<ChatView> {
   void _togglePauseRecording() {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     if (chatCtrl.isPaused) {
       chatCtrl.resumeRecording();
     } else {
@@ -416,7 +416,7 @@ class _ChatViewState extends State<ChatView> {
   Future<void> _pickImage() async {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
 
     setState(() {
       _isSending = true;

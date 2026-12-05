@@ -2099,7 +2099,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
         onPressed: () async {
           final chat = Get.isRegistered<ChatController>()
               ? Get.find<ChatController>()
-              : Get.put(ChatController());
+              : Get.put(ChatController(), permanent: true);
           if (chat.conversations.isEmpty) {
             await chat.getAllConversations(context, quiet: true);
           }
