@@ -491,6 +491,8 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 | [#168](https://github.com/sigosoft/Saimpex_vendor-App/pull/168) | HS-12 | Car wash detail shows the service card when the booking has no `vehicles`. |
 | [#169](https://github.com/sigosoft/Saimpex_vendor-App/pull/169) | Asana | `test-day-screenshots/2026-12-01/ASANA-comments.md` (ready to paste, 1-4 Dec) and 4 phone screenshots. |
 | [#182](https://github.com/sigosoft/Saimpex_vendor-App/pull/182) | Bug log screenshots | `test-day-screenshots/2026-12-05/`: README and 4 "after" phone screenshots (order details, chat opens twice, chat photo sent, one-plus Add Time Slot). "Before" screenshots were pasted by the owner for chat and Add Time Slot only and are not in the repo. HS-16, HS-15 and HS-12 are not phone-tested yet (need the laundry, car wash and cleaning vendor logins). |
+| [#183](https://github.com/sigosoft/Saimpex_vendor-App/pull/183) | Earnings View All | Removed the View All link; the Order Amount list already loads more on scroll. Not phone-tested. |
+| [#184](https://github.com/sigosoft/Saimpex_vendor-App/pull/184) | Weekly off | "Closed all day" checkbox (restaurant); water, pharmacy and restaurant send `is_closed: 1`; server status 2 read as closed. **Merge backend [#281](https://github.com/praveensigo/saimpex-backend-new/pull/281) first.** Not phone-tested. |
 | [#170](https://github.com/sigosoft/Saimpex_vendor-App/pull/170) | Push after logout | `lib/utils/end_session.dart` (`endVendorSession()`) on every logout, delete account and "session expired": it closes Pusher, deletes the FCM token at Firebase, and clears the saved password, prefs and auth header. The home-service logout kept the username and password, so a later 401 logged in again silently with the phone's token. |
 | [#172](https://github.com/sigosoft/Saimpex_vendor-App/pull/172) | Image optimization | Every photo picker caps uploads at 1600 px / quality 80; the 50 `Image.network` calls use `AppNetworkImage` (`lib/utils/widgets/app_network_image.dart`: disk cache, decoded at the shown size); 3 bundled photos re-saved smaller. |
 | [#175](https://github.com/sigosoft/Saimpex_vendor-App/pull/175) | Bug 5 Dec: scheduled label | Order Details 'Scheduled for …' chip wraps; no 'OVERFLOWED BY 21 PIXELS'. Same on the pre-order badge. |
@@ -523,7 +525,7 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 | Crashlytics | Done in all four apps (vendor, customer #72, kitchen since 1 Dec on project `saimpex-kitchenapp`, delivery). Release builds only; not yet seen in the Firebase console. |
 | BUG-028 accept timeout | Needs a decision on the time limit (server keeps a pending order 24 h; asked again 5 Dec, no answer yet), then a backend job and an app countdown. Not started in the app. |
 | R2-BUG-059 accept two in a row | The list part is done (phone checked 2 Dec). Prep-time on Accept needs a decision. |
-| Earnings "View All" | Not done, waiting for the OK (asked again 5 Dec). Proposal: remove View All (`lib/view/settings/earnings.dart:385`) and load more on scroll like the Payouts tab; `earnings/orders` already pages, no backend change. Small change once approved. |
+| Earnings "View All" | Coded in #183 (7 Dec), not merged or phone-tested. Was waiting for the OK (asked again 5 Dec). Proposal: remove View All (`lib/view/settings/earnings.dart:385`) and load more on scroll like the Payouts tab; `earnings/orders` already pages, no backend change. Small change once approved. |
 
 **Backend issues waiting:**
 - #234: laundry unit.
