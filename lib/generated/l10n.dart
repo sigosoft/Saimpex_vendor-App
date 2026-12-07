@@ -14883,6 +14883,16 @@ class S {
     return Intl.message('REMAINING', name: 'rsRemaining', desc: '', args: []);
   }
 
+  /// `Closed all day (weekly off)`
+  String get rsClosedAllDay {
+    return Intl.message(
+      'Closed all day (weekly off)',
+      name: 'rsClosedAllDay',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Open 24 Hr`
   String get rsOpen24Hr {
     return Intl.message('Open 24 Hr', name: 'rsOpen24Hr', desc: '', args: []);

@@ -1687,6 +1687,15 @@ class ProfileController extends GetxController {
         if (h == null) {
           return {"day_id": dayId, "is_24h": 1, "hours": <dynamic>[]};
         }
+        if (h.isClosed == true && h.isOpen24h != 1) {
+          // Weekly off: the server keeps the day as Closed with no slots.
+          return {
+            "day_id": dayId,
+            "is_24h": 2,
+            "is_closed": 1,
+            "hours": <dynamic>[],
+          };
+        }
         final isOpen24 = h.isOpen24h == 1;
         if (isOpen24) {
           return {"day_id": dayId, "is_24h": 1, "hours": <dynamic>[]};
