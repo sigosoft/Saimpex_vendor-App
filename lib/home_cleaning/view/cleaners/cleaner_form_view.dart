@@ -2,6 +2,7 @@ import 'package:saimpex_vendor/utils/app_error.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
@@ -22,16 +23,10 @@ class CleanerFormView extends StatefulWidget {
 
 class _CleanerFormViewState extends State<CleanerFormView> {
   late final _name = TextEditingController(text: widget.initial?.name ?? '');
-  late final _phone = TextEditingController(text: _localPhone(widget.initial?.phone));
+  late final _phone = TextEditingController(text: cleanerLocalPhone(widget.initial?.phone));
   late bool _active = widget.initial?.active ?? true;
   File? _photo;
   bool _saving = false;
-
-  /// The form shows +222 as a prefix; strip it from a stored number.
-  static String _localPhone(String? phone) {
-    final p = (phone ?? '').replaceAll(' ', '');
-    return p.startsWith('+222') ? p.substring(4) : p;
-  }
 
   @override
   void dispose() {
@@ -40,7 +35,9 @@ class _CleanerFormViewState extends State<CleanerFormView> {
     super.dispose();
   }
 
-  bool get _ready => _name.text.trim().isNotEmpty && _phone.text.replaceAll(' ', '').length >= 8;
+  // Mauritanian numbers are 8 digits after +222 (HS-16: letters, "+" and
+  // longer numbers were accepted and saved as "+222+222…").
+  bool get _ready => _name.text.trim().isNotEmpty && _phone.text.length == 8;
 
   Future<void> _pick() async {
     final x = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 80, maxWidth: 800);
@@ -55,7 +52,7 @@ class _CleanerFormViewState extends State<CleanerFormView> {
       final msg = await CleanersApi.save(
         id: initial?.id,
         name: _name.text.trim(),
-        phone: '+222${_phone.text.replaceAll(' ', '')}',
+        phone: '+222${_phone.text}',
         active: initial == null ? _active : (initial.active != _active ? _active : null),
         photo: _photo,
       );
@@ -125,7 +122,11 @@ class _CleanerFormViewState extends State<CleanerFormView> {
                     textDirection: TextDirection.ltr,
                     child: TextField(
                       controller: _phone,
-                      keyboardType: TextInputType.phone,
+                      keyboardType: TextInputType.number,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.digitsOnly,
+                        LengthLimitingTextInputFormatter(8),
+                      ],
                       onChanged: (_) => setState(() {}),
                       decoration: _deco('22 11 11 11', prefix: '+222  '),
                     ),
