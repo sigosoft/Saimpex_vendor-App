@@ -12,7 +12,6 @@ import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:saimpex_vendor/utils/widgets/no_data_widget.dart';
 import 'package:saimpex_vendor/utils/widgets/balance_adjustments_section.dart';
-import 'package:saimpex_vendor/view/settings/earnings_all_orders.dart';
 
 class EarningsScreen extends StatefulWidget {
   const EarningsScreen({super.key});
@@ -381,31 +380,6 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   _buildFilterChips(screenWidth, screenHeight),
 
                   SizedBox(height: screenHeight * 0.015),
-
-                  // ─── View All ───
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          Get.to(
-                            () => EarningsAllOrdersScreen(
-                              initialFilter: _selectedFilter,
-                            ),
-                          );
-                        },
-                        child: Text(
-                          S.of(context).viewAll,
-                          style: appFont('Rubik', 
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            color: colorPrimary,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: screenHeight * 0.01),
 
                   // ─── Order List ───
                   if (_isLoadingOrders)
