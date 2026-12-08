@@ -184,7 +184,16 @@ class FCM {
     FirebaseMessaging.onMessage.listen((message) async {
       final effectiveData = getEffectiveData(message.data);
       final String? notificationType = effectiveData['type']?.toString();
-      
+
+      // Delivery updates after pickup: no local notification, sound or
+      // pop-up. They are in the notification log; just refresh the lists.
+      if (isSilentPush(message.data) || isSilentPush(effectiveData)) {
+        incrementNotiCount();
+        await _storeNotificationData(message.data);
+        await refreshHomeUI();
+        return;
+      }
+
       final String title = message.notification?.title ?? '';
       final String body = message.notification?.body ?? '';
 
