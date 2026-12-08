@@ -2720,6 +2720,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "يجب أن يتكون الاسم من 3 أحرف على الأقل",
     ),
     "rsAcceptWithin": MessageLookupByLibrary.simpleMessage("اقبل خلال"),
+    "rsMinAbbr": MessageLookupByLibrary.simpleMessage("د"),
+    "rsPrepTimeTitle": MessageLookupByLibrary.simpleMessage("وقت التحضير"),
     "rsOpen24Hr": MessageLookupByLibrary.simpleMessage("مفتوح 24 ساعة"),
     "rsPersonalInformation": MessageLookupByLibrary.simpleMessage(
       "المعلومات الشخصية",
