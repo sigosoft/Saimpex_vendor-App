@@ -26,6 +26,7 @@ class VendorOrderListItem extends StatelessWidget {
     this.isSelfPickup,
     this.onMarkSelfPickupCompleted,
     this.scheduledFor,
+    this.acceptBy,
   });
 
   final double horizontalPadding;
@@ -48,6 +49,8 @@ class VendorOrderListItem extends StatelessWidget {
   final dynamic isSelfPickup;
   final VoidCallback? onMarkSelfPickupCompleted;
   final DateTime? scheduledFor;
+  /// BUG-028: accept by this time (null = no countdown).
+  final DateTime? acceptBy;
 
   @override
   Widget build(BuildContext context) {
@@ -73,6 +76,7 @@ class VendorOrderListItem extends StatelessWidget {
         isSelfPickup: isSelfPickup,
         onMarkSelfPickupCompleted: onMarkSelfPickupCompleted,
         scheduledFor: scheduledFor,
+        acceptBy: acceptBy,
         onTap: () {
           // Back on the home the search box got the focus again and the
           // keyboard opened (VA-07).
