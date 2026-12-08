@@ -16277,6 +16277,11 @@ class S {
       args: [],
     );
   }
+
+  /// `READY AT`
+  String get readyAtLabel {
+    return Intl.message('READY AT', name: 'readyAtLabel', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
