@@ -3418,6 +3418,8 @@
   },
   "rsRemaining": "المتبقي",
   "@rsRemaining": {},
+  "rsAcceptWithin": "اقبل خلال",
+  "@rsAcceptWithin": {},
   "rsOpen24Hr": "مفتوح 24 ساعة",
   "@rsOpen24Hr": {},
   "rsAddTimeSlot": "إضافة فترة زمنية",

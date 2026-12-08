@@ -14883,6 +14883,16 @@ class S {
     return Intl.message('REMAINING', name: 'rsRemaining', desc: '', args: []);
   }
 
+  /// `Accept within`
+  String get rsAcceptWithin {
+    return Intl.message(
+      'Accept within',
+      name: 'rsAcceptWithin',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Open 24 Hr`
   String get rsOpen24Hr {
     return Intl.message('Open 24 Hr', name: 'rsOpen24Hr', desc: '', args: []);

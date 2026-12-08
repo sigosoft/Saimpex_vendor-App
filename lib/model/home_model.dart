@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/accept_deadline.dart';
 import 'OrderDetailsModel.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
@@ -39,6 +40,8 @@ class HomeData {
 
   factory HomeData.fromJson(Map<String, dynamic>? json) {
     if (json == null) return HomeData();
+
+    AcceptDeadline.update(json); // BUG-028 accept countdown
 
     return HomeData(
       membership: json['membership'] != null

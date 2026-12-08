@@ -3419,6 +3419,8 @@
   },
   "rsRemaining": "RESTANT",
   "@rsRemaining": {},
+  "rsAcceptWithin": "À accepter sous",
+  "@rsAcceptWithin": {},
   "rsOpen24Hr": "Ouvert 24 h",
   "@rsOpen24Hr": {},
   "rsAddTimeSlot": "Ajouter un créneau",
