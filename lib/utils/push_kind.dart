@@ -19,6 +19,13 @@ bool isCancellationPush({String? title, String? body, Object? status}) {
 /// new order.
 const String orderUpdatePushType = 'other_order_request';
 
+/// True for a push the server marks `silent = "1"`: the restaurant's delivery
+/// updates after pickup (picked up, delivery started, delivery completed).
+/// They get no sound and no pop-up; the vendor reads them only in the in-app
+/// notification log (client meeting, 7 Dec 2026).
+bool isSilentPush(Map<String, dynamic> data) =>
+    data['silent']?.toString().trim() == '1';
+
 /// True when a push announces a new order (ring, "New order!" popup).
 ///
 /// Status updates on an existing order are not new orders, even though they
