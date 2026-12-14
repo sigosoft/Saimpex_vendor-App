@@ -56,6 +56,13 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
 
   bool get _isEditing => widget.deliveryBoy != null;
 
+  /// Saimpex's own delivery partners are not the seller's to delete: the
+  /// server marks the ones this seller added with `can_delete: true`.
+  bool get _canDelete {
+    final v = widget.deliveryBoy?.rawJson?['can_delete'];
+    return v != false && v != 0 && v != '0';
+  }
+
   String? _resolveVal(Map<String, dynamic> data, List<String> keys) {
     // 1. Direct keys on top-level
     for (final k in keys) {
@@ -948,7 +955,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
           ],
         ),
         actions: [
-          if (_isEditing)
+          if (_isEditing && _canDelete)
             PopupMenuButton<String>(
               icon: const Icon(Icons.more_vert, color: Color(0xFF333E63)),
               shape: RoundedRectangleBorder(
