@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -436,19 +437,44 @@ Future<File> _downloadToTemp(String url) async {
       receiveTimeout: const Duration(seconds: 60),
     ),
   );
-  final bytes = response.data;
-  if (bytes == null || bytes.isEmpty) {
+  final raw = response.data;
+  if (raw == null || raw.isEmpty) {
     throw Exception('Enhanced image download was empty.');
   }
-  final ext = RegExp(r'\.(png|jpe?g|webp)(?:\?|$)', caseSensitive: false)
-          .firstMatch(url)
-          ?.group(1)
-          ?.toLowerCase() ??
-      'jpg';
+  // Photoroom returns a cut-out with a transparent background. JPEG has no
+  // transparency, so the compress step below would turn it black. Flatten it
+  // onto white first.
+  final bytes = await flattenOnWhite(Uint8List.fromList(raw));
+  const ext = 'png';
   final tempDir = await getTemporaryDirectory();
   final file = File(
     '${tempDir.path}/enhanced_image_${DateTime.now().millisecondsSinceEpoch}.$ext',
   );
   await file.writeAsBytes(bytes);
   return file;
+}
+
+/// Draw an image (PNG/JPEG/WebP bytes) onto an opaque white background and
+/// return it as PNG bytes. Falls back to the original bytes if it cannot be decoded.
+Future<Uint8List> flattenOnWhite(Uint8List bytes) async {
+  try {
+    final codec = await ui.instantiateImageCodec(bytes);
+    final frame = await codec.getNextFrame();
+    final image = frame.image;
+    final recorder = ui.PictureRecorder();
+    final canvas = ui.Canvas(recorder);
+    canvas.drawRect(
+      ui.Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      ui.Paint()..color = const ui.Color(0xFFFFFFFF),
+    );
+    canvas.drawImage(image, ui.Offset.zero, ui.Paint());
+    final flat =
+        await recorder.endRecording().toImage(image.width, image.height);
+    final data = await flat.toByteData(format: ui.ImageByteFormat.png);
+    image.dispose();
+    flat.dispose();
+    return data == null ? bytes : data.buffer.asUint8List();
+  } catch (_) {
+    return bytes;
+  }
 }
