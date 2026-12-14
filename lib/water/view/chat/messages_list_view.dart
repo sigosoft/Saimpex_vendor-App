@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:saimpex_vendor/utils/widgets/deletable_conversation.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:flutter/material.dart';
@@ -550,7 +551,7 @@ class _ChatListTile extends StatelessWidget {
                   backgroundColor: AppColors.avatarPink,
                   backgroundImage: thread.avatarUrl != null &&
                           thread.avatarUrl!.isNotEmpty
-                      ? NetworkImage(thread.avatarUrl!)
+                      ? ResizeImage(CachedNetworkImageProvider(thread.avatarUrl!), width: 200)
                       : null,
                   child: thread.avatarUrl != null && thread.avatarUrl!.isNotEmpty
                       ? null

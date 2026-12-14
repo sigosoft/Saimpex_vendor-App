@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -195,8 +196,11 @@ class _DeliveryBoysScreenState extends State<DeliveryBoysScreen> {
                     borderRadius: BorderRadius.circular(15),
                     image: data.image != null && data.image!.isNotEmpty
                         ? DecorationImage(
-                            image: NetworkImage(
-                              ApiConfigs.IMAGE_URL + data.image!,
+                            image: ResizeImage(
+                              CachedNetworkImageProvider(
+                                ApiConfigs.IMAGE_URL + data.image!,
+                              ),
+                              width: 200,
                             ),
                             fit: BoxFit.cover,
                           )

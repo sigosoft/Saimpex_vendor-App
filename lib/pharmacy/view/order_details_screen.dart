@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart' show isolated;
 import 'package:saimpex_vendor/utils/payment_type.dart';
@@ -3689,7 +3690,7 @@ class _DeliveryPartnerSection extends StatelessWidget {
                         image: riderImage.isEmpty
                             ? null
                             : DecorationImage(
-                                image: NetworkImage(riderImage),
+                                image: ResizeImage(CachedNetworkImageProvider(riderImage), width: 200),
                                 fit: BoxFit.cover,
                               ),
                       ),
