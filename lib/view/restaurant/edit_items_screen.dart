@@ -842,7 +842,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                   child: Image.file(
                                     File(controller.pickedImageFile!.path),
-                                    fit: BoxFit.cover,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                                 Positioned(
@@ -884,7 +884,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                       borderRadius: BorderRadius.circular(16),
                                       child: CachedNetworkImage(
                                         imageUrl: existingImageUrl,
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.contain,
                                         placeholder: (context, url) =>
                                             const Center(
                                           child: CircularProgressIndicator(),
