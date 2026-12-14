@@ -277,22 +277,14 @@ class DioClient {
         );
       }
 
-      final enhanceBodyMap = <String, dynamic>{
+      // Photoroom pipeline: send the photo, get back a link to the processed
+      // image (white background, cropped, relit) and download it.
+      final enhanceBody = FormData.fromMap({
         'image': await MultipartFile.fromFile(
           pathToUpload,
           filename: originalFilename,
         ),
-        'file': await MultipartFile.fromFile(
-          pathToUpload,
-          filename: originalFilename,
-        ),
-        'preset': preset,
-        'prompt': prompt,
-        'width': width.toString(),
-        'height': height.toString(),
-        'format': format,
-      };
-      final enhanceBody = FormData.fromMap(enhanceBodyMap);
+      });
 
       final enhanceResponse = await dio.post(
         ApiConfigs.BASE_URL + ApiEndPoints.imageEnhance,
@@ -305,39 +297,17 @@ class DioClient {
         ),
       );
 
-      final responseData = enhanceResponse.data;
       debugPrint(
-        "openai-image-enhance response statusCode: ${enhanceResponse.statusCode}",
+        "image-enhance (photoroom) response statusCode: ${enhanceResponse.statusCode}",
       );
-      debugPrint("openai-image-enhance response data: $responseData");
-      String? base64Str;
-
-      if (responseData is Map) {
-        final dataField = responseData['data'];
-        if (dataField is Map) {
-          base64Str = dataField['enhanced_image_base64']?.toString();
-        }
-        base64Str ??= responseData['enhanced_image_base64']?.toString();
-      } else if (responseData is String) {
-        try {
-          final map = jsonDecode(responseData);
-          if (map is Map) {
-            final dataField = map['data'];
-            if (dataField is Map) {
-              base64Str = dataField['enhanced_image_base64']?.toString();
-            }
-            base64Str ??= map['enhanced_image_base64']?.toString();
-          }
-        } catch (_) {}
-      }
-
-      if (base64Str == null || base64Str.isEmpty) {
+      final enhancedUrl = photoroomResultUrl(enhanceResponse.data);
+      if (enhancedUrl == null) {
         throw Exception(
-          "Image enhancement failed: API did not return enhanced image base64.",
+          "Image enhancement failed: API did not return an enhanced image link.",
         );
       }
 
-      final File file = await base64ToFile(base64Str);
+      final File file = await _downloadToTemp(enhancedUrl);
       try {
         final targetPath = file.path.replaceFirst(
           RegExp(r'\.[^\.]+$'),
@@ -430,4 +400,55 @@ Future<File> base64ToFile(String base64Str) async {
   );
   await tempFile.writeAsBytes(bytes);
   return tempFile;
+}
+
+/// The link to the processed photo in the Photoroom pipeline response
+/// (`data.enhanced_url`, or `data.cloudinary_url`), or null when the
+/// response is not a success or carries no https link.
+String? photoroomResultUrl(dynamic responseData) {
+  dynamic body = responseData;
+  if (body is String) {
+    try {
+      body = jsonDecode(body);
+    } catch (_) {
+      return null;
+    }
+  }
+  if (body is! Map) return null;
+  final status = body['status'];
+  if (status == false || status?.toString() == 'false') return null;
+  final data = body['data'];
+  if (data is! Map) return null;
+  for (final key in const ['enhanced_url', 'cloudinary_url']) {
+    final url = data[key]?.toString().trim() ?? '';
+    if (url.startsWith('https://')) return url;
+  }
+  return null;
+}
+
+/// Download the processed photo to a temp file. A plain Dio is used so the
+/// app's login token is never sent to the image host.
+Future<File> _downloadToTemp(String url) async {
+  final response = await Dio().get<List<int>>(
+    url,
+    options: Options(
+      responseType: ResponseType.bytes,
+      receiveTimeout: const Duration(seconds: 60),
+    ),
+  );
+  final bytes = response.data;
+  if (bytes == null || bytes.isEmpty) {
+    throw Exception('Enhanced image download was empty.');
+  }
+  final ext = RegExp(r'\.(png|jpe?g|webp)(?:\?|$)', caseSensitive: false)
+          .firstMatch(url)
+          ?.group(1)
+          ?.toLowerCase() ??
+      'jpg';
+  final tempDir = await getTemporaryDirectory();
+  final file = File(
+    '${tempDir.path}/enhanced_image_${DateTime.now().millisecondsSinceEpoch}.$ext',
+  );
+  await file.writeAsBytes(bytes);
+  return file;
 }

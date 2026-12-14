@@ -163,7 +163,9 @@ class ApiEndPoints {
   static String addCoupon = "addCoupon";
   static String updateCoupon = "updateCoupon";
   static String deleteCoupon = "deleteCoupon";
-  static String imageEnhance = "openai-image-enhance";
+  /// Photo enhancement: Photoroom background cut-out, then Cloudinary crop and
+  /// light (backend FOOD_PHOTO_PIPELINE_ENABLED). Replaces "openai-image-enhance".
+  static String imageEnhance = "image-enhance/food-photo-pipeline";
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";
