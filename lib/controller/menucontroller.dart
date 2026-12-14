@@ -749,10 +749,12 @@ class MenuController extends GetxController {
             toolbarColor: const Color(0xFFFF5216),
             toolbarWidgetColor: Colors.white,
             activeControlsWidgetColor: const Color(0xFFFF5216),
-            initAspectRatio: CropAspectRatioPreset.square,
+            // Start on the whole photo: the vendor crops only if they want to
+            // (a square start cut product photos, client report 14 Dec).
+            initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false,
           ),
-          IOSUiSettings(title: S.current.cropImage, minimumAspectRatio: 1.0),
+          IOSUiSettings(title: S.current.cropImage),
         ],
       );
       if (cropped != null) {

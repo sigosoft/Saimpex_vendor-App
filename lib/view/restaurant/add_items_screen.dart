@@ -527,7 +527,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 child: Image.file(
                                   File(controller.pickedImageFile!.path),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               Positioned(

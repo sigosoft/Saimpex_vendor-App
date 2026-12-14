@@ -353,14 +353,14 @@ class EditMenuImageThumbnails extends StatelessWidget {
                         networkImageUrls[index],
                         width: 64,
                         height: 64,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         errorBuilder: (_, __, ___) => _placeholder(),
                       )
                     : Image.file(
                         File(localImages[index - networkImageUrls.length].path),
                         width: 64,
                         height: 64,
-                        fit: BoxFit.cover,
+                        fit: BoxFit.contain,
                         errorBuilder: (_, __, ___) => _placeholder(),
                       ),
               ),

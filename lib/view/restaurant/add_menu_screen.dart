@@ -709,7 +709,7 @@ class _AddMenuScreenState extends State<AddMenuScreen> {
                               File(controller.uploadedImages[index].path),
                               width: screenHeight * 0.08,
                               height: screenHeight * 0.08,
-                              fit: BoxFit.cover,
+                              fit: BoxFit.contain,
                               errorBuilder: (_, __, ___) => Container(
                                 width: screenHeight * 0.08,
                                 height: screenHeight * 0.08,
