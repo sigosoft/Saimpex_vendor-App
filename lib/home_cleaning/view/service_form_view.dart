@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -161,7 +162,9 @@ class _ServiceFormViewState extends State<ServiceFormView> {
 
   Future<File?> _pick() async {
     final x = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 80, maxWidth: 1600);
-    return x == null ? null : File(x.path);
+    if (x == null || !mounted) return null;
+    final processed = await cropAndEnhance(context, x);
+    return processed == null ? null : File(processed.path);
   }
 
   void _reset() => setState(() {

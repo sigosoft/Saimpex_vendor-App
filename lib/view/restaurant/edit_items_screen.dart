@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -574,10 +575,13 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                         const SizedBox(width: 12),
                         InkWell(
                           onTap: () async {
-                            final picked = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
+                            final pickedRaw = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                               source: ImageSource.gallery,
                               imageQuality: 85,
                             );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                             if (picked != null) {
                               setDialogState(() {
                                 optImage = picked;
@@ -1187,11 +1191,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                     const SizedBox(width: 10),
                                     InkWell(
                                       onTap: () async {
-                                        final picked =
+                                        final pickedRaw =
                                             await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                           source: ImageSource.gallery,
                                           imageQuality: 85,
                                         );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                         if (picked != null) {
                                           setState(
                                             () => item.imageFile = picked,
@@ -1256,11 +1263,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                       children: [
                                         GestureDetector(
                                           onTap: () async {
-                                            final picked =
+                                            final pickedRaw =
                                                 await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                               source: ImageSource.gallery,
                                               imageQuality: 85,
                                             );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                             if (picked != null) {
                                               setState(
                                                 () => item.imageFile = picked,
@@ -1850,11 +1860,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                     const SizedBox(width: 10),
                                     InkWell(
                                       onTap: () async {
-                                        final picked =
+                                        final pickedRaw =
                                             await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                           source: ImageSource.gallery,
                                           imageQuality: 85,
                                         );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                         if (picked != null) {
                                           setState(
                                             () => extra.imageFile = picked,
@@ -1972,11 +1985,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                         children: [
                                           GestureDetector(
                                             onTap: () async {
-                                              final picked =
+                                              final pickedRaw =
                                                   await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                                                 source: ImageSource.gallery,
                                                 imageQuality: 85,
                                               );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                               if (picked != null) {
                                                 setState(() {
                                                   extra.imageFile = picked;

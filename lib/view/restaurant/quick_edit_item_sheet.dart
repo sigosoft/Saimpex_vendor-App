@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'dart:convert';
 
 import 'package:dio/dio.dart' as dio;
@@ -261,8 +262,14 @@ class _QuickEditItemSheetState extends State<QuickEditItemSheet> {
   }
 
   Future<void> _pick() async {
+    // A custom picker (tests) is used as it is; the real picker goes through
+    // crop + enhancement like every other item photo.
     final path = await (widget.pickImage ??
-        () async => (await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600, source: ImageSource.gallery, imageQuality: 85))?.path)();
+        () async {
+          final raw = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600, source: ImageSource.gallery, imageQuality: 85);
+          if (raw == null || !mounted) return null;
+          return (await cropAndEnhance(context, raw))?.path;
+        })();
     if (path != null && mounted) setState(() => _imagePath = path);
   }
 

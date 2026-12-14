@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/utils/app_error.dart';
 import 'dart:io';
 
@@ -44,7 +45,10 @@ class _CleanerFormViewState extends State<CleanerFormView> {
 
   Future<void> _pick() async {
     final x = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 80, maxWidth: 800);
-    if (x != null) setState(() => _photo = File(x.path));
+    if (x == null || !mounted) return;
+    // A person's photo: crop only, no product-style enhancement.
+    final processed = await cropAndEnhance(context, x, enhance: false);
+    if (processed != null) setState(() => _photo = File(processed.path));
   }
 
   Future<void> _save() async {

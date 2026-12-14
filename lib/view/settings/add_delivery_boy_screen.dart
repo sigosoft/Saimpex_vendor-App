@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/api_message.dart';
 import 'dart:io';
@@ -341,12 +342,17 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     if (source == null) return;
     try {
       final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 85);
-      if (picked != null) {
+      // A person's photo and an ID document: crop only, never the product-style
+      // enhancement (it would cut the background out of a document).
+      final processed = picked == null || !mounted
+          ? null
+          : await cropAndEnhance(context, picked, enhance: false);
+      if (processed != null) {
         setState(() {
           if (isProfile) {
-            _imageFile = File(picked.path);
+            _imageFile = File(processed.path);
           } else {
-            _idProofFile = File(picked.path);
+            _idProofFile = File(processed.path);
           }
         });
       }

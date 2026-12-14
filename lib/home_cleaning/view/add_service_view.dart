@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:fluttertoast/fluttertoast.dart';
@@ -268,9 +269,12 @@ class _AddServiceViewState extends State<AddServiceView> {
         source: ImageSource.gallery,
         imageQuality: 85,
       );
-      if (image != null) {
+      final processed = image == null || !mounted
+          ? null
+          : await cropAndEnhance(context, image);
+      if (processed != null) {
         setState(() {
-          _pickedImage = File(image.path);
+          _pickedImage = File(processed.path);
         });
       }
     } catch (_) {}

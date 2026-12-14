@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:dio/dio.dart';
@@ -417,9 +418,12 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
         final List<XFile> pickedList = await picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600,
           imageQuality: 85,
         );
-        if (pickedList.isNotEmpty) {
+        final processed = pickedList.isEmpty || !mounted
+            ? <XFile>[]
+            : await cropAndEnhanceAll(context, pickedList);
+        if (processed.isNotEmpty) {
           setState(() {
-            _selectedImages.addAll(pickedList);
+            _selectedImages.addAll(processed);
           });
         }
       } else {
@@ -427,9 +431,12 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
           source: ImageSource.camera,
           imageQuality: 85,
         );
-        if (picked != null) {
+        final processed = picked == null || !mounted
+            ? null
+            : await cropAndEnhance(context, picked);
+        if (processed != null) {
           setState(() {
-            _selectedImages.add(picked);
+            _selectedImages.add(processed);
           });
         }
       }
