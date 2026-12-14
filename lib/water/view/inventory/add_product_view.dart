@@ -996,7 +996,7 @@ class _ImagesPreviewList extends StatelessWidget {
                     File(img.path),
                     width: 95,
                     height: 110,
-                    fit: BoxFit.cover,
+                    fit: BoxFit.contain,
                   ),
                 ),
               ),
