@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 
 void main() {
+  fitWholePhotoTests();
   test('reads enhanced_url from a successful pipeline response', () {
     final url = photoroomResultUrl({
       'status': true,
@@ -41,5 +42,23 @@ void main() {
       }),
       isNull,
     );
+  });
+}
+
+void fitWholePhotoTests() {
+  test('turns the square fill into fit-with-white-padding', () {
+    expect(
+      fitWholePhoto(
+        'https://res.cloudinary.com/x/image/upload/c_fill,g_auto,ar_1:1,w_1200/e_auto_brightness/q_auto,f_auto/v1/a/b',
+      ),
+      'https://res.cloudinary.com/x/image/upload/c_pad,ar_1:1,w_1200,b_white/e_auto_brightness/q_auto,f_auto/v1/a/b',
+    );
+  });
+
+  test('leaves a link that is already padded, or any other link, alone', () {
+    const padded =
+        'https://res.cloudinary.com/x/image/upload/c_pad,ar_1:1,w_1200,b_white/q_auto/v1/a';
+    expect(fitWholePhoto(padded), padded);
+    expect(fitWholePhoto('https://example.com/a.jpg'), 'https://example.com/a.jpg');
   });
 }

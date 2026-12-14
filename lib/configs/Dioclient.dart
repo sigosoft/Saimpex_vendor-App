@@ -422,10 +422,20 @@ String? photoroomResultUrl(dynamic responseData) {
   if (data is! Map) return null;
   for (final key in const ['enhanced_url', 'cloudinary_url']) {
     final url = data[key]?.toString().trim() ?? '';
-    if (url.startsWith('https://')) return url;
+    if (url.startsWith('https://')) return fitWholePhoto(url);
   }
   return null;
 }
+
+/// The server's link fills the photo to a square (`c_fill,g_auto`), which cuts
+/// the sides off a wide product photo. Ask for the whole photo instead:
+/// `c_pad` with a white background (the same change as backend #328). Done here
+/// too so photos are not cut while the server still runs the old setting; a
+/// link that is already `c_pad` is left as it is.
+String fitWholePhoto(String url) => url.replaceFirstMapped(
+  RegExp(r'/c_fill,g_auto,(ar_[^,/]+,w_\d+)(?=/)'),
+  (m) => '/c_pad,${m[1]},b_white',
+);
 
 /// Download the processed photo to a temp file. A plain Dio is used so the
 /// app's login token is never sent to the image host.
