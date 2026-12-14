@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/model/delivery_boys_model.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
+import 'package:get/get.dart' hide MultipartFile, FormData;
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class AddDeliveryBoyScreen extends StatefulWidget {
@@ -481,7 +482,176 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     }
   }
 
+  Future<void> _onDeleteDeliveryBoy() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      barrierColor: const Color(0xFF1A1A1A).withValues(alpha: 0.45),
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        backgroundColor: Colors.white,
+        title: Text(
+          S.of(context).rsDeleteDeliveryBoy,
+          style: appFont('Rubik', 
+            fontWeight: FontWeight.w700,
+            fontSize: 18,
+            color: const Color(0xFF1F2937),
+          ),
+        ),
+        content: Text(
+          _nameController.text.trim().isNotEmpty
+              ? S.of(context).rsConfirmDeleteDeliveryBoyNamed(
+                  _nameController.text.trim(),
+                )
+              : S.of(context).rsConfirmDeleteDeliveryBoy,
+          style: appFont('Rubik', 
+            fontSize: 14,
+            color: const Color(0xFF6B7280),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(
+              S.of(context).cancel,
+              style: appFont('Rubik', 
+                color: const Color(0xFF6B7280),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(
+              S.of(context).delete,
+              style: appFont('Rubik', 
+                color: const Color(0xFFEF4444),
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
 
+    if (confirmed != true) return;
+    await _deleteDeliveryBoyApi();
+  }
+
+  Future<void> _deleteDeliveryBoyApi() async {
+    final userId =
+        widget.deliveryBoy?.id ??
+        widget.deliveryBoy?.rawJson?['id'] ??
+        widget.deliveryBoy?.rawJson?['user_id'];
+    if (userId == null) return;
+
+    showLoadingDialog(context);
+
+    try {
+      final token = await getSavedObject("token");
+      if (token != null && token.toString().isNotEmpty) {
+        DioClient().updateToken(token.toString());
+      }
+
+      final bodyMap = <String, dynamic>{
+        "user_id": userId.toString(),
+        "id": userId.toString(),
+      };
+
+      String base = ApiConfigs.BASE_URL.trim();
+      if (base.endsWith('/')) base = base.substring(0, base.length - 1);
+      final cleanEndpoint = ApiEndPoints.deleteDeliveryBoy.replaceFirst(
+        RegExp(r'^/'),
+        '',
+      );
+      final fullUrl = cleanEndpoint.startsWith('vendorapp/')
+          ? "$base/$cleanEndpoint"
+          : "$base/vendorapp/$cleanEndpoint";
+
+      final headers = <String, dynamic>{
+        "Accept": "application/json",
+        "Authorization": "Bearer $token",
+      };
+
+      debugPrint(
+        "==================== POST DELETE DELIVERY BOY ====================",
+      );
+      debugPrint("API Call: POST $fullUrl");
+      debugPrint("Header: $headers");
+      debugPrint("Request Body: $bodyMap");
+
+      print(
+        "==================== POST DELETE DELIVERY BOY ====================",
+      );
+      print("API Call: POST $fullUrl");
+      print("Header: $headers");
+      print("Request Body: $bodyMap");
+
+      final response = await DioClient().post(
+        ApiEndPoints.deleteDeliveryBoy,
+        body: FormData.fromMap(bodyMap),
+      );
+
+      debugPrint("Response Status Code: ${response.statusCode}");
+      debugPrint("Response Body: ${response.data}");
+      debugPrint(
+        "==================================================================",
+      );
+
+      print("Response Status Code: ${response.statusCode}");
+      print("Response Body: ${response.data}");
+      print(
+        "==================================================================",
+      );
+
+      if (mounted) {
+        Get.back();
+      }
+
+      final resData = response.data;
+      final bool isSuccess =
+          resData is Map &&
+          (resData['status'] == true || resData['status'].toString() == 'true');
+
+      if (isSuccess) {
+        final message =
+            ApiMessage.local(resData) ??
+            S.current.rsDeliveryBoyDeleted;
+        if (mounted) {
+          showToast(context, message);
+          Navigator.of(context).pop(true);
+        }
+      } else {
+        final message = resData is Map
+            ? ApiMessage.local(resData) ??
+                  S.current.rsFailedDeleteDeliveryBoy
+            : S.current.rsFailedDeleteDeliveryBoy;
+        if (mounted) {
+          showToast(context, message);
+        }
+      }
+    } catch (e) {
+      if (mounted) {
+        Get.back();
+      }
+      debugPrint(
+        "==================== POST DELETE DELIVERY BOY ERROR ====================",
+      );
+      debugPrint("Error: $e");
+      debugPrint(
+        "========================================================================",
+      );
+      print(
+        "==================== POST DELETE DELIVERY BOY ERROR ====================",
+      );
+      print("Error: $e");
+      print(
+        "========================================================================",
+      );
+      if (mounted) {
+        showToast(context, friendlyError(e));
+      }
+    }
+  }
 
   String _getDeliveryBoyUrl() {
     final rawBase = ApiConfigs.BASE_URL.trim();
@@ -783,6 +953,45 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
               ),
           ],
         ),
+        actions: [
+          if (_isEditing)
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.more_vert, color: Color(0xFF333E63)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              color: Colors.white,
+              elevation: 4,
+              onSelected: (value) {
+                if (value == 'delete') {
+                  _onDeleteDeliveryBoy();
+                }
+              },
+              itemBuilder: (ctx) => [
+                PopupMenuItem<String>(
+                  value: 'delete',
+                  child: Row(
+                    children: [
+                      const Icon(
+                        Icons.delete_outline_rounded,
+                        color: Color(0xFFEF4444),
+                        size: 20,
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        S.of(context).delete,
+                        style: appFont('Rubik', 
+                          color: const Color(0xFFEF4444),
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+        ],
         bottom: PreferredSize(
           preferredSize: const Size.fromHeight(1.0),
           child: Divider(color: Colors.grey.withOpacity(0.1), height: 1),
