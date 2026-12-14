@@ -605,7 +605,9 @@ class ChatController extends GetxController {
       );
 
       Map<String, dynamic> body = {
-        "message": uploadFile,
+        // chat/sendMessage reads the photo from `image` (required when
+        // message_type is image, max 5 MB); `message` is the text field.
+        "image": uploadFile,
         "message_type": "image",
       };
 
