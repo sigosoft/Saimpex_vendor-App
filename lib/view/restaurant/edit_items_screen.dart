@@ -534,7 +534,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                   File(optImage!.path),
                                   width: 44,
                                   height: 44,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 )
                               : (optAssetPath != null &&
                                       optAssetPath!.isNotEmpty)
@@ -542,7 +542,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                       optAssetPath!,
                                       width: 44,
                                       height: 44,
-                                      fit: BoxFit.cover,
+                                      fit: BoxFit.contain,
                                     )
                                   : (optImageUrl != null &&
                                           optImageUrl!.isNotEmpty)
@@ -550,7 +550,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                           imageUrl: optImageUrl!,
                                           width: 44,
                                           height: 44,
-                                          fit: BoxFit.cover,
+                                          fit: BoxFit.contain,
                                         )
                                       : Container(
                                           width: 44,
@@ -846,7 +846,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                   borderRadius: BorderRadius.circular(16),
                                   child: Image.file(
                                     File(controller.pickedImageFile!.path),
-                                    fit: BoxFit.cover,
+                                    fit: BoxFit.contain,
                                   ),
                                 ),
                                 Positioned(
@@ -888,7 +888,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                       borderRadius: BorderRadius.circular(16),
                                       child: CachedNetworkImage(
                                         imageUrl: existingImageUrl,
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.contain,
                                         placeholder: (context, url) =>
                                             const Center(
                                           child: CircularProgressIndicator(),
@@ -1241,7 +1241,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                               File(item.imageFile!.path),
                                               width: 44,
                                               height: 44,
-                                              fit: BoxFit.cover,
+                                              fit: BoxFit.contain,
                                             )
                                           : (item.assetPath != null &&
                                                   item.assetPath!.isNotEmpty)
@@ -1249,13 +1249,13 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                   item.assetPath!,
                                                   width: 44,
                                                   height: 44,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                 )
                                               : CachedNetworkImage(
                                                   imageUrl: item.imageUrl!,
                                                   width: 44,
                                                   height: 44,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                 ),
                                     ),
                                     const Spacer(),
@@ -1503,7 +1503,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                   File(opt.imageFile!.path),
                                                   width: 44,
                                                   height: 44,
-                                                  fit: BoxFit.cover,
+                                                  fit: BoxFit.contain,
                                                 )
                                               : (opt.assetPath != null &&
                                                       opt.assetPath!.isNotEmpty)
@@ -1511,7 +1511,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                       opt.assetPath!,
                                                       width: 44,
                                                       height: 44,
-                                                      fit: BoxFit.cover,
+                                                      fit: BoxFit.contain,
                                                     )
                                                   : (opt.imageUrl != null &&
                                                           opt.imageUrl!
@@ -1521,7 +1521,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                               opt.imageUrl!,
                                                           width: 44,
                                                           height: 44,
-                                                          fit: BoxFit.cover,
+                                                          fit: BoxFit.contain,
                                                         )
                                                       : Container(
                                                           width: 44,
@@ -1913,7 +1913,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                 File(extra.imageFile!.path),
                                                 width: 44,
                                                 height: 44,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.contain,
                                               )
                                             : (extra.assetPath != null &&
                                                     extra.assetPath!.isNotEmpty)
@@ -1921,7 +1921,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                     extra.assetPath!,
                                                     width: 44,
                                                     height: 44,
-                                                    fit: BoxFit.cover,
+                                                    fit: BoxFit.contain,
                                                   )
                                                 : (extra.imageUrl != null &&
                                                         extra.imageUrl!
@@ -1931,7 +1931,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                                             extra.imageUrl!,
                                                         width: 44,
                                                         height: 44,
-                                                        fit: BoxFit.cover,
+                                                        fit: BoxFit.contain,
                                                       )
                                                     : Container(
                                                         width: 44,

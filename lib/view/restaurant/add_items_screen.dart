@@ -278,7 +278,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   File(optImage!.path),
                                   width: 44,
                                   height: 44,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 )
                               : Container(
                                   width: 44,
@@ -531,7 +531,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 child: Image.file(
                                   File(controller.pickedImageFile!.path),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               Positioned(
@@ -890,7 +890,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                       File(item.imageFile!.path),
                                       width: 44,
                                       height: 44,
-                                      fit: BoxFit.cover,
+                                      fit: BoxFit.contain,
                                     ),
                                   ),
                                   const Spacer(),
@@ -1140,7 +1140,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                                 File(opt.imageFile!.path),
                                                 width: 44,
                                                 height: 44,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.contain,
                                               )
                                             : Container(
                                                 width: 44,
@@ -1501,7 +1501,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                         File(extra.imageFile!.path),
                                         width: 44,
                                         height: 44,
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.contain,
                                       ),
                                     ),
                                     const SizedBox(width: 10),

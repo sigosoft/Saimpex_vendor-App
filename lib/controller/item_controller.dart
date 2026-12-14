@@ -161,7 +161,7 @@ class ItemController extends GetxController {
             toolbarColor: const Color(0xFFFF5216),
             toolbarWidgetColor: Colors.white,
             activeControlsWidgetColor: const Color(0xFFFF5216),
-            initAspectRatio: CropAspectRatioPreset.square,
+            initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false,
           ),
           IOSUiSettings(title: S.current.cropImage, minimumAspectRatio: 1.0),
