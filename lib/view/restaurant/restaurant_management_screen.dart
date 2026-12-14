@@ -330,8 +330,19 @@ class _RestaurantManagementScreenState
             debugPrint("[RestaurantManagement] Image enhanced successfully!");
           }
         } catch (e) {
-          debugPrint("[RestaurantManagement] Image enhancement/compression failed: $e.");
-          rethrow;
+          // Enhancement is optional: when it is unavailable (server error,
+          // OpenAI down, timeout) save the category with the original photo.
+          debugPrint("[RestaurantManagement] Image enhancement failed, using the original photo: $e");
+        }
+        if (imageFile == null || categoryImageFile == null) {
+          imageFile = await dio.MultipartFile.fromFile(
+            pickedImage.path,
+            filename: pickedImage.name,
+          );
+          categoryImageFile = await dio.MultipartFile.fromFile(
+            pickedImage.path,
+            filename: pickedImage.name,
+          );
         }
       } else if (item == null) {
         imageFile = await _defaultCategoryImage();

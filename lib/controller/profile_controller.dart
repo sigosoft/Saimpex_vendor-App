@@ -1598,9 +1598,13 @@ class ProfileController extends GetxController {
           debugPrint("[ProfileController] Image enhanced successfully!");
         }
       } catch (e) {
-        debugPrint("[ProfileController] Image enhancement failed: $e.");
-        rethrow;
+        // Enhancement is optional: upload the original photo when it fails.
+        debugPrint("[ProfileController] Image enhancement failed, using the original photo: $e");
       }
+      uploadFile ??= await dio.MultipartFile.fromFile(
+        pickedFile.path,
+        filename: filename,
+      );
 
       final formData = dio.FormData.fromMap({
         "file": uploadFile,
