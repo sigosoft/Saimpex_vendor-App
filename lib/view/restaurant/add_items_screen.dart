@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -277,7 +278,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   File(optImage!.path),
                                   width: 44,
                                   height: 44,
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 )
                               : Container(
                                   width: 44,
@@ -301,10 +302,13 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                         const SizedBox(width: 10),
                         InkWell(
                           onTap: () async {
-                            final picked = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
+                            final pickedRaw = await ImagePicker().pickImage(maxWidth: 1600, maxHeight: 1600,
                               source: ImageSource.gallery,
                               imageQuality: 85,
                             );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                             if (picked != null) {
                               setDialogState(() => optImage = picked);
                             }
@@ -527,7 +531,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                 borderRadius: BorderRadius.circular(16),
                                 child: Image.file(
                                   File(controller.pickedImageFile!.path),
-                                  fit: BoxFit.cover,
+                                  fit: BoxFit.contain,
                                 ),
                               ),
                               Positioned(
@@ -840,11 +844,14 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   const SizedBox(width: 10),
                                   InkWell(
                                     onTap: () async {
-                                      final picked = await ImagePicker()
+                                      final pickedRaw = await ImagePicker()
                                           .pickImage(maxWidth: 1600, maxHeight: 1600,
                                             source: ImageSource.gallery,
                                             imageQuality: 85,
                                           );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                       if (picked != null) {
                                         setState(() => item.imageFile = picked);
                                       }
@@ -883,7 +890,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                       File(item.imageFile!.path),
                                       width: 44,
                                       height: 44,
-                                      fit: BoxFit.cover,
+                                      fit: BoxFit.contain,
                                     ),
                                   ),
                                   const Spacer(),
@@ -891,11 +898,14 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                     children: [
                                       GestureDetector(
                                         onTap: () async {
-                                          final picked = await ImagePicker()
+                                          final pickedRaw = await ImagePicker()
                                               .pickImage(maxWidth: 1600, maxHeight: 1600,
                                                 source: ImageSource.gallery,
                                                 imageQuality: 85,
                                               );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                           if (picked != null) {
                                             setState(
                                               () => item.imageFile = picked,
@@ -1130,7 +1140,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                                 File(opt.imageFile!.path),
                                                 width: 44,
                                                 height: 44,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.contain,
                                               )
                                             : Container(
                                                 width: 44,
@@ -1441,11 +1451,14 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                   const SizedBox(width: 10),
                                   InkWell(
                                     onTap: () async {
-                                      final picked = await ImagePicker()
+                                      final pickedRaw = await ImagePicker()
                                           .pickImage(maxWidth: 1600, maxHeight: 1600,
                                             source: ImageSource.gallery,
                                             imageQuality: 85,
                                           );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                       if (picked != null) {
                                         setState(
                                           () => extra.imageFile = picked,
@@ -1488,7 +1501,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                         File(extra.imageFile!.path),
                                         width: 44,
                                         height: 44,
-                                        fit: BoxFit.cover,
+                                        fit: BoxFit.contain,
                                       ),
                                     ),
                                     const SizedBox(width: 10),
@@ -1528,11 +1541,14 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                                       children: [
                                         GestureDetector(
                                           onTap: () async {
-                                            final picked = await ImagePicker()
+                                            final pickedRaw = await ImagePicker()
                                                 .pickImage(maxWidth: 1600, maxHeight: 1600,
                                                   source: ImageSource.gallery,
                                                   imageQuality: 85,
                                                 );
+                            final picked = pickedRaw == null || !context.mounted
+                                ? null
+                                : await cropAndEnhance(context, pickedRaw);
                                             if (picked != null) {
                                               setState(
                                                 () => extra.imageFile = picked,
