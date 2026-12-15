@@ -2180,6 +2180,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "photoChooseAnother": MessageLookupByLibrary.simpleMessage(
       "اختيار صورة أخرى",
     ),
+    "photoEnhanceAsIs": MessageLookupByLibrary.simpleMessage(
+      "استخدام الصورة كما هي",
+    ),
+    "photoEnhanceAsIsHint": MessageLookupByLibrary.simpleMessage("بدون تعديل"),
+    "photoEnhanceContinue": MessageLookupByLibrary.simpleMessage("متابعة"),
+    "photoEnhanceKeep": MessageLookupByLibrary.simpleMessage(
+      "الإبقاء على الخلفية",
+    ),
+    "photoEnhanceKeepHint": MessageLookupByLibrary.simpleMessage(
+      "يحسّن الإضاءة والألوان والحدة",
+    ),
+    "photoEnhanceRemove": MessageLookupByLibrary.simpleMessage("إزالة الخلفية"),
+    "photoEnhanceRemoveHint": MessageLookupByLibrary.simpleMessage(
+      "المنتج على خلفية بيضاء نظيفة",
+    ),
+    "photoEnhanceTitle": MessageLookupByLibrary.simpleMessage(
+      "تحسين هذه الصورة",
+    ),
     "photoIssueBlurry": MessageLookupByLibrary.simpleMessage(
       "الصورة تبدو غير واضحة. ثبّت الهاتف واضغط على الشاشة لضبط التركيز.",
     ),

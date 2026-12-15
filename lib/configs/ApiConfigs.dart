@@ -166,6 +166,8 @@ class ApiEndPoints {
   /// Photo enhancement: Photoroom background cut-out, then Cloudinary crop and
   /// light (backend FOOD_PHOTO_PIPELINE_ENABLED). Replaces "openai-image-enhance".
   static String imageEnhance = "image-enhance/food-photo-pipeline";
+  /// Improve a photo and keep its background (uploads it; the app builds the improved link).
+  static String imageImprove = "image-enhance/improve";
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";

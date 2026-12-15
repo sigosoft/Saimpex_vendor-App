@@ -16347,6 +16347,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Improve this photo`
+  String get photoEnhanceTitle {
+    return Intl.message(
+      'Improve this photo',
+      name: 'photoEnhanceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keep my background`
+  String get photoEnhanceKeep {
+    return Intl.message(
+      'Keep my background',
+      name: 'photoEnhanceKeep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Improves light, colour and sharpness`
+  String get photoEnhanceKeepHint {
+    return Intl.message(
+      'Improves light, colour and sharpness',
+      name: 'photoEnhanceKeepHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove background`
+  String get photoEnhanceRemove {
+    return Intl.message(
+      'Remove background',
+      name: 'photoEnhanceRemove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product on a clean white background`
+  String get photoEnhanceRemoveHint {
+    return Intl.message(
+      'Product on a clean white background',
+      name: 'photoEnhanceRemoveHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use as it is`
+  String get photoEnhanceAsIs {
+    return Intl.message(
+      'Use as it is',
+      name: 'photoEnhanceAsIs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No changes`
+  String get photoEnhanceAsIsHint {
+    return Intl.message(
+      'No changes',
+      name: 'photoEnhanceAsIsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get photoEnhanceContinue {
+    return Intl.message(
+      'Continue',
+      name: 'photoEnhanceContinue',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

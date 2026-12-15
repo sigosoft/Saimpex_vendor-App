@@ -2203,6 +2203,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "photoChooseAnother": MessageLookupByLibrary.simpleMessage(
       "Choose another photo",
     ),
+    "photoEnhanceAsIs": MessageLookupByLibrary.simpleMessage("Use as it is"),
+    "photoEnhanceAsIsHint": MessageLookupByLibrary.simpleMessage("No changes"),
+    "photoEnhanceContinue": MessageLookupByLibrary.simpleMessage("Continue"),
+    "photoEnhanceKeep": MessageLookupByLibrary.simpleMessage(
+      "Keep my background",
+    ),
+    "photoEnhanceKeepHint": MessageLookupByLibrary.simpleMessage(
+      "Improves light, colour and sharpness",
+    ),
+    "photoEnhanceRemove": MessageLookupByLibrary.simpleMessage(
+      "Remove background",
+    ),
+    "photoEnhanceRemoveHint": MessageLookupByLibrary.simpleMessage(
+      "Product on a clean white background",
+    ),
+    "photoEnhanceTitle": MessageLookupByLibrary.simpleMessage(
+      "Improve this photo",
+    ),
     "photoIssueBlurry": MessageLookupByLibrary.simpleMessage(
       "It looks blurry. Hold the phone steady and tap the screen to focus.",
     ),

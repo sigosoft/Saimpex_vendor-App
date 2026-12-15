@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
@@ -314,10 +315,15 @@ class _RestaurantManagementScreenState
       dio.MultipartFile? categoryImageFile;
       if (pickedImage != null) {
         try {
+          if (_categoryEnhance == PhotoEnhanceChoice.asIs) {
+            throw const _KeepOriginalPhoto();
+          }
           debugPrint("[RestaurantManagement] Enhancing image using imageEnhance endpoint...");
           final enhancedBytes = await DioClient().enhanceImageBytes(
             pickedImage.path,
             pickedImage.name,
+            removeBackground:
+                _categoryEnhance == PhotoEnhanceChoice.removeBackground,
           );
           if (enhancedBytes != null) {
             imageFile = dio.MultipartFile.fromBytes(
@@ -548,6 +554,9 @@ class _RestaurantManagementScreenState
     }
   }
 
+  /// What the vendor chose for the category photo (applied when the category is saved).
+  PhotoEnhanceChoice _categoryEnhance = PhotoEnhanceChoice.keepBackground;
+
   Future<void> _pickAndCropCategoryImage(
     ImageSource source,
     void Function(void Function()) setDialogState,
@@ -578,6 +587,11 @@ class _RestaurantManagementScreenState
       );
 
       if (cropped != null) {
+        if (!mounted) return;
+        // The vendor decides: keep the background, remove it, or use the photo as it is.
+        final choice = await askPhotoEnhanceChoice(context);
+        if (choice == null) return;
+        _categoryEnhance = choice;
         setDialogState(() {
           onImageCropped(XFile(cropped.path));
         });
@@ -1918,4 +1932,9 @@ class CircularIntervalList<T> {
     }
     return _vals[_idx++];
   }
+}
+
+/// Thrown to skip enhancement when the vendor chose to use the photo as it is.
+class _KeepOriginalPhoto implements Exception {
+  const _KeepOriginalPhoto();
 }

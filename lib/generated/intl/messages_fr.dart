@@ -2417,6 +2417,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "photoChooseAnother": MessageLookupByLibrary.simpleMessage(
       "Choisir une autre photo",
     ),
+    "photoEnhanceAsIs": MessageLookupByLibrary.simpleMessage(
+      "Utiliser telle quelle",
+    ),
+    "photoEnhanceAsIsHint": MessageLookupByLibrary.simpleMessage(
+      "Aucune modification",
+    ),
+    "photoEnhanceContinue": MessageLookupByLibrary.simpleMessage("Continuer"),
+    "photoEnhanceKeep": MessageLookupByLibrary.simpleMessage(
+      "Garder mon arrière-plan",
+    ),
+    "photoEnhanceKeepHint": MessageLookupByLibrary.simpleMessage(
+      "Améliore la lumière, les couleurs et la netteté",
+    ),
+    "photoEnhanceRemove": MessageLookupByLibrary.simpleMessage(
+      "Supprimer l\'arrière-plan",
+    ),
+    "photoEnhanceRemoveHint": MessageLookupByLibrary.simpleMessage(
+      "Produit sur un fond blanc uni",
+    ),
+    "photoEnhanceTitle": MessageLookupByLibrary.simpleMessage(
+      "Améliorer cette photo",
+    ),
     "photoIssueBlurry": MessageLookupByLibrary.simpleMessage(
       "Elle semble floue. Tenez le téléphone stable et touchez l\'écran pour faire la mise au point.",
     ),

@@ -3779,5 +3779,13 @@
     }
   },
   "photoChooseAnother": "Choisir une autre photo",
-  "photoUseAnyway": "Utiliser quand même"
+  "photoUseAnyway": "Utiliser quand même",
+  "photoEnhanceTitle": "Améliorer cette photo",
+  "photoEnhanceKeep": "Garder mon arrière-plan",
+  "photoEnhanceKeepHint": "Améliore la lumière, les couleurs et la netteté",
+  "photoEnhanceRemove": "Supprimer l'arrière-plan",
+  "photoEnhanceRemoveHint": "Produit sur un fond blanc uni",
+  "photoEnhanceAsIs": "Utiliser telle quelle",
+  "photoEnhanceAsIsHint": "Aucune modification",
+  "photoEnhanceContinue": "Continuer"
 }

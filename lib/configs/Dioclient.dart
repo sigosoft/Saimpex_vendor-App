@@ -241,6 +241,9 @@ class DioClient {
     int width = 1024,
     int height = 1024,
     String format = 'png',
+    // false: improve light, colour and sharpness and keep the photo's own
+    // background. true: also remove the background (Photoroom, product on white).
+    bool removeBackground = false,
   }) async {
     File? tempCompressedOriginal;
     try {
@@ -249,7 +252,9 @@ class DioClient {
         final originalFile = File(localPath);
         if (await originalFile.exists()) {
           final originalSize = await originalFile.length();
-          if (originalSize > 1.5 * 1024 * 1024) {
+          // The Photoroom route needs a small upload; keeping the background only
+          // uploads the photo, so leave it at full quality unless it is huge.
+          if (originalSize > (removeBackground ? 1.5 : 6.0) * 1024 * 1024) {
             debugPrint(
               "[DioClient] Original image is large (${(originalSize / 1024 / 1024).toStringAsFixed(1)} MB). Compressing before enhancement...",
             );
@@ -261,7 +266,7 @@ class DioClient {
                   localPath,
                   targetPath,
                   format: CompressFormat.jpeg,
-                  quality: 75,
+                  quality: removeBackground ? 75 : 88,
                 );
             if (compressedFile != null) {
               pathToUpload = compressedFile.path;
@@ -288,7 +293,10 @@ class DioClient {
       });
 
       final enhanceResponse = await dio.post(
-        ApiConfigs.BASE_URL + ApiEndPoints.imageEnhance,
+        ApiConfigs.BASE_URL +
+            (removeBackground
+                ? ApiEndPoints.imageEnhance
+                : ApiEndPoints.imageImprove),
         data: enhanceBody,
         options: Options(
           responseType: ResponseType.json,
@@ -301,7 +309,9 @@ class DioClient {
       debugPrint(
         "image-enhance (photoroom) response statusCode: ${enhanceResponse.statusCode}",
       );
-      final enhancedUrl = photoroomResultUrl(enhanceResponse.data);
+      final enhancedUrl = removeBackground
+          ? photoroomResultUrl(enhanceResponse.data)
+          : keepBackgroundUrl(enhanceResponse.data);
       if (enhancedUrl == null) {
         throw Exception(
           "Image enhancement failed: API did not return an enhanced image link.",
@@ -410,6 +420,34 @@ Future<File> base64ToFile(String base64Str) async {
   );
   await tempFile.writeAsBytes(bytes);
   return tempFile;
+}
+
+/// The "improve, keep my background" link: the server uploads the photo and
+/// returns where it is on Cloudinary (`data.original_cloudinary_url`); build
+/// the improved version from it (never larger than 1600 px, automatic
+/// brightness and contrast, vibrance, sharpening, JPEG quality 90). The photo
+/// keeps its own background and shape. Null when the response has no such link.
+String? keepBackgroundUrl(dynamic responseData) {
+  dynamic body = responseData;
+  if (body is String) {
+    try {
+      body = jsonDecode(body);
+    } catch (_) {
+      return null;
+    }
+  }
+  if (body is! Map) return null;
+  final status = body['status'];
+  if (status == false || status?.toString() == 'false') return null;
+  final data = body['data'];
+  if (data is! Map) return null;
+  final original = data['original_cloudinary_url']?.toString().trim() ?? '';
+  final m = RegExp(
+    r'^(https://res\.cloudinary\.com/[^/]+/image/upload/)(v\d+/.+)$',
+  ).firstMatch(original);
+  if (m == null) return null;
+  return '${m[1]}c_limit,w_1600/e_auto_brightness/e_auto_contrast/'
+      'e_vibrance:20/e_sharpen:60/q_90,f_jpg/${m[2]}';
 }
 
 /// The link to the processed photo in the Photoroom pipeline response

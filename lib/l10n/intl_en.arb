@@ -3872,5 +3872,13 @@
     }
   },
   "photoChooseAnother": "Choose another photo",
-  "photoUseAnyway": "Use anyway"
+  "photoUseAnyway": "Use anyway",
+  "photoEnhanceTitle": "Improve this photo",
+  "photoEnhanceKeep": "Keep my background",
+  "photoEnhanceKeepHint": "Improves light, colour and sharpness",
+  "photoEnhanceRemove": "Remove background",
+  "photoEnhanceRemoveHint": "Product on a clean white background",
+  "photoEnhanceAsIs": "Use as it is",
+  "photoEnhanceAsIsHint": "No changes",
+  "photoEnhanceContinue": "Continue"
 }

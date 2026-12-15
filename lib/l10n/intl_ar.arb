@@ -3778,5 +3778,13 @@
     }
   },
   "photoChooseAnother": "اختيار صورة أخرى",
-  "photoUseAnyway": "استخدام الصورة"
+  "photoUseAnyway": "استخدام الصورة",
+  "photoEnhanceTitle": "تحسين هذه الصورة",
+  "photoEnhanceKeep": "الإبقاء على الخلفية",
+  "photoEnhanceKeepHint": "يحسّن الإضاءة والألوان والحدة",
+  "photoEnhanceRemove": "إزالة الخلفية",
+  "photoEnhanceRemoveHint": "المنتج على خلفية بيضاء نظيفة",
+  "photoEnhanceAsIs": "استخدام الصورة كما هي",
+  "photoEnhanceAsIsHint": "بدون تعديل",
+  "photoEnhanceContinue": "متابعة"
 }
