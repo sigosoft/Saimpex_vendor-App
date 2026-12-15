@@ -120,144 +120,147 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m46(stock) => "${stock} Left";
 
-  static String m47(code, time) =>
+  static String m47(width, height) =>
+      "It is small (${width} x ${height} px). Use a larger photo for a sharp result.";
+
+  static String m48(code, time) =>
       "Pre-order ${code} is due at ${time}. Please have it ready.";
 
-  static String m48(time) => "Hidden until ${time}";
+  static String m49(time) => "Hidden until ${time}";
 
-  static String m49(qty) => "Qty: ${qty}";
+  static String m50(qty) => "Qty: ${qty}";
 
-  static String m50(available, prescribed) =>
+  static String m51(available, prescribed) =>
       "${available} of ${prescribed} available";
 
-  static String m51(name) =>
+  static String m52(name) =>
       "Are you sure you want to remove ${name} from the quotation?";
 
-  static String m52(hours, minutes) => "Expires in ${hours} h ${minutes} min";
+  static String m53(hours, minutes) => "Expires in ${hours} h ${minutes} min";
 
-  static String m53(minutes) => "Expires in ${minutes} min";
+  static String m54(minutes) => "Expires in ${minutes} min";
 
-  static String m54(count) => "ORDER ITEMS (${count})";
+  static String m55(count) => "ORDER ITEMS (${count})";
 
-  static String m55(count) =>
+  static String m56(count) =>
       "${count} alternative(s) waiting for the customer\'s answer. They cannot pay until they answer.";
 
-  static String m56(qty, price) => "${qty} × ${price} MRU";
+  static String m57(qty, price) => "${qty} × ${price} MRU";
 
-  static String m57(count) => "${count} in stock";
+  static String m58(count) => "${count} in stock";
 
-  static String m58(count) => "${count} Days";
+  static String m59(count) => "${count} Days";
 
-  static String m59(reason) => "Reason: ${reason}";
+  static String m60(reason) => "Reason: ${reason}";
 
-  static String m60(file) => "Saved: ${file}";
+  static String m61(file) => "Saved: ${file}";
 
-  static String m61(date) => "Added on: ${date}";
+  static String m62(date) => "Added on: ${date}";
 
-  static String m62(name) => "by ${name}";
+  static String m63(name) => "by ${name}";
 
-  static String m63(name) => "Are you sure you want to delete \"${name}\"?";
+  static String m64(name) => "Are you sure you want to delete \"${name}\"?";
 
-  static String m64(id) => "STOCK ID: #${id}";
+  static String m65(id) => "STOCK ID: #${id}";
 
-  static String m65(time) => "Scheduled for ${time}";
+  static String m66(time) => "Scheduled for ${time}";
 
-  static String m66(code) => "Confirm this step for booking ${code}?";
+  static String m67(code) => "Confirm this step for booking ${code}?";
 
-  static String m67(date) =>
+  static String m68(date) =>
       "This booking is scheduled for ${date}, not today.";
 
-  static String m68(count) => "Only ${count} items are available to remove";
+  static String m69(count) => "Only ${count} items are available to remove";
 
-  static String m69(count) => "${count} in stock";
+  static String m70(count) => "${count} in stock";
 
-  static String m70(minutes) =>
+  static String m71(minutes) =>
       "Each change is sent to the customer for approval. With no answer in ${minutes} minutes it is accepted automatically, except a pricier substitute, which is removed. Totals are recalculated automatically.";
 
-  static String m71(qty, amount) => "Ordered: ${qty} · ${amount}";
+  static String m72(qty, amount) => "Ordered: ${qty} · ${amount}";
 
-  static String m72(max) => "Enter a quantity from 1 to ${max}.";
+  static String m73(max) => "Enter a quantity from 1 to ${max}.";
 
-  static String m73(name) =>
+  static String m74(name) =>
       "The customer is told that ${name} is unavailable.";
 
-  static String m74(qty, amount) => "Updated: ${qty} · ${amount}";
+  static String m75(qty, amount) => "Updated: ${qty} · ${amount}";
 
-  static String m75(time) => "Waiting for customer · ${time}";
+  static String m76(time) => "Waiting for customer · ${time}";
 
-  static String m76(code) => "Order #${code}";
+  static String m77(code) => "Order #${code}";
 
-  static String m77(count) => "Upcoming pre-orders (${count})";
+  static String m78(count) => "Upcoming pre-orders (${count})";
 
-  static String m78(count) => "${count} Bottles";
+  static String m79(count) => "${count} Bottles";
 
-  static String m79(count) => "${count} Bottles Left";
+  static String m80(count) => "${count} Bottles Left";
 
-  static String m80(reason) => "Reason: ${reason}";
+  static String m81(reason) => "Reason: ${reason}";
 
-  static String m81(name) => "Are you sure you want to delete \"${name}\"?";
+  static String m82(name) => "Are you sure you want to delete \"${name}\"?";
 
-  static String m82(min, max) => "${min} - ${max} km";
+  static String m83(min, max) => "${min} - ${max} km";
 
-  static String m83(error) => "Error accepting order: ${error}";
+  static String m84(error) => "Error accepting order: ${error}";
 
-  static String m84(error) => "Error accepting subscription: ${error}";
+  static String m85(error) => "Error accepting subscription: ${error}";
 
-  static String m85(error) => "Error adding product: ${error}";
+  static String m86(error) => "Error adding product: ${error}";
 
-  static String m86(error) => "Error cancelling order: ${error}";
+  static String m87(error) => "Error cancelling order: ${error}";
 
-  static String m87(error) => "Error deleting product: ${error}";
+  static String m88(error) => "Error deleting product: ${error}";
 
-  static String m88(error) => "Error marking order as ready: ${error}";
+  static String m89(error) => "Error marking order as ready: ${error}";
 
-  static String m89(error) => "Error pausing subscription: ${error}";
+  static String m90(error) => "Error pausing subscription: ${error}";
 
-  static String m90(error) => "Error preparing order: ${error}";
+  static String m91(error) => "Error preparing order: ${error}";
 
-  static String m91(error) => "Error rejecting subscription: ${error}";
+  static String m92(error) => "Error rejecting subscription: ${error}";
 
-  static String m92(error) => "Error resuming subscription: ${error}";
+  static String m93(error) => "Error resuming subscription: ${error}";
 
-  static String m93(error) => "Error updating item status: ${error}";
+  static String m94(error) => "Error updating item status: ${error}";
 
-  static String m94(error) => "Error updating price: ${error}";
+  static String m95(error) => "Error updating price: ${error}";
 
-  static String m95(error) => "Error updating stock: ${error}";
+  static String m96(error) => "Error updating stock: ${error}";
 
-  static String m96(days) => "Every ${days} days";
+  static String m97(days) => "Every ${days} days";
 
-  static String m97(count) => "All ${count}";
+  static String m98(count) => "All ${count}";
 
-  static String m98(count) => "In Stock ${count}";
+  static String m99(count) => "In Stock ${count}";
 
-  static String m99(count) => "Low Stock ${count}";
+  static String m100(count) => "Low Stock ${count}";
 
-  static String m100(id) => "ID: ${id}";
+  static String m101(id) => "ID: ${id}";
 
-  static String m101(count) => "${count} images selected";
+  static String m102(count) => "${count} images selected";
 
-  static String m102(date) => "Last Sold: ${date}";
+  static String m103(date) => "Last Sold: ${date}";
 
-  static String m103(count) => "+${count} More Products";
+  static String m104(count) => "+${count} More Products";
 
-  static String m104(count) => "ORDER ITEMS (${count})";
+  static String m105(count) => "ORDER ITEMS (${count})";
 
-  static String m105(date) => "Paused on: ${date}";
+  static String m106(date) => "Paused on: ${date}";
 
-  static String m106(start) => "Start ${start}";
+  static String m107(start) => "Start ${start}";
 
-  static String m107(start, end) => "Start ${start} - End ${end}";
+  static String m108(start, end) => "Start ${start} - End ${end}";
 
-  static String m108(count) => "(${count} reviews)";
+  static String m109(count) => "(${count} reviews)";
 
-  static String m109(count) => "${count} scheduled deliveries";
+  static String m110(count) => "${count} scheduled deliveries";
 
-  static String m110(id) => "STOCK ID: ${id}";
+  static String m111(id) => "STOCK ID: ${id}";
 
-  static String m111(open, close) => "Today: ${open} - ${close}";
+  static String m112(open, close) => "Today: ${open} - ${close}";
 
-  static String m112(name) => "Welcome to ${name}!";
+  static String m113(name) => "Welcome to ${name}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2196,6 +2199,39 @@ class MessageLookup extends MessageLookupByLibrary {
       "Pharmacy Profile",
     ),
     "phoneNumber": MessageLookupByLibrary.simpleMessage("Phone Number"),
+    "photoCheckTitle": MessageLookupByLibrary.simpleMessage("Check your photo"),
+    "photoChooseAnother": MessageLookupByLibrary.simpleMessage(
+      "Choose another photo",
+    ),
+    "photoEnhanceAsIs": MessageLookupByLibrary.simpleMessage("Use as it is"),
+    "photoEnhanceAsIsHint": MessageLookupByLibrary.simpleMessage("No changes"),
+    "photoEnhanceContinue": MessageLookupByLibrary.simpleMessage("Continue"),
+    "photoEnhanceKeep": MessageLookupByLibrary.simpleMessage(
+      "Keep my background",
+    ),
+    "photoEnhanceKeepHint": MessageLookupByLibrary.simpleMessage(
+      "Improves light, colour and sharpness",
+    ),
+    "photoEnhanceRemove": MessageLookupByLibrary.simpleMessage(
+      "Remove background",
+    ),
+    "photoEnhanceRemoveHint": MessageLookupByLibrary.simpleMessage(
+      "Product on a clean white background",
+    ),
+    "photoEnhanceTitle": MessageLookupByLibrary.simpleMessage(
+      "Improve this photo",
+    ),
+    "photoIssueBlurry": MessageLookupByLibrary.simpleMessage(
+      "It looks blurry. Hold the phone steady and tap the screen to focus.",
+    ),
+    "photoIssueBright": MessageLookupByLibrary.simpleMessage(
+      "It is overexposed. Avoid direct sun and the flash.",
+    ),
+    "photoIssueDark": MessageLookupByLibrary.simpleMessage(
+      "It is too dark. Take it near a window or in good light.",
+    ),
+    "photoIssueLowRes": m47,
+    "photoUseAnyway": MessageLookupByLibrary.simpleMessage("Use anyway"),
     "pickWhatYouWantAndFillYourBasket": MessageLookupByLibrary.simpleMessage(
       "Pick what you want and fill your basket!",
     ),
@@ -2266,7 +2302,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "preOrders": MessageLookupByLibrary.simpleMessage("Pre-orders"),
     "preorderBadge": MessageLookupByLibrary.simpleMessage("Pre-order"),
     "preorderDueNow": MessageLookupByLibrary.simpleMessage("Due now"),
-    "preorderReminderBody": m47,
+    "preorderReminderBody": m48,
     "preorderReminderTitle": MessageLookupByLibrary.simpleMessage(
       "Pre-order due soon",
     ),
@@ -2309,7 +2345,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "productHiddenForever": MessageLookupByLibrary.simpleMessage(
       "Hidden until you show it",
     ),
-    "productHiddenUntil": m48,
+    "productHiddenUntil": m49,
     "productOutOfStock": MessageLookupByLibrary.simpleMessage(
       "Product out of stock",
     ),
@@ -2319,7 +2355,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "products": MessageLookupByLibrary.simpleMessage("Products"),
     "profile": MessageLookupByLibrary.simpleMessage("Profile"),
     "qty": MessageLookupByLibrary.simpleMessage("Qty"),
-    "qtyLabel": m49,
+    "qtyLabel": m50,
     "quantity": MessageLookupByLibrary.simpleMessage("Quantity"),
     "quickEditAdvanced": MessageLookupByLibrary.simpleMessage(
       "Advanced edit (variants, options, extras)",
@@ -2373,7 +2409,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteAvailableInStock": MessageLookupByLibrary.simpleMessage(
       "Available (In Stock)",
     ),
-    "quoteAvailableOf": m50,
+    "quoteAvailableOf": m51,
     "quoteAvailableQty": MessageLookupByLibrary.simpleMessage(
       "Available Quantity",
     ),
@@ -2391,13 +2427,13 @@ class MessageLookup extends MessageLookupByLibrary {
       "Waiting for customer",
     ),
     "quoteDelete": MessageLookupByLibrary.simpleMessage("Delete"),
-    "quoteDeleteBody": m51,
+    "quoteDeleteBody": m52,
     "quoteDeleteTitle": MessageLookupByLibrary.simpleMessage(
       "Delete medicine?",
     ),
     "quoteExpired": MessageLookupByLibrary.simpleMessage("Expired"),
-    "quoteExpiresInHours": m52,
-    "quoteExpiresInMinutes": m53,
+    "quoteExpiresInHours": m53,
+    "quoteExpiresInMinutes": m54,
     "quoteInStock": MessageLookupByLibrary.simpleMessage("In Stock"),
     "quoteItemTotal": MessageLookupByLibrary.simpleMessage("Item total"),
     "quoteItemsTitle": MessageLookupByLibrary.simpleMessage("Quotation Items"),
@@ -2413,21 +2449,21 @@ class MessageLookup extends MessageLookupByLibrary {
       "Not in your inventory",
     ),
     "quoteNotCharged": MessageLookupByLibrary.simpleMessage("Not charged"),
-    "quoteOrderItems": m54,
+    "quoteOrderItems": m55,
     "quotePartialLimited": MessageLookupByLibrary.simpleMessage(
       "Partially Available (Limited)",
     ),
     "quotePartiallyAvailable": MessageLookupByLibrary.simpleMessage(
       "Partially Available",
     ),
-    "quotePendingAlternatives": m55,
+    "quotePendingAlternatives": m56,
     "quotePrescribedQty": MessageLookupByLibrary.simpleMessage(
       "Prescribed Quantity",
     ),
     "quotePrescriptionMissing": MessageLookupByLibrary.simpleMessage(
       "Prescription ID is required",
     ),
-    "quoteQtyTimesPrice": m56,
+    "quoteQtyTimesPrice": m57,
     "quoteSaveAndNext": MessageLookupByLibrary.simpleMessage(
       "Save & Add Next Medicine",
     ),
@@ -2439,7 +2475,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteServerTotalNote": MessageLookupByLibrary.simpleMessage(
       "The customer pays for available items and the alternatives they accept. The final amount is calculated by the server.",
     ),
-    "quoteStockLeft": m57,
+    "quoteStockLeft": m58,
     "quoteSuggestAlternative": MessageLookupByLibrary.simpleMessage(
       "Suggest Alternative Medicine",
     ),
@@ -2454,7 +2490,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "quoteUnit": MessageLookupByLibrary.simpleMessage("Unit"),
     "quoteValidLabel": MessageLookupByLibrary.simpleMessage("Quote Valid"),
-    "quoteValidityDays": m58,
+    "quoteValidityDays": m59,
     "quoteValidityOneDay": MessageLookupByLibrary.simpleMessage("1 Day"),
     "rateOrder": MessageLookupByLibrary.simpleMessage("Rate Order"),
     "rateOrderedItems": MessageLookupByLibrary.simpleMessage(
@@ -2482,7 +2518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reachedStore": MessageLookupByLibrary.simpleMessage("REACHED STORE"),
     "ready": MessageLookupByLibrary.simpleMessage("Ready"),
-    "reasonColonLabel": m59,
+    "reasonColonLabel": m60,
     "reasonForLeave": MessageLookupByLibrary.simpleMessage("Reason For Leave"),
     "reasonLabel": MessageLookupByLibrary.simpleMessage("Reason"),
     "receivedPayouts": MessageLookupByLibrary.simpleMessage("Received Payouts"),
@@ -2628,7 +2664,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rmTemplateDownloadFailed": MessageLookupByLibrary.simpleMessage(
       "Could not download the template",
     ),
-    "rmTemplateSaved": m60,
+    "rmTemplateSaved": m61,
     "rmUploadOneImage": MessageLookupByLibrary.simpleMessage(
       "Please upload at least one image",
     ),
@@ -2640,12 +2676,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Please add at least one valid time slot.",
     ),
     "rsAdded": MessageLookupByLibrary.simpleMessage("Added"),
-    "rsAddedOn": m61,
+    "rsAddedOn": m62,
     "rsAddressMin3": MessageLookupByLibrary.simpleMessage(
       "Address must be at least 3 characters",
     ),
     "rsBasketOrder": MessageLookupByLibrary.simpleMessage("Basket order"),
-    "rsByUser": m62,
+    "rsByUser": m63,
     "rsChooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from Gallery",
     ),
@@ -2653,7 +2689,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsConfirmDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to delete this delivery boy?",
     ),
-    "rsConfirmDeleteDeliveryBoyNamed": m63,
+    "rsConfirmDeleteDeliveryBoyNamed": m64,
     "rsCountry": MessageLookupByLibrary.simpleMessage("Country"),
     "rsDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "Delete Delivery Boy",
@@ -2782,7 +2818,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsSelectProfileImage": MessageLookupByLibrary.simpleMessage(
       "Please select profile image",
     ),
-    "rsStockId": m64,
+    "rsStockId": m65,
     "rsUpdateDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "Update Delivery Boy",
     ),
@@ -2807,7 +2843,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveCleaner": MessageLookupByLibrary.simpleMessage("Save cleaner"),
     "scanBarcode": MessageLookupByLibrary.simpleMessage("Scan Barcode"),
     "scheduled": MessageLookupByLibrary.simpleMessage("SCHEDULED"),
-    "scheduledForTime": m65,
+    "scheduledForTime": m66,
     "search": MessageLookupByLibrary.simpleMessage("Search"),
     "searchAmountOrTransactionId": MessageLookupByLibrary.simpleMessage(
       "Search amount or Transaction ID",
@@ -2882,8 +2918,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "serviceKindLaundry": MessageLookupByLibrary.simpleMessage("Laundry"),
     "serviceStepConfirm": MessageLookupByLibrary.simpleMessage("Confirm"),
-    "serviceStepConfirmBody": m66,
-    "serviceStepFutureWarning": m67,
+    "serviceStepConfirmBody": m67,
+    "serviceStepFutureWarning": m68,
     "serviceTypeLabel": MessageLookupByLibrary.simpleMessage("Service type"),
     "serviceTypeName": MessageLookupByLibrary.simpleMessage(
       "Service type name",
@@ -2917,7 +2953,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter a valid quantity",
     ),
     "stockMovementType": MessageLookupByLibrary.simpleMessage("Type"),
-    "stockOnlyAvailableToRemove": m68,
+    "stockOnlyAvailableToRemove": m69,
     "stockRemovedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Stock removed successfully",
     ),
@@ -2956,23 +2992,23 @@ class MessageLookup extends MessageLookupByLibrary {
       "Confirm Selection",
     ),
     "substitutionEditItems": MessageLookupByLibrary.simpleMessage("Edit Items"),
-    "substitutionInStock": m69,
-    "substitutionInfo": m70,
+    "substitutionInStock": m70,
+    "substitutionInfo": m71,
     "substitutionItemRemoved": MessageLookupByLibrary.simpleMessage(
       "Item Removed",
     ),
-    "substitutionOrdered": m71,
+    "substitutionOrdered": m72,
     "substitutionOrderedQuantity": MessageLookupByLibrary.simpleMessage(
       "Ordered Quantity",
     ),
     "substitutionQuantityChanged": MessageLookupByLibrary.simpleMessage(
       "Quantity Changed",
     ),
-    "substitutionQuantityHint": m72,
+    "substitutionQuantityHint": m73,
     "substitutionRejected": MessageLookupByLibrary.simpleMessage(
       "Rejected by customer",
     ),
-    "substitutionRemoveBody": m73,
+    "substitutionRemoveBody": m74,
     "substitutionRemoveItem": MessageLookupByLibrary.simpleMessage(
       "Remove Item",
     ),
@@ -3000,19 +3036,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "substitutionUpdateQuantity": MessageLookupByLibrary.simpleMessage(
       "Update Quantity",
     ),
-    "substitutionUpdated": m74,
+    "substitutionUpdated": m75,
     "substitutionUpdatedTotal": MessageLookupByLibrary.simpleMessage(
       "Updated Item Total:",
     ),
     "substitutionWaiting": MessageLookupByLibrary.simpleMessage(
       "Waiting for customer",
     ),
-    "substitutionWaitingFor": m75,
+    "substitutionWaitingFor": m76,
     "substitutionWithdrawn": MessageLookupByLibrary.simpleMessage("Withdrawn"),
     "subtotal": MessageLookupByLibrary.simpleMessage("Subtotal"),
     "sunday": MessageLookupByLibrary.simpleMessage("Sunday"),
     "supportMessages": MessageLookupByLibrary.simpleMessage("Support messages"),
-    "supportOrderCode": m76,
+    "supportOrderCode": m77,
     "sushiPlatter": MessageLookupByLibrary.simpleMessage("Sushi Platter"),
     "swiftCode": MessageLookupByLibrary.simpleMessage("SWIFT Code"),
     "tags": MessageLookupByLibrary.simpleMessage("Tags"),
@@ -3097,7 +3133,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unknownDriver": MessageLookupByLibrary.simpleMessage("Unknown Driver"),
     "unknownVendor": MessageLookupByLibrary.simpleMessage("Unknown Vendor"),
     "upcomingLeaves": MessageLookupByLibrary.simpleMessage("Upcoming Leaves"),
-    "upcomingPreordersCount": m77,
+    "upcomingPreordersCount": m78,
     "update": MessageLookupByLibrary.simpleMessage("Update"),
     "updateCoupon": MessageLookupByLibrary.simpleMessage("Update Coupon"),
     "updateCouponStatus": MessageLookupByLibrary.simpleMessage(
@@ -3197,8 +3233,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "waterBottleSize": MessageLookupByLibrary.simpleMessage("Bottle Size"),
     "waterBottles": MessageLookupByLibrary.simpleMessage("Bottles"),
-    "waterBottlesCount": m78,
-    "waterBottlesLeft": m79,
+    "waterBottlesCount": m79,
+    "waterBottlesLeft": m80,
     "waterBrand": MessageLookupByLibrary.simpleMessage("Brand"),
     "waterBrandName": MessageLookupByLibrary.simpleMessage("Brand Name"),
     "waterBusiness": MessageLookupByLibrary.simpleMessage("Business"),
@@ -3224,7 +3260,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterCancelLeaveConfirm": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to cancel this leave?",
     ),
-    "waterCancelReason": m80,
+    "waterCancelReason": m81,
     "waterCertificate": MessageLookupByLibrary.simpleMessage("Certificate"),
     "waterChatWithCustomer": MessageLookupByLibrary.simpleMessage(
       "Chat With Customer",
@@ -3233,7 +3269,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterConfirmDeleteItem": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to delete this item?",
     ),
-    "waterConfirmDeleteNamedItem": m81,
+    "waterConfirmDeleteNamedItem": m82,
     "waterConfirmMarkAvailable": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to mark this item as available?",
     ),
@@ -3282,7 +3318,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "DELIVERY TYPE",
     ),
     "waterDescription": MessageLookupByLibrary.simpleMessage("Description"),
-    "waterDistanceRangeKm": m82,
+    "waterDistanceRangeKm": m83,
     "waterEditDistanceRange": MessageLookupByLibrary.simpleMessage(
       "Edit Distance Range",
     ),
@@ -3303,25 +3339,25 @@ class MessageLookup extends MessageLookupByLibrary {
       "Enter Quantity",
     ),
     "waterEnterReason": MessageLookupByLibrary.simpleMessage("Enter a reason"),
-    "waterErrorAcceptingOrder": m83,
-    "waterErrorAcceptingSubscription": m84,
-    "waterErrorAddingProduct": m85,
-    "waterErrorCancellingOrder": m86,
-    "waterErrorDeletingProduct": m87,
-    "waterErrorMarkingOrderAsReady": m88,
-    "waterErrorPausingSubscription": m89,
-    "waterErrorPreparingOrder": m90,
-    "waterErrorRejectingSubscription": m91,
-    "waterErrorResumingSubscription": m92,
-    "waterErrorUpdatingItemStatus": m93,
-    "waterErrorUpdatingPrice": m94,
-    "waterErrorUpdatingStock": m95,
+    "waterErrorAcceptingOrder": m84,
+    "waterErrorAcceptingSubscription": m85,
+    "waterErrorAddingProduct": m86,
+    "waterErrorCancellingOrder": m87,
+    "waterErrorDeletingProduct": m88,
+    "waterErrorMarkingOrderAsReady": m89,
+    "waterErrorPausingSubscription": m90,
+    "waterErrorPreparingOrder": m91,
+    "waterErrorRejectingSubscription": m92,
+    "waterErrorResumingSubscription": m93,
+    "waterErrorUpdatingItemStatus": m94,
+    "waterErrorUpdatingPrice": m95,
+    "waterErrorUpdatingStock": m96,
     "waterEstValue": MessageLookupByLibrary.simpleMessage("Est. value"),
     "waterEstimatedDeliveryFee": MessageLookupByLibrary.simpleMessage(
       "Estimated Delivery Fee",
     ),
     "waterEvening": MessageLookupByLibrary.simpleMessage("Evening"),
-    "waterEveryNDays": m96,
+    "waterEveryNDays": m97,
     "waterExpressDelivery": MessageLookupByLibrary.simpleMessage(
       "Express Delivery",
     ),
@@ -3388,20 +3424,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterFillInEveryField": MessageLookupByLibrary.simpleMessage(
       "Fill in every field",
     ),
-    "waterFilterAllCount": m97,
+    "waterFilterAllCount": m98,
     "waterFilterByCategory": MessageLookupByLibrary.simpleMessage(
       "Filter by category",
     ),
-    "waterFilterInStockCount": m98,
-    "waterFilterLowStockCount": m99,
+    "waterFilterInStockCount": m99,
+    "waterFilterLowStockCount": m100,
     "waterFlat": MessageLookupByLibrary.simpleMessage("Flat"),
     "waterFrequency": MessageLookupByLibrary.simpleMessage("Frequency"),
-    "waterIdLabel": m100,
+    "waterIdLabel": m101,
     "waterImage": MessageLookupByLibrary.simpleMessage("Image"),
     "waterImageFormatHint": MessageLookupByLibrary.simpleMessage(
       "PNG, JPG up to 5MB",
     ),
-    "waterImagesSelected": m101,
+    "waterImagesSelected": m102,
     "waterInProgress": MessageLookupByLibrary.simpleMessage("In progress"),
     "waterInStock": MessageLookupByLibrary.simpleMessage("In Stock"),
     "waterInventory": MessageLookupByLibrary.simpleMessage("Inventory"),
@@ -3415,7 +3451,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterItemMarkedOutOfStock": MessageLookupByLibrary.simpleMessage(
       "Item marked as out of stock successfully",
     ),
-    "waterLastSold": m102,
+    "waterLastSold": m103,
     "waterLeaveCancelledSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Leave cancelled successfully",
     ),
@@ -3461,7 +3497,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterMonth": MessageLookupByLibrary.simpleMessage("Month"),
     "waterMonthly": MessageLookupByLibrary.simpleMessage("Monthly"),
     "waterMore": MessageLookupByLibrary.simpleMessage("More"),
-    "waterMoreProducts": m103,
+    "waterMoreProducts": m104,
     "waterMorning": MessageLookupByLibrary.simpleMessage("Morning"),
     "waterNewBadge": MessageLookupByLibrary.simpleMessage("NEW"),
     "waterNewOrders": MessageLookupByLibrary.simpleMessage("New Orders"),
@@ -3519,7 +3555,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterOrderDelivered": MessageLookupByLibrary.simpleMessage(
       "Order Delivered",
     ),
-    "waterOrderItemsCount": m104,
+    "waterOrderItemsCount": m105,
     "waterOrderMarkedAsReady": MessageLookupByLibrary.simpleMessage(
       "Order marked as ready successfully",
     ),
@@ -3549,7 +3585,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "waterPaused": MessageLookupByLibrary.simpleMessage("Paused"),
     "waterPausedByLabel": MessageLookupByLibrary.simpleMessage("PAUSED BY:"),
-    "waterPausedOn": m105,
+    "waterPausedOn": m106,
     "waterPausedOnLabel": MessageLookupByLibrary.simpleMessage("PAUSED ON:"),
     "waterPaymentDetails": MessageLookupByLibrary.simpleMessage(
       "Payment Details",
@@ -3572,8 +3608,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Picked Up by Rider",
     ),
     "waterPlan": MessageLookupByLibrary.simpleMessage("Plan"),
-    "waterPlanRangeStart": m106,
-    "waterPlanRangeStartEnd": m107,
+    "waterPlanRangeStart": m107,
+    "waterPlanRangeStartEnd": m108,
     "waterPlanSummary": MessageLookupByLibrary.simpleMessage("PLAN SUMMARY"),
     "waterPleaseEnterAvailableStock": MessageLookupByLibrary.simpleMessage(
       "Please enter available stock",
@@ -3667,7 +3703,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterRevenueSummary": MessageLookupByLibrary.simpleMessage(
       "Revenue Summary",
     ),
-    "waterReviewsCount": m108,
+    "waterReviewsCount": m109,
     "waterSalesPerformance": MessageLookupByLibrary.simpleMessage(
       "Sales Performance",
     ),
@@ -3675,7 +3711,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterScanOrEnterBarcode": MessageLookupByLibrary.simpleMessage(
       "Scan or enter barcode",
     ),
-    "waterScheduledDeliveries": m109,
+    "waterScheduledDeliveries": m110,
     "waterSearchBySubscriptionIdName": MessageLookupByLibrary.simpleMessage(
       "Search by subscription ID, name",
     ),
@@ -3708,7 +3744,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterStartTime": MessageLookupByLibrary.simpleMessage("Start Time"),
     "waterStockAdded": MessageLookupByLibrary.simpleMessage("Stock Added"),
     "waterStockHistory": MessageLookupByLibrary.simpleMessage("Stock History"),
-    "waterStockIdLabel": m110,
+    "waterStockIdLabel": m111,
     "waterStockRemoved": MessageLookupByLibrary.simpleMessage("Stock Removed"),
     "waterStockUpdatedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Stock updated successfully",
@@ -3767,7 +3803,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterToDateAfterFromDate": MessageLookupByLibrary.simpleMessage(
       "To date must be after from date",
     ),
-    "waterTodayTimings": m111,
+    "waterTodayTimings": m112,
     "waterTomorrow": MessageLookupByLibrary.simpleMessage("Tomorrow"),
     "waterTotalHeader": MessageLookupByLibrary.simpleMessage("TOTAL"),
     "waterTotalPaid": MessageLookupByLibrary.simpleMessage("Total paid"),
@@ -3799,7 +3835,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterWeeklySchedule": MessageLookupByLibrary.simpleMessage(
       "Weekly Schedule",
     ),
-    "waterWelcomeToShop": m112,
+    "waterWelcomeToShop": m113,
     "waterWorkingHoursUpdated": MessageLookupByLibrary.simpleMessage(
       "Working hours updated successfully",
     ),

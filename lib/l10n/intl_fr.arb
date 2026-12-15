@@ -3764,5 +3764,30 @@
   "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Commande refusée",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "photoCheckTitle": "Vérifiez votre photo",
+  "photoIssueBlurry": "Elle semble floue. Tenez le téléphone stable et touchez l'écran pour faire la mise au point.",
+  "photoIssueDark": "Elle est trop sombre. Prenez-la près d'une fenêtre ou avec une bonne lumière.",
+  "photoIssueBright": "Elle est surexposée. Évitez le soleil direct et le flash.",
+  "photoIssueLowRes": "Elle est petite ({width} x {height} px). Utilisez une photo plus grande pour un résultat net.",
+  "@photoIssueLowRes": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "photoChooseAnother": "Choisir une autre photo",
+  "photoUseAnyway": "Utiliser quand même",
+  "photoEnhanceTitle": "Améliorer cette photo",
+  "photoEnhanceKeep": "Garder mon arrière-plan",
+  "photoEnhanceKeepHint": "Améliore la lumière, les couleurs et la netteté",
+  "photoEnhanceRemove": "Supprimer l'arrière-plan",
+  "photoEnhanceRemoveHint": "Produit sur un fond blanc uni",
+  "photoEnhanceAsIs": "Utiliser telle quelle",
+  "photoEnhanceAsIsHint": "Aucune modification",
+  "photoEnhanceContinue": "Continuer"
 }
