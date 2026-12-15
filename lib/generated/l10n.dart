@@ -16277,6 +16277,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Check your photo`
+  String get photoCheckTitle {
+    return Intl.message(
+      'Check your photo',
+      name: 'photoCheckTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It looks blurry. Hold the phone steady and tap the screen to focus.`
+  String get photoIssueBlurry {
+    return Intl.message(
+      'It looks blurry. Hold the phone steady and tap the screen to focus.',
+      name: 'photoIssueBlurry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is too dark. Take it near a window or in good light.`
+  String get photoIssueDark {
+    return Intl.message(
+      'It is too dark. Take it near a window or in good light.',
+      name: 'photoIssueDark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is overexposed. Avoid direct sun and the flash.`
+  String get photoIssueBright {
+    return Intl.message(
+      'It is overexposed. Avoid direct sun and the flash.',
+      name: 'photoIssueBright',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is small ({width} x {height} px). Use a larger photo for a sharp result.`
+  String photoIssueLowRes(int width, int height) {
+    return Intl.message(
+      'It is small ($width x $height px). Use a larger photo for a sharp result.',
+      name: 'photoIssueLowRes',
+      desc: '',
+      args: [width, height],
+    );
+  }
+
+  /// `Choose another photo`
+  String get photoChooseAnother {
+    return Intl.message(
+      'Choose another photo',
+      name: 'photoChooseAnother',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use anyway`
+  String get photoUseAnyway {
+    return Intl.message(
+      'Use anyway',
+      name: 'photoUseAnyway',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

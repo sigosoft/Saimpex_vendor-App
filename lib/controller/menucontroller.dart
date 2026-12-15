@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'dart:convert';
 import 'package:saimpex_vendor/utils/api_message.dart';
 import 'dart:io';
@@ -740,6 +741,7 @@ class MenuController extends GetxController {
       final picker = ImagePicker();
       final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 80);
       if (picked == null) return;
+      if (!context.mounted || !await confirmPhotoQuality(context, picked)) return;
 
       final cropped = await ImageCropper().cropImage(
         sourcePath: picked.path,

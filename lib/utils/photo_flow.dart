@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -22,6 +23,10 @@ Future<XFile?> cropAndEnhance(
   XFile picked, {
   bool enhance = true,
 }) async {
+  // Warn about a blurry, dark, overexposed or small photo before cropping it.
+  if (!context.mounted || !await confirmPhotoQuality(context, picked)) {
+    return null;
+  }
   final cropped = await ImageCropper().cropImage(
     sourcePath: picked.path,
     uiSettings: [

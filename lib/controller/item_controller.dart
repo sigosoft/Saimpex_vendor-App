@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'dart:convert';
 import 'package:saimpex_vendor/utils/api_message.dart';
 import 'dart:io';
@@ -152,6 +153,8 @@ class ItemController extends GetxController {
 
       final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 90);
       if (picked == null) return;
+      // Warn about a blurry, dark, overexposed or small photo before cropping it.
+      if (!context.mounted || !await confirmPhotoQuality(context, picked)) return;
 
       final cropped = await ImageCropper().cropImage(
         sourcePath: picked.path,

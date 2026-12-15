@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'dart:ui';
@@ -559,6 +560,7 @@ class _RestaurantManagementScreenState
         imageQuality: 80,
       );
       if (pickedFile == null) return;
+      if (!mounted || !await confirmPhotoQuality(context, pickedFile)) return;
 
       final cropped = await ImageCropper().cropImage(
         sourcePath: pickedFile.path,
