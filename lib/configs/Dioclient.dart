@@ -438,15 +438,15 @@ String? photoroomResultUrl(dynamic responseData) {
 
 /// The server's link fills the photo to a square (`c_fill,g_auto`) and
 /// compresses it hard (`q_auto,f_auto`: about 165 KB for 1200 px, or a multi-MB
-/// PNG). Ask for the whole photo, sharp and rich in colour: `c_lpad` on white
-/// (never scales a small photo up), 1600 px, vibrance 20, sharpen 60, JPEG
-/// quality 90 (about 0.7 MB). This is what backend #328/#331 do; done here too so
+/// PNG). Ask for the whole photo, sharp and rich in colour: `c_pad` on white
+/// (fills the frame even for a small photo), 1200 px, vibrance 20, sharpen 60,
+/// JPEG quality 90 (about 0.5 MB). This is what backend #328/#331 do; done here too so
 /// photos are right while the server still runs the old setting. A link that
 /// already has these is left as it is.
 String fitWholePhoto(String url) {
   var out = url.replaceFirstMapped(
-    RegExp(r'/c_(?:fill,g_auto|pad),(ar_[^,/]+),w_\d+(?:,b_white)?(?=/)'),
-    (m) => '/c_lpad,${m[1]},w_1600,b_white',
+    RegExp(r'/c_(?:fill,g_auto|l?pad),(ar_[^,/]+),w_\d+(?:,b_white)?(?=/)'),
+    (m) => '/c_pad,${m[1]},w_1200,b_white',
   );
   if (!out.contains('/e_sharpen')) {
     out = out.replaceFirst(
