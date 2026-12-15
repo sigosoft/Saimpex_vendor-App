@@ -186,7 +186,7 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
   }) async {
     final chatCtrl = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
 
     int convId = 0;
     int? finalCustomerId = userId;

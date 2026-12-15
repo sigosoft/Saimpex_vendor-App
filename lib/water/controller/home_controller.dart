@@ -1748,7 +1748,7 @@ class WaterHomeController extends GetxController {
       if (index == 2) {
         final chatController = Get.isRegistered<ChatController>()
             ? Get.find<ChatController>()
-            : Get.put(ChatController());
+            : Get.put(ChatController(), permanent: true);
         final ctx = Get.context;
         if (ctx != null) {
           chatController.getAllConversations(ctx);
@@ -1764,7 +1764,7 @@ class WaterHomeController extends GetxController {
     if (index == 2) {
       final chatController = Get.isRegistered<ChatController>()
           ? Get.find<ChatController>()
-          : Get.put(ChatController());
+          : Get.put(ChatController(), permanent: true);
       final ctx = Get.context;
       if (ctx != null) {
         chatController.getAllConversations(ctx);

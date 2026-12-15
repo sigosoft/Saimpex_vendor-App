@@ -36,7 +36,7 @@ class _HomeState extends State<Home> {
     super.initState();
     homescreenController = Get.put(HomeController());
     Get.put(ProfileController());
-    Get.put(ChatController()); // Initialize ChatController globally to listen for Pusher events
+    Get.put(ChatController(), permanent: true); // Initialize ChatController globally to listen for Pusher events
     homescreenController.selectedcurrentIndex = widget.initialIndex ?? 0;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homescreenController.update();

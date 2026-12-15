@@ -32,7 +32,7 @@ class _ChatListingState extends State<ChatListing> {
     super.initState();
     final controller = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     _isFirstLoad = controller.conversations.isEmpty;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       controller.getAllConversations(context).then((_) {
