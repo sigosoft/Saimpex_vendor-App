@@ -2668,6 +2668,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rmUploadOneImage": MessageLookupByLibrary.simpleMessage(
       "Please upload at least one image",
     ),
+    "rsAcceptWithin": MessageLookupByLibrary.simpleMessage("Accept within"),
     "rsAccountHolderName": MessageLookupByLibrary.simpleMessage(
       "Account Holder Name",
     ),
@@ -2684,6 +2685,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsByUser": m63,
     "rsChooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "Choose from Gallery",
+    ),
+    "rsClosedAllDay": MessageLookupByLibrary.simpleMessage(
+      "Closed all day (weekly off)",
     ),
     "rsCode": MessageLookupByLibrary.simpleMessage("Code"),
     "rsConfirmDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
@@ -2789,16 +2793,17 @@ class MessageLookup extends MessageLookupByLibrary {
       "License Number (Optional)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("Male"),
+    "rsMinAbbr": MessageLookupByLibrary.simpleMessage("min"),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
     "rsMonthlySalary": MessageLookupByLibrary.simpleMessage("Monthly Salary"),
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(
       "Name must be at least 3 characters",
     ),
-    "rsClosedAllDay": MessageLookupByLibrary.simpleMessage("Closed all day (weekly off)"),
     "rsOpen24Hr": MessageLookupByLibrary.simpleMessage("Open 24 Hr"),
     "rsPersonalInformation": MessageLookupByLibrary.simpleMessage(
       "Personal Information",
     ),
+    "rsPrepTimeTitle": MessageLookupByLibrary.simpleMessage("Preparation time"),
     "rsPrintedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Printed successfully",
     ),

@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/accept_deadline.dart';
 import 'dart:async';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
 import 'dart:io';
@@ -787,6 +788,13 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                                             type: order.type,
                                             deliveryType: order.deliveryType,
                                             isSelfPickup: order.isSelfPickup,
+                                            acceptBy: order.status == 1 &&
+                                                    preordersController.forOrder(
+                                                          order.id?.toString(),
+                                                        ) ==
+                                                        null
+                                                ? AcceptDeadline.deadlineFor(order.placedAt)
+                                                : null,
                                             scheduledFor: preordersController
                                                 .forOrder(order.id?.toString())
                                                 ?.scheduledFor,

@@ -14893,6 +14893,31 @@ class S {
     );
   }
 
+  /// `Accept within`
+  String get rsAcceptWithin {
+    return Intl.message(
+      'Accept within',
+      name: 'rsAcceptWithin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preparation time`
+  String get rsPrepTimeTitle {
+    return Intl.message(
+      'Preparation time',
+      name: 'rsPrepTimeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `min`
+  String get rsMinAbbr {
+    return Intl.message('min', name: 'rsMinAbbr', desc: '', args: []);
+  }
+
   /// `Open 24 Hr`
   String get rsOpen24Hr {
     return Intl.message('Open 24 Hr', name: 'rsOpen24Hr', desc: '', args: []);

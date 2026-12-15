@@ -5,6 +5,7 @@ import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 import '../../utils/utils.dart';
 import '../../utils/vendor_app_router.dart';
 import '../login/login.dart';
+import 'language_choice.dart';
 import '../notifications/notification.dart';
 
 class Splash extends StatefulWidget {
@@ -34,7 +35,13 @@ class _SplashState extends State<Splash> {
       }
       await VendorAppRouter.goToSelectedApp();
     } else {
-      Get.offAll(() => LoginScreen());
+      // First open (no language chosen yet): ask, Arabic preselected.
+      final chosen = await getSavedObject("selected_locale");
+      if (chosen == null || chosen.toString().isEmpty) {
+        Get.offAll(() => const LanguageChoiceScreen());
+      } else {
+        Get.offAll(() => LoginScreen());
+      }
     }
   }
 

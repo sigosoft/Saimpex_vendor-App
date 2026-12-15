@@ -2629,6 +2629,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rmUploadOneImage": MessageLookupByLibrary.simpleMessage(
       "الرجاء رفع صورة واحدة على الأقل",
     ),
+    "rsAcceptWithin": MessageLookupByLibrary.simpleMessage("اقبل خلال"),
     "rsAccountHolderName": MessageLookupByLibrary.simpleMessage(
       "اسم صاحب الحساب",
     ),
@@ -2645,6 +2646,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsByUser": m63,
     "rsChooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "الاختيار من المعرض",
+    ),
+    "rsClosedAllDay": MessageLookupByLibrary.simpleMessage(
+      "مغلق طوال اليوم (يوم عطلة)",
     ),
     "rsCode": MessageLookupByLibrary.simpleMessage("الرمز"),
     "rsConfirmDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
@@ -2748,6 +2752,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "رقم الرخصة (اختياري)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "rsMinAbbr": MessageLookupByLibrary.simpleMessage("د"),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف المحمول",
     ),
@@ -2755,11 +2760,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(
       "يجب أن يتكون الاسم من 3 أحرف على الأقل",
     ),
-    "rsClosedAllDay": MessageLookupByLibrary.simpleMessage("مغلق طوال اليوم (يوم عطلة)"),
     "rsOpen24Hr": MessageLookupByLibrary.simpleMessage("مفتوح 24 ساعة"),
     "rsPersonalInformation": MessageLookupByLibrary.simpleMessage(
       "المعلومات الشخصية",
     ),
+    "rsPrepTimeTitle": MessageLookupByLibrary.simpleMessage("وقت التحضير"),
     "rsPrintedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تمت الطباعة بنجاح",
     ),
