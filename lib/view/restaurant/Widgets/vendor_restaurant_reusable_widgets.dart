@@ -694,7 +694,7 @@ class VendorWorkingHoursList extends StatelessWidget {
                                   color: Color(0xFFFF5216),
                                 ),
                                 label: Text(
-                                  "+ ${S.of(context).rsAddTimeSlot}",
+                                  S.of(context).rsAddTimeSlot,
                                   style: appFont('Rubik', 
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -833,7 +833,7 @@ class VendorWorkingHoursList extends StatelessWidget {
                                     color: Color(0xFFFF5216),
                                   ),
                                   label: Text(
-                                    "+ ${S.of(context).rsAddTimeSlot}",
+                                    S.of(context).rsAddTimeSlot,
                                     style: appFont('Rubik', 
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
