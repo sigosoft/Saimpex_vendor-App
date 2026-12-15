@@ -388,6 +388,9 @@ class VendorWorkingHoursList extends StatelessWidget {
       context: context,
       builder: (dialogContext) {
         bool isOpen24 = initialIsOpen24;
+        // Weekly off: the day is kept but closed all day.
+        bool isClosedDay =
+            currentHour?.isClosed == true && currentHour?.isOpen24h != 1;
         String startTime = defaultStartText;
         String endTime = defaultEndText;
         List<Map<String, String>> slotDrafts = initialSlotDrafts
@@ -512,6 +515,30 @@ class VendorWorkingHoursList extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: 10),
+                      Row(
+                        children: [
+                          Checkbox(
+                            value: isClosedDay,
+                            activeColor: const Color(0xFFFF5216),
+                            onChanged: (v) {
+                              if (v == null) return;
+                              setState(() => isClosedDay = v);
+                            },
+                          ),
+                          Expanded(
+                            child: Text(
+                              S.of(context).rsClosedAllDay,
+                              style: appFont('Rubik',
+                                fontSize: 13,
+                                fontWeight: FontWeight.w500,
+                                color: const Color(0xFF111827),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      if (!isClosedDay) ...[
                       Row(
                         children: [
                           Checkbox(
@@ -844,6 +871,7 @@ class VendorWorkingHoursList extends StatelessWidget {
                               ),
                           ],
                         ),
+                      ],
                       const SizedBox(height: 18),
                       Row(
                         children: [
@@ -890,6 +918,36 @@ class VendorWorkingHoursList extends StatelessWidget {
                                       ? profileController
                                             .workingHours[existingIndex]
                                       : currentHour;
+                                  if (isClosedDay) {
+                                    final closedHour = WorkingHour(
+                                      id: existingHour?.id,
+                                      day: existingHour?.day,
+                                      dayOfWeek: dayId,
+                                      isOpen24h: 2,
+                                      status: 2,
+                                      openingTime: null,
+                                      closingTime: null,
+                                      isClosed: true,
+                                      timeSlots: <WorkingTimeSlot>[],
+                                    );
+                                    if (existingIndex >= 0) {
+                                      profileController
+                                              .workingHours[existingIndex] =
+                                          closedHour;
+                                    } else {
+                                      profileController.workingHours.add(
+                                        closedHour,
+                                      );
+                                    }
+                                    profileController.update();
+                                    await profileController.uploadWorkingHours(
+                                      dialogContext,
+                                    );
+                                    if (dialogContext.mounted) {
+                                      Navigator.of(dialogContext).pop();
+                                    }
+                                    return;
+                                  }
                                   List<WorkingTimeSlot> validSlots = [];
                                   String fallbackOpen = startTime;
                                   String fallbackClose = endTime;

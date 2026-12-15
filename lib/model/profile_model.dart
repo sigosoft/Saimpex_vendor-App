@@ -290,6 +290,7 @@ class WorkingHour {
     } else if (json['status'] != null) {
       closed =
           json['status'].toString() == '0' ||
+          json['status'].toString() == '2' || // 2 = Closed (weekly off)
           json['status'].toString().toLowerCase() == 'false' ||
           json['status'].toString().toLowerCase() == 'closed';
     }
