@@ -46,19 +46,26 @@ void main() {
 }
 
 void fitWholePhotoTests() {
-  test('turns the square fill into fit-with-white-padding', () {
+  const old =
+      'https://res.cloudinary.com/x/image/upload/c_fill,g_auto,ar_1:1,w_1200/e_auto_brightness/e_auto_contrast/q_auto,f_auto/v1/a/b';
+  const sharp =
+      'https://res.cloudinary.com/x/image/upload/c_lpad,ar_1:1,w_1600,b_white/e_auto_brightness/e_auto_contrast/e_vibrance:20/e_sharpen:60/q_90,f_jpg/v1/a/b';
+
+  test('old square-fill link becomes whole, sharp and rich in colour', () {
+    expect(fitWholePhoto(old), sharp);
+  });
+
+  test('the #328 c_pad link is upgraded too', () {
     expect(
       fitWholePhoto(
-        'https://res.cloudinary.com/x/image/upload/c_fill,g_auto,ar_1:1,w_1200/e_auto_brightness/q_auto,f_auto/v1/a/b',
+        'https://res.cloudinary.com/x/image/upload/c_pad,ar_1:1,w_1200,b_white/e_auto_brightness/e_auto_contrast/q_auto,f_auto/v1/a/b',
       ),
-      'https://res.cloudinary.com/x/image/upload/c_pad,ar_1:1,w_1200,b_white/e_auto_brightness/q_auto,f_auto/v1/a/b',
+      sharp,
     );
   });
 
-  test('leaves a link that is already padded, or any other link, alone', () {
-    const padded =
-        'https://res.cloudinary.com/x/image/upload/c_pad,ar_1:1,w_1200,b_white/q_auto/v1/a';
-    expect(fitWholePhoto(padded), padded);
+  test('a link the new backend already made is left alone', () {
+    expect(fitWholePhoto(sharp), sharp);
     expect(fitWholePhoto('https://example.com/a.jpg'), 'https://example.com/a.jpg');
   });
 }

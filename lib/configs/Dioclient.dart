@@ -309,6 +309,15 @@ class DioClient {
       }
 
       final File file = await _downloadToTemp(enhancedUrl);
+      // A JPEG from the server is already final: re-compressing it would only
+      // lose sharpness. The upload limit is 2 MB.
+      if (file.path.endsWith('.jpg') && await file.length() <= 1900 * 1024) {
+        final bytes = await file.readAsBytes();
+        try {
+          await file.delete();
+        } catch (_) {}
+        return bytes;
+      }
       try {
         final targetPath = file.path.replaceFirst(
           RegExp(r'\.[^\.]+$'),
@@ -319,7 +328,7 @@ class DioClient {
           file.path,
           targetPath,
           format: CompressFormat.jpeg,
-          quality: 80,
+          quality: 90,
         );
         if (compressedFile != null) {
           final compressedBytes = await File(compressedFile.path).readAsBytes();
@@ -427,15 +436,26 @@ String? photoroomResultUrl(dynamic responseData) {
   return null;
 }
 
-/// The server's link fills the photo to a square (`c_fill,g_auto`), which cuts
-/// the sides off a wide product photo. Ask for the whole photo instead:
-/// `c_pad` with a white background (the same change as backend #328). Done here
-/// too so photos are not cut while the server still runs the old setting; a
-/// link that is already `c_pad` is left as it is.
-String fitWholePhoto(String url) => url.replaceFirstMapped(
-  RegExp(r'/c_fill,g_auto,(ar_[^,/]+,w_\d+)(?=/)'),
-  (m) => '/c_pad,${m[1]},b_white',
-);
+/// The server's link fills the photo to a square (`c_fill,g_auto`) and
+/// compresses it hard (`q_auto,f_auto`: about 165 KB for 1200 px, or a multi-MB
+/// PNG). Ask for the whole photo, sharp and rich in colour: `c_lpad` on white
+/// (never scales a small photo up), 1600 px, vibrance 20, sharpen 60, JPEG
+/// quality 90 (about 0.7 MB). This is what backend #328/#331 do; done here too so
+/// photos are right while the server still runs the old setting. A link that
+/// already has these is left as it is.
+String fitWholePhoto(String url) {
+  var out = url.replaceFirstMapped(
+    RegExp(r'/c_(?:fill,g_auto|pad),(ar_[^,/]+),w_\d+(?:,b_white)?(?=/)'),
+    (m) => '/c_lpad,${m[1]},w_1600,b_white',
+  );
+  if (!out.contains('/e_sharpen')) {
+    out = out.replaceFirst(
+      '/e_auto_contrast/',
+      '/e_auto_contrast/e_vibrance:20/e_sharpen:60/',
+    );
+  }
+  return out.replaceFirst('/q_auto,f_auto/', '/q_90,f_jpg/');
+}
 
 /// Download the processed photo to a temp file. A plain Dio is used so the
 /// app's login token is never sent to the image host.
@@ -454,8 +474,11 @@ Future<File> _downloadToTemp(String url) async {
   // Photoroom returns a cut-out with a transparent background. JPEG has no
   // transparency, so the compress step below would turn it black. Flatten it
   // onto white first.
-  final bytes = await flattenOnWhite(Uint8List.fromList(raw));
-  const ext = 'png';
+  final isJpeg = raw.length > 2 && raw[0] == 0xFF && raw[1] == 0xD8;
+  final bytes = isJpeg
+      ? Uint8List.fromList(raw)
+      : await flattenOnWhite(Uint8List.fromList(raw));
+  final ext = isJpeg ? 'jpg' : 'png';
   final tempDir = await getTemporaryDirectory();
   final file = File(
     '${tempDir.path}/enhanced_image_${DateTime.now().millisecondsSinceEpoch}.$ext',
