@@ -68,7 +68,7 @@ class _HomeCleaningMessagesViewState extends State<HomeCleaningMessagesView> {
     super.initState();
     _chat = Get.isRegistered<ChatController>()
         ? Get.find<ChatController>()
-        : Get.put(ChatController());
+        : Get.put(ChatController(), permanent: true);
     _loading = _chat.conversations.isEmpty;
     _load();
   }
