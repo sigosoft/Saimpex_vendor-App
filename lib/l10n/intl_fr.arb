@@ -3762,5 +3762,6 @@
   "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Commande refusée",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "driverChatNotAvailable": "Le chat avec ce livreur n'est pas encore disponible."
 }

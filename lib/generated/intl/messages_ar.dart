@@ -1014,6 +1014,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("سائق"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("تم تعيين سائق"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "الدردشة مع هذا السائق غير متاحة بعد.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("تفاصيل السائق"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("تم طلب سائق"),
     "dueInHoursMinutes": m20,

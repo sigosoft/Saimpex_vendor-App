@@ -16277,6 +16277,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Chat with this driver is not available yet.`
+  String get driverChatNotAvailable {
+    return Intl.message(
+      'Chat with this driver is not available yet.',
+      name: 'driverChatNotAvailable',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

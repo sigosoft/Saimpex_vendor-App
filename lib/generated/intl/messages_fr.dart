@@ -1145,6 +1145,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("Chauffeur"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("Livreur assigné"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "Le chat avec ce livreur n\'est pas encore disponible.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage(
       "Détails du chauffeur",
     ),

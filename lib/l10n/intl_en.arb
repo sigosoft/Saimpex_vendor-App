@@ -3855,5 +3855,6 @@
   "errorSessionExpired": "Your session has expired. Please log in again.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "driverChatNotAvailable": "Chat with this driver is not available yet."
 }

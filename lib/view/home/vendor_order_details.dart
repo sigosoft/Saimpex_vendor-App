@@ -605,6 +605,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                           .toString(),
                                       controller.orderData!.deliveryBoyPhone
                                           .toString(),
+                                      controller.orderData!.deliveryBoyUserId,
                                     ),
                               // Edit Items sits above the item list: at the end of the list it
                               // was right above the identical full-width "Accept & Print" in the
@@ -2091,6 +2092,55 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
   /// Opens the vendor's chat with this order's customer (lib/view/chat).
   /// The server keeps one conversation per vendor and customer
   /// (chat/sendMessage firstOrCreate), so an existing one is reopened.
+  /// Opens the app's own chat with the order's driver (the same chat as with
+  /// customers: the driver is a user and the conversation is keyed by that user).
+  ///
+  /// The driver is found by the user id the order detail sends; while the
+  /// server does not send it yet, an existing conversation with the same phone
+  /// number is used.
+  Future<void> _openDriverChat({
+    required int? driverUserId,
+    required String? name,
+    required String? phone,
+  }) async {
+    final chat = Get.isRegistered<ChatController>()
+        ? Get.find<ChatController>()
+        : Get.put(ChatController(), permanent: true);
+    if (chat.conversations.isEmpty) {
+      await chat.getAllConversations(context, quiet: true);
+    }
+    String digits(String? v) => (v ?? '').replaceAll(RegExp(r'[^0-9]'), '');
+    final phoneDigits = digits(phone);
+    bool samePhone(String? other) {
+      final o = digits(other);
+      return phoneDigits.isNotEmpty &&
+          o.isNotEmpty &&
+          (o == phoneDigits || o.endsWith(phoneDigits) || phoneDigits.endsWith(o));
+    }
+
+    final existing = chat.conversations.firstWhereOrNull(
+      (c) => driverUserId != null
+          ? (c.customerId == driverUserId || c.customer?.id == driverUserId)
+          : samePhone(c.customer?.mobile),
+    );
+    final id = driverUserId ?? existing?.customerId ?? existing?.customer?.id;
+    if (!mounted) return;
+    if (id == null) {
+      showToast(context, S.of(context).driverChatNotAvailable);
+      return;
+    }
+    final shown = (name ?? '').trim();
+    Get.to(
+      () => ChatDetails(
+        contactName: shown.isNotEmpty && shown != 'null'
+            ? shown
+            : (existing?.customer?.name ?? S.of(context).unknown),
+        conversationId: existing?.id ?? 0,
+        customerId: id,
+      ),
+    );
+  }
+
   Widget _chatWithCustomerButton(int customerId, String? customerName) {
     return SizedBox(
       width: double.infinity,
@@ -2147,6 +2197,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
     String? name,
     String? countryCode,
     String? phone,
+    int? driverUserId,
   ) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -2229,8 +2280,8 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
               ),
             ],
           ),
-          // Phone (tap to call) and, as in Figma, a WhatsApp button. Hidden
-          // when the order detail sends no driver phone.
+          // Phone (tap to call) and a button that opens the in-app chat with the
+          // driver. Hidden when the order detail sends no driver phone.
           if ((phone ?? '').trim().isNotEmpty && phone != 'null') ...[
             const SizedBox(height: 16),
             Row(
@@ -2261,11 +2312,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                   ),
                 ),
                 InkWell(
-                  onTap: () => launchUrl(
-                    Uri.parse(
-                      "https://wa.me/${_dialNumber(countryCode, phone ?? "").replaceAll(RegExp(r'[^0-9]'), '')}",
-                    ),
-                    mode: LaunchMode.externalApplication,
+                  onTap: () => _openDriverChat(
+                    driverUserId: driverUserId,
+                    name: name,
+                    phone: phone,
                   ),
                   child: Container(
                     width: 32,

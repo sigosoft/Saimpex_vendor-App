@@ -1041,6 +1041,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("Driver"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("Driver assigned"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "Chat with this driver is not available yet.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("Driver Details"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("Driver requested"),
     "dueInHoursMinutes": m20,
