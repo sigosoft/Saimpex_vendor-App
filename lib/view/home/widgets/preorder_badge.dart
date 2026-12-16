@@ -40,13 +40,15 @@ class PreorderBadge extends StatelessWidget {
         children: [
           const Icon(Icons.schedule, size: 12, color: preorderColor),
           const SizedBox(width: 4),
-          Text(
-            '${S.of(context).preorderBadge} · ${formatPreorderTime(scheduledFor)}',
-            textDirection: Directionality.of(context),
-            style: appFont('Rubik', 
-              fontSize: 10,
-              fontWeight: FontWeight.w600,
-              color: preorderColor,
+          Flexible(
+            child: Text(
+              '${S.of(context).preorderBadge} · ${formatPreorderTime(scheduledFor)}',
+              textDirection: Directionality.of(context),
+              style: appFont('Rubik', 
+                fontSize: 10,
+                fontWeight: FontWeight.w600,
+                color: preorderColor,
+              ),
             ),
           ),
         ],
