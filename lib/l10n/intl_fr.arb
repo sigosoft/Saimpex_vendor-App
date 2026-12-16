@@ -3419,6 +3419,8 @@
   },
   "rsRemaining": "RESTANT",
   "@rsRemaining": {},
+  "rsClosedAllDay": "Fermé toute la journée (jour de repos)",
+  "@rsClosedAllDay": {},
   "rsOpen24Hr": "Ouvert 24 h",
   "@rsOpen24Hr": {},
   "rsAddTimeSlot": "Ajouter un créneau",

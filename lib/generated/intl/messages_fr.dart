@@ -3012,6 +3012,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(
       "Le nom doit contenir au moins 3 caractères",
     ),
+    "rsClosedAllDay": MessageLookupByLibrary.simpleMessage("Fermé toute la journée (jour de repos)"),
     "rsOpen24Hr": MessageLookupByLibrary.simpleMessage("Ouvert 24 h"),
     "rsPersonalInformation": MessageLookupByLibrary.simpleMessage(
       "Informations personnelles",

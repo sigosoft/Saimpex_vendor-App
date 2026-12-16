@@ -244,6 +244,7 @@ class _WorkingHoursViewState extends State<WorkingHoursView> {
           return {
             "day_id": dayId,
             "is_24h": 2,
+            "is_closed": 1, // weekly off
             "hours": <dynamic>[],
           };
         }

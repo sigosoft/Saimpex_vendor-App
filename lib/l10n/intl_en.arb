@@ -3505,6 +3505,8 @@
   },
   "rsRemaining": "REMAINING",
   "@rsRemaining": {},
+  "rsClosedAllDay": "Closed all day (weekly off)",
+  "@rsClosedAllDay": {},
   "rsOpen24Hr": "Open 24 Hr",
   "@rsOpen24Hr": {},
   "rsAddTimeSlot": "Add Time Slot",
