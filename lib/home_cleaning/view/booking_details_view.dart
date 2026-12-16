@@ -9,6 +9,7 @@ import 'package:saimpex_vendor/home_cleaning/controller/cleaning_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_kind.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart';
+import 'package:saimpex_vendor/utils/widgets/word_fit_text.dart';
 import 'package:saimpex_vendor/home_cleaning/view/add_service_view.dart'
     show cleaningIssueIcon, cleaningIssueLabel;
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/assign_cleaner_view.dart';
@@ -1061,11 +1062,10 @@ class _IssueTile extends StatelessWidget {
             child: cleaningIssueIcon(issue, size: 20),
           ),
           const SizedBox(height: 6),
-          Text(
+          WordFitText(
             cleaningIssueLabel(context, issue),
             textAlign: TextAlign.center,
             maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: appFont('Inter',
               color: const Color(0xFF2D3748),
               fontWeight: FontWeight.w600,

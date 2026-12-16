@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/accept_deadline.dart';
 import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
 import 'package:get/get.dart';
@@ -438,6 +439,9 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
                                       type: order.type,
                                       deliveryType: order.deliveryType,
                                       isSelfPickup: order.isSelfPickup,
+                                      acceptBy: order.status == 1
+                                          ? AcceptDeadline.deadlineFor(order.placedAt)
+                                          : null,
                                       onMarkSelfPickupCompleted: () =>
                                           _handleMarkSelfPickupCompleted(
                                         order.id?.toString() ?? "",

@@ -12,6 +12,7 @@ import '../generated/l10n.dart';
 import '../model/OrderDetailsModel.dart';
 import '../utils/utils.dart';
 import '../utils/widgets/success_dialog.dart';
+import '../view/home/widgets/prep_time_sheet.dart';
 import '../view/login/login.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -181,8 +182,9 @@ class OrderDetailsController extends GetxController {
     String orderid,
     String endpoint,
     String orderType,
-    bool printAfter,
-  ) async {
+    bool printAfter, {
+    int? prepMinutes,
+  }) async {
     HomeController? homeCtrl;
     int removedAt = -1;
     dynamic removed;
@@ -205,7 +207,10 @@ class OrderDetailsController extends GetxController {
       DioClient().updateToken(token);
       final response = await DioClient().get(
         endpoint,
-        query: {"order_id": orderid},
+        query: {
+          "order_id": orderid,
+          if (prepMinutes != null) "preparation_time": prepMinutes,
+        },
       );
       order.OrderStatusModel orderStatusModel = order.OrderStatusModel.fromJson(
         response.data,
@@ -276,13 +281,20 @@ class OrderDetailsController extends GetxController {
     BuildContext context,
     String orderid, {
     bool printAfter = false,
-  }) => _acceptOrder(
-    context,
-    orderid,
-    ApiEndPoints.acceptRestaurantOrder,
-    "restaurant",
-    printAfter,
-  );
+  }) async {
+    // R2-BUG-059: the restaurant sets the preparation time at Accept.
+    final minutes = await askPrepTime(context);
+    if (minutes == null) return false;
+    if (!context.mounted) return false;
+    return _acceptOrder(
+      context,
+      orderid,
+      ApiEndPoints.acceptRestaurantOrder,
+      "restaurant",
+      printAfter,
+      prepMinutes: minutes,
+    );
+  }
 
   /// Returns true when the server accepted the order.
   Future<bool> acceptGroceryOrder(
