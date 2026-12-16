@@ -1286,12 +1286,12 @@ class _AddServiceViewState extends State<AddServiceView> {
                                         if (_pickedImage != null)
                                           Image.file(
                                             _pickedImage!,
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.contain,
                                           )
                                         else
                                           AppNetworkImage(
                                             _existingImageUrl!,
-                                            fit: BoxFit.cover,
+                                            fit: BoxFit.contain,
                                             errorBuilder: (_, _, _) =>
                                                 const Icon(
                                                   Icons.broken_image_outlined,
