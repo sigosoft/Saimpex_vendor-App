@@ -45,7 +45,11 @@ Future<void> _storeNotificationData(Map<String, dynamic> data) async {
   }
 }
 
-/// Background handler
+/// Background handler. Must stay a top-level function with this annotation:
+/// release builds strip it otherwise and pushes fail while the app is closed
+/// ("To closurize ... onBackgroundMessage ... it must be annotated", seen in
+/// the phone log on 4 Dec).
+@pragma('vm:entry-point')
 Future<void> onBackgroundMessage(RemoteMessage message) async {
   await Firebase.initializeApp();
   await savename("noti_count", "1");
