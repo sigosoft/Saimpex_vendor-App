@@ -36,7 +36,13 @@ bool isNewOrderPush({
   if (isCancellationPush(title: title, body: body, status: status)) {
     return false;
   }
-  if (type == 'new_order_request' || type == 'order_request') return true;
+  // A new laundry / car wash / cleaning / gas booking (backend `main`, 3 Dec)
+  // rings like a new order (HS-15: no alert for new bookings).
+  if (type == 'new_order_request' ||
+      type == 'order_request' ||
+      type == 'new_service_booking') {
+    return true;
+  }
   final text = '${title ?? ''} ${body ?? ''}'.toLowerCase();
   return hasOrderInfo || text.contains('order');
 }
