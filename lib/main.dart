@@ -168,6 +168,14 @@ class _FriendlyErrorBox extends StatelessWidget {
                   const SizedBox(height: 16),
                   GestureDetector(
                     onTap: () {
+                      // Rebuilding the same broken screen throws the same error
+                      // again, so the vendor had to close and reopen the app.
+                      // Go back to the start screen instead: it opens Home, or
+                      // Login when signed out.
+                      try {
+                        Get.offAll(() => Splash());
+                        return;
+                      } catch (_) {}
                       final root = WidgetsBinding.instance.rootElement;
                       if (root != null) _rebuild(root);
                     },
