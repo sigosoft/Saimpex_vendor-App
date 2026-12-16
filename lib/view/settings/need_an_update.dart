@@ -74,7 +74,7 @@ class NeedAnUpdate extends StatelessWidget {
                             "https://play.google.com/store/apps/details?id=${ApiConfigs.androidPackageName}",
                           )
                         : Uri.parse(
-                            "https://apps.apple.com/app/id${ApiConfigs.androidPackageName}",
+                            "https://apps.apple.com/app/id${ApiConfigs.iosAppStoreId}",
                           );
                     if (await canLaunchUrl(url)) {
                       await launchUrl(

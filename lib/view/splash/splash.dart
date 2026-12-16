@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
@@ -25,6 +26,12 @@ class _SplashState extends State<Splash> {
   }
 
   splashNavigation() async {
+    // Maintenance mode / force update come first, for every vendor type.
+    final gate = await AppGate.check();
+    if (gate.blocks) {
+      AppGate.show(gate);
+      return;
+    }
     var loginStatus = await getSavedObject("loginStatus");
     var token = await getSavedObject("token");
     debugPrint("loginStatus: $loginStatus");

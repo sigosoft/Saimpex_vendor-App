@@ -1,11 +1,10 @@
+import 'package:saimpex_vendor/utils/app_gate.dart';
 import 'dart:async';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
-import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:package_info_plus/package_info_plus.dart';
 import 'package:saimpex_vendor/controller/home_controller.dart';
 import 'package:saimpex_vendor/controller/preorders_controller.dart';
 import 'package:saimpex_vendor/view/home/preorders_screen.dart';
@@ -31,11 +30,6 @@ import 'package:saimpex_vendor/view/home/widgets/vendor_reject_order_sheet.dart'
 import 'package:saimpex_vendor/view/notifications/notification.dart';
 
 import '../../utils/utils.dart';
-import '../../configs/ApiConfigs.dart';
-import '../../configs/Dioclient.dart';
-import '../../model/settings_model.dart';
-import '../settings/maintenance.dart';
-import '../settings/need_an_update.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 class VendorHomeScreen extends StatefulWidget {
@@ -214,72 +208,13 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
   }
 
   Future<void> maintenance(BuildContext context) async {
-    try {
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      String buildNumber = packageInfo.version;
-      final response = await DioClient().get(ApiEndPoints.vendorappSettings);
-      if (!mounted) return;
-      SettingsModel model = SettingsModel.fromJson(response.data);
-      debugPrint("settings model: ${response.data}");
-      debugPrint("current version vendor: $buildNumber");
-      if (model.status.toString() == "true") {
-        if (Platform.isAndroid &&
-            model.data?.settings?[0].maintenanceAndroidVendor.toString() ==
-                "1") {
-          Get.offAll(
-            Maintenance(
-              serverDownReason: model
-                  .data
-                  ?.settings?[0]
-                  .maintenanceReasonAndroidVendor
-                  .toString(),
-            ),
-          );
-        } else if (Platform.isIOS &&
-            model.data?.settings?[0].maintenanceIosVendor.toString() == "1") {
-          Get.offAll(
-            Maintenance(
-              serverDownReason: model
-                  .data
-                  ?.settings?[0]
-                  .maintenanceReasonIosVendor
-                  .toString(),
-            ),
-          );
-        } else if (Platform.isAndroid &&
-            (model.data?.settings?[0].playStoreUpdateVendor.toString() == "1" &&
-                versionToCode(
-                      model.data?.settings?[0].playStoreVersionVendor
-                              .toString() ??
-                          "",
-                    ) >
-                    versionToCode(buildNumber.toString()))) {
-          Get.offAll(() => NeedAnUpdate());
-        } else if (Platform.isIOS &&
-            (model.data?.settings?[0].appStoreUpdateVendor.toString() == "1" &&
-                versionToCode(
-                      model.data?.settings?[0].appStoreVersionVendor
-                              .toString() ??
-                          "",
-                    ) >
-                    versionToCode(buildNumber.toString()))) {
-          Get.offAll(() => NeedAnUpdate());
-        } else {
-          if (mounted) {
-            _fetchOrders();
-          }
-        }
-      } else {
-        if (mounted) {
-          _fetchOrders();
-        }
-      }
-    } catch (error, stackTrace) {
-      debugPrint("maintenance Error: $error");
-      debugPrint("maintenance StackTrace: $stackTrace");
-      if (mounted) {
-        _fetchOrders();
-      }
+    // Same check as Splash and Login (see utils/app_gate.dart).
+    final gate = await AppGate.check();
+    if (!mounted) return;
+    if (gate.blocks) {
+      AppGate.show(gate);
+    } else {
+      _fetchOrders();
     }
   }
 

@@ -110,17 +110,17 @@ class SettingItem {
 
   factory SettingItem.fromJson(Map<String, dynamic>? json) {
     return SettingItem(
-      id: json?["id"] as int?,
-      deliveryRange: json?["delivery_range"] as int?,
+      id: _toInt(json?["id"]),
+      deliveryRange: _toInt(json?["delivery_range"]),
       facebook: json?["facebook"]?.toString(),
       twitter: json?["twitter"]?.toString(),
       instagram: json?["instagram"]?.toString(),
-      autoApproval: json?["auto_approval"] as int?,
-      maintenanceAndroid: json?["maintenance_android"] as int?,
-      maintenanceIos: json?["maintenance_ios"] as int?,
-      maintenanceAndroidDelivery: json?["maintenance_android_delivery"] as int?,
-      maintenanceAndroidVendor: json?["maintenance_android_vendor"] as int?,
-      maintenanceIosVendor: json?["maintenance_ios_vendor"] as int?,
+      autoApproval: _toInt(json?["auto_approval"]),
+      maintenanceAndroid: _toInt(json?["maintenance_android"]),
+      maintenanceIos: _toInt(json?["maintenance_ios"]),
+      maintenanceAndroidDelivery: _toInt(json?["maintenance_android_delivery"]),
+      maintenanceAndroidVendor: _toInt(json?["maintenance_android_vendor"]),
+      maintenanceIosVendor: _toInt(json?["maintenance_ios_vendor"]),
       maintenanceReasonAndroid: json?["maintenance_reason_android"]?.toString(),
       maintenanceReasonIos: json?["maintenance_reason_ios"]?.toString(),
       maintenanceReasonAndroidDelivery:
@@ -140,13 +140,24 @@ class SettingItem {
       playStoreVersionDelivery:
           json?["play_store_version_delivery"]?.toString(),
       playStoreVersionVendor: json?["play_store_version_vendor"]?.toString(),
-      appStoreUpdate: json?["app_store_update"] as int?,
-      appStoreUpdateVendor: json?["app_store_update_vendor"] as int?,
-      playStoreUpdate: json?["play_store_update"] as int?,
-      playStoreUpdateDelivery: json?["play_store_update_delivery"] as int?,
-      playStoreUpdateVendor: json?["play_store_update_vendor"] as int?,
+      appStoreUpdate: _toInt(json?["app_store_update"]),
+      appStoreUpdateVendor: _toInt(json?["app_store_update_vendor"]),
+      playStoreUpdate: _toInt(json?["play_store_update"]),
+      playStoreUpdateDelivery: _toInt(json?["play_store_update_delivery"]),
+      playStoreUpdateVendor: _toInt(json?["play_store_update_vendor"]),
       createdAt: json?["created_at"]?.toString(),
       updatedAt: json?["updated_at"]?.toString(),
     );
   }
+}
+
+/// The server sends flags as numbers today; accept "1" (text) as well so one
+/// differently typed field cannot make the whole settings reply unreadable
+/// (that silently turned maintenance mode and force update off).
+int? _toInt(dynamic value) {
+  if (value == null) return null;
+  if (value is int) return value;
+  if (value is bool) return value ? 1 : 0;
+  if (value is num) return value.toInt();
+  return int.tryParse(value.toString().trim());
 }

@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/app_gate.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:get/get.dart';
@@ -20,6 +21,17 @@ class _LoginScreenState extends State<LoginScreen> {
   final FlutterLocalization localization = FlutterLocalization.instance;
 
   @override
+  void initState() {
+    super.initState();
+    // Reached after logout or an expired session, not only from Splash: check
+    // maintenance mode / force update here too.
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      final gate = await AppGate.check();
+      if (mounted && gate.blocks) AppGate.show(gate);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final mediaQuery = MediaQuery.of(context);
     final size = mediaQuery.size;
@@ -36,7 +48,14 @@ class _LoginScreenState extends State<LoginScreen> {
                   LoginFormCard(
                     size: size,
                     loginController: loginController,
-                    onLogin: () {
+                    onLogin: () async {
+                      // An outdated app must not sign in, even if this screen
+                      // was left open while the update became mandatory.
+                      final gate = await AppGate.check();
+                      if (gate.blocks) {
+                        AppGate.show(gate);
+                        return;
+                      }
                       loginController.Login(
                         context,
                         loginController.userNameController.text,
