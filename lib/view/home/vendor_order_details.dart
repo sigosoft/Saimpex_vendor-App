@@ -517,6 +517,9 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                     ),
                                     const SizedBox(height: 8),
                                     Row(
+                                      // Top-aligned: centred, a short address floated in
+                                      // the middle of the taller map with blank gaps.
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Expanded(
                                           child: Text(
