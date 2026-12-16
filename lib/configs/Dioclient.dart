@@ -241,6 +241,9 @@ class DioClient {
     int width = 1024,
     int height = 1024,
     String format = 'png',
+    // false: improve light, colour and sharpness and keep the photo's own
+    // background. true: also remove the background (Photoroom, product on white).
+    bool removeBackground = false,
   }) async {
     File? tempCompressedOriginal;
     try {
@@ -249,7 +252,9 @@ class DioClient {
         final originalFile = File(localPath);
         if (await originalFile.exists()) {
           final originalSize = await originalFile.length();
-          if (originalSize > 1.5 * 1024 * 1024) {
+          // The Photoroom route needs a small upload; keeping the background only
+          // uploads the photo, so leave it at full quality unless it is huge.
+          if (originalSize > (removeBackground ? 1.5 : 6.0) * 1024 * 1024) {
             debugPrint(
               "[DioClient] Original image is large (${(originalSize / 1024 / 1024).toStringAsFixed(1)} MB). Compressing before enhancement...",
             );
@@ -261,7 +266,7 @@ class DioClient {
                   localPath,
                   targetPath,
                   format: CompressFormat.jpeg,
-                  quality: 75,
+                  quality: removeBackground ? 75 : 88,
                 );
             if (compressedFile != null) {
               pathToUpload = compressedFile.path;
@@ -288,7 +293,10 @@ class DioClient {
       });
 
       final enhanceResponse = await dio.post(
-        ApiConfigs.BASE_URL + ApiEndPoints.imageEnhance,
+        ApiConfigs.BASE_URL +
+            (removeBackground
+                ? ApiEndPoints.imageEnhance
+                : ApiEndPoints.imageImprove),
         data: enhanceBody,
         options: Options(
           responseType: ResponseType.json,
@@ -301,7 +309,9 @@ class DioClient {
       debugPrint(
         "image-enhance (photoroom) response statusCode: ${enhanceResponse.statusCode}",
       );
-      final enhancedUrl = photoroomResultUrl(enhanceResponse.data);
+      final enhancedUrl = removeBackground
+          ? photoroomResultUrl(enhanceResponse.data)
+          : keepBackgroundUrl(enhanceResponse.data);
       if (enhancedUrl == null) {
         throw Exception(
           "Image enhancement failed: API did not return an enhanced image link.",
@@ -309,6 +319,15 @@ class DioClient {
       }
 
       final File file = await _downloadToTemp(enhancedUrl);
+      // A JPEG from the server is already final: re-compressing it would only
+      // lose sharpness. The upload limit is 2 MB.
+      if (file.path.endsWith('.jpg') && await file.length() <= 1900 * 1024) {
+        final bytes = await file.readAsBytes();
+        try {
+          await file.delete();
+        } catch (_) {}
+        return bytes;
+      }
       try {
         final targetPath = file.path.replaceFirst(
           RegExp(r'\.[^\.]+$'),
@@ -319,7 +338,7 @@ class DioClient {
           file.path,
           targetPath,
           format: CompressFormat.jpeg,
-          quality: 80,
+          quality: 90,
         );
         if (compressedFile != null) {
           final compressedBytes = await File(compressedFile.path).readAsBytes();
@@ -403,6 +422,34 @@ Future<File> base64ToFile(String base64Str) async {
   return tempFile;
 }
 
+/// The "improve, keep my background" link: the server uploads the photo and
+/// returns where it is on Cloudinary (`data.original_cloudinary_url`); build
+/// the improved version from it (never larger than 1600 px, automatic
+/// brightness and contrast, vibrance, sharpening, JPEG quality 90). The photo
+/// keeps its own background and shape. Null when the response has no such link.
+String? keepBackgroundUrl(dynamic responseData) {
+  dynamic body = responseData;
+  if (body is String) {
+    try {
+      body = jsonDecode(body);
+    } catch (_) {
+      return null;
+    }
+  }
+  if (body is! Map) return null;
+  final status = body['status'];
+  if (status == false || status?.toString() == 'false') return null;
+  final data = body['data'];
+  if (data is! Map) return null;
+  final original = data['original_cloudinary_url']?.toString().trim() ?? '';
+  final m = RegExp(
+    r'^(https://res\.cloudinary\.com/[^/]+/image/upload/)(v\d+/.+)$',
+  ).firstMatch(original);
+  if (m == null) return null;
+  return '${m[1]}c_limit,w_1600/e_auto_brightness/e_auto_contrast/'
+      'e_vibrance:20/e_sharpen:60/q_90,f_jpg/${m[2]}';
+}
+
 /// The link to the processed photo in the Photoroom pipeline response
 /// (`data.enhanced_url`, or `data.cloudinary_url`), or null when the
 /// response is not a success or carries no https link.
@@ -422,9 +469,30 @@ String? photoroomResultUrl(dynamic responseData) {
   if (data is! Map) return null;
   for (final key in const ['enhanced_url', 'cloudinary_url']) {
     final url = data[key]?.toString().trim() ?? '';
-    if (url.startsWith('https://')) return url;
+    if (url.startsWith('https://')) return fitWholePhoto(url);
   }
   return null;
+}
+
+/// The server's link fills the photo to a square (`c_fill,g_auto`) and
+/// compresses it hard (`q_auto,f_auto`: about 165 KB for 1200 px, or a multi-MB
+/// PNG). Ask for the whole photo, sharp and rich in colour: `c_pad` on white
+/// (fills the frame even for a small photo), 1200 px, vibrance 20, sharpen 60,
+/// JPEG quality 90 (about 0.5 MB). This is what backend #328/#331 do; done here too so
+/// photos are right while the server still runs the old setting. A link that
+/// already has these is left as it is.
+String fitWholePhoto(String url) {
+  var out = url.replaceFirstMapped(
+    RegExp(r'/c_(?:fill,g_auto|l?pad),(ar_[^,/]+),w_\d+(?:,b_white)?(?=/)'),
+    (m) => '/c_pad,${m[1]},w_1200,b_white',
+  );
+  if (!out.contains('/e_sharpen')) {
+    out = out.replaceFirst(
+      '/e_auto_contrast/',
+      '/e_auto_contrast/e_vibrance:20/e_sharpen:60/',
+    );
+  }
+  return out.replaceFirst('/q_auto,f_auto/', '/q_90,f_jpg/');
 }
 
 /// Download the processed photo to a temp file. A plain Dio is used so the
@@ -444,8 +512,11 @@ Future<File> _downloadToTemp(String url) async {
   // Photoroom returns a cut-out with a transparent background. JPEG has no
   // transparency, so the compress step below would turn it black. Flatten it
   // onto white first.
-  final bytes = await flattenOnWhite(Uint8List.fromList(raw));
-  const ext = 'png';
+  final isJpeg = raw.length > 2 && raw[0] == 0xFF && raw[1] == 0xD8;
+  final bytes = isJpeg
+      ? Uint8List.fromList(raw)
+      : await flattenOnWhite(Uint8List.fromList(raw));
+  final ext = isJpeg ? 'jpg' : 'png';
   final tempDir = await getTemporaryDirectory();
   final file = File(
     '${tempDir.path}/enhanced_image_${DateTime.now().millisecondsSinceEpoch}.$ext',

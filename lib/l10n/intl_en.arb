@@ -3855,5 +3855,30 @@
   "errorSessionExpired": "Your session has expired. Please log in again.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "photoCheckTitle": "Check your photo",
+  "photoIssueBlurry": "It looks blurry. Hold the phone steady and tap the screen to focus.",
+  "photoIssueDark": "It is too dark. Take it near a window or in good light.",
+  "photoIssueBright": "It is overexposed. Avoid direct sun and the flash.",
+  "photoIssueLowRes": "It is small ({width} x {height} px). Use a larger photo for a sharp result.",
+  "@photoIssueLowRes": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "photoChooseAnother": "Choose another photo",
+  "photoUseAnyway": "Use anyway",
+  "photoEnhanceTitle": "Improve this photo",
+  "photoEnhanceKeep": "Keep my background",
+  "photoEnhanceKeepHint": "Improves light, colour and sharpness",
+  "photoEnhanceRemove": "Remove background",
+  "photoEnhanceRemoveHint": "Product on a clean white background",
+  "photoEnhanceAsIs": "Use as it is",
+  "photoEnhanceAsIsHint": "No changes",
+  "photoEnhanceContinue": "Continue"
 }

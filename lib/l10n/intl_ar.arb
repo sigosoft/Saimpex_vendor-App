@@ -3761,5 +3761,30 @@
   "errorSessionExpired": "انتهت صلاحية جلستك. يرجى تسجيل الدخول مرة أخرى.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "تم رفض الطلب",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "photoCheckTitle": "تحقق من الصورة",
+  "photoIssueBlurry": "الصورة تبدو غير واضحة. ثبّت الهاتف واضغط على الشاشة لضبط التركيز.",
+  "photoIssueDark": "الصورة مظلمة جداً. التقطها بالقرب من نافذة أو في إضاءة جيدة.",
+  "photoIssueBright": "الصورة مفرطة الإضاءة. تجنب أشعة الشمس المباشرة والفلاش.",
+  "photoIssueLowRes": "الصورة صغيرة ({width} × {height} بكسل). استخدم صورة أكبر للحصول على نتيجة واضحة.",
+  "@photoIssueLowRes": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "photoChooseAnother": "اختيار صورة أخرى",
+  "photoUseAnyway": "استخدام الصورة",
+  "photoEnhanceTitle": "تحسين هذه الصورة",
+  "photoEnhanceKeep": "الإبقاء على الخلفية",
+  "photoEnhanceKeepHint": "يحسّن الإضاءة والألوان والحدة",
+  "photoEnhanceRemove": "إزالة الخلفية",
+  "photoEnhanceRemoveHint": "المنتج على خلفية بيضاء نظيفة",
+  "photoEnhanceAsIs": "استخدام الصورة كما هي",
+  "photoEnhanceAsIsHint": "بدون تعديل",
+  "photoEnhanceContinue": "متابعة"
 }

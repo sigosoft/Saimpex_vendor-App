@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/utils/photo_flow.dart';
+import 'package:saimpex_vendor/utils/photo_quality.dart';
 import 'dart:convert';
 import 'package:saimpex_vendor/utils/api_message.dart';
 import 'dart:io';
@@ -152,6 +154,8 @@ class ItemController extends GetxController {
 
       final picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600, source: source, imageQuality: 90);
       if (picked == null) return;
+      // Warn about a blurry, dark, overexposed or small photo before cropping it.
+      if (!context.mounted || !await confirmPhotoQuality(context, picked)) return;
 
       final cropped = await ImageCropper().cropImage(
         sourcePath: picked.path,
@@ -168,6 +172,17 @@ class ItemController extends GetxController {
         ],
       );
       if (cropped == null) return;
+
+      // The vendor decides: keep the background, remove it, or use the photo as it is.
+      if (!context.mounted) return;
+      final choice = await askPhotoEnhanceChoice(context);
+      if (choice == null) return;
+      if (choice == PhotoEnhanceChoice.asIs) {
+        pickedImageFile = XFile(cropped.path);
+        update();
+        return;
+      }
+      if (!context.mounted) return;
 
       showImageUploadLoadingDialog(context);
       try {
@@ -186,6 +201,7 @@ class ItemController extends GetxController {
         final enhancedBytes = await DioClient().enhanceImageBytes(
           path,
           jpgFilename,
+          removeBackground: choice == PhotoEnhanceChoice.removeBackground,
         );
         if (enhancedBytes != null) {
           final tempDir = await getTemporaryDirectory();
