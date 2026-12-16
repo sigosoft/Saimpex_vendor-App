@@ -654,6 +654,11 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                               // Order Items List
                               ListView.separated(
                                 shrinkWrap: true,
+                                // No automatic system-inset padding: a ListView
+                                // with padding null adds the phone's bottom inset
+                                // inside the list, a big blank gap before
+                                // PAYMENT SUMMARY.
+                                padding: EdgeInsets.zero,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemCount: isBasketOrder
                                     ? (controller.orderData!.basketOrders
@@ -2040,6 +2045,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
       ),
       child: ListView.separated(
         shrinkWrap: true,
+        padding: EdgeInsets.zero,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: controller.durationBreakdownItems.length,
         separatorBuilder: (context, index) => Divider(
