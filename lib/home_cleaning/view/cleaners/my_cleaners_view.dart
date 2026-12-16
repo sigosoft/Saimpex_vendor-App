@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:saimpex_vendor/utils/app_error.dart';
 import 'package:flutter/material.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
@@ -27,6 +29,17 @@ class _MyCleanersViewState extends State<MyCleanersView> {
   String? _error;
   String _filter = 'all';
   final Set<int> _busy = {};
+  // Search by name or phone (HS-16), as on Assign Cleaner; the server
+  // filters (`serviceCleaners?keyword=`).
+  final _search = TextEditingController();
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
 
   @override
   void initState() {
@@ -40,7 +53,7 @@ class _MyCleanersViewState extends State<MyCleanersView> {
       _error = null;
     });
     try {
-      final page = await (widget.loader ?? () => CleanersApi.list())();
+      final page = await (widget.loader ?? () => CleanersApi.list(keyword: _search.text))();
       if (mounted) setState(() => _page = page);
     } catch (e) {
       if (mounted) setState(() => _error = friendlyError(e));
@@ -141,6 +154,23 @@ class _MyCleanersViewState extends State<MyCleanersView> {
         body: SafeArea(
           child: Column(children: [
             CleanerHeader(title: s.myCleaners),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: TextField(
+                controller: _search,
+                onChanged: (_) {
+                  _debounce?.cancel();
+                  _debounce = Timer(const Duration(milliseconds: 350), _load);
+                },
+                decoration: InputDecoration(
+                  hintText: s.searchCleaner,
+                  prefixIcon: const Icon(Icons.search, color: cleanerMuted),
+                  filled: true,
+                  fillColor: const Color(0xFFF3F4F6),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+                ),
+              ),
+            ),
             SizedBox(
               height: 40,
               child: ListView(
@@ -235,7 +265,7 @@ class _MyCleanersViewState extends State<MyCleanersView> {
               Text(c.name, style: cleanerText(15, FontWeight.w600, cleanerInk)),
               Text(cleanerStats(context, c), style: cleanerText(12, FontWeight.w400, cleanerMuted)),
               if ((c.phone ?? '').isNotEmpty)
-                Text(c.phone!, textDirection: TextDirection.ltr, style: cleanerText(12, FontWeight.w400, cleanerMuted)),
+                Text(cleanerPhoneLabel(c.phone), textDirection: TextDirection.ltr, style: cleanerText(12, FontWeight.w400, cleanerMuted)),
             ]),
           ),
           CleanerStatusPill(cleaner: c),
