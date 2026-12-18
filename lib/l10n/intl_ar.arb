@@ -3762,5 +3762,10 @@
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "تم رفض الطلب",
   "@orderRejectedSuccessfully": {},
-  "driverChatNotAvailable": "الدردشة مع هذا السائق غير متاحة بعد."
+  "driverChatNotAvailable": "الدردشة مع هذا السائق غير متاحة بعد.",
+  "chatDriver": "السائق",
+  "chatOrder": "الطلب",
+  "chatSendFailed": "لم يتم إرسال الرسالة. حاول مرة أخرى.",
+  "chatClosed": "هذه المحادثة مغلقة: الطلب منتهٍ.",
+  "chatLoadFailed": "تعذّر تحميل الرسائل. اسحب للأسفل للمحاولة مرة أخرى."
 }

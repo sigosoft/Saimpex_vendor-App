@@ -1044,6 +1044,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
       "Chat with this driver is not available yet.",
     ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage(
+      "Driver",
+    ),
+    "chatOrder": MessageLookupByLibrary.simpleMessage(
+      "Order",
+    ),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "The message was not sent. Try again.",
+    ),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "This chat is closed: the order is finished.",
+    ),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not load the messages. Pull down to try again.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("Driver Details"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("Driver requested"),
     "dueInHoursMinutes": m20,

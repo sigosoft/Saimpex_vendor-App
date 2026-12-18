@@ -3856,5 +3856,10 @@
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
   "@orderRejectedSuccessfully": {},
-  "driverChatNotAvailable": "Chat with this driver is not available yet."
+  "driverChatNotAvailable": "Chat with this driver is not available yet.",
+  "chatDriver": "Driver",
+  "chatOrder": "Order",
+  "chatSendFailed": "The message was not sent. Try again.",
+  "chatClosed": "This chat is closed: the order is finished.",
+  "chatLoadFailed": "Could not load the messages. Pull down to try again."
 }

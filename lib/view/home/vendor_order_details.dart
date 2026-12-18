@@ -30,6 +30,7 @@ import '../../utils/utils.dart';
 import '../../utils/widgets/no_data_widget.dart';
 import '../../controller/chat_controller.dart';
 import '../chat/ChatDetails.dart';
+import '../chat/OrderDriverChat.dart';
 import 'widgets/customer_voice_note_widget.dart';
 import 'widgets/order_fulfillment_badge.dart';
 import 'widgets/vendor_reject_order_sheet.dart';
@@ -2092,53 +2093,20 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
   /// Opens the vendor's chat with this order's customer (lib/view/chat).
   /// The server keeps one conversation per vendor and customer
   /// (chat/sendMessage firstOrCreate), so an existing one is reopened.
-  /// Opens the app's own chat with the order's driver (the same chat as with
-  /// customers: the driver is a user and the conversation is keyed by that user).
-  ///
-  /// The driver is found by the user id the order detail sends; while the
-  /// server does not send it yet, an existing conversation with the same phone
-  /// number is used.
+  /// Opens this order's chat with its driver (backend DriverChatController,
+  /// `vendorapp/orderChat?with=driver`): one thread per order, the same chat
+  /// the driver has in the delivery app. Replaces WhatsApp, and the earlier
+  /// customer-style conversation keyed by the driver's user id.
   Future<void> _openDriverChat({
     required int? driverUserId,
     required String? name,
     required String? phone,
   }) async {
-    final chat = Get.isRegistered<ChatController>()
-        ? Get.find<ChatController>()
-        : Get.put(ChatController(), permanent: true);
-    if (chat.conversations.isEmpty) {
-      await chat.getAllConversations(context, quiet: true);
-    }
-    String digits(String? v) => (v ?? '').replaceAll(RegExp(r'[^0-9]'), '');
-    final phoneDigits = digits(phone);
-    bool samePhone(String? other) {
-      final o = digits(other);
-      return phoneDigits.isNotEmpty &&
-          o.isNotEmpty &&
-          (o == phoneDigits || o.endsWith(phoneDigits) || phoneDigits.endsWith(o));
-    }
-
-    final existing = chat.conversations.firstWhereOrNull(
-      (c) => driverUserId != null
-          ? (c.customerId == driverUserId || c.customer?.id == driverUserId)
-          : samePhone(c.customer?.mobile),
-    );
-    final id = driverUserId ?? existing?.customerId ?? existing?.customer?.id;
-    if (!mounted) return;
-    if (id == null) {
+    if (driverUserId == null && (phone ?? '').trim().isEmpty) {
       showToast(context, S.of(context).driverChatNotAvailable);
       return;
     }
-    final shown = (name ?? '').trim();
-    Get.to(
-      () => ChatDetails(
-        contactName: shown.isNotEmpty && shown != 'null'
-            ? shown
-            : (existing?.customer?.name ?? S.of(context).unknown),
-        conversationId: existing?.id ?? 0,
-        customerId: id,
-      ),
-    );
+    OrderDriverChat.open(widget.orderId, 'driver');
   }
 
   Widget _chatWithCustomerButton(int customerId, String? customerName) {

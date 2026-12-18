@@ -1017,6 +1017,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
       "الدردشة مع هذا السائق غير متاحة بعد.",
     ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage(
+      "السائق",
+    ),
+    "chatOrder": MessageLookupByLibrary.simpleMessage(
+      "الطلب",
+    ),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "لم يتم إرسال الرسالة. حاول مرة أخرى.",
+    ),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "هذه المحادثة مغلقة: الطلب منتهٍ.",
+    ),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل الرسائل. اسحب للأسفل للمحاولة مرة أخرى.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("تفاصيل السائق"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("تم طلب سائق"),
     "dueInHoursMinutes": m20,
