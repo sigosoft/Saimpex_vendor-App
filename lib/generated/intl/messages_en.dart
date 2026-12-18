@@ -2753,6 +2753,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "License Number (Optional)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("Male"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "Mauritanian numbers have exactly 8 digits",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
     "rsMonthlySalary": MessageLookupByLibrary.simpleMessage("Monthly Salary"),
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(

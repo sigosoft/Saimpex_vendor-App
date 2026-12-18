@@ -169,6 +169,7 @@ class ApiEndPoints {
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";
+  static String getCountryCodes = "getCountryCodes";
   static String MarkLeave = "markLeave";
   static String UnmarkLeave = "unmarkLeave";
   static String BusinessSettings = "businessSettings";

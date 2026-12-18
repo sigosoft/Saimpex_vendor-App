@@ -1,6 +1,7 @@
 import 'package:saimpex_vendor/utils/photo_flow.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/api_message.dart';
+import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -54,6 +55,9 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
   String? _addedOnTime;
   bool _isSubmitting = false;
   bool _isLoadingDetails = false;
+  bool _isLoadingCountryCodes = false;
+  List<Map<String, dynamic>> _countryCodes = [];
+  int? _selectedCountryCodeId;
 
   bool get _isEditing => widget.deliveryBoy != null;
 
@@ -130,6 +134,16 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       'code',
     ]);
     if (code != null) _countryCodeController.text = code;
+
+    final codeIdRaw = _resolveVal(data, [
+      'country_code_id',
+      'countryCodeId',
+    ]);
+    final parsedId = int.tryParse(codeIdRaw ?? '');
+    if (parsedId != null && parsedId > 0) {
+      _selectedCountryCodeId = parsedId;
+    }
+    _syncCountryCodeSelection();
 
     final mobile = _resolveVal(data, [
       'mobile',
@@ -263,6 +277,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
   @override
   void initState() {
     super.initState();
+    _fetchCountryCodes();
     if (widget.deliveryBoy != null) {
       final initialData = <String, dynamic>{};
       if (widget.deliveryBoy!.rawJson != null) {
@@ -270,6 +285,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       }
       final b = widget.deliveryBoy!;
       if (b.name != null) initialData['name'] ??= b.name;
+      if (b.countryCodeId != null) initialData['country_code_id'] ??= b.countryCodeId;
       if (b.countryCode != null) initialData['country_code'] ??= b.countryCode;
       if (b.mobile != null) initialData['mobile'] ??= b.mobile;
       if (b.email != null) initialData['email'] ??= b.email;
@@ -675,10 +691,225 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     return '$base/vendorapp/$cleanEndpoint';
   }
 
+  String _normalizeDialCode(String raw) {
+    final trimmed = raw.trim().replaceAll(' ', '');
+    if (trimmed.isEmpty) return '';
+    return trimmed.startsWith('+') ? trimmed : '+$trimmed';
+  }
+
+  void _syncCountryCodeSelection() {
+    if (_countryCodes.isEmpty) return;
+
+    Map<String, dynamic>? matched;
+    if (_selectedCountryCodeId != null) {
+      for (final item in _countryCodes) {
+        if (item['id'] == _selectedCountryCodeId) {
+          matched = item;
+          break;
+        }
+      }
+    }
+
+    if (matched == null && _countryCodeController.text.trim().isNotEmpty) {
+      final raw = _countryCodeController.text.trim();
+      final normalized = _normalizeDialCode(raw);
+      for (final item in _countryCodes) {
+        if (item['code'] == normalized || item['id'].toString() == raw) {
+          matched = item;
+          break;
+        }
+      }
+    }
+
+    if (matched == null && !_isEditing) {
+      for (final item in _countryCodes) {
+        if (item['code'] == '+222') {
+          matched = item;
+          break;
+        }
+      }
+      matched ??= _countryCodes.first;
+    }
+
+    if (matched != null) {
+      _selectedCountryCodeId = matched['id'] as int;
+      _countryCodeController.text = matched['code'] as String;
+    }
+  }
+
+  Future<void> _fetchCountryCodes() async {
+    if (_isLoadingCountryCodes) return;
+    setState(() => _isLoadingCountryCodes = true);
+    try {
+      final response = await DioClient().get(ApiEndPoints.getCountryCodes);
+      final body = response.data;
+      if (body is Map &&
+          (body['status'] == true || body['status']?.toString() == 'true')) {
+        final rawList = body['data'] is Map ? body['data']['country_codes'] : null;
+        if (rawList is List) {
+          final parsed = <Map<String, dynamic>>[];
+          for (final item in rawList) {
+            if (item is Map) {
+              final id = int.tryParse(item['id']?.toString() ?? '');
+              final code = item['country_code']?.toString().trim() ?? '';
+              if (id != null && code.isNotEmpty) {
+                parsed.add({'id': id, 'code': code});
+              }
+            }
+          }
+          if (mounted) {
+            setState(() {
+              _countryCodes = parsed;
+              _syncCountryCodeSelection();
+            });
+          }
+        }
+      }
+    } catch (e) {
+      debugPrint("Error fetching country codes: $e");
+    } finally {
+      if (mounted) {
+        setState(() => _isLoadingCountryCodes = false);
+      }
+    }
+  }
+
+  Future<void> _openCountryCodePicker() async {
+    FocusScope.of(context).unfocus();
+    if (_countryCodes.isEmpty) {
+      await _fetchCountryCodes();
+    }
+    if (!mounted) return;
+    if (_countryCodes.isEmpty) {
+      showToast(context, S.of(context).rsEnterCountryCode);
+      return;
+    }
+
+    final searchCtrl = TextEditingController();
+    final selected = await showModalBottomSheet<Map<String, dynamic>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setModalState) {
+            final q = searchCtrl.text.trim().toLowerCase();
+            final filtered = q.isEmpty
+                ? _countryCodes
+                : _countryCodes
+                    .where((c) => (c['code'] as String).toLowerCase().contains(q))
+                    .toList();
+            return SafeArea(
+              child: SizedBox(
+                height: MediaQuery.of(ctx).size.height * 0.55,
+                child: Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              S.of(context).rsCode,
+                              style: appFont(
+                                'Rubik',
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: const Color(0xFF1F2937),
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close, size: 20),
+                            onPressed: () => Navigator.pop(ctx),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: TextField(
+                        controller: searchCtrl,
+                        onChanged: (_) => setModalState(() {}),
+                        keyboardType: TextInputType.phone,
+                        decoration: InputDecoration(
+                          hintText: '+222',
+                          prefixIcon: const Icon(Icons.search, size: 18),
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 10,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(10),
+                            borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Expanded(
+                      child: ListView.builder(
+                        itemCount: filtered.length,
+                        itemBuilder: (_, idx) {
+                          final item = filtered[idx];
+                          final isSelected = item['id'] == _selectedCountryCodeId;
+                          return ListTile(
+                            dense: true,
+                            title: Directionality(
+                              textDirection: TextDirection.ltr,
+                              child: Text(
+                                item['code'] as String,
+                                style: appFont(
+                                  'Rubik',
+                                  fontSize: 15,
+                                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
+                                  color: isSelected ? colorPrimary : Colors.black87,
+                                ),
+                              ),
+                            ),
+                            trailing: isSelected
+                                ? const Icon(Icons.check, color: colorPrimary, size: 18)
+                                : null,
+                            onTap: () => Navigator.pop(ctx, item),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+    unawaited(
+      Future<void>.delayed(const Duration(milliseconds: 350), searchCtrl.dispose),
+    );
+
+    if (selected != null && mounted) {
+      setState(() {
+        _selectedCountryCodeId = selected['id'] as int;
+        _countryCodeController.text = selected['code'] as String;
+      });
+    }
+  }
+
   Future<void> _submit() async {
     final name = _nameController.text.trim();
-    final countryCode = _countryCodeController.text.trim();
-    final mobile = _mobileController.text.trim();
+    if (_selectedCountryCodeId == null && _countryCodes.isEmpty) {
+      await _fetchCountryCodes();
+    }
+    _syncCountryCodeSelection();
+    if (!mounted) return;
+
+    final countryCodeId = _selectedCountryCodeId;
+    final countryCodeText = _countryCodeController.text.trim();
+    final mobile = _mobileController.text.trim().replaceAll(RegExp(r'\s+'), '');
     final email = _emailController.text.trim();
     final address = _addressController.text.trim();
     final monthlySalary = _salaryController.text.trim();
@@ -697,12 +928,19 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       showToast(context, S.of(context).rsNameMin3);
       return;
     }
-    if (countryCode.isEmpty) {
+    if (countryCodeId == null) {
       showToast(context, S.of(context).rsEnterCountryCode);
       return;
     }
     if (mobile.isEmpty) {
       showToast(context, S.of(context).rsEnterMobile);
+      return;
+    }
+    // The delivery app logs in with +222 and exactly 8 digits; a number of
+    // another length could be saved here but never receive a login code.
+    if (_normalizeDialCode(countryCodeText) == '+222' &&
+        !RegExp(r'^\d{8}$').hasMatch(mobile)) {
+      showToast(context, S.of(context).rsMauritaniaMobile8Digits);
       return;
     }
     if (email.isEmpty) {
@@ -772,7 +1010,8 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
 
       final Map<String, dynamic> formMap = {
         "name": name,
-        "country_code": countryCode,
+        "country_code": countryCodeId.toString(),
+        "country_code_id": countryCodeId.toString(),
         "gender": genderVal,
         "address": address,
         "account_holder_name": accountHolderName,
@@ -832,7 +1071,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       debugPrint("API Call: POST $url");
       debugPrint("Endpoint: $endpoint");
       debugPrint(
-        "FormData fields: user_id: ${formMap['user_id']}, name: $name, country_code: $countryCode, mobile: $mobile, email: $email, gender: $genderVal, address: $address, salary: $monthlySalary, bank: $bankName, account: $cleanAccountNumber, ifsc: $cleanIfsc, holder: $accountHolderName, country: $country, license: $licenseNumber, image: ${_imageFile?.path}, id_proof: ${_idProofFile?.path}",
+        "FormData fields: user_id: ${formMap['user_id']}, name: $name, country_code: $countryCodeId ($countryCodeText), mobile: $mobile, email: $email, gender: $genderVal, address: $address, salary: $monthlySalary, bank: $bankName, account: $cleanAccountNumber, ifsc: $cleanIfsc, holder: $accountHolderName, country: $country, license: $licenseNumber, image: ${_imageFile?.path}, id_proof: ${_idProofFile?.path}",
       );
 
       print(
@@ -841,7 +1080,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       print("API Call: POST $url");
       print("Endpoint: $endpoint");
       print(
-        "FormData fields: user_id: ${formMap['user_id']}, name: $name, country_code: $countryCode, mobile: $mobile, email: $email, gender: $genderVal, address: $address, salary: $monthlySalary, bank: $bankName, account: $cleanAccountNumber, ifsc: $cleanIfsc, holder: $accountHolderName, country: $country, license: $licenseNumber, image: ${_imageFile?.path}, id_proof: ${_idProofFile?.path}",
+        "FormData fields: user_id: ${formMap['user_id']}, name: $name, country_code: $countryCodeId ($countryCodeText), mobile: $mobile, email: $email, gender: $genderVal, address: $address, salary: $monthlySalary, bank: $bankName, account: $cleanAccountNumber, ifsc: $cleanIfsc, holder: $accountHolderName, country: $country, license: $licenseNumber, image: ${_imageFile?.path}, id_proof: ${_idProofFile?.path}",
       );
 
       final response = await DioClient().post(endpoint, body: formData);
@@ -1032,17 +1271,13 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: 90,
+                          width: 96,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _buildLabel('${S.of(context).rsCode} *'),
                               const SizedBox(height: 8),
-                              _buildTextField(
-                                _countryCodeController,
-                                S.of(context).rsCode,
-                                keyboardType: TextInputType.phone,
-                              ),
+                              _buildCountryCodeSelector(),
                             ],
                           ),
                         ),
@@ -1278,6 +1513,57 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
         fontSize: 13,
         fontWeight: FontWeight.w500,
         color: const Color(0xFF333E63),
+      ),
+    );
+  }
+
+  Widget _buildCountryCodeSelector() {
+    final displayText = _countryCodeController.text.trim();
+    return InkWell(
+      onTap: _openCountryCodePicker,
+      borderRadius: BorderRadius.circular(12),
+      child: Container(
+        height: 50,
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: const Color(0xFFE5E7EB)),
+        ),
+        child: Row(
+          children: [
+            Expanded(
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  displayText.isNotEmpty
+                      ? _normalizeDialCode(displayText)
+                      : S.of(context).rsCode,
+                  overflow: TextOverflow.ellipsis,
+                  style: appFont(
+                    'Rubik',
+                    fontSize: displayText.isNotEmpty ? 14 : 13,
+                    color: displayText.isNotEmpty
+                        ? Colors.black
+                        : const Color(0xFF9CA3AF),
+                  ),
+                ),
+              ),
+            ),
+            if (_isLoadingCountryCodes)
+              const SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(strokeWidth: 1.8),
+              )
+            else
+              const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 18,
+                color: Color(0xFF6B7280),
+              ),
+          ],
+        ),
       ),
     );
   }

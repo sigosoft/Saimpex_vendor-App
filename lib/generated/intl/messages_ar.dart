@@ -2712,6 +2712,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "رقم الرخصة (اختياري)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "أرقام موريتانيا تتكون من 8 أرقام بالضبط",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف المحمول",
     ),
