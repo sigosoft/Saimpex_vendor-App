@@ -16277,6 +16277,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Mauritanian numbers have exactly 8 digits`
+  String get rsMauritaniaMobile8Digits {
+    return Intl.message(
+      'Mauritanian numbers have exactly 8 digits',
+      name: 'rsMauritaniaMobile8Digits',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -3855,5 +3855,7 @@
   "errorSessionExpired": "Your session has expired. Please log in again.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "rsMauritaniaMobile8Digits": "Mauritanian numbers have exactly 8 digits",
+  "@rsMauritaniaMobile8Digits": {}
 }

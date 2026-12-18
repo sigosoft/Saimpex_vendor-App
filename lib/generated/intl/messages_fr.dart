@@ -3007,6 +3007,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Numéro de permis (facultatif)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("Homme"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "Les numéros mauritaniens comportent exactement 8 chiffres",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage("Numéro de mobile"),
     "rsMonthlySalary": MessageLookupByLibrary.simpleMessage("Salaire mensuel"),
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(
