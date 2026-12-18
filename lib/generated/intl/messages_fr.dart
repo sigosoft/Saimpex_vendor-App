@@ -2726,6 +2726,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reachedStore": MessageLookupByLibrary.simpleMessage("ARRIVÉ AU MAGASIN"),
     "ready": MessageLookupByLibrary.simpleMessage("Prête"),
+    "readyAtLabel": MessageLookupByLibrary.simpleMessage("PRÊTE LE"),
     "reasonColonLabel": m59,
     "reasonForLeave": MessageLookupByLibrary.simpleMessage("Motif du Congé"),
     "reasonLabel": MessageLookupByLibrary.simpleMessage("Raison"),

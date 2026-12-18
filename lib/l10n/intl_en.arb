@@ -3855,5 +3855,7 @@
   "errorSessionExpired": "Your session has expired. Please log in again.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "readyAtLabel": "READY AT",
+  "@readyAtLabel": {}
 }

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
 import 'dart:io';
 
@@ -666,9 +667,6 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                                 ),
                               VendorOrdersHeader(
                                 horizontalPadding: layout.horizontalPadding,
-                                onViewAllPressed: () {
-                                  Get.to(() => const OrdersViewAll());
-                                },
                               ),
                               const SizedBox(height: 5),
                             ],
@@ -779,7 +777,14 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                                             itemsCount:
                                                 order.orderItemsCount ?? 0,
                                             price: price,
-                                            dateTime: order.displayPlacedAt,
+                                            // Ready tab: when the order became Ready (ready_at, backend #223),
+                                            // like vendor web; the placed time until the API sends it.
+                                            dateTime: selectedTab == "Ready" && order.displayReadyAt != null
+                                                ? order.displayReadyAt!
+                                                : order.displayPlacedAt,
+                                            dateLabel: selectedTab == "Ready" && order.displayReadyAt != null
+                                                ? S.of(context).readyAtLabel
+                                                : null,
                                             status: _statusLabel(order.status),
                                             deliveryBoyName:
                                                 order.deliveryBoyName,
@@ -817,6 +822,28 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
                                         );
                                       },
                                     ),
+                              // "View All" at the end of the list, on the right
+                              // (owner, 3 Dec 2026); it was next to ORDERS.
+                              Align(
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: layout.horizontalPadding,
+                                  ),
+                                  child: TextButton(
+                                    onPressed: () =>
+                                        Get.to(() => const OrdersViewAll()),
+                                    child: Text(
+                                      S.of(context).viewAll,
+                                      style: appFont('Rubik',
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w600,
+                                        color: const Color(0xFFFF5216),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(height: 100),
                             ],
                           ),

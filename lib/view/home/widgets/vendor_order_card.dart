@@ -13,6 +13,8 @@ class VendorOrderCard extends StatelessWidget {
   final int itemsCount;
   final double price;
   final String dateTime;
+  /// Label above [dateTime]; "DATE & TIME" when null.
+  final String? dateLabel;
   final String status;
   final VoidCallback onReject;
   final VoidCallback onAccept;
@@ -37,6 +39,7 @@ class VendorOrderCard extends StatelessWidget {
     required this.itemsCount,
     required this.price,
     required this.dateTime,
+    this.dateLabel,
     required this.status,
     required this.onReject,
     required this.onAccept,
@@ -292,7 +295,7 @@ class VendorOrderCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
-                        S.of(context).dateTime,
+                        dateLabel ?? S.of(context).dateTime,
                         style: appFont('Rubik', 
                           fontSize: 10,
                           fontWeight: FontWeight.w500,
