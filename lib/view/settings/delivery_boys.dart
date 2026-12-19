@@ -89,7 +89,7 @@ class _DeliveryBoysScreenState extends State<DeliveryBoysScreen> {
                         const Icon(Icons.add, color: colorPrimary, size: 18),
                         const SizedBox(width: 4),
                         Text(
-                          'Add Delivery Boy',
+                          S.of(context).waterAddDeliveryBoy,
                           style: appFont('Rubik', 
                             color: colorPrimary,
                             fontSize: 13,

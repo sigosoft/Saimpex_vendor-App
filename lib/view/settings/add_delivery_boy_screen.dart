@@ -13,6 +13,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/model/delivery_boys_model.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/delivery_boy_validators.dart';
 import 'package:saimpex_vendor/utils/widgets/app_loader.dart';
 import 'package:get/get.dart' hide MultipartFile, FormData;
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
@@ -28,6 +29,15 @@ class AddDeliveryBoyScreen extends StatefulWidget {
 
 class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
   final _formKey = GlobalKey<FormState>();
+  // After the first Save every field shows its error; before that, only edited ones.
+  bool _submitted = false;
+  final Map<String, GlobalKey> _fieldKeys = {
+    for (final k in const [
+      'name', 'mobile', 'email', 'gender', 'address', 'licence', 'uploads',
+      'salary', 'country', 'bank', 'holder', 'account', 'swift',
+    ])
+      k: GlobalKey(),
+  };
 
   // Personal controllers
   final _nameController = TextEditingController();
@@ -753,7 +763,12 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
               final id = int.tryParse(item['id']?.toString() ?? '');
               final code = item['country_code']?.toString().trim() ?? '';
               if (id != null && code.isNotEmpty) {
-                parsed.add({'id': id, 'code': code});
+                parsed.add({
+                  'id': id,
+                  'code': code,
+                  'name': item['country_name']?.toString().trim() ?? '',
+                  'length': int.tryParse('${item['mobile_length'] ?? ''}') ?? 0,
+                });
               }
             }
           }
@@ -859,6 +874,13 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                           final isSelected = item['id'] == _selectedCountryCodeId;
                           return ListTile(
                             dense: true,
+                            subtitle: (item['name'] as String? ?? '').isEmpty
+                                ? null
+                                : Text(
+                                    item['name'] as String,
+                                    style: appFont('Rubik',
+                                        fontSize: 12, color: const Color(0xFF6B7280)),
+                                  ),
                             title: Directionality(
                               textDirection: TextDirection.ltr,
                               child: Text(
@@ -899,6 +921,104 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     }
   }
 
+  /// Mobile length for the selected code (server list; +222 = 8 if the list has none).
+  int _mobileLength() {
+    for (final item in _countryCodes) {
+      if (item['id'] == _selectedCountryCodeId) {
+        final n = item['length'] as int? ?? 0;
+        if (n > 0) return n;
+        break;
+      }
+    }
+    return _normalizeDialCode(_countryCodeController.text.trim()) == '+222' ? 8 : 0;
+  }
+
+  String? _message(DeliveryBoyFieldError? e, String requiredText) {
+    if (e == null) return null;
+    final s = S.of(context);
+    switch (e) {
+      case DeliveryBoyFieldError.required:
+        return requiredText;
+      case DeliveryBoyFieldError.nameLetters:
+        return s.dbNameLetters;
+      case DeliveryBoyFieldError.nameLength:
+        return s.dbNameLength;
+      case DeliveryBoyFieldError.emailInvalid:
+        return s.dbEmailInvalid;
+      case DeliveryBoyFieldError.mobileDigits:
+        return s.dbMobileDigits;
+      case DeliveryBoyFieldError.mobileLength:
+        final n = _mobileLength();
+        return n > 0 ? s.dbMobileLength(n) : s.dbMobileLengthRange;
+      case DeliveryBoyFieldError.addressLength:
+        return s.dbAddressLength;
+      case DeliveryBoyFieldError.holderLetters:
+        return s.dbHolderLetters;
+      case DeliveryBoyFieldError.accountFormat:
+        return s.dbAccountFormat;
+      case DeliveryBoyFieldError.bankFormat:
+        return s.dbBankFormat;
+      case DeliveryBoyFieldError.swiftFormat:
+        return s.dbSwiftFormat;
+      case DeliveryBoyFieldError.countryLetters:
+        return s.dbCountryLetters;
+      case DeliveryBoyFieldError.licenceFormat:
+        return s.dbLicenceFormat;
+      case DeliveryBoyFieldError.salaryRange:
+        return s.dbSalaryRange;
+    }
+  }
+
+  /// Profile photo and ID proof are required on Add. On Edit they stay optional,
+  /// like the server's update endpoint (older drivers may have none saved).
+  String? _uploadError() {
+    if (_isEditing) return null;
+    final hasPhoto = _imageFile != null;
+    final hasId = _idProofFile != null;
+    if (!hasPhoto) return S.of(context).rsSelectProfileImage;
+    if (!hasId) return S.of(context).rsSelectIdProof;
+    return null;
+  }
+
+  void _scrollToFirstError({required bool genderOk, required bool uploadsOk}) {
+    final checks = <String, bool>{
+      'name': DeliveryBoyValidators.name(_nameController.text) == null,
+      'mobile': DeliveryBoyValidators.mobile(_mobileController.text, _mobileLength()) == null,
+      'email': DeliveryBoyValidators.email(_emailController.text) == null,
+      'gender': genderOk,
+      'address': DeliveryBoyValidators.address(_addressController.text) == null,
+      'licence': DeliveryBoyValidators.licence(_licenseController.text) == null,
+      'uploads': uploadsOk,
+      'salary': DeliveryBoyValidators.salary(_salaryController.text) == null,
+      'country': DeliveryBoyValidators.country(_countryController.text) == null,
+      'bank': DeliveryBoyValidators.bank(_bankNameController.text) == null,
+      'holder': DeliveryBoyValidators.holder(_accountHolderController.text) == null,
+      'account': DeliveryBoyValidators.account(_accountNumberController.text) == null,
+      'swift': DeliveryBoyValidators.swift(_ifscController.text) == null,
+    };
+    for (final e in checks.entries) {
+      if (!e.value) {
+        final ctx = _fieldKeys[e.key]?.currentContext;
+        if (ctx != null) {
+          Scrollable.ensureVisible(ctx,
+              duration: const Duration(milliseconds: 300), alignment: 0.2);
+        }
+        return;
+      }
+    }
+  }
+
+  Widget _errorLine(String? text) {
+    if (text == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 18, top: 6),
+      child: Text(
+        text,
+        style: appFont('Rubik', fontSize: 12, color: Theme.of(context).colorScheme.error),
+      ),
+    );
+  }
+
   Future<void> _submit() async {
     final name = _nameController.text.trim();
     if (_selectedCountryCodeId == null && _countryCodes.isEmpty) {
@@ -920,83 +1040,21 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     final country = _countryController.text.trim();
     final licenseNumber = _licenseController.text.trim();
 
-    if (name.isEmpty) {
-      showToast(context, S.of(context).rsEnterName);
-      return;
-    }
-    if (name.length < 3) {
-      showToast(context, S.of(context).rsNameMin3);
-      return;
-    }
+    setState(() => _submitted = true);
+    final formOk = _formKey.currentState?.validate() ?? false;
+    final genderOk = _selectedGender != null;
+    final uploadsOk = _uploadError() == null;
     if (countryCodeId == null) {
       showToast(context, S.of(context).rsEnterCountryCode);
       return;
     }
-    if (mobile.isEmpty) {
-      showToast(context, S.of(context).rsEnterMobile);
-      return;
-    }
-    // The delivery app logs in with +222 and exactly 8 digits; a number of
-    // another length could be saved here but never receive a login code.
-    if (_normalizeDialCode(countryCodeText) == '+222' &&
-        !RegExp(r'^\d{8}$').hasMatch(mobile)) {
-      showToast(context, S.of(context).rsMauritaniaMobile8Digits);
-      return;
-    }
-    if (email.isEmpty) {
-      showToast(context, S.of(context).rsEnterEmail);
-      return;
-    }
-    if (_selectedGender == null) {
-      showToast(context, S.of(context).rsSelectGender);
-      return;
-    }
-    if (address.isEmpty) {
-      showToast(context, S.of(context).rsEnterAddress);
-      return;
-    }
-    if (address.length < 3) {
-      showToast(context, S.of(context).rsAddressMin3);
-      return;
-    }
-    if (!_isEditing && _imageFile == null) {
-      showToast(context, S.of(context).rsSelectProfileImage);
-      return;
-    }
-    if (!_isEditing && _idProofFile == null) {
-      showToast(context, S.of(context).rsSelectIdProof);
-      return;
-    }
-    if (monthlySalary.isEmpty) {
-      showToast(context, S.of(context).rsEnterMonthlySalary);
-      return;
-    }
-    if (bankName.isEmpty) {
-      showToast(context, S.of(context).rsEnterBankName);
-      return;
-    }
-    if (accountHolderName.isEmpty) {
-      showToast(context, S.of(context).rsEnterAccountHolderName);
-      return;
-    }
-    if (accountNumber.isEmpty) {
-      showToast(context, S.of(context).rsEnterAccountNumber);
+    if (!formOk || !genderOk || !uploadsOk) {
+      _scrollToFirstError(genderOk: genderOk, uploadsOk: uploadsOk);
       return;
     }
 
-    final cleanAccountNumber = accountNumber.trim().toUpperCase().replaceAll(' ', '');
-
-    if (ifscCode.isEmpty) {
-      showToast(context, S.of(context).rsEnterIfscSwift);
-      return;
-    }
-
-    final cleanIfsc = ifscCode.trim().toUpperCase().replaceAll(' ', '');
-
-    if (country.isEmpty) {
-      showToast(context, S.of(context).rsEnterCountry);
-      return;
-    }
+    final cleanAccountNumber = DeliveryBoyValidators.cleanAccount(accountNumber);
+    final cleanIfsc = ifscCode.toUpperCase().replaceAll(' ', '');
 
     setState(() => _isSubmitting = true);
 
@@ -1252,6 +1310,10 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
               ),
               child: Form(
                 key: _formKey,
+                // Before the first Save each field checks itself once edited;
+                // after it, every field shows its error.
+                autovalidateMode:
+                    _submitted ? AutovalidateMode.always : AutovalidateMode.disabled,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -1259,11 +1321,16 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                     _buildSectionHeader(S.of(context).rsPersonalInformation),
                     const SizedBox(height: 14),
 
-                    _buildLabel('${S.of(context).rsDeliveryBoyName} *'),
+                    _buildLabel(S.of(context).rsDeliveryBoyName, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _nameController,
                       S.of(context).rsEnterDeliveryBoyNameHint,
+                      fieldKey: _fieldKeys['name'],
+                      maxLength: DeliveryBoyValidators.nameMax,
+                      textCapitalization: TextCapitalization.words,
+                      validator: (v) => _message(
+                          DeliveryBoyValidators.name(v ?? ''), S.of(context).rsEnterName),
                     ),
                     const SizedBox(height: 16),
 
@@ -1275,7 +1342,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _buildLabel('${S.of(context).rsCode} *'),
+                              _buildLabel(S.of(context).rsCode, required: true),
                               const SizedBox(height: 8),
                               _buildCountryCodeSelector(),
                             ],
@@ -1286,12 +1353,18 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _buildLabel('${S.of(context).rsMobileNumber} *'),
+                              _buildLabel(S.of(context).rsMobileNumber, required: true),
                               const SizedBox(height: 8),
                               _buildTextField(
                                 _mobileController,
                                 S.of(context).rsEnterMobileHint,
-                                keyboardType: TextInputType.phone,
+                                fieldKey: _fieldKeys['mobile'],
+                                keyboardType: TextInputType.number,
+                                maxLength: _mobileLength() > 0 ? _mobileLength() : 15,
+                                inputFormatters: [LatinDigitsFormatter(), FilteringTextInputFormatter.digitsOnly],
+                                validator: (v) => _message(
+                                    DeliveryBoyValidators.mobile(v ?? '', _mobileLength()),
+                                    S.of(context).rsEnterMobile),
                               ),
                             ],
                           ),
@@ -1300,34 +1373,53 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).rsEmailAddress} *'),
+                    _buildLabel(S.of(context).rsEmailAddress, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _emailController,
                       S.of(context).rsEnterEmailHint,
+                      fieldKey: _fieldKeys['email'],
                       keyboardType: TextInputType.emailAddress,
+                      maxLength: DeliveryBoyValidators.emailMax,
+                      inputFormatters: [FilteringTextInputFormatter.deny(RegExp(r'\s'))],
+                      validator: (v) => _message(
+                          DeliveryBoyValidators.email(v ?? ''), S.of(context).rsEnterEmail),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).rsGender} *'),
+                    _buildLabel(S.of(context).rsGender, required: true),
                     const SizedBox(height: 8),
-                    _buildGenderDropdown(),
+                    KeyedSubtree(key: _fieldKeys['gender'], child: _buildGenderDropdown()),
+                    _errorLine(_submitted && _selectedGender == null
+                        ? S.of(context).rsSelectGender
+                        : null),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).address} *'),
+                    _buildLabel(S.of(context).address, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _addressController,
                       S.of(context).rsEnterAddressHint,
+                      fieldKey: _fieldKeys['address'],
                       maxLines: 2,
+                      maxLength: DeliveryBoyValidators.addressMax,
+                      validator: (v) => _message(
+                          DeliveryBoyValidators.address(v ?? ''), S.of(context).rsEnterAddress),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel(S.of(context).rsLicenseNumberOptional),
+                    _buildLabel(S.of(context).rsLicenseNumber),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _licenseController,
                       S.of(context).rsEnterLicenseHint,
+                      fieldKey: _fieldKeys['licence'],
+                      maxLength: DeliveryBoyValidators.licenceMax,
+                      textCapitalization: TextCapitalization.characters,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9\-]')),
+                      ],
+                      validator: (v) => _message(DeliveryBoyValidators.licence(v ?? ''), ''),
                     ),
                     const SizedBox(height: 24),
 
@@ -1336,10 +1428,11 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                     const SizedBox(height: 14),
 
                     Row(
+                      key: _fieldKeys['uploads'],
                       children: [
                         Expanded(
                           child: _buildUploadCard(
-                            label: '${S.of(context).rsProfilePhoto} *',
+                            label: _isEditing ? S.of(context).rsProfilePhoto : '${S.of(context).rsProfilePhoto} *',
                             file: _imageFile,
                             existingUrl: _existingImageUrl,
                             onTap: () => _pickImage(isProfile: true),
@@ -1348,7 +1441,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                         const SizedBox(width: 14),
                         Expanded(
                           child: _buildUploadCard(
-                            label: '${S.of(context).rsIdProof} *',
+                            label: _isEditing ? S.of(context).rsIdProof : '${S.of(context).rsIdProof} *',
                             file: _idProofFile,
                             existingUrl: _existingIdProofUrl,
                             onTap: () => _pickImage(isProfile: false),
@@ -1356,63 +1449,100 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                         ),
                       ],
                     ),
+                    _errorLine(_submitted ? _uploadError() : null),
                     const SizedBox(height: 24),
 
                     // Section: Employment & Bank Information
                     _buildSectionHeader(S.of(context).rsEmploymentBankInfo),
                     const SizedBox(height: 14),
 
-                    _buildLabel('${S.of(context).rsMonthlySalary} *'),
+                    _buildLabel(S.of(context).rsMonthlySalary, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _salaryController,
                       S.of(context).rsEnterSalaryHint,
+                      fieldKey: _fieldKeys['salary'],
                       keyboardType: const TextInputType.numberWithOptions(
                         decimal: true,
                       ),
+                      maxLength: 10,
+                      inputFormatters: [
+                        LatinDigitsFormatter(),
+                        FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
+                      ],
+                      validator: (v) => _message(DeliveryBoyValidators.salary(v ?? ''),
+                          S.of(context).rsEnterMonthlySalary),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).rsCountry} *'),
+                    _buildLabel(S.of(context).rsCountry, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _countryController,
                       S.of(context).rsEnterCountryHint,
+                      fieldKey: _fieldKeys['country'],
+                      maxLength: DeliveryBoyValidators.countryMax,
+                      textCapitalization: TextCapitalization.words,
+                      validator: (v) => _message(DeliveryBoyValidators.country(v ?? ''),
+                          S.of(context).rsEnterCountry),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).bankName} *'),
+                    _buildLabel(S.of(context).bankName, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _bankNameController,
                       S.of(context).rsEnterBankNameHint,
+                      fieldKey: _fieldKeys['bank'],
+                      maxLength: DeliveryBoyValidators.bankMax,
+                      textCapitalization: TextCapitalization.words,
+                      validator: (v) => _message(DeliveryBoyValidators.bank(v ?? ''),
+                          S.of(context).rsEnterBankName),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).rsAccountHolderName} *'),
+                    _buildLabel(S.of(context).rsAccountHolderName, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _accountHolderController,
                       S.of(context).rsEnterHolderHint,
+                      fieldKey: _fieldKeys['holder'],
+                      maxLength: DeliveryBoyValidators.holderMax,
+                      textCapitalization: TextCapitalization.words,
+                      validator: (v) => _message(DeliveryBoyValidators.holder(v ?? ''),
+                          S.of(context).rsEnterAccountHolderName),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).accountNumber} *'),
+                    _buildLabel(S.of(context).accountNumber, required: true),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _accountNumberController,
                       S.of(context).rsEnterAccountIbanHint,
+                      fieldKey: _fieldKeys['account'],
                       keyboardType: TextInputType.text,
                       textCapitalization: TextCapitalization.characters,
+                      maxLength: DeliveryBoyValidators.accountMax,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9 \-]')),
+                      ],
+                      validator: (v) => _message(DeliveryBoyValidators.account(v ?? ''),
+                          S.of(context).rsEnterAccountNumber),
                     ),
                     const SizedBox(height: 16),
 
-                    _buildLabel('${S.of(context).rsIfscSwiftCode} *'),
+                    _buildLabel(S.of(context).dbSwiftBic),
                     const SizedBox(height: 8),
                     _buildTextField(
                       _ifscController,
                       S.of(context).rsEnterSwiftHint,
+                      fieldKey: _fieldKeys['swift'],
                       textCapitalization: TextCapitalization.characters,
+                      maxLength: DeliveryBoyValidators.swiftMax,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[A-Za-z0-9]')),
+                      ],
+                      validator: (v) => _message(DeliveryBoyValidators.swift(v ?? ''), ''),
                     ),
                     const SizedBox(height: 40),
                   ],
@@ -1506,13 +1636,28 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     );
   }
 
-  Widget _buildLabel(String label) {
-    return Text(
-      label,
-      style: appFont('Rubik', 
-        fontSize: 13,
-        fontWeight: FontWeight.w500,
-        color: const Color(0xFF333E63),
+  /// Required fields: label + red *. Optional fields: label + grey "(optional)".
+  Widget _buildLabel(String label, {bool required = false}) {
+    final style = appFont('Rubik',
+      fontSize: 13,
+      fontWeight: FontWeight.w500,
+      color: const Color(0xFF333E63),
+    );
+    return Text.rich(
+      TextSpan(
+        text: label,
+        style: style,
+        children: [
+          required
+              ? const TextSpan(text: ' *', style: TextStyle(color: Color(0xFFE53935)))
+              : TextSpan(
+                  text: ' (${S.of(context).dbOptional})',
+                  style: style.copyWith(
+                    color: const Color(0xFF9CA3AF),
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+        ],
       ),
     );
   }
@@ -1574,12 +1719,21 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     TextInputType keyboardType = TextInputType.text,
     int maxLines = 1,
     TextCapitalization textCapitalization = TextCapitalization.none,
+    Key? fieldKey,
+    int? maxLength,
+    List<TextInputFormatter>? inputFormatters,
+    FormFieldValidator<String>? validator,
   }) {
     return TextFormField(
+      key: fieldKey,
       controller: controller,
+      autovalidateMode: AutovalidateMode.onUserInteraction,
       keyboardType: keyboardType,
       textCapitalization: textCapitalization,
       maxLines: maxLines,
+      maxLength: maxLength,
+      inputFormatters: inputFormatters,
+      validator: validator,
       style: appFont('Rubik', fontSize: 14, color: Colors.black),
       decoration: InputDecoration(
         hintText: hintText,
@@ -1606,6 +1760,16 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: colorPrimary, width: 1.5),
         ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFE53935)),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFE53935), width: 1.5),
+        ),
+        errorMaxLines: 3,
+        counterText: '',
       ),
     );
   }
@@ -1616,7 +1780,11 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: const Color(0xFFE5E7EB)),
+        border: Border.all(
+          color: _submitted && _selectedGender == null
+              ? const Color(0xFFE53935)
+              : const Color(0xFFE5E7EB),
+        ),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
@@ -1759,8 +1927,19 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    label,
+                  Text.rich(
+                    TextSpan(
+                      text: label.endsWith(' *')
+                          ? label.substring(0, label.length - 2)
+                          : label,
+                      children: [
+                        if (label.endsWith(' *'))
+                          const TextSpan(
+                            text: ' *',
+                            style: TextStyle(color: Color(0xFFE53935)),
+                          ),
+                      ],
+                    ),
                     textAlign: TextAlign.center,
                     style: appFont('Rubik', 
                       fontSize: 12,

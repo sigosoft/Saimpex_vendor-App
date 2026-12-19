@@ -3863,5 +3863,45 @@
   "chatClosed": "This chat is closed: the order is finished.",
   "chatLoadFailed": "Could not load the messages. Pull down to try again.",
   "rsMauritaniaMobile8Digits": "Mauritanian numbers have exactly 8 digits",
-  "@rsMauritaniaMobile8Digits": {}
+  "@rsMauritaniaMobile8Digits": {},
+  "dbOptional": "optional",
+  "@dbOptional": {},
+  "dbSwiftBic": "SWIFT / BIC Code",
+  "@dbSwiftBic": {},
+  "rsLicenseNumber": "License Number",
+  "@rsLicenseNumber": {},
+  "dbNameLetters": "Use letters and spaces only (' and - allowed).",
+  "@dbNameLetters": {},
+  "dbNameLength": "Name must be 2 to 50 characters.",
+  "@dbNameLength": {},
+  "dbEmailInvalid": "Enter a valid email address.",
+  "@dbEmailInvalid": {},
+  "dbMobileDigits": "Use digits only.",
+  "@dbMobileDigits": {},
+  "dbMobileLength": "Mobile number must have {count} digits for this country.",
+  "@dbMobileLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dbMobileLengthRange": "Mobile number must have 6 to 15 digits.",
+  "@dbMobileLengthRange": {},
+  "dbAddressLength": "Address must be at least 3 characters.",
+  "@dbAddressLength": {},
+  "dbHolderLetters": "Use letters and spaces only (' and - allowed).",
+  "@dbHolderLetters": {},
+  "dbAccountFormat": "Enter 6 to 30 digits or a valid IBAN.",
+  "@dbAccountFormat": {},
+  "dbBankFormat": "Use letters, spaces and . & ' ( ) , - only.",
+  "@dbBankFormat": {},
+  "dbSwiftFormat": "SWIFT/BIC must be 8 or 11 letters and digits.",
+  "@dbSwiftFormat": {},
+  "dbCountryLetters": "Use letters and spaces only.",
+  "@dbCountryLetters": {},
+  "dbLicenceFormat": "Use letters, digits and - only.",
+  "@dbLicenceFormat": {},
+  "dbSalaryRange": "Enter an amount greater than 0 and up to 1,000,000.",
+  "@dbSalaryRange": {}
 }
