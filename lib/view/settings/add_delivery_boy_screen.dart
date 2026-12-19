@@ -5,6 +5,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
@@ -31,6 +32,8 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
   final _formKey = GlobalKey<FormState>();
   // After the first Save every field shows its error; before that, only edited ones.
   bool _submitted = false;
+  // ISO code of the picked country, for its flag (the server list has no ISO code).
+  String? _selectedIso;
   final Map<String, GlobalKey> _fieldKeys = {
     for (final k in const [
       'name', 'mobile', 'email', 'gender', 'address', 'licence', 'uploads',
@@ -744,7 +747,17 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
     if (matched != null) {
       _selectedCountryCodeId = matched['id'] as int;
       _countryCodeController.text = matched['code'] as String;
+      _selectedIso = _countryFor(matched)?.countryCode;
     }
+  }
+
+  /// The country_picker entry for a server country: by name, else by dial code.
+  Country? _countryFor(Map<String, dynamic> item) {
+    final dial = (item['code'] as String? ?? '').replaceAll('+', '');
+    final svc = CountryService();
+    final byName = svc.findByName(item['name'] as String?);
+    if (byName != null && byName.phoneCode == dial) return byName;
+    return svc.findByPhoneCode(dial);
   }
 
   Future<void> _fetchCountryCodes() async {
@@ -800,125 +813,55 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
       return;
     }
 
-    final searchCtrl = TextEditingController();
-    final selected = await showModalBottomSheet<Map<String, dynamic>>(
+    // Same picker as login and Edit Profile (flag, name, dial code, search),
+    // limited to the countries the server has, so each pick maps to its id.
+    final byCode = <String, Map<String, dynamic>>{
+      for (final item in _countryCodes) item['code'] as String: item,
+    };
+    final filter = CountryService()
+        .getAll()
+        .where((c) => c.countryCode != 'IL' && byCode.containsKey('+${c.phoneCode}'))
+        .map((c) => c.countryCode)
+        .toList();
+    final size = MediaQuery.of(context).size;
+    showCountryPicker(
       context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      favorite: const ['MR'],
+      countryFilter: filter,
+      showPhoneCode: true,
+      countryListTheme: CountryListThemeData(
+        flagSize: 25,
+        backgroundColor: Colors.white,
+        bottomSheetHeight: size.height * 0.75,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(16)),
+        textStyle: appFont('Rubik', fontSize: 13, color: Colors.black),
+        inputDecoration: InputDecoration(
+          labelText: S.of(context).search,
+          hintText: S.of(context).startTypingToSearch,
+          prefixIcon: const Icon(Icons.search),
+          border: const OutlineInputBorder(),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: colorPrimary, width: size.width * 0.005),
+          ),
+        ),
       ),
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setModalState) {
-            final q = searchCtrl.text.trim().toLowerCase();
-            final filtered = q.isEmpty
-                ? _countryCodes
-                : _countryCodes
-                    .where((c) => (c['code'] as String).toLowerCase().contains(q))
-                    .toList();
-            return SafeArea(
-              child: SizedBox(
-                height: MediaQuery.of(ctx).size.height * 0.55,
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              S.of(context).rsCode,
-                              style: appFont(
-                                'Rubik',
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                                color: const Color(0xFF1F2937),
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.close, size: 20),
-                            onPressed: () => Navigator.pop(ctx),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: TextField(
-                        controller: searchCtrl,
-                        onChanged: (_) => setModalState(() {}),
-                        keyboardType: TextInputType.phone,
-                        decoration: InputDecoration(
-                          hintText: '+222',
-                          prefixIcon: const Icon(Icons.search, size: 18),
-                          isDense: true,
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
-                          ),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(10),
-                            borderSide: const BorderSide(color: Color(0xFFE5E7EB)),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: filtered.length,
-                        itemBuilder: (_, idx) {
-                          final item = filtered[idx];
-                          final isSelected = item['id'] == _selectedCountryCodeId;
-                          return ListTile(
-                            dense: true,
-                            subtitle: (item['name'] as String? ?? '').isEmpty
-                                ? null
-                                : Text(
-                                    item['name'] as String,
-                                    style: appFont('Rubik',
-                                        fontSize: 12, color: const Color(0xFF6B7280)),
-                                  ),
-                            title: Directionality(
-                              textDirection: TextDirection.ltr,
-                              child: Text(
-                                item['code'] as String,
-                                style: appFont(
-                                  'Rubik',
-                                  fontSize: 15,
-                                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w400,
-                                  color: isSelected ? colorPrimary : Colors.black87,
-                                ),
-                              ),
-                            ),
-                            trailing: isSelected
-                                ? const Icon(Icons.check, color: colorPrimary, size: 18)
-                                : null,
-                            onTap: () => Navigator.pop(ctx, item),
-                          );
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            );
-          },
-        );
+      onSelect: (country) {
+        final item = byCode['+${country.phoneCode}'];
+        if (item == null || !mounted) return;
+        setState(() {
+          _selectedCountryCodeId = item['id'] as int;
+          _countryCodeController.text = item['code'] as String;
+          _selectedIso = country.countryCode;
+        });
+        // Re-check the mobile number against the new country's length.
+        // Only the mobile field: the others stay quiet until edited or Save.
+        if (_mobileController.text.isNotEmpty) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            (_fieldKeys['mobile']?.currentState as FormFieldState?)?.validate();
+          });
+        }
       },
     );
-    unawaited(
-      Future<void>.delayed(const Duration(milliseconds: 350), searchCtrl.dispose),
-    );
-
-    if (selected != null && mounted) {
-      setState(() {
-        _selectedCountryCodeId = selected['id'] as int;
-        _countryCodeController.text = selected['code'] as String;
-      });
-    }
   }
 
   /// Mobile length for the selected code (server list; +222 = 8 if the list has none).
@@ -1338,7 +1281,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: 96,
+                          width: 116,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -1682,7 +1625,11 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                 textDirection: TextDirection.ltr,
                 child: Text(
                   displayText.isNotEmpty
-                      ? _normalizeDialCode(displayText)
+                      ? [
+                          if (_selectedIso != null)
+                            CountryService().findByCode(_selectedIso)?.flagEmoji ?? "",
+                          _normalizeDialCode(displayText),
+                        ].where((t) => t.isNotEmpty).join(' ')
                       : S.of(context).rsCode,
                   overflow: TextOverflow.ellipsis,
                   style: appFont(
