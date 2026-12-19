@@ -3768,5 +3768,7 @@
   "chatOrder": "Commande",
   "chatSendFailed": "Le message n'a pas été envoyé. Réessayez.",
   "chatClosed": "Cette discussion est fermée : la commande est terminée.",
-  "chatLoadFailed": "Impossible de charger les messages. Tirez vers le bas pour réessayer."
+  "chatLoadFailed": "Impossible de charger les messages. Tirez vers le bas pour réessayer.",
+  "rsMauritaniaMobile8Digits": "Les numéros mauritaniens comportent exactement 8 chiffres",
+  "@rsMauritaniaMobile8Digits": {}
 }

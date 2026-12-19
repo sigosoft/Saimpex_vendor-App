@@ -16290,22 +16290,12 @@ class S {
 
   /// `Driver`
   String get chatDriver {
-    return Intl.message(
-      'Driver',
-      name: 'chatDriver',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Driver', name: 'chatDriver', desc: '', args: []);
   }
 
   /// `Order`
   String get chatOrder {
-    return Intl.message(
-      'Order',
-      name: 'chatOrder',
-      desc: '',
-      args: [],
-    );
+    return Intl.message('Order', name: 'chatOrder', desc: '', args: []);
   }
 
   /// `The message was not sent. Try again.`
@@ -16333,6 +16323,16 @@ class S {
     return Intl.message(
       'Could not load the messages. Pull down to try again.',
       name: 'chatLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mauritanian numbers have exactly 8 digits`
+  String get rsMauritaniaMobile8Digits {
+    return Intl.message(
+      'Mauritanian numbers have exactly 8 digits',
+      name: 'rsMauritaniaMobile8Digits',
       desc: '',
       args: [],
     );

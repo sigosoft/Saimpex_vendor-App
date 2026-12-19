@@ -586,7 +586,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "certificates": MessageLookupByLibrary.simpleMessage("CERTIFICATS"),
     "change": MessageLookupByLibrary.simpleMessage("Changer"),
     "chat": MessageLookupByLibrary.simpleMessage("Discussion"),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "Cette discussion est fermée : la commande est terminée.",
+    ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage("Livreur"),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible de charger les messages. Tirez vers le bas pour réessayer.",
+    ),
     "chatNow": MessageLookupByLibrary.simpleMessage("Discuter maintenant"),
+    "chatOrder": MessageLookupByLibrary.simpleMessage("Commande"),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "Le message n\'a pas été envoyé. Réessayez.",
+    ),
     "checkForUpdate": MessageLookupByLibrary.simpleMessage(
       "Vérifier la mise à jour",
     ),
@@ -1147,21 +1158,6 @@ class MessageLookup extends MessageLookupByLibrary {
     "driverAssigned": MessageLookupByLibrary.simpleMessage("Livreur assigné"),
     "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
       "Le chat avec ce livreur n\'est pas encore disponible.",
-    ),
-    "chatDriver": MessageLookupByLibrary.simpleMessage(
-      "Livreur",
-    ),
-    "chatOrder": MessageLookupByLibrary.simpleMessage(
-      "Commande",
-    ),
-    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
-      "Le message n'a pas été envoyé. Réessayez.",
-    ),
-    "chatClosed": MessageLookupByLibrary.simpleMessage(
-      "Cette discussion est fermée : la commande est terminée.",
-    ),
-    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
-      "Impossible de charger les messages. Tirez vers le bas pour réessayer.",
     ),
     "driverDetails": MessageLookupByLibrary.simpleMessage(
       "Détails du chauffeur",
@@ -3025,6 +3021,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Numéro de permis (facultatif)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("Homme"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "Les numéros mauritaniens comportent exactement 8 chiffres",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage("Numéro de mobile"),
     "rsMonthlySalary": MessageLookupByLibrary.simpleMessage("Salaire mensuel"),
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(
