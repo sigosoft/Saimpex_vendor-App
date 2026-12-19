@@ -124,7 +124,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
             'id': order['order_code']?.toString() ?? '',
             'date': formattedDate,
             'status': order['earnings_status']?.toString() ?? '',
-            'amount': '${order['earnings_amount'] ?? '0.00'} MRU',
+            'amount': '${_money(order['earnings_amount'])} MRU',
             'commission': order['commission_amount'],
             'net': order['net_amount'],
           };
