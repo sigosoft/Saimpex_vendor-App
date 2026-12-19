@@ -87,12 +87,7 @@ class _NotificationsState extends State<Notifications> {
               ),
               itemCount: controller.notificationList.length +
                   (controller.isLoadMoreRunning ? 1 : 0),
-              separatorBuilder: (context, index) {
-                if (index == controller.notificationList.length - 1) {
-                  return const SizedBox(height: 10);
-                }
-                return const SizedBox(height: 10);
-              },
+              separatorBuilder: (context, index) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 // Show loading indicator at the end when loading more
                 if (index == controller.notificationList.length) {
@@ -113,50 +108,31 @@ class _NotificationsState extends State<Notifications> {
                       ? notification.contentFr
                       : notification.contentEn;
                 }
-                final item = NotificationItem(
+                // Backend #179: a notification about an order opens it (same
+                // routing as a push tap): the whole card and "View details".
+                final linkId = notification.linkId;
+                final VoidCallback? open =
+                    notification.linkType == 'order' && linkId != null
+                        ? () => FCM.navigateToAcceptOrderIfLoggedIn(
+                              notificationData: {
+                                'order_id': '$linkId',
+                                if (notification.orderCode != null)
+                                  'order_code': notification.orderCode,
+                              },
+                            )
+                        : null;
+                return NotificationItem(
                   context: context,
                   message: content,
+                  icon: _iconFor(
+                    '${notification.titleText ?? ''} ${notification.contentEn ?? ''}',
+                  ),
                   time: _formatNotificationTime(
                     notification.createdAt.toString(),
                     notification.time.toString(),
                     notification.date.toString(),
                   ),
-                );
-                // Backend #179: a notification about an order gets a
-                // "View details" button that opens it (same routing as a
-                // push tap).
-                final linkId = notification.linkId;
-                if (notification.linkType != 'order' || linkId == null) {
-                  return item;
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    item,
-                    Padding(
-                      padding: const EdgeInsetsDirectional.only(
-                        start: 16,
-                        top: 4,
-                      ),
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: TextButton(
-                          onPressed: () =>
-                              FCM.navigateToAcceptOrderIfLoggedIn(
-                            notificationData: {
-                              'order_id': '$linkId',
-                              if (notification.orderCode != null)
-                                'order_code': notification.orderCode,
-                            },
-                          ),
-                          style: TextButton.styleFrom(
-                            foregroundColor: colorPrimary,
-                          ),
-                          child: Text(S.of(context).viewDetails),
-                        ),
-                      ),
-                    ),
-                  ],
+                  onOpen: open,
                 );
               },
             );
@@ -249,48 +225,104 @@ class _NotificationsState extends State<Notifications> {
     }
   }
 
+  /// Icon by notification kind, from the English title/text the server sends.
+  IconData _iconFor(String text) {
+    final t = text.toLowerCase();
+    if (t.contains('cancel') || t.contains('reject')) return Icons.cancel_outlined;
+    if (t.contains('delivered') || t.contains('completed')) {
+      return Icons.check_circle_outline;
+    }
+    if (t.contains('picked')) return Icons.shopping_bag_outlined;
+    if (t.contains('delivery started') ||
+        t.contains('on the way') ||
+        t.contains('out for delivery')) {
+      return Icons.delivery_dining_outlined;
+    }
+    if (t.contains('driver')) return Icons.two_wheeler_outlined;
+    if (t.contains('message') || t.contains('chat')) {
+      return Icons.chat_bubble_outline;
+    }
+    if (t.contains('payout') || t.contains('payment')) {
+      return Icons.account_balance_wallet_outlined;
+    }
+    if (t.contains('order')) return Icons.receipt_long_outlined;
+    return Icons.notifications_none;
+  }
+
+  /// Compact card: icon, message, then "View details" (start) and the time
+  /// (end) on one row inside the card. The whole card opens the order.
   Widget NotificationItem({
     required BuildContext context,
     required String? message,
     required String time,
+    required IconData icon,
+    VoidCallback? onOpen,
   }) {
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        Card(
-          elevation: 2,
-          color: Colors.white,
-          margin: EdgeInsets.zero,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  message!,
-                  style: appFont('Rubik', fontSize: 13, color: Colors.black),
+    return Material(
+      color: Colors.white,
+      elevation: 1,
+      shadowColor: Colors.black26,
+      borderRadius: BorderRadius.circular(12),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onOpen,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                decoration: BoxDecoration(
+                  color: colorPrimary.withValues(alpha: 0.10),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(height: 10),
-                Container(
-                  alignment: AlignmentDirectional.topEnd,
-                  child: Text(
-                    time,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: appFont('Rubik', 
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
+                child: Icon(icon, size: 18, color: colorPrimary),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      message ?? '',
+                      style: appFont('Rubik', fontSize: 13, color: Colors.black),
                     ),
-                  ),
+                    const SizedBox(height: 6),
+                    Row(
+                      children: [
+                        if (onOpen != null)
+                          Text(
+                            S.of(context).viewDetails,
+                            style: appFont(
+                              'Rubik',
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.w600,
+                              color: colorPrimary,
+                            ),
+                          ),
+                        const Spacer(),
+                        Text(
+                          time,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: appFont(
+                            'Rubik',
+                            fontSize: 12,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
+
 }
