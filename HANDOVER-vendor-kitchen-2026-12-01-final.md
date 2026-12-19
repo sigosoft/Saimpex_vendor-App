@@ -179,6 +179,40 @@ Checks: analyzer 0 errors, **80 tests pass** (PC on India time).
   - **food.01 login failing:** that's vendor web, not the app. food.01 has its own password.
 - **Test orders added on 2 Dec (food.01, demo customer):** ORD-001629 (rejected), ORD-001647 and -001648 (Accepted). Cancel them from Admin if they get in the way.
 
+## 4b-6. State at end of 2 Dec (read this first next time)
+
+**Merged into `main` and pushed (2 Dec, `08e8f5a`), with Stephy's OK and without Praveen's review:**
+- PRs merged: #143–#155, #157, #158, #159.
+- #156 was closed as a duplicate of #158 (same push-language fix; Stephy chose #158).
+- Checks on the merged code: analyzer 0 errors, 80/80 tests.
+- Conflicts fixed while merging:
+  - `pharmacy/view/order_details_screen.dart` imports: both kept.
+  - #147 called `serverTimeToLocal`, which #154 renamed. #154 keeps it as a deprecated alias of `toMauritaniaTime`.
+- `main` is version **1.0.10 (11)**. The next Play upload needs a higher version code; check Play Console for the last one used.
+- `test/rc-2026-12-02` is the combined test branch from before the merge (version 1.0.11+16). It's no longer needed.
+
+**Open:**
+- **#160 `fix/working-hours-tap-day` (R3-BUG-015, Round 3 report):**
+  - Bug: tapping a day in Working Hours (restaurant / grocery / local store) did nothing. Days with time slots had only a delete icon, and closed days had no edit at all.
+  - Fix: the whole day row now opens "Edit Working Hour".
+  - Analyzer clean. **Not yet checked on the phone.**
+  - Test: My Restaurant → Working Hours, tap a day with slots and a closed day ("-"), change the hours, save.
+- **The merged `main` hasn't been run on the phone.**
+  - The phone has a Play-key test build, code 15.
+  - **The vendor Play upload key `playstore_key` is missing** from `D:\Sigosoft\Flutter\Saimpex_vendor-App`; `android/key.properties` still points to it. Find the backup, or no Play update can be signed.
+  - A debug-key test build can only be installed after uninstalling the phone's app. Ask Stephy first.
+- **Decisions needed (Praveen):**
+  - Earnings "View all" (task says "discuss");
+  - prep-time choice on Accept (R2-BUG-059, not in scope or API);
+  - accept timeout (server cancels after 24 h; shorter?);
+  - template view icon: needs a screenshot to identify it.
+- **Not testable here:** iOS (needs a Mac), Bluetooth printing (needs a printer), a real barcode scan.
+
+**Phone state:**
+- Samsung M11 on Asia/Calcutta time, connected by USB.
+- Vendor app: test build 1.0.10 (code 15, Play key) logged in as food.01, English.
+- Kitchen app: test build 1.0.4 (code 7, kitchen key) logged in as food.01. The Play copy was uninstalled with Stephy's OK.
+
 ## 4c. For the backend team
 
 **`BACKEND-requests-2026-12-01.md`** (repo root) is ready to send. It covers:
