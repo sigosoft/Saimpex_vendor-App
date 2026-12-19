@@ -3769,5 +3769,45 @@
   "chatClosed": "هذه المحادثة مغلقة: الطلب منتهٍ.",
   "chatLoadFailed": "تعذّر تحميل الرسائل. اسحب للأسفل للمحاولة مرة أخرى.",
   "rsMauritaniaMobile8Digits": "أرقام موريتانيا تتكون من 8 أرقام بالضبط",
-  "@rsMauritaniaMobile8Digits": {}
+  "@rsMauritaniaMobile8Digits": {},
+  "dbOptional": "اختياري",
+  "@dbOptional": {},
+  "dbSwiftBic": "رمز SWIFT / BIC",
+  "@dbSwiftBic": {},
+  "rsLicenseNumber": "رقم الرخصة",
+  "@rsLicenseNumber": {},
+  "dbNameLetters": "استخدم الأحرف والمسافات فقط (يُسمح بـ ' و -).",
+  "@dbNameLetters": {},
+  "dbNameLength": "يجب أن يتكون الاسم من 2 إلى 50 حرفًا.",
+  "@dbNameLength": {},
+  "dbEmailInvalid": "أدخل عنوان بريد إلكتروني صالحًا.",
+  "@dbEmailInvalid": {},
+  "dbMobileDigits": "استخدم الأرقام فقط.",
+  "@dbMobileDigits": {},
+  "dbMobileLength": "يجب أن يتكون رقم الهاتف من {count} أرقام لهذا البلد.",
+  "@dbMobileLength": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dbMobileLengthRange": "يجب أن يتكون رقم الهاتف من 6 إلى 15 رقمًا.",
+  "@dbMobileLengthRange": {},
+  "dbAddressLength": "يجب أن يتكون العنوان من 3 أحرف على الأقل.",
+  "@dbAddressLength": {},
+  "dbHolderLetters": "استخدم الأحرف والمسافات فقط (يُسمح بـ ' و -).",
+  "@dbHolderLetters": {},
+  "dbAccountFormat": "أدخل من 6 إلى 30 رقمًا أو رقم IBAN صالحًا.",
+  "@dbAccountFormat": {},
+  "dbBankFormat": "استخدم الأحرف والمسافات و . & ' ( ) , - فقط.",
+  "@dbBankFormat": {},
+  "dbSwiftFormat": "يجب أن يتكون رمز SWIFT/BIC من 8 أو 11 حرفًا ورقمًا.",
+  "@dbSwiftFormat": {},
+  "dbCountryLetters": "استخدم الأحرف والمسافات فقط.",
+  "@dbCountryLetters": {},
+  "dbLicenceFormat": "استخدم الأحرف والأرقام و - فقط.",
+  "@dbLicenceFormat": {},
+  "dbSalaryRange": "أدخل مبلغًا أكبر من 0 وحتى 1,000,000.",
+  "@dbSalaryRange": {}
 }
