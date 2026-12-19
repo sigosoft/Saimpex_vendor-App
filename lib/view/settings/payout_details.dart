@@ -2,6 +2,7 @@ import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/utils/widgets/earnings_breakdown.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
@@ -76,8 +77,11 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                 return {
                   'id': o['order_code']?.toString() ?? '#ORD-${o['order_id']}',
                   'date': formattedDate.isNotEmpty ? formattedDate : '—',
-                  'amount':
-                      '${_money(o['payout_amount'] ?? o['amount'])} MRU',
+                  'amount': '${_money(o['payout_amount'] ?? o['amount'])} MRU',
+                  // Breakdown: order amount (before commission), commission, net paid.
+                  'gross': o['amount'],
+                  'commission': o['commission_amount'],
+                  'net': o['payout_amount'] ?? o['amount'],
                 };
               }).toList();
             }
@@ -146,7 +150,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
           ),
           title: Text(
             S.of(context).earnings,
-            style: appFont('Rubik', 
+            style: appFont(
+              'Rubik',
               fontSize: 18,
               fontWeight: FontWeight.w700,
               color: const Color(0xFF333E63),
@@ -186,7 +191,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                       children: [
                         Text(
                           widget.payout['id'] as String? ?? '',
-                          style: appFont('Rubik', 
+                          style: appFont(
+                            'Rubik',
                             fontSize: screenWidth * 0.04,
                             fontWeight: FontWeight.w700,
                             color: colorPrimary,
@@ -194,7 +200,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                         ),
                         Text(
                           _getLocalizedStatus(status, context),
-                          style: appFont('Rubik', 
+                          style: appFont(
+                            'Rubik',
                             fontSize: screenWidth * 0.028,
                             fontWeight: FontWeight.w700,
                             color: statusColor,
@@ -218,7 +225,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                             SizedBox(width: screenWidth * 0.01),
                             Text(
                               widget.payout['date'] as String? ?? '',
-                              style: appFont('Rubik', 
+                              style: appFont(
+                                'Rubik',
                                 fontSize: screenWidth * 0.028,
                                 color: Colors.grey,
                                 fontWeight: FontWeight.w400,
@@ -230,7 +238,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                           _payoutDetails != null
                               ? '${_money(_payoutDetails!['total_paid_amount'] ?? _payoutDetails!['amount'])} MRU'
                               : widget.payout['amount'] as String? ?? '',
-                          style: appFont('Rubik', 
+                          style: appFont(
+                            'Rubik',
                             fontSize: screenWidth * 0.04,
                             fontWeight: FontWeight.w700,
                             color: const Color(0xFF333E63),
@@ -245,7 +254,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                       children: [
                         Text(
                           '${S.of(context).paymentId}: ${_payoutDetails?['transaction_ref'] ?? _payoutDetails?['payment_id'] ?? 'N/A'}',
-                          style: appFont('Rubik', 
+                          style: appFont(
+                            'Rubik',
                             fontSize: screenWidth * 0.03,
                             color: const Color(0xFF333E63),
                             fontWeight: FontWeight.w400,
@@ -254,22 +264,23 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                         // Only when Admin attached a proof
                         // (`payment_proof_url`); the link did nothing before.
                         if (paymentProofUrl(_payoutDetails) != null)
-                        GestureDetector(
-                          onTap: () => showPaymentProofDialog(
-                            context,
-                            paymentProofUrl(_payoutDetails)!,
-                          ),
-                          child: Text(
-                            S.of(context).viewPaymentProof,
-                            style: appFont('Rubik', 
-                              fontSize: screenWidth * 0.03,
-                              color: colorPrimary,
-                              fontWeight: FontWeight.w500,
-                              decoration: TextDecoration.underline,
-                              decorationColor: colorPrimary,
+                          GestureDetector(
+                            onTap: () => showPaymentProofDialog(
+                              context,
+                              paymentProofUrl(_payoutDetails)!,
+                            ),
+                            child: Text(
+                              S.of(context).viewPaymentProof,
+                              style: appFont(
+                                'Rubik',
+                                fontSize: screenWidth * 0.03,
+                                color: colorPrimary,
+                                fontWeight: FontWeight.w500,
+                                decoration: TextDecoration.underline,
+                                decorationColor: colorPrimary,
+                              ),
                             ),
                           ),
-                        ),
                       ],
                     ),
                     SizedBox(height: screenHeight * 0.008),
@@ -280,7 +291,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                             .isNotEmpty) ...[
                       Text(
                         '${S.of(context).notes}: ${_payoutDetails!['payment_note']}',
-                        style: appFont('Rubik', 
+                        style: appFont(
+                          'Rubik',
                           fontSize: screenWidth * 0.028,
                           color: const Color(0xFF333E63),
                           fontWeight: FontWeight.w400,
@@ -291,7 +303,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                     ] else ...[
                       Text(
                         '${S.of(context).notes}: N/A',
-                        style: appFont('Rubik', 
+                        style: appFont(
+                          'Rubik',
                           fontSize: screenWidth * 0.028,
                           color: Colors.grey,
                           fontWeight: FontWeight.w400,
@@ -318,10 +331,7 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                   child: Center(
                     child: Text(
                       S.of(context).noOrdersFound,
-                      style: appFont('Rubik', 
-                        color: Colors.grey,
-                        fontSize: 16,
-                      ),
+                      style: appFont('Rubik', color: Colors.grey, fontSize: 16),
                     ),
                   ),
                 )
@@ -378,62 +388,77 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
           ),
         ],
       ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Left: ID + date
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  order['id'] as String,
-                  style: appFont('Rubik', 
-                    fontSize: screenWidth * 0.036,
-                    fontWeight: FontWeight.w600,
-                    color: colorPrimary,
-                  ),
-                ),
-                SizedBox(height: screenHeight * 0.005),
-                Row(
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              // Left: ID + date
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(
-                      Icons.access_time,
-                      size: screenWidth * 0.03,
-                      color: Colors.grey,
-                    ),
-                    SizedBox(width: screenWidth * 0.01),
-                    Expanded(
-                      child: Text(
-                        order['date'] as String,
-                        style: appFont('Rubik', 
-                          fontSize: screenWidth * 0.028,
-                          color: Colors.grey,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        overflow: TextOverflow.ellipsis,
+                    Text(
+                      order['id'] as String,
+                      style: appFont(
+                        'Rubik',
+                        fontSize: screenWidth * 0.036,
+                        fontWeight: FontWeight.w600,
+                        color: colorPrimary,
                       ),
+                    ),
+                    SizedBox(height: screenHeight * 0.005),
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.access_time,
+                          size: screenWidth * 0.03,
+                          color: Colors.grey,
+                        ),
+                        SizedBox(width: screenWidth * 0.01),
+                        Expanded(
+                          child: Text(
+                            order['date'] as String,
+                            style: appFont(
+                              'Rubik',
+                              fontSize: screenWidth * 0.028,
+                              color: Colors.grey,
+                              fontWeight: FontWeight.w400,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),
-              ],
-            ),
+              ),
+              // Right: amount only
+              Text(
+                order['amount'] as String,
+                style: appFont(
+                  'Rubik',
+                  fontSize: screenWidth * 0.038,
+                  fontWeight: FontWeight.w700,
+                  color: const Color(0xFF333E63),
+                ),
+              ),
+            ],
           ),
-          // Right: amount only
-          Text(
-            order['amount'] as String,
-            style: appFont('Rubik', 
-              fontSize: screenWidth * 0.038,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF333E63),
-            ),
+          // Order amount · commission · net paid (shown when the server sends
+          // commission_amount; nothing otherwise).
+          EarningsBreakdown(
+            orderAmount: order['gross'],
+            commission: order['commission'],
+            net: order['net'],
+            alignEnd: false,
           ),
         ],
       ),
     );
   }
 
-String _money(dynamic v) =>
-    (double.tryParse('${v ?? ''}') ?? 0).toStringAsFixed(2);
-
+  String _money(dynamic v) =>
+      (double.tryParse('${v ?? ''}') ?? 0).toStringAsFixed(2);
 }
