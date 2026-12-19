@@ -3762,5 +3762,13 @@
   "errorSessionExpired": "Votre session a expiré. Veuillez vous reconnecter.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Commande refusée",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "driverChatNotAvailable": "Le chat avec ce livreur n'est pas encore disponible.",
+  "chatDriver": "Livreur",
+  "chatOrder": "Commande",
+  "chatSendFailed": "Le message n'a pas été envoyé. Réessayez.",
+  "chatClosed": "Cette discussion est fermée : la commande est terminée.",
+  "chatLoadFailed": "Impossible de charger les messages. Tirez vers le bas pour réessayer.",
+  "rsMauritaniaMobile8Digits": "Les numéros mauritaniens comportent exactement 8 chiffres",
+  "@rsMauritaniaMobile8Digits": {}
 }

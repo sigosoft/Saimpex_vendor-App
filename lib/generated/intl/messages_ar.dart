@@ -529,7 +529,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "certificates": MessageLookupByLibrary.simpleMessage("الشهادات"),
     "change": MessageLookupByLibrary.simpleMessage("تغيير"),
     "chat": MessageLookupByLibrary.simpleMessage("الدردشة"),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "هذه المحادثة مغلقة: الطلب منتهٍ.",
+    ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage("السائق"),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذّر تحميل الرسائل. اسحب للأسفل للمحاولة مرة أخرى.",
+    ),
     "chatNow": MessageLookupByLibrary.simpleMessage("الدردشة الآن"),
+    "chatOrder": MessageLookupByLibrary.simpleMessage("الطلب"),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "لم يتم إرسال الرسالة. حاول مرة أخرى.",
+    ),
     "checkForUpdate": MessageLookupByLibrary.simpleMessage("تحقق من التحديث"),
     "checkout": MessageLookupByLibrary.simpleMessage("إتمام الشراء"),
     "chooseImageFrom": MessageLookupByLibrary.simpleMessage("اختر الصورة من:"),
@@ -1014,6 +1025,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("سائق"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("تم تعيين سائق"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "الدردشة مع هذا السائق غير متاحة بعد.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("تفاصيل السائق"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("تم طلب سائق"),
     "dueInHoursMinutes": m20,
@@ -2712,6 +2726,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "رقم الرخصة (اختياري)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("ذكر"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "أرقام موريتانيا تتكون من 8 أرقام بالضبط",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage(
       "رقم الهاتف المحمول",
     ),

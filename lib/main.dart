@@ -12,6 +12,8 @@ import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:saimpex_vendor/configs/ApiConfigs.dart';
+import 'package:saimpex_vendor/utils/friendly_error_box.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -96,7 +98,8 @@ void _installErrorHandlers() {
   final defaultErrorWidget = ErrorWidget.builder;
   ErrorWidget.builder = (FlutterErrorDetails details) {
     if (kDebugMode) return defaultErrorWidget(details);
-    return const _FriendlyErrorBox();
+    // Test (dev-server) builds also show the technical error for the tester.
+    return FriendlyErrorBox(details: details, showTechnical: !ApiConfigs.isLive);
   };
   FlutterError.onError = (FlutterErrorDetails details) {
     if (kDebugMode) {
@@ -105,6 +108,10 @@ void _installErrorHandlers() {
       debugPrint('Flutter error: ${details.exceptionAsString()}');
     }
     if (_crashlyticsReady) {
+      try {
+        // Which screen was open: it shows in the Crashlytics report.
+        FirebaseCrashlytics.instance.setCustomKey('route', Get.currentRoute);
+      } catch (_) {}
       FirebaseCrashlytics.instance.recordFlutterError(details);
     }
   };
@@ -135,74 +142,6 @@ Future<void> _startCrashlytics() async {
 
 /// Shown in place of a widget that threw while building (release builds).
 /// Retry builds the screen again.
-class _FriendlyErrorBox extends StatelessWidget {
-  const _FriendlyErrorBox();
-
-  static void _rebuild(Element element) {
-    element.markNeedsBuild();
-    element.visitChildren(_rebuild);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final rtl = LocalizationService.currentLanguageCode == 'ar';
-    return Directionality(
-      textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: ClipRect(
-        child: Material(
-          color: Colors.white,
-          child: Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.error_outline_rounded,
-                      size: 48, color: Colors.grey.shade400),
-                  const SizedBox(height: 12),
-                  Text(
-                    S.current.errorScreenFailed,
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 15, color: Colors.grey.shade700),
-                  ),
-                  const SizedBox(height: 16),
-                  GestureDetector(
-                    onTap: () {
-                      // Rebuilding the same broken screen throws the same error
-                      // again, so the vendor had to close and reopen the app.
-                      // Go back to the start screen instead: it opens Home, or
-                      // Login when signed out.
-                      try {
-                        Get.offAll(() => Splash());
-                        return;
-                      } catch (_) {}
-                      final root = WidgetsBinding.instance.rootElement;
-                      if (root != null) _rebuild(root);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 24, vertical: 10),
-                      decoration: BoxDecoration(
-                        color: colorPrimary,
-                        borderRadius: BorderRadius.circular(5),
-                      ),
-                      child: Text(
-                        S.current.retry,
-                        style:
-                            const TextStyle(color: Colors.white, fontSize: 15),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class MyApp extends StatefulWidget {
   final Locale initialLocale;
 

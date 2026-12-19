@@ -16277,6 +16277,66 @@ class S {
       args: [],
     );
   }
+
+  /// `Chat with this driver is not available yet.`
+  String get driverChatNotAvailable {
+    return Intl.message(
+      'Chat with this driver is not available yet.',
+      name: 'driverChatNotAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Driver`
+  String get chatDriver {
+    return Intl.message('Driver', name: 'chatDriver', desc: '', args: []);
+  }
+
+  /// `Order`
+  String get chatOrder {
+    return Intl.message('Order', name: 'chatOrder', desc: '', args: []);
+  }
+
+  /// `The message was not sent. Try again.`
+  String get chatSendFailed {
+    return Intl.message(
+      'The message was not sent. Try again.',
+      name: 'chatSendFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This chat is closed: the order is finished.`
+  String get chatClosed {
+    return Intl.message(
+      'This chat is closed: the order is finished.',
+      name: 'chatClosed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load the messages. Pull down to try again.`
+  String get chatLoadFailed {
+    return Intl.message(
+      'Could not load the messages. Pull down to try again.',
+      name: 'chatLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mauritanian numbers have exactly 8 digits`
+  String get rsMauritaniaMobile8Digits {
+    return Intl.message(
+      'Mauritanian numbers have exactly 8 digits',
+      name: 'rsMauritaniaMobile8Digits',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

@@ -536,7 +536,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "certificates": MessageLookupByLibrary.simpleMessage("CERTIFICATES"),
     "change": MessageLookupByLibrary.simpleMessage("Change"),
     "chat": MessageLookupByLibrary.simpleMessage("Chat"),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "This chat is closed: the order is finished.",
+    ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage("Driver"),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not load the messages. Pull down to try again.",
+    ),
     "chatNow": MessageLookupByLibrary.simpleMessage("Chat now"),
+    "chatOrder": MessageLookupByLibrary.simpleMessage("Order"),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "The message was not sent. Try again.",
+    ),
     "checkForUpdate": MessageLookupByLibrary.simpleMessage("Check for update"),
     "checkout": MessageLookupByLibrary.simpleMessage("Checkout"),
     "chooseImageFrom": MessageLookupByLibrary.simpleMessage(
@@ -1041,6 +1052,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("Driver"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("Driver assigned"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "Chat with this driver is not available yet.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage("Driver Details"),
     "driverRequested": MessageLookupByLibrary.simpleMessage("Driver requested"),
     "dueInHoursMinutes": m20,
@@ -2753,6 +2767,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "License Number (Optional)",
     ),
     "rsMale": MessageLookupByLibrary.simpleMessage("Male"),
+    "rsMauritaniaMobile8Digits": MessageLookupByLibrary.simpleMessage(
+      "Mauritanian numbers have exactly 8 digits",
+    ),
     "rsMobileNumber": MessageLookupByLibrary.simpleMessage("Mobile Number"),
     "rsMonthlySalary": MessageLookupByLibrary.simpleMessage("Monthly Salary"),
     "rsNameMin3": MessageLookupByLibrary.simpleMessage(

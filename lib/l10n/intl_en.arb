@@ -3855,5 +3855,13 @@
   "errorSessionExpired": "Your session has expired. Please log in again.",
   "@errorSessionExpired": {},
   "orderRejectedSuccessfully": "Order rejected",
-  "@orderRejectedSuccessfully": {}
+  "@orderRejectedSuccessfully": {},
+  "driverChatNotAvailable": "Chat with this driver is not available yet.",
+  "chatDriver": "Driver",
+  "chatOrder": "Order",
+  "chatSendFailed": "The message was not sent. Try again.",
+  "chatClosed": "This chat is closed: the order is finished.",
+  "chatLoadFailed": "Could not load the messages. Pull down to try again.",
+  "rsMauritaniaMobile8Digits": "Mauritanian numbers have exactly 8 digits",
+  "@rsMauritaniaMobile8Digits": {}
 }

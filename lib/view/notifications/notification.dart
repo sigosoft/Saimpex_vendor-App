@@ -1,6 +1,7 @@
 import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/view/support/support_chat.dart';
+import 'package:saimpex_vendor/view/chat/OrderDriverChat.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'dart:async';
@@ -71,6 +72,10 @@ const String preorderReminderType = 'preorder_reminder';
 /// Message from SAIMPEX (Admin) about an order (API doc §6.37, task V17).
 /// It carries an order_id but is not a new order: open the support chat.
 const String adminMessageType = 'admin_message';
+
+/// The order's driver wrote in the order chat (backend DriverChatController,
+/// 18 Dec). Carries an order_id but is not a new order: opens that chat.
+const String orderChatType = 'order_chat';
 
 /// Service booking pushes (backend #168, API_CHANGELOG 7 Nov): a new
 /// laundry / car wash / home cleaning / gas booking, and a customer cancel.
@@ -184,7 +189,24 @@ class FCM {
     FirebaseMessaging.onMessage.listen((message) async {
       final effectiveData = getEffectiveData(message.data);
       final String? notificationType = effectiveData['type']?.toString();
-      
+      if (notificationType == orderChatType) {
+        // The order's driver wrote. It carries an order_id but is not a new
+        // order: never ring. If that chat is open, just refresh it.
+        final open = OrderDriverChat.refreshIfOpen(
+          effectiveData['order_id']?.toString() ?? '',
+          'driver',
+        );
+        if (!open) {
+          try {
+            await showNotification(message);
+          } catch (e) {
+            print("Error presenting notification: $e");
+          }
+          await _storeNotificationData(message.data);
+        }
+        return;
+      }
+
       final String title = message.notification?.title ?? '';
       final String body = message.notification?.body ?? '';
 
@@ -466,6 +488,16 @@ class FCM {
 
     // Pre-order reminder: open that order's details.
     final effective = getEffectiveData(notificationData);
+    if (effective['type']?.toString() == orderChatType) {
+      final orderId = effective['order_id']?.toString() ?? '';
+      if (orderId.isEmpty || !await isUserLoggedIn()) return;
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (Get.context == null) return;
+        OrderDriverChat.open(orderId, 'driver',
+            orderCode: effective['order_code']?.toString());
+      });
+      return;
+    }
     if (effective['type']?.toString() == adminMessageType) {
       final orderId = effective['order_id']?.toString() ?? '';
       if (orderId.isEmpty || !await isUserLoggedIn()) return;
@@ -1036,6 +1068,7 @@ class FCM {
     // new-order ring.
     final bool isOrderRequest = !isPreorderReminder &&
         notificationType != adminMessageType &&
+        notificationType != orderChatType &&
         notificationType != serviceBookingCancelledType &&
         isNewOrderPush(
           type: notificationType,
