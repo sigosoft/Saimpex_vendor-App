@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:saimpex_vendor/utils/delivery_boy_validators.dart';
 
@@ -44,5 +45,12 @@ void main() {
     expect(DeliveryBoyValidators.salary('15000'), isNull);
     expect(DeliveryBoyValidators.salary('0'), DeliveryBoyFieldError.salaryRange);
     expect(DeliveryBoyValidators.salary('2000000'), DeliveryBoyFieldError.salaryRange);
+  });
+  test('Arabic-Indic digits become 0-9', () {
+    final out = LatinDigitsFormatter().formatEditUpdate(
+      TextEditingValue.empty,
+      const TextEditingValue(text: '٩٥٢٠٠٠٤١'),
+    );
+    expect(out.text, '95200041');
   });
 }

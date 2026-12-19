@@ -1361,7 +1361,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                                 fieldKey: _fieldKeys['mobile'],
                                 keyboardType: TextInputType.number,
                                 maxLength: _mobileLength() > 0 ? _mobileLength() : 15,
-                                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                inputFormatters: [LatinDigitsFormatter(), FilteringTextInputFormatter.digitsOnly],
                                 validator: (v) => _message(
                                     DeliveryBoyValidators.mobile(v ?? '', _mobileLength()),
                                     S.of(context).rsEnterMobile),
@@ -1467,6 +1467,7 @@ class _AddDeliveryBoyScreenState extends State<AddDeliveryBoyScreen> {
                       ),
                       maxLength: 10,
                       inputFormatters: [
+                        LatinDigitsFormatter(),
                         FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d{0,2}')),
                       ],
                       validator: (v) => _message(DeliveryBoyValidators.salary(v ?? ''),

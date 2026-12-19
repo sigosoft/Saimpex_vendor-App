@@ -1,3 +1,18 @@
+import 'package:flutter/services.dart';
+
+/// Turns Arabic-Indic (٠-٩) and Persian (۰-۹) digits into 0-9, so an Arabic
+/// keyboard works in the number fields.
+class LatinDigitsFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    final t = newValue.text.replaceAllMapped(RegExp('[\u0660-\u0669\u06F0-\u06F9]'), (m) {
+      final c = m[0]!.codeUnitAt(0);
+      return String.fromCharCode(0x30 + (c >= 0x06F0 ? c - 0x06F0 : c - 0x0660));
+    });
+    return t == newValue.text ? newValue : newValue.copyWith(text: t);
+  }
+}
+
 /// Rules for the Add / Edit Delivery Boy form (tester report, 19 Dec).
 /// The server applies the same rules (backend `DeliveryBoyController::fieldRules`).
 /// Each check returns an error kind, or null when the value is fine.
