@@ -30,6 +30,7 @@ import '../../utils/utils.dart';
 import '../../utils/widgets/no_data_widget.dart';
 import '../../controller/chat_controller.dart';
 import '../chat/ChatDetails.dart';
+import '../chat/OrderDriverChat.dart';
 import 'widgets/customer_voice_note_widget.dart';
 import 'widgets/order_fulfillment_badge.dart';
 import 'widgets/vendor_reject_order_sheet.dart';
@@ -605,6 +606,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                           .toString(),
                                       controller.orderData!.deliveryBoyPhone
                                           .toString(),
+                                      controller.orderData!.deliveryBoyUserId,
                                     ),
                               // Edit Items sits above the item list: at the end of the list it
                               // was right above the identical full-width "Accept & Print" in the
@@ -2091,6 +2093,22 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
   /// Opens the vendor's chat with this order's customer (lib/view/chat).
   /// The server keeps one conversation per vendor and customer
   /// (chat/sendMessage firstOrCreate), so an existing one is reopened.
+  /// Opens this order's chat with its driver (backend DriverChatController,
+  /// `vendorapp/orderChat?with=driver`): one thread per order, the same chat
+  /// the driver has in the delivery app. Replaces WhatsApp, and the earlier
+  /// customer-style conversation keyed by the driver's user id.
+  Future<void> _openDriverChat({
+    required int? driverUserId,
+    required String? name,
+    required String? phone,
+  }) async {
+    if (driverUserId == null && (phone ?? '').trim().isEmpty) {
+      showToast(context, S.of(context).driverChatNotAvailable);
+      return;
+    }
+    OrderDriverChat.open(widget.orderId, 'driver');
+  }
+
   Widget _chatWithCustomerButton(int customerId, String? customerName) {
     return SizedBox(
       width: double.infinity,
@@ -2147,6 +2165,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
     String? name,
     String? countryCode,
     String? phone,
+    int? driverUserId,
   ) {
     return Container(
       padding: const EdgeInsets.all(16),
@@ -2229,8 +2248,8 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
               ),
             ],
           ),
-          // Phone (tap to call) and, as in Figma, a WhatsApp button. Hidden
-          // when the order detail sends no driver phone.
+          // Phone (tap to call) and a button that opens the in-app chat with the
+          // driver. Hidden when the order detail sends no driver phone.
           if ((phone ?? '').trim().isNotEmpty && phone != 'null') ...[
             const SizedBox(height: 16),
             Row(
@@ -2261,11 +2280,10 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                   ),
                 ),
                 InkWell(
-                  onTap: () => launchUrl(
-                    Uri.parse(
-                      "https://wa.me/${_dialNumber(countryCode, phone ?? "").replaceAll(RegExp(r'[^0-9]'), '')}",
-                    ),
-                    mode: LaunchMode.externalApplication,
+                  onTap: () => _openDriverChat(
+                    driverUserId: driverUserId,
+                    name: name,
+                    phone: phone,
                   ),
                   child: Container(
                     width: 32,

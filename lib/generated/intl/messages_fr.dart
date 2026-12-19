@@ -586,7 +586,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "certificates": MessageLookupByLibrary.simpleMessage("CERTIFICATS"),
     "change": MessageLookupByLibrary.simpleMessage("Changer"),
     "chat": MessageLookupByLibrary.simpleMessage("Discussion"),
+    "chatClosed": MessageLookupByLibrary.simpleMessage(
+      "Cette discussion est fermée : la commande est terminée.",
+    ),
+    "chatDriver": MessageLookupByLibrary.simpleMessage("Livreur"),
+    "chatLoadFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible de charger les messages. Tirez vers le bas pour réessayer.",
+    ),
     "chatNow": MessageLookupByLibrary.simpleMessage("Discuter maintenant"),
+    "chatOrder": MessageLookupByLibrary.simpleMessage("Commande"),
+    "chatSendFailed": MessageLookupByLibrary.simpleMessage(
+      "Le message n\'a pas été envoyé. Réessayez.",
+    ),
     "checkForUpdate": MessageLookupByLibrary.simpleMessage(
       "Vérifier la mise à jour",
     ),
@@ -1145,6 +1156,9 @@ class MessageLookup extends MessageLookupByLibrary {
         ),
     "driver": MessageLookupByLibrary.simpleMessage("Chauffeur"),
     "driverAssigned": MessageLookupByLibrary.simpleMessage("Livreur assigné"),
+    "driverChatNotAvailable": MessageLookupByLibrary.simpleMessage(
+      "Le chat avec ce livreur n\'est pas encore disponible.",
+    ),
     "driverDetails": MessageLookupByLibrary.simpleMessage(
       "Détails du chauffeur",
     ),

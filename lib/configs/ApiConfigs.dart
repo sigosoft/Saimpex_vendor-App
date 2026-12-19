@@ -68,6 +68,9 @@ class ApiEndPoints {
   static String allConversations = "chat/allConversations";
   static String getConversation = "chat/getConversation";
   static String sendMessage = "chat/sendMessage";
+  // Chat with the order's driver (backend DriverChatController, 18 Dec).
+  static String orderChat = "orderChat";
+  static String orderChatSend = "orderChat/send";
   static String customerSearch = "customers/search";
   static String totalUnreadMessagesCount = "chat/totalUnreadMessagesCount";
   static String markAsRead = "chat/markAsRead";
