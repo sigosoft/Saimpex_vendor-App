@@ -77,7 +77,7 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                   'id': o['order_code']?.toString() ?? '#ORD-${o['order_id']}',
                   'date': formattedDate.isNotEmpty ? formattedDate : '—',
                   'amount':
-                      '${o['payout_amount'] ?? o['amount'] ?? '0.00'} MRU',
+                      '${_money(o['payout_amount'] ?? o['amount'])} MRU',
                 };
               }).toList();
             }
@@ -227,7 +227,9 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
                           ],
                         ),
                         Text(
-                          widget.payout['amount'] as String? ?? '',
+                          _payoutDetails != null
+                              ? '${_money(_payoutDetails!['total_paid_amount'] ?? _payoutDetails!['amount'])} MRU'
+                              : widget.payout['amount'] as String? ?? '',
                           style: appFont('Rubik', 
                             fontSize: screenWidth * 0.04,
                             fontWeight: FontWeight.w700,
@@ -430,4 +432,8 @@ class _PayoutDetailsScreenState extends State<PayoutDetailsScreen> {
       ),
     );
   }
+
+String _money(dynamic v) =>
+    (double.tryParse('${v ?? ''}') ?? 0).toStringAsFixed(2);
+
 }
