@@ -123,7 +123,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
             'id': order['order_code']?.toString() ?? '',
             'date': formattedDate,
             'status': order['earnings_status']?.toString() ?? '',
-            'amount': '${order['earnings_amount'] ?? '0.00'} MRU',
+            'amount': '${_money(order['earnings_amount'])} MRU',
             'commission': order['commission_amount'],
             'net': order['net_amount'],
           };
@@ -216,7 +216,11 @@ class _EarningsScreenState extends State<EarningsScreen> {
             'id': '#PYT${payout['id'] ?? ''}',
             'date': formattedDate,
             'status': payout['status']?.toString() ?? '',
-            'amount': '${payout['amount'] ?? '0.00'} MRU',
+            // What was actually paid (total_paid_amount). `amount` is what the
+            // orders owed before commission; the summary and the order rows
+            // already use the paid figure.
+            'amount':
+                '${_money(payout['total_paid_amount'] ?? payout['amount'])} MRU',
             'raw': payout,
           };
         }).toList();
@@ -938,4 +942,8 @@ class _EarningsScreenState extends State<EarningsScreen> {
       ),
     );
   }
+
+String _money(dynamic v) =>
+    (double.tryParse('${v ?? ''}') ?? 0).toStringAsFixed(2);
+
 }

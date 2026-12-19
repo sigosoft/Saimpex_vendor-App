@@ -119,10 +119,13 @@ class Datum {
   final String? linkType;
   final int? linkId;
   final String? orderCode;
+  /// English title as sent ("New order", "Order picked up"...), for the list icon.
+  final String? titleText;
 
   Datum({
     this.linkType,
     this.linkId,
+    this.titleText,
     this.orderCode,
     this.id,
     this.titleEn,
@@ -147,6 +150,7 @@ class Datum {
     linkType: json["link_type"]?.toString(),
     linkId: int.tryParse(json["link_id"]?.toString() ?? ""),
     orderCode: json["order_code"]?.toString(),
+    titleText: json["title_en"]?.toString(),
     id: json["id"],
     titleEn: titleEnValues.map[json["title_en"]],
     titleAr: titleArValues.map[json["title_ar"]],

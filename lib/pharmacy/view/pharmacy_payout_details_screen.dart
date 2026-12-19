@@ -295,7 +295,8 @@ class _PharmacyPayoutDetailsScreenState
         .trim();
 
     final amountStr = _formatAmount(
-      _payoutDetails?['amount'] ??
+      _payoutDetails?['total_paid_amount'] ??
+          _payoutDetails?['amount'] ??
           _payoutDetails?['total'] ??
           _payoutDetails?['payout_amount'] ??
           (widget.payout is Map ? widget.payout['amount'] : null),

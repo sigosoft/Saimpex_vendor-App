@@ -701,7 +701,8 @@ class _PharmacyEarningsScreenState extends State<PharmacyEarningsScreen> {
             }
           }
 
-          final rawAmount = payout['amount'] ??
+          final rawAmount = payout['total_paid_amount'] ??
+              payout['amount'] ??
               payout['total'] ??
               payout['payout_amount'] ??
               payout['total_amount'];

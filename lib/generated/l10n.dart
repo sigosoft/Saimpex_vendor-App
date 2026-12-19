@@ -14883,41 +14883,6 @@ class S {
     return Intl.message('REMAINING', name: 'rsRemaining', desc: '', args: []);
   }
 
-  /// `Closed all day (weekly off)`
-  String get rsClosedAllDay {
-    return Intl.message(
-      'Closed all day (weekly off)',
-      name: 'rsClosedAllDay',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Accept within`
-  String get rsAcceptWithin {
-    return Intl.message(
-      'Accept within',
-      name: 'rsAcceptWithin',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Preparation time`
-  String get rsPrepTimeTitle {
-    return Intl.message(
-      'Preparation time',
-      name: 'rsPrepTimeTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `min`
-  String get rsMinAbbr {
-    return Intl.message('min', name: 'rsMinAbbr', desc: '', args: []);
-  }
-
   /// `Open 24 Hr`
   String get rsOpen24Hr {
     return Intl.message('Open 24 Hr', name: 'rsOpen24Hr', desc: '', args: []);
@@ -16311,6 +16276,266 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Chat with this driver is not available yet.`
+  String get driverChatNotAvailable {
+    return Intl.message(
+      'Chat with this driver is not available yet.',
+      name: 'driverChatNotAvailable',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Driver`
+  String get chatDriver {
+    return Intl.message('Driver', name: 'chatDriver', desc: '', args: []);
+  }
+
+  /// `Order`
+  String get chatOrder {
+    return Intl.message('Order', name: 'chatOrder', desc: '', args: []);
+  }
+
+  /// `The message was not sent. Try again.`
+  String get chatSendFailed {
+    return Intl.message(
+      'The message was not sent. Try again.',
+      name: 'chatSendFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This chat is closed: the order is finished.`
+  String get chatClosed {
+    return Intl.message(
+      'This chat is closed: the order is finished.',
+      name: 'chatClosed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not load the messages. Pull down to try again.`
+  String get chatLoadFailed {
+    return Intl.message(
+      'Could not load the messages. Pull down to try again.',
+      name: 'chatLoadFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mauritanian numbers have exactly 8 digits`
+  String get rsMauritaniaMobile8Digits {
+    return Intl.message(
+      'Mauritanian numbers have exactly 8 digits',
+      name: 'rsMauritaniaMobile8Digits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `optional`
+  String get dbOptional {
+    return Intl.message('optional', name: 'dbOptional', desc: '', args: []);
+  }
+
+  /// `SWIFT / BIC Code`
+  String get dbSwiftBic {
+    return Intl.message(
+      'SWIFT / BIC Code',
+      name: 'dbSwiftBic',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `License Number`
+  String get rsLicenseNumber {
+    return Intl.message(
+      'License Number',
+      name: 'rsLicenseNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use letters and spaces only (' and - allowed).`
+  String get dbNameLetters {
+    return Intl.message(
+      'Use letters and spaces only (\' and - allowed).',
+      name: 'dbNameLetters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Name must be 2 to 50 characters.`
+  String get dbNameLength {
+    return Intl.message(
+      'Name must be 2 to 50 characters.',
+      name: 'dbNameLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a valid email address.`
+  String get dbEmailInvalid {
+    return Intl.message(
+      'Enter a valid email address.',
+      name: 'dbEmailInvalid',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use digits only.`
+  String get dbMobileDigits {
+    return Intl.message(
+      'Use digits only.',
+      name: 'dbMobileDigits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mobile number must have {count} digits for this country.`
+  String dbMobileLength(int count) {
+    return Intl.message(
+      'Mobile number must have $count digits for this country.',
+      name: 'dbMobileLength',
+      desc: '',
+      args: [count],
+    );
+  }
+
+  /// `Mobile number must have 6 to 15 digits.`
+  String get dbMobileLengthRange {
+    return Intl.message(
+      'Mobile number must have 6 to 15 digits.',
+      name: 'dbMobileLengthRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Address must be at least 3 characters.`
+  String get dbAddressLength {
+    return Intl.message(
+      'Address must be at least 3 characters.',
+      name: 'dbAddressLength',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use letters and spaces only (' and - allowed).`
+  String get dbHolderLetters {
+    return Intl.message(
+      'Use letters and spaces only (\' and - allowed).',
+      name: 'dbHolderLetters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter 6 to 30 digits or a valid IBAN.`
+  String get dbAccountFormat {
+    return Intl.message(
+      'Enter 6 to 30 digits or a valid IBAN.',
+      name: 'dbAccountFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use letters, spaces and . & ' ( ) , - only.`
+  String get dbBankFormat {
+    return Intl.message(
+      'Use letters, spaces and . & \' ( ) , - only.',
+      name: 'dbBankFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SWIFT/BIC must be 8 or 11 letters and digits.`
+  String get dbSwiftFormat {
+    return Intl.message(
+      'SWIFT/BIC must be 8 or 11 letters and digits.',
+      name: 'dbSwiftFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use letters and spaces only.`
+  String get dbCountryLetters {
+    return Intl.message(
+      'Use letters and spaces only.',
+      name: 'dbCountryLetters',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use letters, digits and - only.`
+  String get dbLicenceFormat {
+    return Intl.message(
+      'Use letters, digits and - only.',
+      name: 'dbLicenceFormat',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter an amount greater than 0 and up to 1,000,000.`
+  String get dbSalaryRange {
+    return Intl.message(
+      'Enter an amount greater than 0 and up to 1,000,000.',
+      name: 'dbSalaryRange',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closed all day (weekly off)`
+  String get rsClosedAllDay {
+    return Intl.message(
+      'Closed all day (weekly off)',
+      name: 'rsClosedAllDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept within`
+  String get rsAcceptWithin {
+    return Intl.message(
+      'Accept within',
+      name: 'rsAcceptWithin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preparation time`
+  String get rsPrepTimeTitle {
+    return Intl.message(
+      'Preparation time',
+      name: 'rsPrepTimeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `min`
+  String get rsMinAbbr {
+    return Intl.message('min', name: 'rsMinAbbr', desc: '', args: []);
   }
 
   /// `Check your photo`

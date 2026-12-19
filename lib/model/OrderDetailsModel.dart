@@ -60,6 +60,8 @@ class Data {
   final String? deliveryBoyPhone;
   final String? countryCode;
   final String? deliveryBoyImage;
+  /// The driver's user id (server field delivery_boy_user_id): the in-app chat key.
+  final int? deliveryBoyUserId;
   final String? deliveryCountryCode;
   final DateTime? payedOn;
   final List<OrderItem>? orderItems;
@@ -102,6 +104,7 @@ class Data {
     this.deliveryBoyPhone,
     this.countryCode,
     this.deliveryBoyImage,
+    this.deliveryBoyUserId,
     this.deliveryCountryCode,
     this.payedOn,
     this.orderItems,
@@ -155,6 +158,7 @@ class Data {
     deliveryBoyPhone: json["delivery_boy_phone"],
     countryCode: json["country_code"],
     deliveryBoyImage: json["delivery_boy_image"],
+    deliveryBoyUserId: int.tryParse('${json["delivery_boy_user_id"] ?? ''}'),
     deliveryCountryCode: json["delivery_country_code"],
     payedOn: json["payed_on"] == null ? null : DateTime.parse(json["payed_on"]),
     orderItems: json["orderItems"] == null
@@ -205,6 +209,7 @@ class Data {
     "delivery_boy_phone": deliveryBoyPhone,
     "country_code": countryCode,
     "delivery_boy_image": deliveryBoyImage,
+    "delivery_boy_user_id": deliveryBoyUserId,
     "delivery_country_code": deliveryCountryCode,
     "payed_on": payedOn?.toIso8601String(),
     "orderItems": orderItems == null
