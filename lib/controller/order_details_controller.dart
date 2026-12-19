@@ -26,6 +26,22 @@ class OrderDetailsController extends GetxController {
   /// 0 = Order Overview (timeline), 1 = Order Duration Breakdown
   int selectedOrderTabIndex = 0;
   List<({String label, String value})> durationBreakdownItems = [];
+  // The order orderData belongs to. One controller serves every details screen
+  // (Home registers it), so opening order B used to draw order A, with A's
+  // status and buttons, until B arrived.
+  String? _loadedOrderId;
+
+  /// Forget the previous order when a different one starts loading.
+  void _startLoading(String orderId) {
+    if (_loadedOrderId != orderId) {
+      orderData = null;
+      durationBreakdownItems = [];
+      _loadedOrderId = orderId;
+    }
+    isLoading = true;
+    loadError = null;
+    update();
+  }
 
   @override
   void onInit() {
@@ -38,9 +54,7 @@ class OrderDetailsController extends GetxController {
   ) async {
     try {
       print(order_id);
-      isLoading = true;
-      loadError = null;
-      update();
+      _startLoading(order_id);
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
       final response = await DioClient().get(
@@ -108,9 +122,7 @@ class OrderDetailsController extends GetxController {
     String order_id,
   ) async {
     try {
-      isLoading = true;
-      loadError = null;
-      update();
+      _startLoading(order_id);
       var token = await getSavedObject("token");
       DioClient().updateToken(token);
       final response = await DioClient().get(
