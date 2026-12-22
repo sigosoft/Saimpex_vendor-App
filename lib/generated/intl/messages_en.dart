@@ -1988,6 +1988,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "pharmacyDetailsTitle": MessageLookupByLibrary.simpleMessage(
       "PHARMACY DETAILS",
     ),
+    "pharmacyErrBarcodeUsed": MessageLookupByLibrary.simpleMessage(
+      "This barcode is already used by another product.",
+    ),
+    "pharmacyErrCategory": MessageLookupByLibrary.simpleMessage(
+      "Select a category.",
+    ),
+    "pharmacyErrExpiry": MessageLookupByLibrary.simpleMessage(
+      "Enter a real date as mm/dd/yyyy.",
+    ),
+    "pharmacyErrLowStock": MessageLookupByLibrary.simpleMessage(
+      "Low stock alert must be less than the available stock.",
+    ),
+    "pharmacyErrOfferAbovePrice": MessageLookupByLibrary.simpleMessage(
+      "Offer price can\'t be more than the selling price.",
+    ),
+    "pharmacyErrPrice": MessageLookupByLibrary.simpleMessage(
+      "Enter an amount greater than 0.",
+    ),
+    "pharmacyErrStock": MessageLookupByLibrary.simpleMessage(
+      "Enter a whole number greater than 0.",
+    ),
+    "pharmacyErrWholeNumber": MessageLookupByLibrary.simpleMessage(
+      "Enter a whole number, 0 or more.",
+    ),
     "pharmacyGenericEquivalent": MessageLookupByLibrary.simpleMessage(
       "Generic equivalent",
     ),

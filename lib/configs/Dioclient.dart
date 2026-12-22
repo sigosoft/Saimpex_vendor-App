@@ -194,11 +194,13 @@ class DioClient {
     }
   }
 
-  /// Common POST Method
+  /// Common POST Method. [onError] gets the failed call before the clean
+  /// message is thrown, for forms that show the server's error per field.
   Future<Response> post(
     String path, {
     dynamic body,
     Map<String, dynamic>? query,
+    void Function(DioException)? onError,
   }) async {
     try {
       final isMultipart = body is FormData;
@@ -211,6 +213,7 @@ class DioClient {
             : null,
       );
     } on DioException catch (e) {
+      onError?.call(e);
       throw _handleError(e);
     }
   }
