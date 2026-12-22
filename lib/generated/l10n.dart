@@ -16502,6 +16502,86 @@ class S {
       args: [],
     );
   }
+
+  /// `Select a category.`
+  String get pharmacyErrCategory {
+    return Intl.message(
+      'Select a category.',
+      name: 'pharmacyErrCategory',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a real date as mm/dd/yyyy.`
+  String get pharmacyErrExpiry {
+    return Intl.message(
+      'Enter a real date as mm/dd/yyyy.',
+      name: 'pharmacyErrExpiry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter an amount greater than 0.`
+  String get pharmacyErrPrice {
+    return Intl.message(
+      'Enter an amount greater than 0.',
+      name: 'pharmacyErrPrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Offer price can't be more than the selling price.`
+  String get pharmacyErrOfferAbovePrice {
+    return Intl.message(
+      'Offer price can\'t be more than the selling price.',
+      name: 'pharmacyErrOfferAbovePrice',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a whole number greater than 0.`
+  String get pharmacyErrStock {
+    return Intl.message(
+      'Enter a whole number greater than 0.',
+      name: 'pharmacyErrStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Enter a whole number, 0 or more.`
+  String get pharmacyErrWholeNumber {
+    return Intl.message(
+      'Enter a whole number, 0 or more.',
+      name: 'pharmacyErrWholeNumber',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Low stock alert must be less than the available stock.`
+  String get pharmacyErrLowStock {
+    return Intl.message(
+      'Low stock alert must be less than the available stock.',
+      name: 'pharmacyErrLowStock',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `This barcode is already used by another product.`
+  String get pharmacyErrBarcodeUsed {
+    return Intl.message(
+      'This barcode is already used by another product.',
+      name: 'pharmacyErrBarcodeUsed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

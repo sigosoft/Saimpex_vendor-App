@@ -251,6 +251,8 @@ class ApiEndPoints {
   static String updatePharmacyItemAvailabilityStatus =
       "updatePharmacyItemAvailabilityStatus";
   static String updatePharmacyMenuItem = "updatePharmacyMenuItem";
+  static String getPharmacyCategories = "getPharmacyCategories";
+  static String getPharmacyAttributes = "getPharmacyAttributes";
   static String addPharmacyMenuItem = "addPharmacyMenuItem";
   static String deletePharmacyMenuItem = "deletePharmacyMenuItem";
   static String deliveryBoyDetail = "deliveryBoyDetail";

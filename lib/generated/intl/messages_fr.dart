@@ -2208,6 +2208,30 @@ class MessageLookup extends MessageLookupByLibrary {
     "pharmacyDetailsTitle": MessageLookupByLibrary.simpleMessage(
       "DÉTAILS DE LA PHARMACIE",
     ),
+    "pharmacyErrBarcodeUsed": MessageLookupByLibrary.simpleMessage(
+      "Ce code-barres est déjà utilisé par un autre produit.",
+    ),
+    "pharmacyErrCategory": MessageLookupByLibrary.simpleMessage(
+      "Sélectionnez une catégorie.",
+    ),
+    "pharmacyErrExpiry": MessageLookupByLibrary.simpleMessage(
+      "Saisissez une date valide (mm/jj/aaaa).",
+    ),
+    "pharmacyErrLowStock": MessageLookupByLibrary.simpleMessage(
+      "L\'alerte de stock bas doit être inférieure au stock disponible.",
+    ),
+    "pharmacyErrOfferAbovePrice": MessageLookupByLibrary.simpleMessage(
+      "Le prix promotionnel ne peut pas dépasser le prix de vente.",
+    ),
+    "pharmacyErrPrice": MessageLookupByLibrary.simpleMessage(
+      "Saisissez un montant supérieur à 0.",
+    ),
+    "pharmacyErrStock": MessageLookupByLibrary.simpleMessage(
+      "Saisissez un nombre entier supérieur à 0.",
+    ),
+    "pharmacyErrWholeNumber": MessageLookupByLibrary.simpleMessage(
+      "Saisissez un nombre entier, 0 ou plus.",
+    ),
     "pharmacyGenericEquivalent": MessageLookupByLibrary.simpleMessage(
       "Équivalent générique",
     ),

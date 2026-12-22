@@ -1977,6 +1977,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "pharmacyDetailsTitle": MessageLookupByLibrary.simpleMessage(
       "تفاصيل الصيدلية",
     ),
+    "pharmacyErrBarcodeUsed": MessageLookupByLibrary.simpleMessage(
+      "هذا الباركود مستخدم بالفعل لمنتج آخر.",
+    ),
+    "pharmacyErrCategory": MessageLookupByLibrary.simpleMessage("اختر الفئة."),
+    "pharmacyErrExpiry": MessageLookupByLibrary.simpleMessage(
+      "أدخل تاريخًا صحيحًا (شهر/يوم/سنة).",
+    ),
+    "pharmacyErrLowStock": MessageLookupByLibrary.simpleMessage(
+      "يجب أن يكون تنبيه المخزون المنخفض أقل من المخزون المتاح.",
+    ),
+    "pharmacyErrOfferAbovePrice": MessageLookupByLibrary.simpleMessage(
+      "لا يمكن أن يكون سعر العرض أعلى من سعر البيع.",
+    ),
+    "pharmacyErrPrice": MessageLookupByLibrary.simpleMessage(
+      "أدخل مبلغًا أكبر من 0.",
+    ),
+    "pharmacyErrStock": MessageLookupByLibrary.simpleMessage(
+      "أدخل عددًا صحيحًا أكبر من 0.",
+    ),
+    "pharmacyErrWholeNumber": MessageLookupByLibrary.simpleMessage(
+      "أدخل عددًا صحيحًا، 0 أو أكثر.",
+    ),
     "pharmacyGenericEquivalent": MessageLookupByLibrary.simpleMessage(
       "البديل الجنيس",
     ),

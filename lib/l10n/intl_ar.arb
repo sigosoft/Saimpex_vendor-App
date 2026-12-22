@@ -3809,5 +3809,21 @@
   "dbLicenceFormat": "استخدم الأحرف والأرقام و - فقط.",
   "@dbLicenceFormat": {},
   "dbSalaryRange": "أدخل مبلغًا أكبر من 0 وحتى 1,000,000.",
-  "@dbSalaryRange": {}
+  "@dbSalaryRange": {},
+  "pharmacyErrCategory": "اختر الفئة.",
+  "@pharmacyErrCategory": {},
+  "pharmacyErrExpiry": "أدخل تاريخًا صحيحًا (شهر/يوم/سنة).",
+  "@pharmacyErrExpiry": {},
+  "pharmacyErrPrice": "أدخل مبلغًا أكبر من 0.",
+  "@pharmacyErrPrice": {},
+  "pharmacyErrOfferAbovePrice": "لا يمكن أن يكون سعر العرض أعلى من سعر البيع.",
+  "@pharmacyErrOfferAbovePrice": {},
+  "pharmacyErrStock": "أدخل عددًا صحيحًا أكبر من 0.",
+  "@pharmacyErrStock": {},
+  "pharmacyErrWholeNumber": "أدخل عددًا صحيحًا، 0 أو أكثر.",
+  "@pharmacyErrWholeNumber": {},
+  "pharmacyErrLowStock": "يجب أن يكون تنبيه المخزون المنخفض أقل من المخزون المتاح.",
+  "@pharmacyErrLowStock": {},
+  "pharmacyErrBarcodeUsed": "هذا الباركود مستخدم بالفعل لمنتج آخر.",
+  "@pharmacyErrBarcodeUsed": {}
 }

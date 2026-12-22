@@ -3903,5 +3903,21 @@
   "dbLicenceFormat": "Use letters, digits and - only.",
   "@dbLicenceFormat": {},
   "dbSalaryRange": "Enter an amount greater than 0 and up to 1,000,000.",
-  "@dbSalaryRange": {}
+  "@dbSalaryRange": {},
+  "pharmacyErrCategory": "Select a category.",
+  "@pharmacyErrCategory": {},
+  "pharmacyErrExpiry": "Enter a real date as mm/dd/yyyy.",
+  "@pharmacyErrExpiry": {},
+  "pharmacyErrPrice": "Enter an amount greater than 0.",
+  "@pharmacyErrPrice": {},
+  "pharmacyErrOfferAbovePrice": "Offer price can't be more than the selling price.",
+  "@pharmacyErrOfferAbovePrice": {},
+  "pharmacyErrStock": "Enter a whole number greater than 0.",
+  "@pharmacyErrStock": {},
+  "pharmacyErrWholeNumber": "Enter a whole number, 0 or more.",
+  "@pharmacyErrWholeNumber": {},
+  "pharmacyErrLowStock": "Low stock alert must be less than the available stock.",
+  "@pharmacyErrLowStock": {},
+  "pharmacyErrBarcodeUsed": "This barcode is already used by another product.",
+  "@pharmacyErrBarcodeUsed": {}
 }

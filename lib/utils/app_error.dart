@@ -37,6 +37,21 @@ String? serverMessage(dynamic body) {
   return text != null && _looksClean(text) ? text : null;
 }
 
+/// The server's validation errors by field, from the plain form
+/// `message: {field: ["..."]}` (English only) some endpoints send.
+Map<String, String> serverFieldErrors(dynamic body) {
+  final message = body is Map ? body['message'] : null;
+  if (message is! Map) return const {};
+  final out = <String, String>{};
+  message.forEach((key, value) {
+    final text = value is List && value.isNotEmpty
+        ? value.first?.toString().trim() ?? ''
+        : '';
+    if (text.isNotEmpty && _looksClean(text)) out[key.toString()] = text;
+  });
+  return out;
+}
+
 /// A clean, localized message for any error. See the file comment.
 String friendlyError(Object? error) {
   if (error is DioException) return _fromDio(error);
@@ -113,6 +128,12 @@ String? _englishFallback(dynamic data) {
       if (s != null) return s;
     }
   }
+  // {field: ["..."]} with no language in the key: `category_id: ["The
+  // selected category is not in the list…"]`.
+  final langKey = RegExp(r'_(fr|ar)$');
+  for (final e in serverFieldErrors(data).entries) {
+    if (!langKey.hasMatch(e.key)) return e.value;
+  }
   return null;
 }
 
@@ -121,6 +142,7 @@ const _technicalMarkers = <String>[
   '://',
   '/api/',
   'exception',
+  'sqlstate',
   'error:',
   '{',
   '}',

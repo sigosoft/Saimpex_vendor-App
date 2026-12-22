@@ -3,21 +3,22 @@ import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show ScrollCacheExtent;
 import 'package:flutter/services.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/pharmacy/model/pharmacy_product_form.dart';
 import 'package:saimpex_vendor/pharmacy/view/generic_equivalent_sheet.dart';
+import 'package:saimpex_vendor/utils/app_error.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/barcode_scan_page.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
-/// The label shown for one of the fixed Category / Form / Unit options (and
-/// the same names when the server sends them in English). The option values
-/// stay English because they're mapped to ids for the API; only the label is
-/// translated (test day V17). Anything else is shown as it came.
+/// The app's translation of a common Category / Form / Unit name the server
+/// sends in English only. Anything else is shown as it came.
 String pharmacyOptionLabel(BuildContext context, String value) {
   final s = S.of(context);
   switch (value.trim().toLowerCase()) {
@@ -53,10 +54,15 @@ class PharmacyAddProductScreen extends StatefulWidget {
     super.key,
     this.isEdit = false,
     this.initialData,
+    this.loadOptions,
   });
 
   final bool isEdit;
   final Map<String, dynamic>? initialData;
+
+  /// Tests only: the categories and the forms / units instead of the API.
+  final Future<(List<PharmacyOption>, List<PharmacyOption>)> Function()?
+  loadOptions;
 
   static const Color orange = Color(0xFFFF5216);
   static const Color ink = Color(0xFF111827);
@@ -77,6 +83,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
   final _offer = TextEditingController();
   final _stock = TextEditingController();
   final _lowStock = TextEditingController();
+
   /// Active ingredient (API §6.36), saved on the product with
   /// `pharmacyProductFields`; loaded from `pharmacyMenuDetails` when editing.
   final _genericName = TextEditingController();
@@ -97,13 +104,139 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
   final List<XFile> _selectedImages = [];
 
   int? _itemId;
-  int? _categoryId;
-  int? _formId;
-  int? _unitId;
-  String? _initialCategory;
-  String? _initialForm;
-  String? _initialUnit;
   bool _isSubmitting = false;
+
+  /// Picked in this form; null = not picked (new) or unchanged (edit, where
+  /// [_category] / [_form] / [_unit] hold the saved names).
+  PharmacyOption? _pickedCategory;
+  PharmacyOption? _pickedForm;
+  PharmacyOption? _pickedUnit;
+  List<PharmacyOption> _categories = const [];
+  List<PharmacyOption> _attributes = const [];
+  bool _loadingOptions = false;
+
+  final Map<PharmacyField, String> _errors = {};
+  final Map<PharmacyField, GlobalKey> _fieldKeys = {
+    for (final f in PharmacyField.values) f: GlobalKey(),
+  };
+
+  Future<(List<PharmacyOption>, List<PharmacyOption>)> _fetchOptions() async {
+    final token = (await getSavedObject("token"))?.toString() ?? "";
+    if (token.isNotEmpty) DioClient().updateToken(token);
+    final replies = await Future.wait([
+      DioClient().get(ApiEndPoints.getPharmacyCategories),
+      DioClient().get(ApiEndPoints.getPharmacyAttributes),
+    ]);
+    return (
+      PharmacyOption.listOf(replies[0].data),
+      PharmacyOption.listOf(replies[1].data),
+    );
+  }
+
+  /// The server's own category / form / unit lists. The ids differ per
+  /// server and it refuses any other id, so they are never written here.
+  Future<void> _loadOptions() async {
+    if (_loadingOptions) return;
+    setState(() => _loadingOptions = true);
+    try {
+      final (categories, attributes) =
+          await (widget.loadOptions ?? _fetchOptions)();
+      if (!mounted) return;
+      setState(() {
+        _categories = categories;
+        _attributes = attributes;
+      });
+    } catch (e) {
+      debugPrint('pharmacy lookups: $e');
+      if (mounted) Fluttertoast.showToast(msg: friendlyError(e));
+    } finally {
+      if (mounted) setState(() => _loadingOptions = false);
+    }
+  }
+
+  List<PharmacyOption> _attributesOf(String kind) => [
+    for (final a in _attributes)
+      if (a.kind == kind) a,
+  ];
+
+  String _optionLabel(PharmacyOption o) =>
+      o.translated(Localizations.localeOf(context).languageCode) ??
+      pharmacyOptionLabel(context, o.nameEn);
+
+  String? _shownLabel(PharmacyOption? picked, String? saved) {
+    if (picked != null) return _optionLabel(picked);
+    return saved == null || saved.isEmpty
+        ? null
+        : pharmacyOptionLabel(context, saved);
+  }
+
+  String? get _unitLabel => _shownLabel(_pickedUnit, _unit);
+
+  void _clearError(PharmacyField field) {
+    if (_errors.containsKey(field)) setState(() => _errors.remove(field));
+  }
+
+  String _errorText(PharmacyFieldError e) {
+    final s = S.of(context);
+    return switch (e) {
+      PharmacyFieldError.imageRequired => s.waterPleaseSelectProductImage,
+      PharmacyFieldError.categoryRequired => s.pharmacyErrCategory,
+      PharmacyFieldError.nameRequired => s.waterPleaseEnterProductName,
+      PharmacyFieldError.expiryInvalid => s.pharmacyErrExpiry,
+      PharmacyFieldError.priceInvalid ||
+      PharmacyFieldError.offerInvalid => s.pharmacyErrPrice,
+      PharmacyFieldError.offerAbovePrice => s.pharmacyErrOfferAbovePrice,
+      PharmacyFieldError.stockInvalid => s.pharmacyErrStock,
+      PharmacyFieldError.stockWholeNumber ||
+      PharmacyFieldError.lowStockInvalid => s.pharmacyErrWholeNumber,
+      PharmacyFieldError.lowStockNotBelowStock => s.pharmacyErrLowStock,
+    };
+  }
+
+  /// Shows each message under its field, scrolls to the first one and says
+  /// it in a toast too.
+  void _showErrors(Map<PharmacyField, String> errors) {
+    setState(() {
+      _errors
+        ..clear()
+        ..addAll(errors);
+    });
+    final first = PharmacyField.values.firstWhere(errors.containsKey);
+    Fluttertoast.showToast(msg: errors[first]!);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final ctx = _fieldKeys[first]?.currentContext;
+      if (ctx != null && ctx.mounted) {
+        Scrollable.ensureVisible(
+          ctx,
+          alignment: 0.3,
+          duration: const Duration(milliseconds: 250),
+        );
+      }
+    });
+  }
+
+  /// Puts the server's refusal under its fields; false when it names none of
+  /// them (the caller then shows the plain message).
+  bool _showServerErrors(DioException? e) {
+    final status = e?.response?.statusCode ?? 0;
+    if (e == null || !mounted || status < 400 || status >= 500) return false;
+    final body = e.response?.data;
+    final message = body is Map ? body['message'] : null;
+    if (message is String && message.toLowerCase().contains('serial number')) {
+      _showErrors({
+        PharmacyField.barcode: S.of(context).pharmacyErrBarcodeUsed,
+      });
+      return true;
+    }
+    final errors = <PharmacyField, String>{};
+    serverFieldErrors(body).forEach((key, text) {
+      final field = pharmacyFieldOf(key);
+      if (field != null) errors.putIfAbsent(field, () => text);
+    });
+    if (errors.isEmpty) return false;
+    _showErrors(errors);
+    return true;
+  }
 
   /// Edit: read the product's generic name (`pharmacyMenuDetails`, §6.36).
   Future<void> _loadGenericName() async {
@@ -123,7 +256,9 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
       if (_genericName.text.isEmpty) _genericName.text = name;
       setState(() {
         _generic = eq is Map ? Map<String, dynamic>.from(eq) : null;
-        _initialGenericId = int.tryParse(_generic?['menu_id']?.toString() ?? '');
+        _initialGenericId = int.tryParse(
+          _generic?['menu_id']?.toString() ?? '',
+        );
       });
     } catch (e) {
       debugPrint('pharmacyMenuDetails: $e');
@@ -138,8 +273,12 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
         query: {'item_id': itemId},
       );
       final data = res.data is Map ? res.data['data'] : null;
-      final item = data is Map ? (data['item'] ?? data['pharmacy_menu_item'] ?? data) : null;
-      return item is Map ? int.tryParse(item['menu_id']?.toString() ?? '') : null;
+      final item = data is Map
+          ? (data['item'] ?? data['pharmacy_menu_item'] ?? data)
+          : null;
+      return item is Map
+          ? int.tryParse(item['menu_id']?.toString() ?? '')
+          : null;
     } catch (e) {
       debugPrint('pharmacyMenuItemDetail: $e');
       return null;
@@ -175,27 +314,15 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
   @override
   void initState() {
     super.initState();
+    _loadOptions();
     if (widget.isEdit && widget.initialData != null) {
       final d = widget.initialData!;
       _itemId = int.tryParse(
         d['id']?.toString() ?? d['item_id']?.toString() ?? '',
       );
 
-      dynamic rawCat = d['category_id'];
-      if (rawCat == null || rawCat.toString().isEmpty) {
-        final menuCat = d['menu_category_id'];
-        if (menuCat is List && menuCat.isNotEmpty) {
-          rawCat = menuCat.first;
-        } else if (menuCat != null && menuCat is! List) {
-          rawCat = menuCat;
-        }
-      }
-      _categoryId = int.tryParse(rawCat?.toString() ?? '');
-
-      _formId = int.tryParse(d['form_id']?.toString() ?? '');
       _menuId = int.tryParse(d['menu_id']?.toString() ?? '');
       _loadGenericName();
-      _unitId = int.tryParse(d['unit_id']?.toString() ?? '');
 
       _name.text =
           d['name']?.toString() ??
@@ -208,8 +335,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
           d['barcode']?.toString() ?? d['serial_number']?.toString() ?? '';
       _barcode.text =
           (rawBarcode == 'null' || rawBarcode == '-' || rawBarcode == '—')
-              ? ''
-              : rawBarcode;
+          ? ''
+          : rawBarcode;
 
       _description.text =
           d['description']?.toString() ??
@@ -227,36 +354,31 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
           d['offer_price']?.toString() ??
           d['price']?.toString() ??
           '';
+      // 0 means no offer.
+      if (num.tryParse(_offer.text) == 0) _offer.clear();
       _stock.text = d['stock']?.toString() ?? '';
       _lowStock.text = d['low_stock_alert']?.toString() ?? '';
 
       _category =
-          d['category_name']?.toString() ??
-          d['menu_category_name']?.toString() ??
-          _resolveCategoryNameFromId(_categoryId);
-      _initialCategory = _category;
+          d['category_name']?.toString() ?? d['menu_category_name']?.toString();
 
       _form =
           d['form_name']?.toString() ??
           d['form']?.toString() ??
-          _resolveFormNameFromId(_formId) ??
           d['attribute_value']?.toString();
-      _initialForm = _form;
 
       final rawDosage = d['dosage']?.toString();
       _dosage =
           (rawDosage != null && rawDosage.isNotEmpty && rawDosage != 'null')
-              ? (rawDosage.toLowerCase().endsWith('mg')
-                    ? rawDosage
-                    : '${rawDosage}mg')
-              : null;
+          ? (rawDosage.toLowerCase().endsWith('mg')
+                ? rawDosage
+                : '${rawDosage}mg')
+          : null;
 
       _unit =
           d['unit_name']?.toString() ??
           d['stock_unit']?.toString() ??
-          _resolveUnitNameFromId(_unitId) ??
           d['attribute_value']?.toString();
-      _initialUnit = _unit;
 
       _prescription =
           d['prescription_required'] == 1 ||
@@ -265,8 +387,12 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
 
       void appendImg(dynamic img) {
         if (img == null) return;
-        final p = (img is Map ? img['image']?.toString() : img.toString())?.trim();
-        if (p != null && p.isNotEmpty && p != 'null' && !_existingImages.contains(p)) {
+        final p = (img is Map ? img['image']?.toString() : img.toString())
+            ?.trim();
+        if (p != null &&
+            p.isNotEmpty &&
+            p != 'null' &&
+            !_existingImages.contains(p)) {
           _existingImages.add(p);
         }
       }
@@ -333,7 +459,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
             children: [
               Text(
                 S.of(context).waterSelectImageSource,
-                style: appFont('Inter', 
+                style: appFont(
+                  'Inter',
                   color: const Color(0xFF1F2937),
                   fontWeight: FontWeight.w700,
                   fontSize: 16,
@@ -357,7 +484,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                 ),
                 title: Text(
                   S.of(context).camera,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                     color: const Color(0xFF1F2937),
@@ -365,7 +493,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                 ),
                 subtitle: Text(
                   S.of(context).waterTakeAPhoto,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
                   ),
@@ -390,7 +519,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                 ),
                 title: Text(
                   S.of(context).gallery,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                     color: const Color(0xFF1F2937),
@@ -398,7 +528,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                 ),
                 subtitle: Text(
                   S.of(context).waterPickImagesFromGallery,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     fontSize: 12,
                     color: const Color(0xFF6B7280),
                   ),
@@ -415,7 +546,9 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
 
     try {
       if (source == ImageSource.gallery) {
-        final List<XFile> pickedList = await picker.pickMultiImage(maxWidth: 1600, maxHeight: 1600,
+        final List<XFile> pickedList = await picker.pickMultiImage(
+          maxWidth: 1600,
+          maxHeight: 1600,
           imageQuality: 85,
         );
         final processed = pickedList.isEmpty || !mounted
@@ -424,10 +557,13 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
         if (processed.isNotEmpty) {
           setState(() {
             _selectedImages.addAll(processed);
+            _errors.remove(PharmacyField.image);
           });
         }
       } else {
-        final XFile? picked = await picker.pickImage(maxWidth: 1600, maxHeight: 1600,
+        final XFile? picked = await picker.pickImage(
+          maxWidth: 1600,
+          maxHeight: 1600,
           source: ImageSource.camera,
           imageQuality: 85,
         );
@@ -437,6 +573,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
         if (processed != null) {
           setState(() {
             _selectedImages.add(processed);
+            _errors.remove(PharmacyField.image);
           });
         }
       }
@@ -460,147 +597,14 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
       _form = null;
       _dosage = null;
       _unit = null;
+      _pickedCategory = null;
+      _pickedForm = null;
+      _pickedUnit = null;
+      _errors.clear();
       _prescription = false;
       _existingImages.clear();
       _selectedImages.clear();
     });
-  }
-
-  String? _resolveFormNameFromId(dynamic formId) {
-    switch (formId?.toString()) {
-      case '1':
-        return 'Capsule';
-      case '2':
-        return 'Tablet';
-      case '3':
-        return 'Syrup';
-      case '4':
-        return 'Device';
-      default:
-        return null;
-    }
-  }
-
-  String? _resolveCategoryNameFromId(dynamic categoryId) {
-    switch (categoryId?.toString()) {
-      case '1':
-        return 'Vitamins';
-      case '2':
-        return 'Medical Devices';
-      case '3':
-        return 'Analgesics & Antipyretics';
-      default:
-        return null;
-    }
-  }
-
-  String? _resolveUnitNameFromId(dynamic unitId) {
-    switch (unitId?.toString()) {
-      case '1':
-        return 'Strip';
-      case '2':
-        return 'Box';
-      case '3':
-        return 'Bottle';
-      case '4':
-        return 'Piece';
-      default:
-        return null;
-    }
-  }
-
-  int? _resolveCategoryId(String? categoryName) {
-    if (_categoryId != null &&
-        _initialCategory != null &&
-        categoryName?.toLowerCase() == _initialCategory?.toLowerCase()) {
-      return _categoryId;
-    }
-    switch (categoryName?.toLowerCase()) {
-      case 'analgesics & antipyretics':
-      case 'antipyretics':
-        return 3;
-      case 'medical devices':
-        return 2;
-      case 'vitamins':
-        return 1;
-      default:
-        if (_categoryId != null) return _categoryId;
-        dynamic cat = widget.initialData?['category_id'];
-        if (cat == null) {
-          final menuCat = widget.initialData?['menu_category_id'];
-          if (menuCat is List && menuCat.isNotEmpty) {
-            cat = menuCat.first;
-          } else if (menuCat != null && menuCat is! List) {
-            cat = menuCat;
-          }
-        }
-        return int.tryParse(cat?.toString() ?? '');
-    }
-  }
-
-  int? _resolveFormId(String? formName) {
-    if (_formId != null &&
-        _initialForm != null &&
-        formName?.toLowerCase() == _initialForm?.toLowerCase()) {
-      return _formId;
-    }
-    switch (formName?.toLowerCase()) {
-      case 'capsule':
-        return 1;
-      case 'tablet':
-        return 2;
-      case 'syrup':
-        return 3;
-      case 'device':
-        return 4;
-      default:
-        return _formId ??
-            int.tryParse(widget.initialData?['form_id']?.toString() ?? '');
-    }
-  }
-
-  int? _resolveUnitId(String? unitName) {
-    if (_unitId != null &&
-        _initialUnit != null &&
-        unitName?.toLowerCase() == _initialUnit?.toLowerCase()) {
-      return _unitId;
-    }
-    switch (unitName?.toLowerCase()) {
-      case 'strip':
-        return 1;
-      case 'box':
-        return 2;
-      case 'bottle':
-        return 3;
-      case 'piece':
-        return 4;
-      default:
-        return _unitId ??
-            int.tryParse(widget.initialData?['unit_id']?.toString() ?? '');
-    }
-  }
-
-  String _formatExpiryForApi(String input) {
-    final trimmed = input.trim();
-    if (trimmed.isEmpty) return '';
-    if (trimmed.contains('-')) return trimmed;
-    if (trimmed.contains('/')) {
-      final parts = trimmed.split('/');
-      if (parts.length == 3) {
-        if (parts[2].length == 4) {
-          final mm = parts[0].padLeft(2, '0');
-          final dd = parts[1].padLeft(2, '0');
-          final yyyy = parts[2];
-          return '$yyyy-$mm-$dd';
-        } else if (parts[0].length == 4) {
-          final yyyy = parts[0];
-          final mm = parts[1].padLeft(2, '0');
-          final dd = parts[2].padLeft(2, '0');
-          return '$yyyy-$mm-$dd';
-        }
-      }
-    }
-    return trimmed;
   }
 
   DioMediaType _getImageContentType(String path) {
@@ -621,317 +625,127 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
     return name;
   }
 
-  Future<void> _updateProduct() async {
+  Future<void> _save() async {
     if (_isSubmitting) return;
+    final isEdit = widget.isEdit;
 
     final itemId =
-        _itemId?.toString() ??
-        widget.initialData?['id']?.toString() ??
-        widget.initialData?['item_id']?.toString();
-    if (itemId == null || itemId.isEmpty) {
+        _itemId?.toString() ?? widget.initialData?['item_id']?.toString() ?? '';
+    if (isEdit && itemId.isEmpty) {
       Fluttertoast.showToast(msg: S.of(context).pharmacyInvItemIdMissing);
       return;
     }
 
-    dynamic categoryId =
-        _resolveCategoryId(_category) ??
-        _categoryId ??
-        widget.initialData?['category_id'];
-    if (categoryId == null) {
-      final menuCat = widget.initialData?['menu_category_id'];
-      if (menuCat is List && menuCat.isNotEmpty) {
-        categoryId = menuCat.first;
-      } else if (menuCat != null && menuCat is! List) {
-        categoryId = menuCat;
-      }
+    final problems = validatePharmacyProduct(
+      isEdit: isEdit,
+      hasImage: _selectedImages.isNotEmpty,
+      hasCategory: _pickedCategory != null,
+      name: _name.text,
+      expiry: _expiry.text,
+      price: _selling.text,
+      offer: _offer.text,
+      stock: _stock.text,
+      lowStock: _lowStock.text,
+    );
+    if (problems.isNotEmpty) {
+      _showErrors(problems.map((f, e) => MapEntry(f, _errorText(e))));
+      return;
     }
-    categoryId ??= 3;
 
-    dynamic formId = _resolveFormId(_form);
-    formId ??= _formId ?? widget.initialData?['form_id'] ?? 2;
+    final price = _selling.text.trim();
+    final offer = _offer.text.trim();
+    final stock = _stock.text.trim();
+    final lowStock = _lowStock.text.trim();
+    final dosageText = _dosage ?? '';
+    final dosageDigits = dosageText.replaceAll(RegExp(r'[^0-9]'), '');
+    final dosage = dosageDigits.isNotEmpty ? dosageDigits : dosageText;
 
-    dynamic unitId = _resolveUnitId(_unit);
-    unitId ??= _unitId ?? widget.initialData?['unit_id'] ?? 1;
+    setState(() {
+      _errors.clear();
+      _isSubmitting = true;
+    });
 
-    final rawDosage =
-        _dosage ?? widget.initialData?['dosage']?.toString() ?? '';
-    final dosageDigits = rawDosage.replaceAll(RegExp(r'[^0-9]'), '');
-    final dosage = dosageDigits.isNotEmpty
-        ? dosageDigits
-        : (rawDosage.isNotEmpty ? rawDosage : '500');
-
-    final expiry = _formatExpiryForApi(_expiry.text.trim());
-
-    final prescriptionRequired = _prescription
-        ? 1
-        : ((widget.initialData?['prescription_required'] == 1 ||
-                  widget.initialData?['prescription_required'] == '1')
-              ? 1
-              : 0);
-
-    final lowStock = _lowStock.text.trim().isNotEmpty
-        ? _lowStock.text.trim()
-        : (widget.initialData?['low_stock_alert']?.toString() ?? '10');
-
-    setState(() => _isSubmitting = true);
-
+    DioException? failure;
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
         DioClient().updateToken(token);
       }
 
-      final Map<String, dynamic> formMap = {
-        'category_id': categoryId.toString(),
+      // Category, form, unit and dosage are sent only when picked: a new
+      // product stays without them and an edited one keeps what it has.
+      final formData = FormData.fromMap({
+        if (isEdit) 'item_id': itemId,
+        if (_pickedCategory != null) 'category_id': '${_pickedCategory!.id}',
+        if (_pickedForm != null) 'form_id': '${_pickedForm!.id}',
+        if (_pickedUnit != null) 'unit_id': '${_pickedUnit!.id}',
+        if (dosage.isNotEmpty) 'dosage': dosage,
         'name': _name.text.trim(),
-        'dosage': dosage,
-        'unit_id': unitId.toString(),
-        'form_id': formId.toString(),
         'barcode': _barcode.text.trim(),
-        'expiry_date': expiry,
+        'expiry_date': pharmacyExpiryForApi(_expiry.text) ?? '',
         'description': _description.text.trim(),
-        'prescription_required': prescriptionRequired.toString(),
-        'price': _selling.text.trim(),
-        'offer_price': _offer.text.trim(),
-        'stock': _stock.text.trim(),
-        'low_stock_alert': lowStock.toString(),
-        'item_id': itemId.toString(),
-      };
-
-      if (_selectedImages.isNotEmpty) {
-        final firstImg = _selectedImages.first;
-        final baseName = _sanitizeFilename(firstImg.path);
-        formMap['image'] = await MultipartFile.fromFile(
-          firstImg.path,
-          filename: baseName,
-          contentType: _getImageContentType(baseName),
-        );
-      }
-
-      final formData = FormData.fromMap(formMap);
-
-      for (int i = 1; i < _selectedImages.length; i++) {
-        final img = _selectedImages[i];
-        final baseName = _sanitizeFilename(img.path);
-        formData.files.add(
-          MapEntry(
-            'images[]',
-            await MultipartFile.fromFile(
-              img.path,
-              filename: baseName,
-              contentType: _getImageContentType(baseName),
-            ),
-          ),
-        );
-      }
-
-      debugPrint(
-        "==================== POST UPDATE PHARMACY MENU ITEM ====================",
-      );
-      debugPrint("Endpoint: ${ApiEndPoints.updatePharmacyMenuItem}");
-      debugPrint("Form fields: $formMap");
-      debugPrint("New images count: ${_selectedImages.length}");
-      print(
-        "==================== POST UPDATE PHARMACY MENU ITEM ====================",
-      );
-      print("Endpoint: ${ApiEndPoints.updatePharmacyMenuItem}");
-      print("Form fields: $formMap");
-
-      final response = await DioClient().post(
-        ApiEndPoints.updatePharmacyMenuItem,
-        body: formData,
-      );
-
-      debugPrint("Response Status Code: ${response.statusCode}");
-      debugPrint("Response Body: ${response.data}");
-      debugPrint(
-        "========================================================================",
-      );
-      print("Response Status Code: ${response.statusCode}");
-      print("Response Body: ${response.data}");
-      print(
-        "========================================================================",
-      );
-
-      if (response.statusCode == 200 &&
-          response.data is Map &&
-          (response.data['status'] == true ||
-              response.data['status'].toString() == 'true')) {
-        final rawMsg = response.data['message'];
-        final msg = rawMsg is String && rawMsg.isNotEmpty
-            ? rawMsg
-            : S.current.itemUpdatedSuccessfully;
-        await _saveGenericName(_menuId);
-        Fluttertoast.showToast(msg: msg);
-        if (mounted) {
-          Navigator.of(context).pop(true);
-        }
-      } else {
-        final rawMsg = response.data is Map ? response.data['message'] : null;
-        Fluttertoast.showToast(
-          msg: rawMsg is String && rawMsg.isNotEmpty
-              ? rawMsg
-              : S.current.failedToUpdateItem,
-        );
-      }
-    } catch (e) {
-      debugPrint("Error updating pharmacy menu item: $e");
-      final errorMsg = friendlyError(e);
-      Fluttertoast.showToast(
-        msg: errorMsg.isNotEmpty ? errorMsg : S.current.failedToUpdateItem,
-      );
-    } finally {
-      if (mounted) {
-        setState(() => _isSubmitting = false);
-      }
-    }
-  }
-
-  Future<void> _addProduct() async {
-    if (_isSubmitting) return;
-
-    final name = _name.text.trim();
-    if (name.isEmpty) {
-      Fluttertoast.showToast(msg: S.of(context).waterPleaseEnterProductName);
-      return;
-    }
-
-    if (_selectedImages.isEmpty) {
-      Fluttertoast.showToast(msg: S.of(context).waterPleaseSelectProductImage);
-      return;
-    }
-
-    final categoryId = _resolveCategoryId(_category) ?? 3;
-    final formId = _resolveFormId(_form) ?? 2;
-    final unitId = _resolveUnitId(_unit) ?? 1;
-
-    final rawDosage = _dosage ?? '';
-    final dosageDigits = rawDosage.replaceAll(RegExp(r'[^0-9]'), '');
-    final dosage = dosageDigits.isNotEmpty
-        ? dosageDigits
-        : (rawDosage.isNotEmpty ? rawDosage : '500');
-
-    final expiry = _formatExpiryForApi(_expiry.text.trim());
-    final prescriptionRequired = _prescription ? '1' : '0';
-    final price = _selling.text.trim().isNotEmpty ? _selling.text.trim() : '0';
-    final offerPrice = _offer.text.trim().isNotEmpty
-        ? _offer.text.trim()
-        : price;
-    final stock = _stock.text.trim().isNotEmpty ? _stock.text.trim() : '0';
-    final lowStock = _lowStock.text.trim().isNotEmpty
-        ? _lowStock.text.trim()
-        : '10';
-
-    setState(() => _isSubmitting = true);
-
-    try {
-      final token = (await getSavedObject("token"))?.toString() ?? "";
-      if (token.isNotEmpty) {
-        DioClient().updateToken(token);
-      }
-
-      final Map<String, dynamic> formMap = {
-        'category_id': categoryId.toString(),
-        'name': name,
-        'dosage': dosage,
-        'unit_id': unitId.toString(),
-        'form_id': formId.toString(),
-        'barcode': _barcode.text.trim(),
-        'expiry_date': expiry,
-        'description': _description.text.trim(),
-        'prescription_required': prescriptionRequired,
+        'prescription_required': _prescription ? '1' : '0',
         'price': price,
-        'offer_price': offerPrice,
-        'stock': stock,
-        'low_stock_alert': lowStock,
-      };
-
-      if (_selectedImages.isNotEmpty) {
-        final firstImg = _selectedImages.first;
-        final baseName = _sanitizeFilename(firstImg.path);
-        formMap['image'] = await MultipartFile.fromFile(
-          firstImg.path,
-          filename: baseName,
-          contentType: _getImageContentType(baseName),
-        );
-      }
-
-      final formData = FormData.fromMap(formMap);
-
-      for (int i = 1; i < _selectedImages.length; i++) {
-        final img = _selectedImages[i];
-        final baseName = _sanitizeFilename(img.path);
+        'offer_price': offer.isEmpty && !isEdit ? price : offer,
+        if (stock.isNotEmpty) 'stock': stock,
+        if (lowStock.isNotEmpty) 'low_stock_alert': lowStock,
+      });
+      for (int i = 0; i < _selectedImages.length; i++) {
+        final path = _selectedImages[i].path;
+        final fileName = _sanitizeFilename(path);
         formData.files.add(
           MapEntry(
-            'images[]',
+            i == 0 ? 'image' : 'images[]',
             await MultipartFile.fromFile(
-              img.path,
-              filename: baseName,
-              contentType: _getImageContentType(baseName),
+              path,
+              filename: fileName,
+              contentType: _getImageContentType(fileName),
             ),
           ),
         );
       }
 
-      debugPrint(
-        "==================== POST ADD PHARMACY MENU ITEM ====================",
-      );
-      debugPrint("Endpoint: ${ApiEndPoints.addPharmacyMenuItem}");
-      debugPrint("Form fields: $formMap");
-      debugPrint("New images count: ${_selectedImages.length}");
-      print(
-        "==================== POST ADD PHARMACY MENU ITEM ====================",
-      );
-      print("Endpoint: ${ApiEndPoints.addPharmacyMenuItem}");
-      print("Form fields: $formMap");
-
       final response = await DioClient().post(
-        ApiEndPoints.addPharmacyMenuItem,
+        isEdit
+            ? ApiEndPoints.updatePharmacyMenuItem
+            : ApiEndPoints.addPharmacyMenuItem,
         body: formData,
+        onError: (e) => failure = e,
       );
 
-      debugPrint("Response Status Code: ${response.statusCode}");
-      debugPrint("Response Body: ${response.data}");
-      debugPrint(
-        "========================================================================",
-      );
-      print("Response Status Code: ${response.statusCode}");
-      print("Response Body: ${response.data}");
-      print(
-        "========================================================================",
-      );
-
-      if (response.statusCode == 200 &&
-          response.data is Map &&
-          (response.data['status'] == true ||
-              response.data['status'].toString() == 'true')) {
-        final rawMsg = response.data['message'];
-        final msg = rawMsg is String && rawMsg.isNotEmpty
-            ? rawMsg
-            : S.current.waterProductAddedSuccessfully;
-        final data = response.data['data'];
-        final newItemId = data is Map ? data['pharmacy_menu_item_id'] : null;
-        if (_hasGenericFields && newItemId != null) {
-          await _saveGenericName(await _menuIdOfItem(newItemId));
+      final body = response.data;
+      if (body is Map && body['status'].toString() == 'true') {
+        if (isEdit) {
+          await _saveGenericName(_menuId);
+        } else {
+          final data = body['data'];
+          final newItemId = data is Map ? data['pharmacy_menu_item_id'] : null;
+          if (_hasGenericFields && newItemId != null) {
+            await _saveGenericName(await _menuIdOfItem(newItemId));
+          }
         }
-        Fluttertoast.showToast(msg: msg);
+        Fluttertoast.showToast(
+          msg: isEdit
+              ? S.current.itemUpdatedSuccessfully
+              : S.current.waterProductAddedSuccessfully,
+        );
         if (mounted) {
           Navigator.of(context).pop(true);
         }
       } else {
-        final rawMsg = response.data is Map ? response.data['message'] : null;
         Fluttertoast.showToast(
-          msg: rawMsg is String && rawMsg.isNotEmpty
-              ? rawMsg
-              : S.current.waterFailedToAddProduct,
+          msg:
+              serverMessage(body) ??
+              (isEdit
+                  ? S.current.failedToUpdateItem
+                  : S.current.waterFailedToAddProduct),
         );
       }
     } catch (e) {
-      debugPrint("Error adding pharmacy menu item: $e");
-      final errorMsg = friendlyError(e);
-      Fluttertoast.showToast(
-        msg: errorMsg.isNotEmpty ? errorMsg : S.current.waterFailedToAddProduct,
-      );
+      debugPrint("Error saving pharmacy menu item: $e");
+      if (!_showServerErrors(failure)) {
+        Fluttertoast.showToast(msg: friendlyError(e));
+      }
     } finally {
       if (mounted) {
         setState(() => _isSubmitting = false);
@@ -967,6 +781,9 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
               ),
               Expanded(
                 child: ListView(
+                  // Every section stays built, so a failed save can scroll to
+                  // the first field with a problem.
+                  scrollCacheExtent: const ScrollCacheExtent.pixels(4000),
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                   children: [
                     Row(
@@ -979,12 +796,16 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                         if ((_existingImages.length + _selectedImages.length) >
                             0)
                           Text(
-                            (_existingImages.length + _selectedImages.length) > 1
-                                ? S.of(context).waterImagesSelected(
-                                    '${_existingImages.length + _selectedImages.length}',
-                                  )
+                            (_existingImages.length + _selectedImages.length) >
+                                    1
+                                ? S
+                                      .of(context)
+                                      .waterImagesSelected(
+                                        '${_existingImages.length + _selectedImages.length}',
+                                      )
                                 : S.of(context).waterOneImageSelected,
-                            style: appFont('Inter', 
+                            style: appFont(
+                              'Inter',
                               color: PharmacyAddProductScreen.orange,
                               fontWeight: FontWeight.w600,
                               fontSize: 12,
@@ -1007,6 +828,10 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                           setState(() => _selectedImages.removeAt(idx));
                         },
                       ),
+                    _FieldError(
+                      _errors[PharmacyField.image],
+                      key: _fieldKeys[PharmacyField.image],
+                    ),
                     const SizedBox(height: 14),
                     _SectionCard(
                       icon: Icons.info_outline,
@@ -1017,52 +842,48 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                             children: [
                               Expanded(
                                 child: _Labeled(
+                                  key: _fieldKeys[PharmacyField.category],
                                   label: S.of(context).category,
+                                  error: _errors[PharmacyField.category],
                                   child: _SelectCategoryField(
-                                    value: _category,
+                                    value: _shownLabel(
+                                      _pickedCategory,
+                                      _category,
+                                    ),
                                     items: [
-                                      if (_category != null &&
-                                          _category!.isNotEmpty &&
-                                          !const [
-                                            'Analgesics & Antipyretics',
-                                            'Medical Devices',
-                                            'Vitamins',
-                                          ].contains(_category))
-                                        _category!,
-                                      'Analgesics & Antipyretics',
-                                      'Medical Devices',
-                                      'Vitamins',
+                                      for (final o in _categories)
+                                        (o, _optionLabel(o)),
                                     ],
-                                    onChanged: (value) =>
-                                        setState(() => _category = value),
+                                    loading: _loadingOptions,
+                                    onEmptyTap: _loadOptions,
+                                    onChanged: (PharmacyOption o) => setState(
+                                      () {
+                                        _pickedCategory = o;
+                                        _errors.remove(PharmacyField.category);
+                                      },
+                                    ),
                                   ),
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: _Labeled(
+                                  key: _fieldKeys[PharmacyField.form],
                                   label: S.of(context).pharmacyInvForm,
+                                  error: _errors[PharmacyField.form],
                                   child: _SelectCategoryField(
-                                    value: _form,
+                                    value: _shownLabel(_pickedForm, _form),
                                     items: [
-                                      if (_form != null &&
-                                          _form!.isNotEmpty &&
-                                          !const [
-                                            'Tablet',
-                                            'Capsule',
-                                            'Syrup',
-                                            'Device',
-                                          ].contains(_form))
-                                        _form!,
-                                      'Tablet',
-                                      'Capsule',
-                                      'Syrup',
-                                      'Device',
+                                      for (final o in _attributesOf('form'))
+                                        (o, _optionLabel(o)),
                                     ],
-                                    onChanged: (value) {
-                                      if (value != null)
-                                        setState(() => _form = value);
-                                    },
+                                    loading: _loadingOptions,
+                                    onEmptyTap: _loadOptions,
+                                    onChanged: (PharmacyOption o) =>
+                                        setState(() {
+                                          _pickedForm = o;
+                                          _errors.remove(PharmacyField.form);
+                                        }),
                                   ),
                                 ),
                               ),
@@ -1070,10 +891,13 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                           ),
                           const SizedBox(height: 12),
                           _Labeled(
+                            key: _fieldKeys[PharmacyField.name],
+                            error: _errors[PharmacyField.name],
                             label: widget.isEdit
                                 ? S.of(context).pharmacyInvMedicineName
                                 : S.of(context).waterProductNameEnglish,
                             child: _InputField(
+                              onChanged: (_) => _clearError(PharmacyField.name),
                               controller: _name,
                               hint: S.of(context).pharmacyInvMedicineNameHint,
                             ),
@@ -1092,18 +916,25 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                             child: InkWell(
                               borderRadius: BorderRadius.circular(10),
                               onTap: () async {
-                                final picked = await GenericEquivalentSheet.show(
-                                  context,
-                                  excludeMenuId: _menuId,
-                                  hasLink: _generic != null,
-                                );
+                                final picked =
+                                    await GenericEquivalentSheet.show(
+                                      context,
+                                      excludeMenuId: _menuId,
+                                      hasLink: _generic != null,
+                                    );
                                 if (picked == null || !mounted) return;
-                                setState(() => _generic = picked.isEmpty ? null : picked);
+                                setState(
+                                  () =>
+                                      _generic = picked.isEmpty ? null : picked,
+                                );
                               },
                               child: InputDecorator(
                                 decoration: _fieldDecoration(
                                   hint: S.of(context).pharmacyGenericNone,
-                                  suffixIcon: const Icon(Icons.search, size: 20),
+                                  suffixIcon: const Icon(
+                                    Icons.search,
+                                    size: 20,
+                                  ),
                                 ),
                                 isEmpty: _generic == null,
                                 child: _generic == null
@@ -1112,7 +943,8 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                                         genericProductName(_generic!),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
-                                        style: appFont('Inter',
+                                        style: appFont(
+                                          'Inter',
                                           color: const Color(0xFF1F2937),
                                           fontWeight: FontWeight.w500,
                                           fontSize: 14,
@@ -1126,52 +958,53 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                             children: [
                               Expanded(
                                 child: _Labeled(
+                                  key: _fieldKeys[PharmacyField.dosage],
+                                  error: _errors[PharmacyField.dosage],
                                   label: S.of(context).pharmacyInvDosage,
                                   child: _SelectCategoryField(
                                     value: _dosage,
                                     items: [
-                                      if (_dosage != null &&
-                                          _dosage!.isNotEmpty &&
-                                          !const [
-                                            '250mg',
-                                            '500mg',
-                                            '1000mg',
-                                          ].contains(_dosage))
-                                        _dosage!,
-                                      '250mg',
-                                      '500mg',
-                                      '1000mg',
+                                      for (final d in [
+                                        if (_dosage != null &&
+                                            _dosage!.isNotEmpty &&
+                                            !const [
+                                              '250mg',
+                                              '500mg',
+                                              '1000mg',
+                                            ].contains(_dosage))
+                                          _dosage!,
+                                        '250mg',
+                                        '500mg',
+                                        '1000mg',
+                                      ])
+                                        (d, d),
                                     ],
-                                    onChanged: (value) =>
-                                        setState(() => _dosage = value),
+                                    onChanged: (String value) => setState(() {
+                                      _dosage = value;
+                                      _errors.remove(PharmacyField.dosage);
+                                    }),
                                   ),
                                 ),
                               ),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: _Labeled(
+                                  key: _fieldKeys[PharmacyField.unit],
                                   label: S.of(context).quoteUnit,
+                                  error: _errors[PharmacyField.unit],
                                   child: _SelectCategoryField(
-                                    value: _unit,
+                                    value: _shownLabel(_pickedUnit, _unit),
                                     items: [
-                                      if (_unit != null &&
-                                          _unit!.isNotEmpty &&
-                                          !const [
-                                            'Strip',
-                                            'Box',
-                                            'Bottle',
-                                            'Piece',
-                                          ].contains(_unit))
-                                        _unit!,
-                                      'Strip',
-                                      'Box',
-                                      'Bottle',
-                                      'Piece',
+                                      for (final o in _attributesOf('unit'))
+                                        (o, _optionLabel(o)),
                                     ],
-                                    onChanged: (value) {
-                                      if (value != null)
-                                        setState(() => _unit = value);
-                                    },
+                                    loading: _loadingOptions,
+                                    onEmptyTap: _loadOptions,
+                                    onChanged: (PharmacyOption o) =>
+                                        setState(() {
+                                          _pickedUnit = o;
+                                          _errors.remove(PharmacyField.unit);
+                                        }),
                                   ),
                                 ),
                               ),
@@ -1179,16 +1012,24 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                           ),
                           const SizedBox(height: 12),
                           _Labeled(
+                            key: _fieldKeys[PharmacyField.expiry],
+                            error: _errors[PharmacyField.expiry],
                             label: S.of(context).pharmacyInvExpiryDate,
                             child: _InputField(
+                              onChanged: (_) =>
+                                  _clearError(PharmacyField.expiry),
                               controller: _expiry,
                               hint: 'mm/dd/yyyy',
                             ),
                           ),
                           const SizedBox(height: 12),
                           _Labeled(
+                            key: _fieldKeys[PharmacyField.barcode],
+                            error: _errors[PharmacyField.barcode],
                             label: S.of(context).waterBarcode,
                             child: _InputField(
+                              onChanged: (_) =>
+                                  _clearError(PharmacyField.barcode),
                               controller: _barcode,
                               hint: S.of(context).waterScanOrEnterBarcode,
                               trailing: _BarcodeMark(onTap: _scanBarcode),
@@ -1215,19 +1056,31 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                         children: [
                           Expanded(
                             child: _Labeled(
+                              key: _fieldKeys[PharmacyField.price],
+                              error: _errors[PharmacyField.price],
                               label: widget.isEdit
                                   ? S.of(context).price
                                   : S.of(context).waterSellingPrice,
-                              child: _PriceField(controller: _selling),
+                              child: _PriceField(
+                                onChanged: (_) =>
+                                    _clearError(PharmacyField.price),
+                                controller: _selling,
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
                           Expanded(
                             child: _Labeled(
+                              key: _fieldKeys[PharmacyField.offer],
+                              error: _errors[PharmacyField.offer],
                               label: widget.isEdit
                                   ? S.of(context).discountPrice
                                   : S.of(context).waterOfferPrice,
-                              child: _PriceField(controller: _offer),
+                              child: _PriceField(
+                                onChanged: (_) =>
+                                    _clearError(PharmacyField.offer),
+                                controller: _offer,
+                              ),
                             ),
                           ),
                         ],
@@ -1241,12 +1094,14 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                       title: S.of(context).waterInventoryControl,
                       child: widget.isEdit
                           ? _Labeled(
+                              key: _fieldKeys[PharmacyField.stock],
+                              error: _errors[PharmacyField.stock],
                               label: S.of(context).waterAvailableStock,
                               child: _InputField(
+                                onChanged: (_) =>
+                                    _clearError(PharmacyField.stock),
                                 controller: _stock,
-                                suffix: _unit == null
-                                    ? null
-                                    : pharmacyOptionLabel(context, _unit!),
+                                suffix: _unitLabel,
                                 suffixColor: const Color(0xFF1F2937),
                                 keyboard: TextInputType.number,
                               ),
@@ -1255,12 +1110,14 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                               children: [
                                 Expanded(
                                   child: _Labeled(
+                                    key: _fieldKeys[PharmacyField.stock],
+                                    error: _errors[PharmacyField.stock],
                                     label: S.of(context).waterAvailableStock,
                                     child: _InputField(
+                                      onChanged: (_) =>
+                                          _clearError(PharmacyField.stock),
                                       controller: _stock,
-                                      suffix: _unit == null
-                                    ? null
-                                    : pharmacyOptionLabel(context, _unit!),
+                                      suffix: _unitLabel,
                                       suffixColor: const Color(0xFF1F2937),
                                       keyboard: TextInputType.number,
                                     ),
@@ -1269,8 +1126,12 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: _Labeled(
+                                    key: _fieldKeys[PharmacyField.lowStock],
+                                    error: _errors[PharmacyField.lowStock],
                                     label: S.of(context).waterLowStockAlert,
                                     child: _InputField(
+                                      onChanged: (_) =>
+                                          _clearError(PharmacyField.lowStock),
                                       controller: _lowStock,
                                       keyboard: TextInputType.number,
                                     ),
@@ -1285,13 +1146,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
               _BottomActions(
                 isEdit: widget.isEdit,
                 onReset: _reset,
-                onSave: () {
-                  if (widget.isEdit) {
-                    _updateProduct();
-                  } else {
-                    _addProduct();
-                  }
-                },
+                onSave: _isSubmitting ? null : _save,
               ),
             ],
           ),
@@ -1348,7 +1203,8 @@ class _BottomActions extends StatelessWidget {
                 ),
                 child: Text(
                   isEdit ? S.of(context).cancel : S.of(context).reset,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     fontWeight: FontWeight.w600,
                     fontSize: 15,
                   ),
@@ -1372,8 +1228,11 @@ class _BottomActions extends StatelessWidget {
                   ),
                 ),
                 child: Text(
-                  isEdit ? S.of(context).update : S.of(context).waterSaveProduct,
-                  style: appFont('Inter', 
+                  isEdit
+                      ? S.of(context).update
+                      : S.of(context).waterSaveProduct,
+                  style: appFont(
+                    'Inter',
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
                   ),
@@ -1404,7 +1263,8 @@ class _Header extends StatelessWidget {
           children: [
             Text(
               title,
-              style: appFont('Inter', 
+              style: appFont(
+                'Inter',
                 color: const Color(0xFF1C1D1B),
                 fontWeight: FontWeight.w700,
                 fontSize: 18,
@@ -1463,7 +1323,8 @@ class _UploadBox extends StatelessWidget {
                 const SizedBox(height: 12),
                 Text(
                   S.of(context).waterTapToUploadImage,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     color: const Color(0xFF394452),
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
@@ -1472,7 +1333,8 @@ class _UploadBox extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   S.of(context).waterImageFormatHint,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     color: const Color(0xFF8A8B98),
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
@@ -1546,7 +1408,8 @@ class _ImagesPreviewList extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           S.of(context).waterAddMore,
-                          style: appFont('Inter', 
+                          style: appFont(
+                            'Inter',
                             color: const Color(0xFF394452),
                             fontWeight: FontWeight.w600,
                             fontSize: 12,
@@ -1783,7 +1646,8 @@ class _SectionCard extends StatelessWidget {
               const SizedBox(width: 6),
               Text(
                 title,
-                style: appFont('Inter', 
+                style: appFont(
+                  'Inter',
                   color: titleColor,
                   fontWeight: FontWeight.w700,
                   fontSize: 14,
@@ -1825,7 +1689,8 @@ class _PrescriptionCard extends StatelessWidget {
               children: [
                 Text(
                   S.of(context).pharmacyInvPrescriptionRequired,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     color: const Color(0xFF1C1D1B),
                     fontWeight: FontWeight.w700,
                     fontSize: 15,
@@ -1835,7 +1700,8 @@ class _PrescriptionCard extends StatelessWidget {
                 const SizedBox(height: 3),
                 Text(
                   S.of(context).pharmacyInvPrescriptionRequiredHint,
-                  style: appFont('Inter', 
+                  style: appFont(
+                    'Inter',
                     color: const Color(0xFF53524F),
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
@@ -1864,16 +1730,53 @@ class _PrescriptionCard extends StatelessWidget {
 }
 
 class _Labeled extends StatelessWidget {
-  const _Labeled({required this.label, required this.child});
+  const _Labeled({
+    super.key,
+    required this.label,
+    required this.child,
+    this.error,
+  });
 
   final String label;
+  final String? error;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [_FieldLabel(label), const SizedBox(height: 6), child],
+      children: [
+        _FieldLabel(label),
+        const SizedBox(height: 6),
+        child,
+        _FieldError(error),
+      ],
+    );
+  }
+}
+
+/// The problem with one field, in red under it; nothing when there is none.
+class _FieldError extends StatelessWidget {
+  const _FieldError(this.text, {super.key});
+
+  final String? text;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = this.text;
+    if (text == null) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Text(
+        text,
+        style: appFont(
+          'Inter',
+          color: const Color(0xFFDC2626),
+          fontWeight: FontWeight.w500,
+          fontSize: 12,
+          height: 1.3,
+        ),
+      ),
     );
   }
 }
@@ -1888,7 +1791,8 @@ class _FieldLabel extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text,
-      style: appFont('Inter', 
+      style: appFont(
+        'Inter',
         color: color,
         fontWeight: FontWeight.w500,
         fontSize: 13,
@@ -1898,16 +1802,23 @@ class _FieldLabel extends StatelessWidget {
   }
 }
 
-class _SelectCategoryField extends StatelessWidget {
+class _SelectCategoryField<T> extends StatelessWidget {
   const _SelectCategoryField({
     required this.value,
     required this.items,
     required this.onChanged,
+    this.loading = false,
+    this.onEmptyTap,
   });
 
+  /// The label of the current choice.
   final String? value;
-  final List<String> items;
-  final ValueChanged<String?> onChanged;
+  final List<(T, String)> items;
+  final ValueChanged<T> onChanged;
+
+  /// The list is on its way / tapped while it is empty (load it again).
+  final bool loading;
+  final VoidCallback? onEmptyTap;
 
   static const _border = OutlineInputBorder(
     borderRadius: BorderRadius.all(Radius.circular(12)),
@@ -1916,19 +1827,28 @@ class _SelectCategoryField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return PopupMenuButton<String>(
+    final field = _field(context);
+    if (items.isEmpty) {
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: loading ? null : onEmptyTap,
+        child: field,
+      );
+    }
+    return PopupMenuButton<T>(
       padding: EdgeInsets.zero,
       offset: const Offset(0, 46),
       color: Colors.white,
       onSelected: onChanged,
       itemBuilder: (context) => [
         for (final item in items)
-          PopupMenuItem<String>(
-            value: item,
+          PopupMenuItem<T>(
+            value: item.$1,
             height: 40,
             child: Text(
-              pharmacyOptionLabel(context, item),
-              style: appFont('Inter', 
+              item.$2,
+              style: appFont(
+                'Inter',
                 color: const Color(0xFF1F2937),
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
@@ -1936,38 +1856,41 @@ class _SelectCategoryField extends StatelessWidget {
             ),
           ),
       ],
-      child: SizedBox(
-        width: double.infinity,
-        child: InputDecorator(
-          decoration: const InputDecoration(
-            filled: true,
-            fillColor: Color(0xFFF2F4F6),
-            isDense: true,
-            contentPadding: EdgeInsets.fromLTRB(14, 13, 8, 13),
-            suffixIcon: Icon(
-              Icons.keyboard_arrow_down_rounded,
-              size: 18,
-              color: Color(0xFF7C828F),
-            ),
-            suffixIconConstraints: BoxConstraints(minWidth: 28, minHeight: 18),
-            border: _border,
-            enabledBorder: _border,
-            focusedBorder: _border,
+      child: field,
+    );
+  }
+
+  Widget _field(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      child: InputDecorator(
+        decoration: const InputDecoration(
+          filled: true,
+          fillColor: Color(0xFFF2F4F6),
+          isDense: true,
+          contentPadding: EdgeInsets.fromLTRB(14, 13, 8, 13),
+          suffixIcon: Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: 18,
+            color: Color(0xFF7C828F),
           ),
-          child: Text(
-            value == null
-                ? S.of(context).selectCategory
-                : pharmacyOptionLabel(context, value!),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: appFont('Inter', 
-              color: value == null
-                  ? const Color(0xFF7C828F)
-                  : const Color(0xFF1F2937),
-              fontWeight: FontWeight.w500,
-              fontSize: 14,
-              height: 1.2,
-            ),
+          suffixIconConstraints: BoxConstraints(minWidth: 28, minHeight: 18),
+          border: _border,
+          enabledBorder: _border,
+          focusedBorder: _border,
+        ),
+        child: Text(
+          value ?? S.of(context).selectCategory,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: appFont(
+            'Inter',
+            color: value == null
+                ? const Color(0xFF7C828F)
+                : const Color(0xFF1F2937),
+            fontWeight: FontWeight.w500,
+            fontSize: 14,
+            height: 1.2,
           ),
         ),
       ),
@@ -1989,13 +1912,15 @@ InputDecoration _fieldDecoration({
     filled: true,
     fillColor: const Color(0xFFF2F4F6),
     hintText: hint,
-    hintStyle: appFont('Inter', 
+    hintStyle: appFont(
+      'Inter',
       color: const Color(0xFF7C828F),
       fontWeight: FontWeight.w500,
       fontSize: 14,
     ),
     suffixText: suffix,
-    suffixStyle: appFont('Inter', 
+    suffixStyle: appFont(
+      'Inter',
       color: suffixColor ?? const Color(0xFF9CA3AF),
       fontWeight: FontWeight.w500,
       fontSize: 13,
@@ -2037,7 +1962,8 @@ class _DescriptionCard extends StatelessWidget {
         children: [
           Text(
             S.of(context).waterProductDescription,
-            style: appFont('Inter', 
+            style: appFont(
+              'Inter',
               color: const Color(0xFF636973),
               fontWeight: FontWeight.w600,
               fontSize: 15,
@@ -2058,7 +1984,8 @@ class _DescriptionCard extends StatelessWidget {
               maxLines: null,
               expands: true,
               textAlignVertical: TextAlignVertical.top,
-              style: appFont('Inter', 
+              style: appFont(
+                'Inter',
                 color: const Color(0xFF1F2937),
                 fontWeight: FontWeight.w500,
                 fontSize: 14,
@@ -2070,7 +1997,8 @@ class _DescriptionCard extends StatelessWidget {
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
                 hintText: S.of(context).cleaningEnterDescription,
-                hintStyle: appFont('Inter', 
+                hintStyle: appFont(
+                  'Inter',
                   color: const Color(0xFF7C828F),
                   fontWeight: FontWeight.w500,
                   fontSize: 14,
@@ -2085,8 +2013,9 @@ class _DescriptionCard extends StatelessWidget {
 }
 
 class _PriceField extends StatelessWidget {
-  const _PriceField({required this.controller});
+  const _PriceField({required this.controller, this.onChanged});
 
+  final ValueChanged<String>? onChanged;
   final TextEditingController controller;
 
   @override
@@ -2104,10 +2033,12 @@ class _PriceField extends StatelessWidget {
           Expanded(
             child: TextField(
               controller: controller,
+              onChanged: onChanged,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
-              style: appFont('Inter', 
+              style: appFont(
+                'Inter',
                 color: const Color(0xFF3F4753),
                 fontWeight: FontWeight.w700,
                 fontSize: 15,
@@ -2125,7 +2056,8 @@ class _PriceField extends StatelessWidget {
           ),
           Text(
             'MRU',
-            style: appFont('Inter', 
+            style: appFont(
+              'Inter',
               color: const Color(0xFF6B7280),
               fontWeight: FontWeight.w500,
               fontSize: 14,
@@ -2145,7 +2077,10 @@ class _InputField extends StatelessWidget {
     this.suffixColor,
     this.trailing,
     this.keyboard,
+    this.onChanged,
   });
+
+  final ValueChanged<String>? onChanged;
 
   final TextEditingController controller;
   final String? hint;
@@ -2158,9 +2093,11 @@ class _InputField extends StatelessWidget {
   Widget build(BuildContext context) {
     return TextField(
       controller: controller,
+      onChanged: onChanged,
       maxLines: 1,
       keyboardType: keyboard,
-      style: appFont('Inter', 
+      style: appFont(
+        'Inter',
         color: const Color(0xFF1F2937),
         fontWeight: FontWeight.w500,
         fontSize: 14,

@@ -3810,5 +3810,21 @@
   "dbLicenceFormat": "Utilisez uniquement des lettres, des chiffres et -.",
   "@dbLicenceFormat": {},
   "dbSalaryRange": "Saisissez un montant supérieur à 0 et jusqu'à 1 000 000.",
-  "@dbSalaryRange": {}
+  "@dbSalaryRange": {},
+  "pharmacyErrCategory": "Sélectionnez une catégorie.",
+  "@pharmacyErrCategory": {},
+  "pharmacyErrExpiry": "Saisissez une date valide (mm/jj/aaaa).",
+  "@pharmacyErrExpiry": {},
+  "pharmacyErrPrice": "Saisissez un montant supérieur à 0.",
+  "@pharmacyErrPrice": {},
+  "pharmacyErrOfferAbovePrice": "Le prix promotionnel ne peut pas dépasser le prix de vente.",
+  "@pharmacyErrOfferAbovePrice": {},
+  "pharmacyErrStock": "Saisissez un nombre entier supérieur à 0.",
+  "@pharmacyErrStock": {},
+  "pharmacyErrWholeNumber": "Saisissez un nombre entier, 0 ou plus.",
+  "@pharmacyErrWholeNumber": {},
+  "pharmacyErrLowStock": "L'alerte de stock bas doit être inférieure au stock disponible.",
+  "@pharmacyErrLowStock": {},
+  "pharmacyErrBarcodeUsed": "Ce code-barres est déjà utilisé par un autre produit.",
+  "@pharmacyErrBarcodeUsed": {}
 }

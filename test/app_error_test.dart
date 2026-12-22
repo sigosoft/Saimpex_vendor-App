@@ -52,6 +52,18 @@ void main() {
     expect(friendlyError(e), 'Wrong password');
   });
 
+  test('plain field errors with no language show the server text', () {
+    const text = 'The selected unit is not in the list. Reload the list and pick again.';
+    final body = {'status': false, 'data': [], 'message': {'unit_id': [text]}};
+    expect(friendlyError(_dio(status: 422, data: body)), text);
+    expect(serverFieldErrors(body), {'unit_id': text});
+  });
+
+  test('a database error is never shown', () {
+    final e = _dio(status: 400, data: {'message': 'SQLSTATE[23000]: Integrity constraint violation'});
+    expect(friendlyError(e), S.current.somethingWentWrong);
+  });
+
   test('never the URL or the exception text', () {
     expect(friendlyError(_dio(status: 404, data: '<html>Not found</html>')),
         S.current.somethingWentWrong);
