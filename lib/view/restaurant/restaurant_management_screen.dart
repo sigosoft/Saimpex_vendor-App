@@ -313,26 +313,27 @@ class _RestaurantManagementScreenState
       dio.MultipartFile? categoryImageFile;
       if (pickedImage != null) {
         try {
-          debugPrint("[RestaurantManagement] Enhancing image using imageEnhance endpoint...");
-          final enhancedBytes = await DioClient().enhanceImageBytes(
+          debugPrint("[RestaurantManagement] Enhancing image using food photo pipeline...");
+          final enhancedBytes = await DioClient().enhanceFoodPhotoBytes(
             pickedImage.path,
             pickedImage.name,
           );
-          if (enhancedBytes != null) {
-            imageFile = dio.MultipartFile.fromBytes(
-              enhancedBytes,
-              filename: 'enhanced_${pickedImage.name}',
-            );
-            categoryImageFile = dio.MultipartFile.fromBytes(
-              enhancedBytes,
-              filename: 'enhanced_${pickedImage.name}',
-            );
-            debugPrint("[RestaurantManagement] Image enhanced successfully!");
-          }
+          imageFile = dio.MultipartFile.fromBytes(
+            enhancedBytes,
+            filename: 'enhanced_${pickedImage.name}',
+          );
+          categoryImageFile = dio.MultipartFile.fromBytes(
+            enhancedBytes,
+            filename: 'enhanced_${pickedImage.name}',
+          );
+          debugPrint("[RestaurantManagement] Image enhanced successfully!");
         } catch (e) {
           // Enhancement is optional: when it is unavailable (server error,
           // OpenAI down, timeout) save the category with the original photo.
           debugPrint("[RestaurantManagement] Image enhancement failed, using the original photo: $e");
+          if (e is ImageEnhanceRateLimitedException && mounted) {
+            showToast(context, kEnhanceRateLimitedMessage);
+          }
         }
         if (imageFile == null || categoryImageFile == null) {
           imageFile = await dio.MultipartFile.fromFile(

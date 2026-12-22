@@ -169,6 +169,8 @@ class ApiEndPoints {
   /// Photo enhancement: Photoroom background cut-out, then Cloudinary crop and
   /// light (backend FOOD_PHOTO_PIPELINE_ENABLED). Replaces "openai-image-enhance".
   static String imageEnhance = "image-enhance/food-photo-pipeline";
+  /// Photoroom cut-out + Cloudinary crop/relight. Returns `data.enhanced_url`.
+  static String foodPhotoEnhance = "image-enhance/food-photo-pipeline";
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";

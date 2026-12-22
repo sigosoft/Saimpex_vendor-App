@@ -768,28 +768,27 @@ class MenuController extends GetxController {
           debugPrint(
             "[MenuController] Enhancing main menu image immediately after crop...",
           );
-          final enhancedBytes = await DioClient().enhanceImageBytes(
+          final enhancedBytes = await DioClient().enhanceFoodPhotoBytes(
             mainImagePath,
             jpgFilename,
           );
-          if (enhancedBytes != null) {
-            final tempDir = await getTemporaryDirectory();
-            final tempFile = File(
-              '${tempDir.path}/enhanced_${DateTime.now().millisecondsSinceEpoch}_$jpgFilename',
-            );
-            await tempFile.writeAsBytes(enhancedBytes);
-            uploadedImages.add(XFile(tempFile.path));
-            debugPrint(
-              "[MenuController] Immediate image enhancement successful and saved to: ${tempFile.path}",
-            );
-          } else {
-            uploadedImages.add(XFile(cropped.path));
-          }
+          final tempDir = await getTemporaryDirectory();
+          final tempFile = File(
+            '${tempDir.path}/enhanced_${DateTime.now().millisecondsSinceEpoch}_$jpgFilename',
+          );
+          await tempFile.writeAsBytes(enhancedBytes);
+          uploadedImages.add(XFile(tempFile.path));
+          debugPrint(
+            "[MenuController] Immediate image enhancement successful and saved to: ${tempFile.path}",
+          );
         } catch (e) {
           debugPrint(
             "[MenuController] Immediate image enhancement failed: $e. Fallback to cropped path.",
           );
           uploadedImages.add(XFile(cropped.path));
+          if (e is ImageEnhanceRateLimitedException && context.mounted) {
+            showToast(context, kEnhanceRateLimitedMessage);
+          }
         } finally {
           if (context.mounted) {
             Get.back();

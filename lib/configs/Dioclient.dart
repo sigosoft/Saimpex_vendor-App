@@ -353,6 +353,172 @@ class DioClient {
       }
     }
   }
+
+  /// Enhance a food photo with the backend's Photoroom pipeline
+  /// (background cut-out on white, then Cloudinary smart crop and relight).
+  ///
+  /// The backend returns a Cloudinary URL, so the image is downloaded and
+  /// re-encoded as JPEG; callers get bytes, same as [enhanceImageBytes].
+  /// Throws [ImageEnhanceRateLimitedException] on HTTP 429, and a plain
+  /// [Exception] for any other failure (including 503 while the backend
+  /// feature flag is off) so callers can fall back to the original image.
+  Future<Uint8List> enhanceFoodPhotoBytes(
+    String localPath,
+    String originalFilename,
+  ) async {
+    File? shrunkOriginal;
+    try {
+      shrunkOriginal = await _shrinkForUpload(localPath);
+      final body = FormData.fromMap({
+        'image': await MultipartFile.fromFile(
+          shrunkOriginal?.path ?? localPath,
+          filename: originalFilename,
+        ),
+      });
+
+      final response = await dio.post(
+        ApiConfigs.BASE_URL + ApiEndPoints.foodPhotoEnhance,
+        data: body,
+        options: Options(
+          responseType: ResponseType.json,
+          receiveTimeout: const Duration(seconds: 120),
+          sendTimeout: const Duration(seconds: 120),
+          // Read every status here so the error is handled below, not by Dio.
+          validateStatus: (status) => status != null,
+        ),
+      );
+
+      final statusCode = response.statusCode ?? 0;
+      debugPrint("food-photo-pipeline response statusCode: $statusCode");
+      if (statusCode == 429) {
+        throw const ImageEnhanceRateLimitedException();
+      }
+
+      dynamic responseData = response.data;
+      if (responseData is String) {
+        try {
+          responseData = jsonDecode(responseData);
+        } catch (_) {}
+      }
+      final dataField = responseData is Map ? responseData['data'] : null;
+      final enhancedUrl =
+          dataField is Map ? dataField['enhanced_url']?.toString() : null;
+
+      if (statusCode != 200 ||
+          enhancedUrl == null ||
+          !enhancedUrl.startsWith('https://')) {
+        throw Exception(
+          "Food photo enhancement failed (HTTP $statusCode, "
+          "status: ${dataField is Map ? dataField['status'] : 'unknown'}).",
+        );
+      }
+
+      // Plain Dio on purpose: the shared client attaches the vendor's
+      // Bearer token, which must not be sent to Cloudinary.
+      final download = await Dio().get<List<int>>(
+        enhancedUrl,
+        options: Options(
+          responseType: ResponseType.bytes,
+          receiveTimeout: const Duration(seconds: 60),
+          // Cloudinary f_auto picks the format from Accept; ask for one the
+          // JPEG re-encoder can always decode.
+          headers: {'Accept': 'image/jpeg,image/png;q=0.9'},
+        ),
+      );
+      final bytes = download.data;
+      if (bytes == null || bytes.isEmpty) {
+        throw Exception("Food photo enhancement failed: empty image download.");
+      }
+
+      final tempDir = await getTemporaryDirectory();
+      final downloaded = File(
+        '${tempDir.path}/food_photo_${DateTime.now().millisecondsSinceEpoch}.img',
+      );
+      await downloaded.writeAsBytes(bytes);
+      return await _compressEnhancedFile(downloaded);
+    } catch (e) {
+      debugPrint("DioClient enhanceFoodPhotoBytes error: $e");
+      rethrow;
+    } finally {
+      if (shrunkOriginal != null) {
+        try {
+          await shrunkOriginal.delete();
+        } catch (_) {}
+      }
+    }
+  }
+
+  /// Compress images over 1.5 MB to JPEG before upload. Returns the temp
+  /// file (caller deletes it), or null when the original can be sent as is.
+  Future<File?> _shrinkForUpload(String localPath) async {
+    try {
+      final originalFile = File(localPath);
+      if (!await originalFile.exists() ||
+          await originalFile.length() <= 1.5 * 1024 * 1024) {
+        return null;
+      }
+      final tempDir = await getTemporaryDirectory();
+      final compressed = await FlutterImageCompress.compressAndGetFile(
+        localPath,
+        '${tempDir.path}/pre_enhance_${DateTime.now().millisecondsSinceEpoch}.jpg',
+        format: CompressFormat.jpeg,
+        quality: 75,
+      );
+      return compressed == null ? null : File(compressed.path);
+    } catch (e) {
+      debugPrint("[DioClient] Pre-enhancement compression failed: $e");
+      return null;
+    }
+  }
+
+  /// Re-encode an enhanced image as JPEG (quality 80) and return its bytes.
+  /// Deletes [file] and the compressed copy.
+  Future<Uint8List> _compressEnhancedFile(File file) async {
+    try {
+      final targetPath = file.path.replaceFirst(
+        RegExp(r'\.[^\.]+$'),
+        '_compressed.jpg',
+      );
+      debugPrint("[DioClient] Compressing enhanced image...");
+      final compressedFile = await FlutterImageCompress.compressAndGetFile(
+        file.path,
+        targetPath,
+        format: CompressFormat.jpeg,
+        quality: 80,
+      );
+      if (compressedFile == null) {
+        throw Exception("Compressor returned null for path: $targetPath");
+      }
+      final compressedBytes = await File(compressedFile.path).readAsBytes();
+      debugPrint(
+        "[DioClient] Compression successful: "
+        "original=${((await file.length()) / 1024).toStringAsFixed(1)} KB, "
+        "compressed=${(compressedBytes.length / 1024).toStringAsFixed(1)} KB",
+      );
+      try {
+        await File(compressedFile.path).delete();
+      } catch (_) {}
+      return compressedBytes;
+    } catch (compressError) {
+      throw Exception("Enhanced image compression failed: $compressError");
+    } finally {
+      try {
+        await file.delete();
+      } catch (_) {}
+    }
+  }
+}
+
+const String kEnhanceRateLimitedMessage =
+    'Too many photo enhancements. Original photo used; try again in a minute.';
+
+/// The backend rate-limits paid enhancement calls (20 per minute).
+class ImageEnhanceRateLimitedException implements Exception {
+  const ImageEnhanceRateLimitedException();
+
+  @override
+  String toString() =>
+      'ImageEnhanceRateLimitedException: too many enhancement requests';
 }
 
 /// Helper to convert a base64 string to a File with MIME detection.
