@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/utils/photo_flow.dart';
+import 'package:saimpex_vendor/utils/repeated_photo.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -255,7 +256,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
   }
 
   /// Restaurant save: same fields as add, plus ids so existing rows update in place.
-  void _submitCatalog(ItemController c) {
+  Future<void> _submitCatalog(ItemController c) async {
     final validExtras = extraItems
         .where((e) => e.nameCtrl.text.trim().isNotEmpty)
         .map((e) => CatalogExtraItem(
@@ -307,6 +308,14 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                   .toList(),
             ))
         .toList();
+
+    // Same photo on two options or extras is usually a wrong pick: ask first.
+    final photosOk = await confirmRepeatedPhotos(context, [
+      for (final g in validGroups)
+        for (final o in g.options) (name: o.name, imagePath: o.imagePath),
+      for (final e in validExtras) (name: e.name, imagePath: e.imagePath),
+    ]);
+    if (!photosOk || !mounted) return;
 
     c.updateCatalogItem(
       context,

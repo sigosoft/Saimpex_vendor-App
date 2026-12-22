@@ -3826,5 +3826,9 @@
   "pharmacyErrLowStock": "L'alerte de stock bas doit être inférieure au stock disponible.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "Ce code-barres est déjà utilisé par un autre produit.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "repeatedPhotoTitle": "Même photo utilisée deux fois ?",
+  "repeatedPhotoMessage": "{names} ont la même photo. Vérifiez que chacun a la bonne photo.",
+  "repeatedPhotoSaveAnyway": "Enregistrer quand même",
+  "repeatedPhotoCheck": "Vérifier les photos"
 }

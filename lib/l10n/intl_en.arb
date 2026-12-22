@@ -3919,5 +3919,9 @@
   "pharmacyErrLowStock": "Low stock alert must be less than the available stock.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "This barcode is already used by another product.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "repeatedPhotoTitle": "Same photo used twice?",
+  "repeatedPhotoMessage": "{names} have the same photo. Check that each one has the right photo.",
+  "repeatedPhotoSaveAnyway": "Save anyway",
+  "repeatedPhotoCheck": "Check photos"
 }

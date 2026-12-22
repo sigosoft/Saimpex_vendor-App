@@ -3825,5 +3825,9 @@
   "pharmacyErrLowStock": "يجب أن يكون تنبيه المخزون المنخفض أقل من المخزون المتاح.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "هذا الباركود مستخدم بالفعل لمنتج آخر.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "repeatedPhotoTitle": "هل استُخدمت الصورة نفسها مرتين؟",
+  "repeatedPhotoMessage": "الصورة نفسها مستخدمة لكل من: {names}. تأكد من أن لكل واحد صورته الصحيحة.",
+  "repeatedPhotoSaveAnyway": "احفظ على أي حال",
+  "repeatedPhotoCheck": "تحقق من الصور"
 }
