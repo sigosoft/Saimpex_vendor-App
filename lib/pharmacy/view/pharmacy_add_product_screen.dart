@@ -839,6 +839,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                       child: Column(
                         children: [
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
                                 child: _Labeled(
@@ -955,6 +956,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                           ),
                           const SizedBox(height: 12),
                           Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(
                                 child: _Labeled(
@@ -1053,6 +1055,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                       image: 'lib/pharmacy/Assets/images/currency.png',
                       title: S.of(context).waterPricingMru,
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Expanded(
                             child: _Labeled(
@@ -1107,6 +1110,7 @@ class _PharmacyAddProductScreenState extends State<PharmacyAddProductScreen> {
                               ),
                             )
                           : Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Expanded(
                                   child: _Labeled(
