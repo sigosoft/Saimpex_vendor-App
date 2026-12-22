@@ -71,6 +71,28 @@ class Membership {
     this.subscriptionEndDate,
   });
 
+  /// Calendar days from today to the end date, same as the vendor web panel
+  /// (the server's expires_in_days drops the part-day, so it is one lower).
+  /// Falls back to the server value when there is no usable end date.
+  int? get daysLeft {
+    final raw = subscriptionEndDate;
+    if (raw != null && raw.length >= 10) {
+      final parts = raw.substring(0, 10).split('-');
+      if (parts.length == 3) {
+        final y = int.tryParse(parts[0]);
+        final m = int.tryParse(parts[1]);
+        final d = int.tryParse(parts[2]);
+        if (y != null && m != null && d != null) {
+          final now = mauritaniaNow();
+          return DateTime.utc(y, m, d)
+              .difference(DateTime.utc(now.year, now.month, now.day))
+              .inDays;
+        }
+      }
+    }
+    return expiresInDays;
+  }
+
   factory Membership.fromJson(Map<String, dynamic>? json) {
     if (json == null) return Membership();
 

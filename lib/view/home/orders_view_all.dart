@@ -335,7 +335,7 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
         // ignore: unused_local_variable
         final expiryText = S
             .of(context)
-            .expiresInDays(membership?.expiresInDays?.toString() ?? "0");
+            .expiresInDays(membership?.daysLeft?.toString() ?? "0");
         return CommonBackground(
           resizeToAvoidBottomInset: false,
           appBar: CustomAppBar(
