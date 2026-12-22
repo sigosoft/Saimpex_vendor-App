@@ -28,6 +28,7 @@ class ApiEndPoints {
   static String home = "home";
 
   static String restaurantOrderDetails = "restaurantOrderDetail";
+  static String preorders = "preorders";
   static String groceryOrderDetails = "groceryOrderDetail";
   static String profile = "profile";
   static String deliveryBoys = "deliveryBoys";
@@ -104,6 +105,7 @@ class ApiEndPoints {
   static String restaurantCatalogItemDetail =
       "vendor/restaurantCatalogItemDetail";
   static String restaurantCatalogItemDetailAlt = "restaurantCatalogItemDetail";
+  static String updateRestaurantCatalogItem = "updateRestaurantCatalogItem";
   static String updateRestaurantCatalogItemStatus =
       "updateRestaurantCatalogItemStatus";
   static String updateRestaurantCatalogItemStatusAlt =
@@ -113,6 +115,7 @@ class ApiEndPoints {
   static String earningsOrders = "earnings/orders";
   static String earningsPayoutHistory = "earnings/payoutHistory";
   static String earningsPayoutDetail = "earnings/payoutDetail";
+  static String earningsBalanceAdjustments = "earnings/balanceAdjustments";
 
   // grocery api endpoints
 
@@ -231,4 +234,23 @@ class ApiEndPoints {
   static String rejectWaterSubscription = "rejectWaterSubscription";
   static String pauseWaterSubscription = "pauseWaterSubscription";
   static String resumeWaterSubscription = "resumeWaterSubscription";
+  static String waterSubscriptionDetails = "waterSubscriptionDetails";
+
+  // Service verticals (home cleaning, laundry, car wash, gas): ServiceVerticalController
+  static String serviceDashboard = "serviceDashboard";
+  static String serviceTypes = "serviceTypes";
+  static String requestServiceType = "requestServiceType";
+  static String serviceItems = "serviceItems";
+  static String addServiceItem = "addServiceItem";
+  static String updateServiceItem = "updateServiceItem";
+  static String updateServiceItemStatus = "updateServiceItemStatus";
+  static String deleteServiceItem = "deleteServiceItem";
+  static String serviceBookings = "serviceBookings";
+  static String serviceBookingDetail = "serviceBookingDetail";
+  static String updateServiceBookingStatus = "updateServiceBookingStatus";
+  static String serviceEarnings = "serviceEarnings";
+  static String serviceHours = "serviceHours";
+  static String saveServiceHours = "saveServiceHours";
+  static String serviceAvailability = "serviceAvailability";
+  static String serviceProfile = "serviceProfile";
 }

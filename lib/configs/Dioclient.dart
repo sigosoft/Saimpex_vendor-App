@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/RetryInterceptor.dart';
+import 'package:saimpex_vendor/configs/store_endpoints.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 class DioClient {
@@ -30,13 +31,17 @@ class DioClient {
 
     dio.interceptors.add(_authInterceptor());
     dio.interceptors.add(RetryInterceptor(dio: dio));
-    dio.interceptors.add(_loggingInterceptor());
+    // Request logs only in debug builds; release builds log nothing.
+    if (kDebugMode) dio.interceptors.add(_loggingInterceptor());
   }
 
   /// Auth Interceptor: guarantees Authorization header is automatically attached to every request
   InterceptorsWrapper _authInterceptor() {
     return InterceptorsWrapper(
       onRequest: (options, handler) async {
+        // Local store vendors: grocery endpoints → localStore* (V12, §6.23).
+        final vendorType = (await getSavedObject('vendorType'))?.toString();
+        options.path = StoreEndpoints.forVendorType(options.path, vendorType);
         final path = options.path;
         final isLogin = path.contains(ApiEndPoints.login) || path.contains('/login');
         if (!isLogin) {
@@ -67,7 +72,10 @@ class DioClient {
     return InterceptorsWrapper(
       onRequest: (options, handler) {
         log("➡️ REQUEST: ${options.method} ${options.uri}");
-        log("Headers: ${options.headers}");
+        // Never print the bearer token, even in debug logs.
+        final safeHeaders = Map.of(options.headers)
+          ..updateAll((k, v) => k.toLowerCase() == 'authorization' ? 'Bearer ***' : v);
+        log("Headers: $safeHeaders");
         final requestData = options.data;
         if (requestData is FormData) {
           final fields = requestData.fields

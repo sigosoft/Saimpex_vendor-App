@@ -407,7 +407,10 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                 child: Column(
                   children: [
                     SizedBox(height: MediaQuery.paddingOf(context).top + 8),
-                    const _OtcDetailsHeader(),
+                    _OtcDetailsHeader(
+                      // Print only once the order has loaded (V7).
+                      printOrderId: orderDetailData == null ? null : (orderRawId ?? orderId),
+                    ),
                     const SizedBox(height: 12),
                     Expanded(
                       child: isLoading && orderDetailData == null
@@ -518,6 +521,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                                 const SizedBox(height: 10),
                                 _OtcPaymentSummary(
                                   cashOnDelivery: cashOnDelivery,
+                                  paymentType: order?.paymentType,
                                   itemTotal: order?.subtotal,
                                   deliveryFee: order?.deliveryFee,
                                   tax: order?.tax,
@@ -584,7 +588,10 @@ class _OtcOrderDetailsPage extends StatelessWidget {
 }
 
 class _OtcDetailsHeader extends StatelessWidget {
-  const _OtcDetailsHeader();
+  const _OtcDetailsHeader({this.printOrderId});
+
+  /// Order id for the print button; null hides it.
+  final dynamic printOrderId;
 
   @override
   Widget build(BuildContext context) {
@@ -633,6 +640,42 @@ class _OtcDetailsHeader extends StatelessWidget {
                 ),
               ),
             ),
+            if (printOrderId != null)
+              Align(
+                alignment: Alignment.centerRight,
+                child: Tooltip(
+                  message: S.of(context).printOrder,
+                  child: InkWell(
+                    onTap: () => printOrderTicket(
+                      context,
+                      orderId: printOrderId,
+                      orderType: 'pharmacy',
+                    ),
+                    borderRadius: BorderRadius.circular(12),
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(color: const Color(0xFFFFE0D0)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: 0.04),
+                            blurRadius: 6,
+                            offset: const Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: const Icon(
+                        Icons.print_outlined,
+                        color: _OtcOrderDetailsPage._orange,
+                        size: 22,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),
@@ -1190,6 +1233,7 @@ class _OtcItemCard extends StatelessWidget {
 class _OtcPaymentSummary extends StatelessWidget {
   const _OtcPaymentSummary({
     required this.cashOnDelivery,
+    this.paymentType,
     this.itemTotal,
     this.deliveryFee,
     this.tax,
@@ -1198,6 +1242,7 @@ class _OtcPaymentSummary extends StatelessWidget {
   });
 
   final bool cashOnDelivery;
+  final dynamic paymentType;
   final String? itemTotal;
   final String? deliveryFee;
   final String? tax;
@@ -1232,7 +1277,7 @@ class _OtcPaymentSummary extends StatelessWidget {
           const SizedBox(height: 12),
           _OtcPayRow(
             label: 'Payment type',
-            value: cashOnDelivery ? 'Cash on Delivery' : 'Online Payment',
+            value: paymentTypeLabel(paymentType, cashFallback: cashOnDelivery),
             valueColor: _orange,
           ),
           if (paymentOn != null && paymentOn!.trim().isNotEmpty) ...[

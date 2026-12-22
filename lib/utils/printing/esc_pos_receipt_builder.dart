@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -48,7 +49,8 @@ class EscPosReceiptBuilder {
       void addBytes(List<int> value) => bytes.addAll(value);
 
       void addText(String text) {
-        addBytes(latin1.encode('$text\n'));
+        // latin1.encode throws on anything above U+00FF (curly quotes, Arabic names).
+        addBytes(latin1.encode(latin1Safe('$text\n')));
         if (!is58mm) previewLines.add(text);
       }
 
@@ -163,7 +165,7 @@ class EscPosReceiptBuilder {
       addText(_dashedLine(lineWidth));
 
       // ── PAYMENT ───────────────────────────────────────────────────────
-      addText('Payment : ${_clean(data.paymentType)}');
+      addText('Payment : ${_receiptPaymentLabel(data.paymentType)}');
 
       // ── DASHED DIVIDER ────────────────────────────────────────────────
       addText(_dashedLine(lineWidth));
@@ -301,6 +303,16 @@ class EscPosReceiptBuilder {
     return '$day $month $year  |  $hour:$min $ampm';
   }
 
+  static const Map<int, String> _paymentLabels = {
+    PaymentType.cash: 'Cash on Delivery',
+    PaymentType.online: 'Online Payment',
+    PaymentType.wallet: 'SAIMPEX Wallet',
+    PaymentType.payAfterDelivery: 'Pay After Delivery',
+  };
+
+  String _receiptPaymentLabel(String? value) =>
+      _paymentLabels[paymentTypeCode(value)] ?? _clean(value);
+
   String _clean(String? value) {
     final v = value?.trim() ?? '';
     return v.isEmpty ? '-' : v;
@@ -418,4 +430,20 @@ class _ReceiptItem {
     required this.qty,
     required this.total,
   });
+}
+
+/// The printer gets Latin-1 bytes; [latin1.encode] throws on anything else
+/// (curly quotes, Arabic), which would fail the whole ticket. Common
+/// punctuation is mapped, the rest becomes '?'.
+String latin1Safe(String value) {
+  const map = {
+    '\u2018': "'", '\u2019': "'", '\u201C': '"', '\u201D': '"',
+    '\u2013': '-', '\u2014': '-', '\u2026': '...',
+  };
+  final out = StringBuffer();
+  for (final r in value.runes) {
+    final c = String.fromCharCode(r);
+    out.write(r <= 0xFF ? c : (map[c] ?? '?'));
+  }
+  return out.toString();
 }
