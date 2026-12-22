@@ -167,28 +167,27 @@ class ItemController extends GetxController {
         debugPrint(
           "[ItemController] Enhancing image immediately after crop...",
         );
-        final enhancedBytes = await DioClient().enhanceImageBytes(
+        final enhancedBytes = await DioClient().enhanceFoodPhotoBytes(
           path,
           jpgFilename,
         );
-        if (enhancedBytes != null) {
-          final tempDir = await getTemporaryDirectory();
-          final tempFile = File(
-            '${tempDir.path}/enhanced_${DateTime.now().millisecondsSinceEpoch}_$jpgFilename',
-          );
-          await tempFile.writeAsBytes(enhancedBytes);
-          pickedImageFile = XFile(tempFile.path);
-          debugPrint(
-            "[ItemController] Image enhanced and saved to: ${tempFile.path}",
-          );
-        } else {
-          pickedImageFile = XFile(cropped.path);
-        }
+        final tempDir = await getTemporaryDirectory();
+        final tempFile = File(
+          '${tempDir.path}/enhanced_${DateTime.now().millisecondsSinceEpoch}_$jpgFilename',
+        );
+        await tempFile.writeAsBytes(enhancedBytes);
+        pickedImageFile = XFile(tempFile.path);
+        debugPrint(
+          "[ItemController] Image enhanced and saved to: ${tempFile.path}",
+        );
       } catch (e) {
         debugPrint(
           "[ItemController] Immediate image enhancement failed: $e. Fallback to cropped path.",
         );
         pickedImageFile = XFile(cropped.path);
+        if (e is ImageEnhanceRateLimitedException && context.mounted) {
+          showToast(context, kEnhanceRateLimitedMessage);
+        }
       } finally {
         if (context.mounted) {
           Get.back();

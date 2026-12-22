@@ -148,6 +148,8 @@ class ApiEndPoints {
   static String updateCoupon = "updateCoupon";
   static String deleteCoupon = "deleteCoupon";
   static String imageEnhance = "openai-image-enhance";
+  /// Photoroom cut-out + Cloudinary crop/relight. Returns `data.enhanced_url`.
+  static String foodPhotoEnhance = "image-enhance/food-photo-pipeline";
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";

@@ -337,25 +337,34 @@ class _RestaurantManagementScreenState
       dio.MultipartFile? categoryImageFile;
       if (pickedImage != null) {
         try {
-          debugPrint("[RestaurantManagement] Enhancing image using imageEnhance endpoint...");
-          final enhancedBytes = await DioClient().enhanceImageBytes(
+          debugPrint("[RestaurantManagement] Enhancing image using food photo pipeline...");
+          final enhancedBytes = await DioClient().enhanceFoodPhotoBytes(
             pickedImage.path,
             pickedImage.name,
           );
-          if (enhancedBytes != null) {
-            imageFile = dio.MultipartFile.fromBytes(
-              enhancedBytes,
-              filename: 'enhanced_${pickedImage.name}',
-            );
-            categoryImageFile = dio.MultipartFile.fromBytes(
-              enhancedBytes,
-              filename: 'enhanced_${pickedImage.name}',
-            );
-            debugPrint("[RestaurantManagement] Image enhanced successfully!");
-          }
+          imageFile = dio.MultipartFile.fromBytes(
+            enhancedBytes,
+            filename: 'enhanced_${pickedImage.name}',
+          );
+          categoryImageFile = dio.MultipartFile.fromBytes(
+            enhancedBytes,
+            filename: 'enhanced_${pickedImage.name}',
+          );
+          debugPrint("[RestaurantManagement] Image enhanced successfully!");
         } catch (e) {
-          debugPrint("[RestaurantManagement] Image enhancement/compression failed: $e.");
-          rethrow;
+          // Save the category with the original photo rather than failing.
+          debugPrint("[RestaurantManagement] Image enhancement failed, using original: $e.");
+          imageFile = await dio.MultipartFile.fromFile(
+            pickedImage.path,
+            filename: pickedImage.name,
+          );
+          categoryImageFile = await dio.MultipartFile.fromFile(
+            pickedImage.path,
+            filename: pickedImage.name,
+          );
+          if (e is ImageEnhanceRateLimitedException && mounted) {
+            showToast(context, kEnhanceRateLimitedMessage);
+          }
         }
       } else if (item == null) {
         imageFile = await _defaultCategoryImage();
