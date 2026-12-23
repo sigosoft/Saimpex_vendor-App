@@ -2293,6 +2293,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "pharmacyHomeStartPreparing": MessageLookupByLibrary.simpleMessage(
       "Commencer la préparation",
     ),
+    "pharmacyHomeTotalsPeriod": MessageLookupByLibrary.simpleMessage(
+      "Depuis le début · commandes annulées non comptées",
+    ),
     "pharmacyHomeViewFullPrescription": MessageLookupByLibrary.simpleMessage(
       "Voir l\'ordonnance complète",
     ),

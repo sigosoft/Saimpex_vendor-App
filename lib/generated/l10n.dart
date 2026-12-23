@@ -16582,6 +16582,16 @@ class S {
       args: [],
     );
   }
+
+  /// `All time · cancelled orders not counted`
+  String get pharmacyHomeTotalsPeriod {
+    return Intl.message(
+      'All time · cancelled orders not counted',
+      name: 'pharmacyHomeTotalsPeriod',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

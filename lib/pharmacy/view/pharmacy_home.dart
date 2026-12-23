@@ -252,7 +252,7 @@ class _PharmacyHomeState extends State<PharmacyHome> {
                     ready: controller.readyCount,
                   ),
                   const SizedBox(height: 16),
-                  _TotalsRow(
+                  PharmacyTotalsRow(
                     orders: controller.totalOrdersValue,
                     completed: controller.completedOrdersValue,
                     revenue: controller.revenueValue,
@@ -2050,8 +2050,11 @@ class _MetricCard extends StatelessWidget {
   }
 }
 
-class _TotalsRow extends StatelessWidget {
-  const _TotalsRow({
+/// Orders, completed and revenue since the shop opened. The server leaves out
+/// cancelled orders, so the caption says both.
+class PharmacyTotalsRow extends StatelessWidget {
+  const PharmacyTotalsRow({
+    super.key,
     this.orders = '0',
     this.completed = '0',
     this.revenue = '0',
@@ -2065,30 +2068,44 @@ class _TotalsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
+      child: Column(
         children: [
-          Expanded(
-            child: _TotalItem(
-              title: LocalizationService.tr('ORDERS'),
-              value: orders,
+          Text(
+            S.of(context).pharmacyHomeTotalsPeriod,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: AppColors.homeLabel,
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
             ),
           ),
-          const _VDivider(),
-          Expanded(
-            child: _TotalItem(
-              title: LocalizationService.tr('COMPLETED'),
-              value: completed,
-            ),
-          ),
-          const _VDivider(),
-          Expanded(
-            child: _TotalItem(
-              title: LocalizationService.tr('REVENUE'),
-              value: revenue,
-              suffix: 'MRU',
-              // No trend in the API: the arrow was always up and green.
-              showTrend: false,
-            ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _TotalItem(
+                  title: LocalizationService.tr('ORDERS'),
+                  value: orders,
+                ),
+              ),
+              const _VDivider(),
+              Expanded(
+                child: _TotalItem(
+                  title: LocalizationService.tr('COMPLETED'),
+                  value: completed,
+                ),
+              ),
+              const _VDivider(),
+              Expanded(
+                child: _TotalItem(
+                  title: LocalizationService.tr('REVENUE'),
+                  value: revenue,
+                  suffix: 'MRU',
+                  // No trend in the API: the arrow was always up and green.
+                  showTrend: false,
+                ),
+              ),
+            ],
           ),
         ],
       ),
