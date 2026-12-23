@@ -3825,5 +3825,6 @@
   "pharmacyErrLowStock": "يجب أن يكون تنبيه المخزون المنخفض أقل من المخزون المتاح.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "هذا الباركود مستخدم بالفعل لمنتج آخر.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "pharmacyHomeTotalsPeriod": "منذ البداية · لا تشمل الطلبات الملغاة"
 }

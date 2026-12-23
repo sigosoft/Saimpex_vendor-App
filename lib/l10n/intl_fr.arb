@@ -3826,5 +3826,6 @@
   "pharmacyErrLowStock": "L'alerte de stock bas doit être inférieure au stock disponible.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "Ce code-barres est déjà utilisé par un autre produit.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "pharmacyHomeTotalsPeriod": "Depuis le début · commandes annulées non comptées"
 }

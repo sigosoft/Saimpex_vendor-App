@@ -3919,5 +3919,6 @@
   "pharmacyErrLowStock": "Low stock alert must be less than the available stock.",
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "This barcode is already used by another product.",
-  "@pharmacyErrBarcodeUsed": {}
+  "@pharmacyErrBarcodeUsed": {},
+  "pharmacyHomeTotalsPeriod": "All time · cancelled orders not counted"
 }
