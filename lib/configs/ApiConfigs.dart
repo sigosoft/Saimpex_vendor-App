@@ -100,6 +100,9 @@ class ApiEndPoints {
   static String getRestaurantAttributes = "getRestaurantAttributes";
   static String getRestaurantMenuItemDetails = "restaurantMenuItemDetail";
   static String deleteRestaurantMenuItem = "deleteRestaurantMenuItem";
+  // Catalog restaurant items (the ones Add Item creates) are deleted by menu
+  // id here; deleteRestaurantMenuItem only knows the old per-portion rows.
+  static String deleteRestaurantCatalogItem = "deleteRestaurantCatalogItem";
   static String receivedPayouts = "receivedPayouts";
   static String resturantReport = "resturantReport";
   static String restaurantReportDownload = "restaurantReportDownload";

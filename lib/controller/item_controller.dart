@@ -1000,11 +1000,11 @@ class ItemController extends GetxController {
         DioClient().updateToken("");
       }
       final formDataMap = <String, dynamic>{
-        "menu_item_id": restaurantMenuItemId,
+        vendorType == "1" ? "id" : "menu_item_id": restaurantMenuItemId,
       };
       final response = await DioClient().get(
         vendorType == "1"
-            ? ApiEndPoints.deleteRestaurantMenuItem
+            ? ApiEndPoints.deleteRestaurantCatalogItem
             : ApiEndPoints.deleteGroceryMenuItem,
         query: formDataMap,
       );
