@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/pharmacy/model/pharmacy_order_stage.dart';
 import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
@@ -305,8 +306,9 @@ class _PharmacyOrderDetailsScreenState
   }
 
   /// Server status of the paid order (1 paid / new, 2 accepted, 3
-  /// preparing, 4 ready, 5 picked up, 9 delivered, 10 cancelled); null
-  /// before payment or while loading.
+  /// preparing, 4 ready, 5 driver assigned, 6 driver at store, 7 picked up,
+  /// 8 on the way, 9 delivered, 10 cancelled); null before payment or while
+  /// loading.
   int? get _orderStatus =>
       _detailsController.otcOrder?.status ??
       _detailsController.linkedOrder?.status;
@@ -324,7 +326,7 @@ class _PharmacyOrderDetailsScreenState
       _orderStatus == null ? widget.isPreparing : _orderStatus == 3;
   bool get _isReady => _orderStatus == null
       ? widget.isReady
-      : (_orderStatus == 4 || _orderStatus == 5);
+      : isReadyStage(_orderStatus);
   bool get _isDelivered =>
       _orderStatus == null ? widget.isDelivered : _orderStatus == 9;
   bool get _isCancelled => _orderStatus == 10;
@@ -336,7 +338,8 @@ class _PharmacyOrderDetailsScreenState
 
   bool get _hasRider =>
       (_detailsController.linkedOrder?.riderName ?? '').isNotEmpty ||
-      (_detailsController.otcOrder?.deliveryBoyId ?? 0) > 0;
+      (_detailsController.otcOrder?.deliveryBoyId ?? 0) > 0 ||
+      (isReadyStage(_orderStatus) && _orderStatus != 4);
 
   PharmacyHomeController get _home => Get.isRegistered<PharmacyHomeController>()
       ? Get.find<PharmacyHomeController>()
@@ -992,10 +995,11 @@ class _PharmacyOrderDetailsScreenState
                 : widget.cashOnDelivery,
             accepted: s != null ? s == 2 : widget.isOtcAccepted,
             preparing: s != null ? s == 3 : widget.isOtcPreparing,
-            ready: s != null ? (s == 4 || s == 5) : widget.isOtcReady,
+            ready: s != null ? isReadyStage(s) : widget.isOtcReady,
             partnerAssigned: s != null
-                ? ((order?.deliveryBoyId ?? 0) > 0 || s == 5)
+                ? ((order?.deliveryBoyId ?? 0) > 0 || (s >= 5 && s <= 8))
                 : widget.isOtcPartnerAssigned,
+            pickedUp: isPickedUpStage(s),
             delivered: s != null ? s == 9 : widget.isOtcDelivered,
             cancelled: s != null ? s == 10 : widget.isOtcCancelled,
             batchTrip: _batchTrip(orderId),
