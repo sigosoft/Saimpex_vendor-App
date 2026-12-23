@@ -1,4 +1,5 @@
-import 'package:saimpex_vendor/utils/vendor_initials.dart';
+import 'package:saimpex_vendor/utils/widgets/name_letter_avatar.dart';
+import 'package:saimpex_vendor/view/profile/widgets/edit_profile_details_button.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart' show ltrIsolate;
 import 'dart:io';
@@ -11,7 +12,6 @@ import 'package:saimpex_vendor/controller/profile_controller.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 // import 'package:saimpex_vendor/view/settings/about_us.dart';
-import 'package:saimpex_vendor/view/profile/edit_profile.dart';
 import 'package:saimpex_vendor/view/settings/help_and_support.dart';
 import 'package:saimpex_vendor/view/settings/privacy_policy.dart';
 import 'package:saimpex_vendor/view/settings/terms_and_conditions.dart';
@@ -25,7 +25,6 @@ import 'package:saimpex_vendor/controller/home_controller.dart';
 import '../../generated/l10n.dart';
 import 'package:saimpex_vendor/view/restaurant/restaurant_management_screen.dart';
 import 'package:saimpex_vendor/view/settings/order_rules_screen.dart';
-import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class Settings extends StatefulWidget {
   const Settings({super.key});
@@ -132,37 +131,12 @@ class _SettingsState extends State<Settings> {
                         ),
                       ),
                     ),
-                    // Profile R1 Icon
+                    // Photo, or the first letter of the name.
                     Center(
-                      child: Container(
-                        width: 80,
-                        height: 80,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFE8EEFF),
-                          borderRadius: BorderRadius.circular(15),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
-                          // VA-13: logo from any server path or URL; the
-                          // initials only when there is none.
-                          child: storeImageLocalFile(controller.profilePicture) != null
-                              ? Image.file(
-                                  storeImageLocalFile(controller.profilePicture)!,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => _initials(
-                                    controller.profileData?.name,
-                                  ),
-                                )
-                              : storeImageNetworkUrl(controller.profilePicture) != null
-                              ? AppNetworkImage(
-                                  storeImageNetworkUrl(controller.profilePicture)!,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (_, __, ___) => _initials(
-                                    controller.profileData?.name,
-                                  ),
-                                )
-                              : _initials(controller.profileData?.name),
-                        ),
+                      child: NameLetterAvatar(
+                        name: controller.profileData?.name,
+                        image: controller.profilePicture,
+                        radius: 15,
                       ),
                     ),
                     const SizedBox(height: 12),
@@ -242,46 +216,8 @@ class _SettingsState extends State<Settings> {
                     // Figma: "Edit Profile Details" under the details card.
                     // Opens the name / photo / phone (WhatsApp code) editor
                     // on vendorapp/profile/update.
-                    ElevatedButton.icon(
-                      onPressed: () => Get.to(() => const EditProfile())
-                          ?.then((_) {
-                            if (context.mounted) controller.getProfile(context);
-                          }),
-                      icon: const Icon(
-                        Icons.edit_outlined,
-                        size: 16,
-                        color: Colors.white,
-                      ),
-                      label: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Text(
-                            S.of(context).editProfileDetails,
-                            style: appFont('Rubik',
-                              fontSize: 13,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          const Icon(
-                            Icons.chevron_right,
-                            size: 18,
-                            color: Colors.white,
-                          ),
-                        ],
-                      ),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: colorPrimary,
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 22,
-                          vertical: 10,
-                        ),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(30),
-                        ),
-                      ),
+                    EditProfileDetailsButton(
+                      onReturn: () => controller.getProfile(context),
                     ),
                     const SizedBox(height: 25),
                     // Language Header
@@ -694,20 +630,6 @@ class _SettingsState extends State<Settings> {
         onTap: onTap,
         contentPadding: const EdgeInsets.symmetric(horizontal: 8),
         visualDensity: VisualDensity.compact,
-      ),
-    );
-  }
-
-  Widget _initials(String? name) {
-    return Center(
-      child: Text(
-        // Same initials as My Restaurant ("LM"); no "R1" sample text.
-        vendorInitials(name),
-        style: TextStyle(
-          color: colorPrimary,
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-        ),
       ),
     );
   }

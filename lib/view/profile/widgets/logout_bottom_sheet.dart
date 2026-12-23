@@ -61,10 +61,7 @@ class LogoutBottomSheet extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       padding: const EdgeInsets.all(5),
-                      child: Image.asset(
-                        'lib/assets/images/close_icon_big.png',
-                        fit: BoxFit.contain,
-                      ),
+                      child: const Icon(Icons.close, size: 15, color: Colors.black87),
                     ),
                     onPressed: () {
                       Navigator.pop(context);

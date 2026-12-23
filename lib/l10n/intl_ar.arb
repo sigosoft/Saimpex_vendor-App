@@ -3826,5 +3826,6 @@
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "هذا الباركود مستخدم بالفعل لمنتج آخر.",
   "@pharmacyErrBarcodeUsed": {},
-  "pharmacyHomeTotalsPeriod": "منذ البداية · لا تشمل الطلبات الملغاة"
+  "pharmacyHomeTotalsPeriod": "منذ البداية · لا تشمل الطلبات الملغاة",
+  "profileNothingChanged": "لم يتم تغيير أي شيء بعد."
 }

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:saimpex_vendor/utils/profile_changes.dart';
 import 'package:saimpex_vendor/utils/api_message.dart';
 import 'dart:io';
 import 'dart:typed_data';
@@ -822,6 +823,9 @@ class ProfileController extends GetxController {
           nameController.text = profileData?.name ?? "";
           phoneController.text = profileData?.mobile ?? "";
           countryCode = profileData?.countryCode ?? "";
+          // The editor compares with the saved number: it always started at
+          // +222, so any other vendor's edit was taken for a new number.
+          selectedCountry = countryForDialCode(countryCode);
           profilePicture = profileData?.image ?? "";
           if (leaveHistory.length < limit) {
             hasMoreLeaveHistory = false;

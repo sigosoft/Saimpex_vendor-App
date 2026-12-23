@@ -2377,6 +2377,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "productVisible": MessageLookupByLibrary.simpleMessage("ظاهر للعملاء"),
     "products": MessageLookupByLibrary.simpleMessage("المنتجات"),
     "profile": MessageLookupByLibrary.simpleMessage("الملف الشخصي"),
+    "profileNothingChanged": MessageLookupByLibrary.simpleMessage(
+      "لم يتم تغيير أي شيء بعد.",
+    ),
     "qty": MessageLookupByLibrary.simpleMessage("الكمية"),
     "qtyLabel": m50,
     "quantity": MessageLookupByLibrary.simpleMessage("الكمية"),

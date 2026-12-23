@@ -16592,6 +16592,16 @@ class S {
       args: [],
     );
   }
+
+  /// `Nothing has changed yet.`
+  String get profileNothingChanged {
+    return Intl.message(
+      'Nothing has changed yet.',
+      name: 'profileNothingChanged',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
