@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/utils/widgets/no_image_box.dart';
 import 'dart:convert';
@@ -82,6 +83,29 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
     final reason = await showRejectOrderSheet(context);
     if (reason == null || reason.isEmpty || !mounted) return;
     await _home.cancelWaterOrder(_apiOrderId, reason: reason, context: context);
+    if (mounted) await _fetchOrderDetail();
+  }
+
+  /// Another order of the batch trip; only its id is known here.
+  Future<void> _openTripOrder(int orderId) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => OrderDetailsView(
+          order: HomeOrder(
+            customerName: '',
+            orderType: '',
+            orderId: '',
+            timeAgo: '',
+            itemLabel: '',
+            paymentLabel: '',
+            isDelivery: true,
+            isOnlinePayment: false,
+            rawId: orderId,
+          ),
+          orderId: orderId,
+        ),
+      ),
+    );
     if (mounted) await _fetchOrderDetail();
   }
 
@@ -658,6 +682,10 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
                     userId: customerId,
                     avatarUrl: customerAvatar,
                   ),
+                ),
+                BatchTripCard(
+                  orderId: _apiOrderId,
+                  onOpenOrder: _openTripOrder,
                 ),
                 if (partnerName != null && partnerName.isNotEmpty && partnerName != 'null') ...[
                   const SizedBox(height: 16),

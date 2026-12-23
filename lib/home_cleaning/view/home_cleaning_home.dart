@@ -18,6 +18,7 @@ import 'package:saimpex_vendor/home_cleaning/view/home_cleaning_account_view.dar
 import 'package:saimpex_vendor/home_cleaning/view/my_services_view.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart';
 import 'package:saimpex_vendor/water/view/notifications/notifications_view.dart';
+import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 
 // HomeCleaningController lives in controller/; re-exported so the other
@@ -1121,6 +1122,17 @@ class _BookingCard extends StatelessWidget {
   bool get _isDetailedStatus =>
       ServiceKinds.isCleaning || ServiceKinds.isCarWash || ServiceKinds.isLaundry || !booking.isNew;
 
+  /// Laundry on a batch trip is marked delivered by the driver.
+  Widget _stepButton(CleaningBooking booking, Widget button) =>
+      ServiceKinds.isLaundry && booking.isReady
+      ? HiddenOnDriverTrip(
+          key: ValueKey('trip-${booking.id}'),
+          order: booking,
+          orderId: booking.id,
+          child: button,
+        )
+      : button;
+
   @override
   Widget build(BuildContext context) {
     final carWash = ServiceKinds.isCarWash;
@@ -1460,7 +1472,9 @@ class _BookingCard extends StatelessWidget {
           else ...[
             const SizedBox(height: 14),
             if (booking.isInProgress || booking.isAccepted || booking.isReady)
-              SizedBox(
+              _stepButton(
+                booking,
+                SizedBox(
                 width: double.infinity,
                 height: 44,
                 child: ElevatedButton(
@@ -1483,6 +1497,7 @@ class _BookingCard extends StatelessWidget {
                           ),
                         ),
                 ),
+              ),
               )
             else
               Row(

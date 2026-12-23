@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -53,6 +54,27 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
 
   /// Reloads the order details (Retry after a failed or slow load).
   Future<void> Function()? _loadDetails;
+
+  final _batchKey = GlobalKey<BatchTripCardState>();
+
+  /// Another order of the batch trip. One controller serves every details
+  /// screen, so this order is loaded again on the way back.
+  Future<void> _openTripOrder(int orderId) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => VendorOrderDetails(orderId: '$orderId'),
+      ),
+    );
+    if (!mounted) return;
+    await _refresh();
+  }
+
+  Future<void> _refresh() async {
+    await Future.wait([
+      ?_loadDetails?.call(),
+      ?_batchKey.currentState?.reload(),
+    ]);
+  }
 
   // Order details carry no scheduled_for; pre-orders come from GET preorders.
   final PreordersController _preorders =
@@ -124,9 +146,9 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
             String vendorType = await getSavedObject("vendorType");
             if (!state.mounted) return;
             if (vendorType == "1") {
-              c.getRestaurantOrderDetails(state.context, widget.orderId);
+              await c.getRestaurantOrderDetails(state.context, widget.orderId);
             } else {
-              c.getGroceryOrderDetails(state.context, widget.orderId);
+              await c.getGroceryOrderDetails(state.context, widget.orderId);
             }
           };
           String vendorType = await getSavedObject("vendorType");
@@ -186,7 +208,11 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
             ),
             child: Stack(
               children: [
-                SingleChildScrollView(
+                RefreshIndicator(
+                  color: colorPrimary,
+                  onRefresh: _refresh,
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
                   child: controller.isLoading && controller.orderData == null
                       ? LoadingTimeout(
                           onRetry: () => _loadDetails?.call(),
@@ -608,6 +634,11 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                           .toString(),
                                       controller.orderData!.deliveryBoyUserId,
                                     ),
+                              BatchTripCard(
+                                key: _batchKey,
+                                orderId: widget.orderId,
+                                onOpenOrder: _openTripOrder,
+                              ),
                               // Edit Items sits above the item list: at the end of the list it
                               // was right above the identical full-width "Accept & Print" in the
                               // bottom bar, and a tap there accepted the order (VA-14).
@@ -1151,6 +1182,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                             ],
                           ),
                         ),
+                  ),
                 ),
                 // Bottom Buttons
                 // Only when there is an action (new, accepted, preparing, or

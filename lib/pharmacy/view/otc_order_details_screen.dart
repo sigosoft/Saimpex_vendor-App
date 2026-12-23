@@ -22,7 +22,12 @@ class _OtcOrderDetailsPage extends StatelessWidget {
     this.actionRunning = false,
     this.onPrimary,
     this.onReject,
+    required this.batchTrip,
+    required this.onRefresh,
   });
+
+  final Widget batchTrip;
+  final Future<void> Function() onRefresh;
 
   /// Accept / Prepare / Mark as Ready for the current status, and Reject;
   /// the same calls as the Home order cards.
@@ -439,7 +444,11 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                                 child: CircularProgressIndicator(color: _orange),
                               ),
                             )
-                          : ListView(
+                          : RefreshIndicator(
+                              color: _orange,
+                              onRefresh: onRefresh,
+                              child: ListView(
+                              physics: const AlwaysScrollableScrollPhysics(),
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                               children: [
                                 _OtcCustomerCard(
@@ -463,6 +472,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                                     customerId: order?.userId,
                                   ),
                                 ),
+                                batchTrip,
                                 // Figma: the rider card while the order is out (not once delivered).
                                 if (partnerAssigned && !delivered) ...[
                                   const SizedBox(height: 18),
@@ -596,6 +606,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                                 const SizedBox(height: 10),
                                 _TimelineCard(steps: _buildTimelineSteps()),
                               ],
+                            ),
                             ),
                     ),
                   ],

@@ -31,6 +31,8 @@ class ApiEndPoints {
 
   static String restaurantOrderDetails = "restaurantOrderDetail";
   static String preorders = "preorders";
+  /// GET ?order_id=: the batch trip an order is delivered in, else null.
+  static String orderBatch = "orderBatch";
   static String groceryOrderDetails = "groceryOrderDetail";
   static String profile = "profile";
   static String deliveryBoys = "deliveryBoys";

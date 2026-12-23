@@ -16173,6 +16173,106 @@ class S {
     );
   }
 
+  /// `Batch trip #{id}`
+  String batchTripTitle(Object id) {
+    return Intl.message(
+      'Batch trip #$id',
+      name: 'batchTripTitle',
+      desc: '',
+      args: [id],
+    );
+  }
+
+  /// `Assigned`
+  String get batchTripAssigned {
+    return Intl.message(
+      'Assigned',
+      name: 'batchTripAssigned',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Completed`
+  String get batchTripCompleted {
+    return Intl.message(
+      'Completed',
+      name: 'batchTripCompleted',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Waiting for driver`
+  String get batchTripWaitingForDriver {
+    return Intl.message(
+      'Waiting for driver',
+      name: 'batchTripWaitingForDriver',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Driver: {name}`
+  String batchTripDriver(Object name) {
+    return Intl.message(
+      'Driver: $name',
+      name: 'batchTripDriver',
+      desc: '',
+      args: [name],
+    );
+  }
+
+  /// `Picked up {x}/{y}`
+  String batchTripPickedUp(Object x, Object y) {
+    return Intl.message(
+      'Picked up $x/$y',
+      name: 'batchTripPickedUp',
+      desc: '',
+      args: [x, y],
+    );
+  }
+
+  /// `Delivered {x}/{y}`
+  String batchTripDelivered(Object x, Object y) {
+    return Intl.message(
+      'Delivered $x/$y',
+      name: 'batchTripDelivered',
+      desc: '',
+      args: [x, y],
+    );
+  }
+
+  /// `This order`
+  String get batchTripThisOrder {
+    return Intl.message(
+      'This order',
+      name: 'batchTripThisOrder',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The driver waits for all orders of this trip.`
+  String get batchTripDriverWaits {
+    return Intl.message(
+      'The driver waits for all orders of this trip.',
+      name: 'batchTripDriverWaits',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The driver also carries orders from other stores on this trip: {count}.`
+  String batchTripOtherStores(Object count) {
+    return Intl.message(
+      'The driver also carries orders from other stores on this trip: $count.',
+      name: 'batchTripOtherStores',
+      desc: '',
+      args: [count],
+    );
+  }
+
   /// `Net`
   String get earningsNet {
     return Intl.message('Net', name: 'earningsNet', desc: '', args: []);

@@ -61,6 +61,8 @@ class OrderDetailsController extends GetxController {
         ApiEndPoints.restaurantOrderDetails,
         query: {"order_id": order_id},
       );
+      // Another order was opened meanwhile: this answer is not its data.
+      if (_loadedOrderId != order_id) return;
 
       if (response.data?['status'].toString() == "true") {
         final orderDetailsModel = OrderDetailsModel.fromJson(response.data);
@@ -112,8 +114,10 @@ class OrderDetailsController extends GetxController {
         loadError = friendlyError(error);
       }
     } finally {
-      isLoading = false;
-      update();
+      if (_loadedOrderId == order_id) {
+        isLoading = false;
+        update();
+      }
     }
   }
 
@@ -129,6 +133,8 @@ class OrderDetailsController extends GetxController {
         ApiEndPoints.groceryOrderDetails,
         query: {"order_id": order_id},
       );
+      // Another order was opened meanwhile: this answer is not its data.
+      if (_loadedOrderId != order_id) return;
       if (response.data?['status'].toString() == "true") {
         final orderDetailsModel = OrderDetailsModel.fromJson(response.data);
         if (orderDetailsModel.status.toString() == "true") {
@@ -179,8 +185,10 @@ class OrderDetailsController extends GetxController {
         loadError = friendlyError(error);
       }
     } finally {
-      isLoading = false;
-      update();
+      if (_loadedOrderId == order_id) {
+        isLoading = false;
+        update();
+      }
     }
   }
 
