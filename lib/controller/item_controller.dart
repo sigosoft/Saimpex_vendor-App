@@ -47,13 +47,26 @@ class CatalogVariant {
   final String selectionRequirement;
   final String? imagePath;
 
+  /// The saved photo was deleted on the form and no new one was picked.
+  final bool removeImage;
+
   CatalogVariant({
     this.id,
     required this.name,
     required this.price,
     this.selectionRequirement = 'optional',
     this.imagePath,
+    this.removeImage = false,
   });
+
+  /// One row of the update request; a photo is only removed from a saved row.
+  Map<String, dynamic> toUpdateJson() => {
+    "id": ?id,
+    "name": name,
+    "price": price,
+    "selection_requirement": selectionRequirement,
+    if (id != null && removeImage) "remove_image": true,
+  };
 }
 
 class CatalogOption {
@@ -1295,13 +1308,7 @@ class ItemController extends GetxController {
         if (hasVariants && (variantGroupName ?? '').trim().isNotEmpty)
           "variant_group_name": variantGroupName!.trim(),
         "variants": jsonEncode([
-          for (final v in variants)
-            {
-              "id": ?v.id,
-              "name": v.name,
-              "price": v.price,
-              "selection_requirement": v.selectionRequirement,
-            },
+          for (final v in variants) v.toUpdateJson(),
         ]),
         // Always sent on edit: an empty list removes all option groups.
         "option_groups": jsonEncode([
