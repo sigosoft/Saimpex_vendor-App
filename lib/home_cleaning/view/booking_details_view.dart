@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/model/batch_trip.dart';
+import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -45,6 +47,29 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
   bool _loaded = false;
   String? _error;
   bool _busy = false;
+
+  final _batchKey = GlobalKey<BatchTripCardState>();
+  BatchTrip? _batch;
+
+  /// On a batch trip the driver marks each order delivered with the customer's
+  /// PIN; the server refuses it from the store.
+  bool get _driverDelivers =>
+      ServiceKinds.isLaundry && _booking.isReady && (_batch?.hasDriver ?? false);
+
+  Future<void> _refresh() async {
+    await Future.wait([_load(), ?_batchKey.currentState?.reload()]);
+  }
+
+  Future<void> _openTripOrder(int orderId) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BookingDetailsView(
+          booking: CleaningBooking.fromJson({'id': orderId}),
+        ),
+      ),
+    );
+    if (mounted) await _refresh();
+  }
 
   @override
   void initState() {
@@ -192,6 +217,14 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
         const SizedBox(height: 12),
       ],
       _CustomerCard(booking: b),
+      // Only laundry goes out with a driver.
+      if (ServiceKinds.isLaundry)
+        BatchTripCard(
+          key: _batchKey,
+          orderId: b.id,
+          onOpenOrder: _openTripOrder,
+          onChanged: (batch) => setState(() => _batch = batch),
+        ),
       // Car wash (Figma, 6 Nov): BOOKING SLOT with date and time chips in
       // place of the service card; the service name is on each vehicle.
       if (ServiceKinds.isCarWash) ...[
@@ -304,7 +337,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
         const SizedBox(height: 16),
         _PaymentCard(booking: b),
       ],
-      if (b.isCompleted || b.isCancelled)
+      if (b.isCompleted || b.isCancelled || _driverDelivers)
         const SizedBox.shrink()
       else ...[
         const SizedBox(height: 16),
@@ -445,7 +478,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
                 Expanded(
                   child: RefreshIndicator(
                     color: BookingDetailsView._orange,
-                    onRefresh: _load,
+                    onRefresh: _refresh,
                     child: ListView(
                       physics: const AlwaysScrollableScrollPhysics(),
                       padding: const EdgeInsets.fromLTRB(16, 14, 16, 24),

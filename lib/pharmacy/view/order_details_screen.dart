@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart' show isolated;
@@ -105,6 +106,7 @@ class PharmacyOrderDetailsScreen extends StatefulWidget {
     this.prescriptionId,
     this.prescriptionImageUrl,
     this.resolveFromServer = false,
+    this.separateData = false,
   });
 
   /// Opens one pharmacy order's details from just an id (a notification or
@@ -117,6 +119,7 @@ class PharmacyOrderDetailsScreen extends StatefulWidget {
     BuildContext context, {
     int? orderId,
     int? prescriptionId,
+    bool separateData = false,
   }) async {
     if (orderId == null && prescriptionId == null) return;
     await Navigator.of(context).push(
@@ -125,6 +128,7 @@ class PharmacyOrderDetailsScreen extends StatefulWidget {
           orderId: orderId,
           prescriptionId: prescriptionId,
           resolveFromServer: true,
+          separateData: separateData,
         ),
       ),
     );
@@ -133,6 +137,10 @@ class PharmacyOrderDetailsScreen extends StatefulWidget {
   /// Stage and layout come from the loaded order / prescription instead of
   /// the flags above (see [openById]).
   final bool resolveFromServer;
+
+  /// Opened on top of another order's details (batch trip): keeps its own data,
+  /// so the order below still shows its own when this one closes.
+  final bool separateData;
 
   final String customerName;
   final String phone;
@@ -178,6 +186,37 @@ class _PharmacyOrderDetailsScreenState
       'lib/pharmacy/Assets/images/Prescription Upload.png';
 
   late final PharmacyOrderDetailsController _detailsController;
+  late final String? _dataTag;
+  final _batchKey = GlobalKey<BatchTripCardState>();
+
+  Widget _batchTrip(int? orderId) => BatchTripCard(
+    key: _batchKey,
+    orderId: orderId,
+    onOpenOrder: (id) async {
+      await PharmacyOrderDetailsScreen.openById(
+        context,
+        orderId: id,
+        separateData: true,
+      );
+      if (mounted) await _refresh();
+    },
+  );
+
+  /// Pull-to-refresh: the order (or the prescription before payment) and its
+  /// batch trip.
+  Future<void> _refresh() async {
+    final orderId =
+        _paidOrderId ?? (widget.isOtc ? widget.effectiveOrderId : null);
+    final prescriptionId =
+        _detailsController.prescriptionObj?.prescriptionId ??
+        (orderId == null ? widget.effectivePrescriptionId : null);
+    await Future.wait([
+      if (orderId != null) _detailsController.fetchPharmacyOrderDetail(orderId),
+      if (prescriptionId != null)
+        _detailsController.fetchPharmacyPrescriptionDetails(prescriptionId),
+      ?_batchKey.currentState?.reload(),
+    ]);
+  }
 
   /// Loading the order and its prescription (paid stages / [openById]).
   bool _resolving = false;
@@ -194,7 +233,8 @@ class _PharmacyOrderDetailsScreenState
   @override
   void initState() {
     super.initState();
-    _detailsController = Get.put(PharmacyOrderDetailsController());
+    _dataTag = widget.separateData ? 'trip-${identityHashCode(this)}' : null;
+    _detailsController = Get.put(PharmacyOrderDetailsController(), tag: _dataTag);
     if (!widget.isOtc && (_paidStageFromCaller || widget.resolveFromServer)) {
       _loadOrderAndPrescription();
       return;
@@ -222,7 +262,7 @@ class _PharmacyOrderDetailsScreenState
 
   @override
   void dispose() {
-    Get.delete<PharmacyOrderDetailsController>();
+    Get.delete<PharmacyOrderDetailsController>(tag: _dataTag);
     super.dispose();
   }
 
@@ -921,6 +961,7 @@ class _PharmacyOrderDetailsScreenState
   Widget build(BuildContext context) {
     if (widget.isOtc || _resolvedOtc) {
       return GetBuilder<PharmacyOrderDetailsController>(
+        tag: _dataTag,
         builder: (detailsCtrl) {
           final order = detailsCtrl.otcOrder;
           // The loaded order's status decides the stage and buttons; the
@@ -957,6 +998,8 @@ class _PharmacyOrderDetailsScreenState
                 : widget.isOtcPartnerAssigned,
             delivered: s != null ? s == 9 : widget.isOtcDelivered,
             cancelled: s != null ? s == 10 : widget.isOtcCancelled,
+            batchTrip: _batchTrip(orderId),
+            onRefresh: _refresh,
             actionRunning: detailsCtrl.isActionRunning,
             onPrimary: orderId == null
                 ? null
@@ -982,6 +1025,7 @@ class _PharmacyOrderDetailsScreenState
       );
     }
     return GetBuilder<PharmacyOrderDetailsController>(
+        tag: _dataTag,
       builder: (controller) {
         final prescObj = controller.prescriptionObj;
         final prescData = controller.prescriptionDetailData;
@@ -1161,7 +1205,11 @@ class _PharmacyOrderDetailsScreenState
                           )
                         else
                           Expanded(
-                            child: ListView(
+                            child: RefreshIndicator(
+                              color: _orange,
+                              onRefresh: _refresh,
+                              child: ListView(
+                              physics: const AlwaysScrollableScrollPhysics(),
                               padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
                               children: [
                                 if (paidStage)
@@ -1204,6 +1252,7 @@ class _PharmacyOrderDetailsScreenState
                                       customerId: prescObj?.userId,
                                     ),
                                   ),
+                                if (paidStage) _batchTrip(_paidOrderId),
                                 const SizedBox(height: 14),
                                 // Only the order's real rider (`data.order.rider`);
                                 // nothing while none is assigned.
@@ -1320,6 +1369,7 @@ class _PharmacyOrderDetailsScreenState
                                   ),
                                 ),
                               ],
+                            ),
                             ),
                           ),
                       ],
