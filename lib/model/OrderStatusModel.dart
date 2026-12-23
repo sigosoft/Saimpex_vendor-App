@@ -21,7 +21,10 @@ class OrderStatusModel {
 
   factory OrderStatusModel.fromJson(Map<String, dynamic> json) => OrderStatusModel(
     status: json["status"]?.toString(),
-    data: json["data"] == null ? null : Data.fromJson(json["data"]),
+    // A refusal sends `data: []`; only an object carries the order id.
+    data: json["data"] is Map
+        ? Data.fromJson(Map<String, dynamic>.from(json["data"]))
+        : null,
     message: json["message"]?.toString(),
   );
 
@@ -40,7 +43,7 @@ class Data {
   });
 
   factory Data.fromJson(Map<String, dynamic> json) => Data(
-    orderId: json["order_id"],
+    orderId: int.tryParse(json["order_id"]?.toString() ?? ''),
   );
 
   Map<String, dynamic> toJson() => {

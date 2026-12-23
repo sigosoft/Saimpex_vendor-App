@@ -1044,11 +1044,11 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                 _timelineItem(
                                   S.of(context).orderAccepted,
                                   S.of(context).orderAccepted,
-                                  controller.orderData!.status! >= 2
+                                  (controller.orderData!.status ?? 0) >= 2
                                       ? _logTime(controller.orderData!, 2, 1)
                                       : "",
                                   isCompleted:
-                                      controller.orderData!.status! >= 2
+                                      (controller.orderData!.status ?? 0) >= 2
                                       ? true
                                       : false,
                                 ),
@@ -1058,11 +1058,11 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                       ? S.of(context).preparingOrder
                                       : S.of(context).preparingFood,
                                   S.of(context).orderPreparationStarted,
-                                  controller.orderData!.status! >= 3
+                                  (controller.orderData!.status ?? 0) >= 3
                                       ? _logTime(controller.orderData!, 3, 2)
                                       : "",
                                   isCompleted:
-                                      controller.orderData!.status! >= 3,
+                                      (controller.orderData!.status ?? 0) >= 3,
                                   asset: "lib/assets/images/Preparing food.png",
                                 ),
                                 // Figma: a pickup order ends Ready for Pickup →
@@ -1078,21 +1078,21 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                   _timelineItem(
                                     S.of(context).waterReadyForPickup,
                                     S.of(context).orderReady,
-                                    controller.orderData!.status! >= 4
+                                    (controller.orderData!.status ?? 0) >= 4
                                         ? _logTime(controller.orderData!, 4, 3)
                                         : "",
                                     isCompleted:
-                                        controller.orderData!.status! >= 4,
+                                        (controller.orderData!.status ?? 0) >= 4,
                                     asset: "lib/assets/images/Delivery.png",
                                   ),
                                   _timelineItem(
                                     S.of(context).waterPickedUpByCustomer,
                                     S.of(context).orderPickedUp,
-                                    controller.orderData!.status! >= 9
+                                    (controller.orderData!.status ?? 0) >= 9
                                         ? _logTime(controller.orderData!, 9, 4)
                                         : "",
                                     isCompleted:
-                                        controller.orderData!.status! >= 9,
+                                        (controller.orderData!.status ?? 0) >= 9,
                                     asset:
                                         "lib/assets/images/Order delivered.png",
                                     isLast: true,
@@ -1101,34 +1101,34 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                   _timelineItem(
                                     S.of(context).deliveryPartnerAccepted,
                                     S.of(context).deliveryPartnerAcceptedSub,
-                                    controller.orderData!.status! >= 5
+                                    (controller.orderData!.status ?? 0) >= 5
                                         ? _logTime(controller.orderData!, 5, 3)
                                         : "",
                                     isCompleted:
-                                        controller.orderData!.status! >= 5,
+                                        (controller.orderData!.status ?? 0) >= 5,
                                     asset: "lib/assets/images/Delivery.png",
                                   ),
                                   _timelineItem(
                                     S.of(context).reachedRestaurantTitle,
                                     S.of(context).reachedRestaurantSub,
-                                    controller.orderData!.status! >= 6
+                                    (controller.orderData!.status ?? 0) >= 6
                                         ? _logTime(controller.orderData!, 6, 4)
                                         : "",
                                     isCompleted:
-                                        controller.orderData!.status! >= 6,
+                                        (controller.orderData!.status ?? 0) >= 6,
                                     asset:
                                         "lib/assets/images/Reached Restaurant.png",
                                   ),
                                   _timelineItem(
                                     S.of(context).waterOrderDelivered,
                                     S.of(context).deliveryCompleted,
-                                    controller.orderData!.status! >= 9
+                                    (controller.orderData!.status ?? 0) >= 9
                                         ? _logTime(controller.orderData!, 9, 5)
                                         : "",
                                     asset:
                                         "lib/assets/images/Order delivered.png",
                                     isCompleted:
-                                        controller.orderData!.status! >= 9,
+                                        (controller.orderData!.status ?? 0) >= 9,
                                     isLast: true,
                                   ),
                                 ],
