@@ -11,6 +11,14 @@ import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/bidi_text.dart';
 
+Future<dynamic> _fetchTrip(Object orderId) async {
+  final response = await DioClient().get(
+    ApiEndPoints.orderBatch,
+    query: {'order_id': orderId},
+  );
+  return response.data;
+}
+
 /// "Batch trip" on order details: this store's orders that one driver carries
 /// together. Draws nothing for an order that is not in a batch.
 ///
@@ -95,21 +103,13 @@ class BatchTripCardState extends State<BatchTripCard> {
     super.dispose();
   }
 
-  Future<dynamic> _fetch(Object orderId) async {
-    final response = await DioClient().get(
-      ApiEndPoints.orderBatch,
-      query: {'order_id': orderId},
-    );
-    return response.data;
-  }
-
   Future<void> reload() async {
     final orderId = widget.orderId;
     if (orderId == null || '$orderId'.isEmpty) return;
     final request = ++_request;
     try {
       final trip = BatchTrip.fromResponse(
-        await (widget.load ?? _fetch)(orderId),
+        await (widget.load ?? _fetchTrip)(orderId),
       );
       if (!mounted || request != _request) return;
       setState(() => _trip = trip);
@@ -305,4 +305,64 @@ class BatchTripCardState extends State<BatchTripCard> {
       ),
     );
   }
+}
+
+/// A list card's "Mark as Delivered": taken away while a batch driver has the
+/// order, because the server then refuses it from the store.
+class HiddenOnDriverTrip extends StatefulWidget {
+  const HiddenOnDriverTrip({
+    super.key,
+    required this.order,
+    required this.orderId,
+    required this.child,
+    this.load,
+  });
+
+  /// The list's order object. A refreshed list brings new ones, and the trip
+  /// is then asked for again.
+  final Object order;
+  final Object orderId;
+  final Widget child;
+
+  /// For tests: the server's answer.
+  final Future<dynamic> Function(Object orderId)? load;
+
+  @override
+  State<HiddenOnDriverTrip> createState() => _HiddenOnDriverTripState();
+}
+
+class _HiddenOnDriverTripState extends State<HiddenOnDriverTrip> {
+  bool _hidden = false;
+  int _request = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _check();
+  }
+
+  @override
+  void didUpdateWidget(HiddenOnDriverTrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if ('${oldWidget.orderId}' != '${widget.orderId}') _hidden = false;
+    if (!identical(oldWidget.order, widget.order)) _check();
+  }
+
+  Future<void> _check() async {
+    final request = ++_request;
+    try {
+      final trip = BatchTrip.fromResponse(
+        await (widget.load ?? _fetchTrip)(widget.orderId),
+      );
+      if (!mounted || request != _request) return;
+      setState(() => _hidden = trip?.hasDriver ?? false);
+    } catch (e) {
+      // The server still refuses with its own message.
+      debugPrint('orderBatch: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      _hidden ? const SizedBox.shrink() : widget.child;
 }

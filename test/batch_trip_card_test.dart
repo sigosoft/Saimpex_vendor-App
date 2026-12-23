@@ -187,4 +187,32 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('list button: gone while a batch driver has the order', (
+    tester,
+  ) async {
+    dynamic answer = _none;
+    Future<void> show(Object order) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: HiddenOnDriverTrip(
+            order: order,
+            orderId: 1890,
+            load: (_) async => answer,
+            child: const Text('Mark as Delivered'),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    await show('first list');
+    expect(find.text('Mark as Delivered'), findsOneWidget);
+    answer = _answer(driver: false);
+    await show('second list');
+    expect(find.text('Mark as Delivered'), findsOneWidget);
+    answer = _answer();
+    await show('third list');
+    expect(find.text('Mark as Delivered'), findsNothing);
+  });
 }
