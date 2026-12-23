@@ -481,9 +481,18 @@ class PharmacyHomeController extends GetxController {
     return url;
   }
 
-  Future<void> fetchPharmacyHome({String? keyword}) async {
+  /// Counts loads the vendor asked for, so a quiet one can tell it is outdated.
+  int _loads = 0;
+
+  bool _isSuccess(dynamic body) =>
+      body is Map && (body['status'] == true || '${body['status']}' == 'true');
+
+  Future<void> fetchPharmacyHome({String? keyword, bool quiet = false}) async {
+    final loads = quiet ? _loads : ++_loads;
+    if (!quiet) {
     isLoadingHome = true;
     update();
+    }
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
@@ -533,6 +542,9 @@ class PharmacyHomeController extends GetxController {
         ApiEndPoints.pharmacyHome,
         query: queryParams,
       );
+      // A quiet reload never replaces a list with a refusal, or with an answer
+      // older than what the vendor has loaded since.
+      if (quiet && (loads != _loads || !_isSuccess(response.data))) return;
 
       debugPrint("Response Status Code: ${response.statusCode}");
       debugPrint("Response Body: ${response.data}");
@@ -601,6 +613,7 @@ class PharmacyHomeController extends GetxController {
       // A refused reload keeps the last good figures: wiping them showed
       // every dashboard number as 0 until the next successful load.
     } catch (e) {
+      if (quiet) return;
       debugPrint(
         "==================== GET PHARMACY HOME ERROR ====================",
       );
@@ -616,7 +629,9 @@ class PharmacyHomeController extends GetxController {
       print("================================================================");
       // Keep the last good figures (see above).
     } finally {
+      if (!quiet) {
       isLoadingHome = false;
+      }
       update();
     }
   }
@@ -649,10 +664,13 @@ class PharmacyHomeController extends GetxController {
   Future<void> fetchPharmacyPrescriptions({
     String? status,
     String? keyword,
+    bool quiet = false,
   }) async {
     final isUnderReview = status == 'under_review';
     final isReviewed = status == 'reviewed';
     final isQuoted = status == 'quoted';
+    final loads = quiet ? _loads : ++_loads;
+    if (!quiet) {
     if (isUnderReview) {
       isLoadingUnderReviewPrescriptions = true;
     } else if (isReviewed) {
@@ -664,6 +682,7 @@ class PharmacyHomeController extends GetxController {
     }
     ordersLoadError = null;
     update();
+    }
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
@@ -716,6 +735,9 @@ class PharmacyHomeController extends GetxController {
         ApiEndPoints.pharmacyPrescriptions,
         query: queryParams,
       );
+      // A quiet reload never replaces a list with a refusal, or with an answer
+      // older than what the vendor has loaded since.
+      if (quiet && (loads != _loads || !_isSuccess(response.data))) return;
 
       debugPrint("Response Status Code: ${response.statusCode}");
       debugPrint("Response Body: ${response.data}");
@@ -791,6 +813,7 @@ class PharmacyHomeController extends GetxController {
         return s != 'rejected' && s != 'reject';
       }).toList();
 
+      ordersLoadError = null;
       if (isUnderReview) {
         underReviewPrescriptionsList = loaded;
       } else if (isReviewed) {
@@ -803,6 +826,7 @@ class PharmacyHomeController extends GetxController {
             .toList();
       }
     } catch (e) {
+      if (quiet) return;
       debugPrint(
         "==================== GET PHARMACY PRESCRIPTIONS ERROR ====================",
       );
@@ -829,6 +853,7 @@ class PharmacyHomeController extends GetxController {
         prescriptionsList = [];
       }
     } finally {
+      if (!quiet) {
       if (isUnderReview) {
         isLoadingUnderReviewPrescriptions = false;
       } else if (isReviewed) {
@@ -837,6 +862,7 @@ class PharmacyHomeController extends GetxController {
         isLoadingQuotedPrescriptions = false;
       } else {
         isLoadingPrescriptions = false;
+      }
       }
       update();
     }
@@ -898,6 +924,7 @@ class PharmacyHomeController extends GetxController {
     int? status,
     String? keyword,
     String? tab,
+    bool quiet = false,
   }) async {
     final effectiveTab = tab ?? (isOtcTab ? 'otc' : 'prescription');
     final isPrescription = effectiveTab == 'prescription';
@@ -917,6 +944,8 @@ class PharmacyHomeController extends GetxController {
                         : (selectedFilterIndex == 2
                             ? 3
                             : (selectedFilterIndex == 1 ? 2 : 1))))));
+    final loads = quiet ? _loads : ++_loads;
+    if (!quiet) {
     if (isPrescription) {
       if (orderStatus == 9) {
         isLoadingPrescriptionDeliveredOrders = true;
@@ -944,6 +973,7 @@ class PharmacyHomeController extends GetxController {
     }
     ordersLoadError = null;
     update();
+    }
     try {
       final token = (await getSavedObject("token"))?.toString() ?? "";
       if (token.isNotEmpty) {
@@ -1005,6 +1035,9 @@ class PharmacyHomeController extends GetxController {
         ApiEndPoints.pharmacyOrders,
         query: queryParams,
       );
+      // A quiet reload never replaces a list with a refusal, or with an answer
+      // older than what the vendor has loaded since.
+      if (quiet && (loads != _loads || !_isSuccess(response.data))) return;
 
       debugPrint("Response Status Code: ${response.statusCode}");
       debugPrint("Response Body: ${response.data}");
@@ -1073,6 +1106,7 @@ class PharmacyHomeController extends GetxController {
               .toList();
         }
 
+        ordersLoadError = null;
         if (isPrescription) {
           if (orderStatus == 9) {
             prescriptionDeliveredOrdersData = parsedModel;
@@ -1151,6 +1185,7 @@ class PharmacyHomeController extends GetxController {
         }
       }
     } catch (e) {
+      if (quiet) return;
       debugPrint(
         "==================== GET PHARMACY ORDERS ERROR ====================",
       );
@@ -1203,6 +1238,7 @@ class PharmacyHomeController extends GetxController {
         }
       }
     } finally {
+      if (!quiet) {
       if (isPrescription) {
         if (orderStatus == 9) {
           isLoadingPrescriptionDeliveredOrders = false;
@@ -1227,6 +1263,7 @@ class PharmacyHomeController extends GetxController {
         } else {
           isLoadingOtcOrders = false;
         }
+      }
       }
       update();
     }
@@ -2665,23 +2702,40 @@ class PharmacyHomeController extends GetxController {
   /// Quotation, where the card's status may have changed (Mark as Reviewed,
   /// quote sent, accept...): the list kept showing the old state (test day
   /// V18).
-  Future<void> refreshVisibleList() async {
+  Future<void> refreshVisibleList({bool quiet = false}) async {
     const prescriptionStatuses = ['', 'under_review', 'reviewed', 'quoted'];
     const prescriptionOrderStatuses = [2, 3, 4, 9];
     const otcOrderStatuses = [1, 2, 3, 4, 9, 10];
     final i = selectedFilterIndex;
     if (!isOtcTab && i < prescriptionStatuses.length) {
       final status = prescriptionStatuses[i];
-      await fetchPharmacyPrescriptions(status: status.isEmpty ? null : status);
+      await fetchPharmacyPrescriptions(
+        status: status.isEmpty ? null : status,
+        quiet: quiet,
+      );
     } else if (!isOtcTab && i - 4 < prescriptionOrderStatuses.length) {
       await fetchPharmacyOrders(
         tab: 'prescription',
         status: prescriptionOrderStatuses[i - 4],
+        quiet: quiet,
       );
     } else if (isOtcTab && i < otcOrderStatuses.length) {
-      await fetchPharmacyOrders(status: otcOrderStatuses[i]);
+      await fetchPharmacyOrders(status: otcOrderStatuses[i], quiet: quiet);
     }
-    await fetchPharmacyHome();
+    await fetchPharmacyHome(quiet: quiet);
+  }
+
+  /// The list on screen, the counters, and the chip where orders arrive on
+  /// their own: a prescription the customer paid moves from Awaiting Payment
+  /// to To Prepare, and a new OTC order lands in New Orders.
+  Future<void> refreshQuietly() async {
+    await Future.wait([
+      refreshVisibleList(quiet: true),
+      if (!isOtcTab && selectedFilterIndex != 4)
+        fetchPharmacyOrders(tab: 'prescription', status: 2, quiet: true),
+      if (isOtcTab && selectedFilterIndex != 0)
+        fetchPharmacyOrders(status: 1, quiet: true),
+    ]);
   }
 
   /// Today's hours from home `screen.welcome` (as the water home reads
