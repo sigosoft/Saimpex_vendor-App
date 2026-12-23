@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/utils/payment_type.dart';
+import 'package:saimpex_vendor/utils/live_refresh.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -47,8 +48,17 @@ class PharmacyHome extends StatefulWidget {
   State<PharmacyHome> createState() => _PharmacyHomeState();
 }
 
-class _PharmacyHomeState extends State<PharmacyHome> {
+class _PharmacyHomeState extends State<PharmacyHome>
+    with LiveRefresh<PharmacyHome> {
   late final PharmacyHomeController controller;
+
+  /// A paid prescription stayed under Awaiting Payment until the list was
+  /// pulled down: nothing reloaded this screen.
+  @override
+  Future<void> refreshLive() => controller.refreshQuietly();
+
+  @override
+  bool get liveRefreshWanted => controller.bottomNavIndex <= 1;
 
   @override
   void initState() {
