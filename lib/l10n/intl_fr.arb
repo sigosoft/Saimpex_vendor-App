@@ -3827,5 +3827,6 @@
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "Ce code-barres est déjà utilisé par un autre produit.",
   "@pharmacyErrBarcodeUsed": {},
-  "pharmacyHomeTotalsPeriod": "Depuis le début · commandes annulées non comptées"
+  "pharmacyHomeTotalsPeriod": "Depuis le début · commandes annulées non comptées",
+  "profileNothingChanged": "Aucune modification pour l'instant."
 }

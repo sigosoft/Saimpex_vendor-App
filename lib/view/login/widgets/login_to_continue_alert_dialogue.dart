@@ -59,10 +59,7 @@ class LoginToContinueAlertDialogue extends StatelessWidget {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       padding: const EdgeInsets.all(7),
-                      child: Image.asset(
-                        'lib/assets/images/close_icon_big.png',
-                        fit: BoxFit.contain,
-                      ),
+                      child: const Icon(Icons.close, size: 15, color: Colors.black87),
                     ),
                     onPressed: () {
                       Navigator.pop(context);

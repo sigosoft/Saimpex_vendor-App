@@ -3920,5 +3920,6 @@
   "@pharmacyErrLowStock": {},
   "pharmacyErrBarcodeUsed": "This barcode is already used by another product.",
   "@pharmacyErrBarcodeUsed": {},
-  "pharmacyHomeTotalsPeriod": "All time · cancelled orders not counted"
+  "pharmacyHomeTotalsPeriod": "All time · cancelled orders not counted",
+  "profileNothingChanged": "Nothing has changed yet."
 }

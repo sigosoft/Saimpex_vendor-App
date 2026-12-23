@@ -2636,6 +2636,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "products": MessageLookupByLibrary.simpleMessage("Produits"),
     "profile": MessageLookupByLibrary.simpleMessage("Profil"),
+    "profileNothingChanged": MessageLookupByLibrary.simpleMessage(
+      "Aucune modification pour l\'instant.",
+    ),
     "qty": MessageLookupByLibrary.simpleMessage("Qté"),
     "qtyLabel": m50,
     "quantity": MessageLookupByLibrary.simpleMessage("Quantité"),

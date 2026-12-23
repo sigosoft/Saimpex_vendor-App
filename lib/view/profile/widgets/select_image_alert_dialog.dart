@@ -54,10 +54,7 @@ class SelectImageAlertDialog extends StatelessWidget {
                           borderRadius: BorderRadius.circular(6),
                         ),
                         padding: const EdgeInsets.all(5),
-                        child: Image.asset(
-                          'lib/assets/images/close_icon_big.png',
-                          fit: BoxFit.contain,
-                        ),
+                        child: const Icon(Icons.close, size: 15, color: Colors.black87),
                       ),
                       onPressed: () {
                         Navigator.pop(context);
@@ -93,11 +90,7 @@ class SelectImageAlertDialog extends StatelessWidget {
                           child: Center(
                             child: Column(
                               children: [
-                                Image.asset(
-                                  'lib/assets/images/gallery.png',
-                                  width: 40,
-                                  height: 40,
-                                ),
+                                const Icon(Icons.photo_library_outlined, size: 40, color: colorPrimary),
                                 SizedBox(height: media.size.height * 0.01),
                                 Text(
                                   S.of(context).gallery,
@@ -132,11 +125,7 @@ class SelectImageAlertDialog extends StatelessWidget {
                           child: Center(
                             child: Column(
                               children: [
-                                Image.asset(
-                                  'lib/assets/images/camera_icon.png',
-                                  width: 40,
-                                  height: 40,
-                                ),
+                                const Icon(Icons.photo_camera_outlined, size: 40, color: colorPrimary),
                                 SizedBox(height: media.size.height * 0.01),
                                 Text(
                                   S.of(context).camera,

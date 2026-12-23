@@ -1,8 +1,7 @@
+import 'package:saimpex_vendor/utils/widgets/name_letter_avatar.dart';
 import 'package:saimpex_vendor/utils/widgets/success_dialog.dart';
-import 'package:saimpex_vendor/utils/vendor_initials.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/utils/vendor_words.dart';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -3305,49 +3304,13 @@ class VendorProfileHeaderCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: MediaQuery.of(context).size.width * 0.2,
-            height: MediaQuery.of(context).size.width * 0.2,
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: const Color(0xFFEEF2FF),
-              borderRadius: BorderRadius.circular(16),
-            ),
-            // VA-13: the logo (users.image) from any server path or URL;
-            // a phone file only when it really exists on the phone; the
-            // initials only when there is no logo or it fails to load.
-            child: Builder(
-              builder: (context) {
-                final initials = Center(
-                  child: Text(
-                    vendorInitials(name),
-                    style: appFont('Rubik',
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: const Color(0xFFFF5216),
-                    ),
-                  ),
-                );
-                final localFile = storeImageLocalFile(imageUrl);
-                final networkUrl = storeImageNetworkUrl(imageUrl);
-                if (localFile == null && networkUrl == null) return initials;
-                return ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: localFile != null
-                      ? Image.file(
-                          localFile,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => initials,
-                        )
-                      : AppNetworkImage(
-                          networkUrl!,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, _, _) => initials,
-                        ),
-                );
-              },
-            ),
+          NameLetterAvatar(
+            name: name,
+            image: imageUrl,
+            size: MediaQuery.of(context).size.width * 0.2,
+            radius: 16,
           ),
+          const SizedBox(height: 10),
           Text(
             name,
             style: appFont('Rubik', 

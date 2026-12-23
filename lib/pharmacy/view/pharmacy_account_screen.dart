@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/utils/widgets/name_letter_avatar.dart';
+import 'package:saimpex_vendor/view/profile/widgets/edit_profile_details_button.dart';
 import 'package:saimpex_vendor/utils/notification_preference.dart';
 import 'package:saimpex_vendor/view/settings/category_requests_screen.dart';
 import 'package:saimpex_vendor/view/settings/order_rules_screen.dart';
@@ -35,7 +37,6 @@ import 'package:saimpex_vendor/view/settings/privacy_policy.dart';
 import 'package:saimpex_vendor/view/settings/terms_and_conditions.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 String _t(String key) {
   return LocalizationService.tr(key);
@@ -813,6 +814,8 @@ class _PharmacyAccountScreenState extends State<PharmacyAccountScreen> {
                           _rawVendorData?['image']?.toString(),
                       isVerified: true,
                     ),
+                    const SizedBox(height: 14),
+                    EditProfileDetailsButton(onReturn: _fetchPharmacyProfile),
                     const SizedBox(height: 10),
                     Text(
                       _t('Language'),
@@ -1239,7 +1242,7 @@ class _ProfileCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 4),
-          _LogoBadge(imageUrl: imageUrl),
+          NameLetterAvatar(name: name, image: imageUrl, size: 112),
           const SizedBox(height: 12),
           Text(
             name,
@@ -1298,46 +1301,6 @@ class _ProfileCard extends StatelessWidget {
           ],
         ],
       ),
-    );
-  }
-}
-
-class _LogoBadge extends StatelessWidget {
-  const _LogoBadge({this.imageUrl});
-
-  final String? imageUrl;
-
-  @override
-  Widget build(BuildContext context) {
-    final String? fullUrl = imageUrl != null && imageUrl!.trim().isNotEmpty
-        ? (imageUrl!.startsWith('http')
-              ? imageUrl
-              : '${ApiConfigs.IMAGE_URL}$imageUrl')
-        : null;
-
-    if (fullUrl != null) {
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: AppNetworkImage(
-          fullUrl,
-          width: 112,
-          height: 112,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Image.asset(
-            'lib/pharmacy/Assets/images/profile_iconimage.png',
-            width: 112,
-            height: 112,
-            fit: BoxFit.contain,
-          ),
-        ),
-      );
-    }
-
-    return Image.asset(
-      'lib/pharmacy/Assets/images/profile_iconimage.png',
-      width: 112,
-      height: 112,
-      fit: BoxFit.contain,
     );
   }
 }

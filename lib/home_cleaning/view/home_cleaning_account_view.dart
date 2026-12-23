@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/utils/widgets/name_letter_avatar.dart';
+import 'package:saimpex_vendor/view/profile/widgets/edit_profile_details_button.dart';
 import 'package:saimpex_vendor/utils/notification_preference.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_account_screens.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_kind.dart';
@@ -25,7 +27,6 @@ import 'package:saimpex_vendor/water/view/account/business_settings_view.dart';
 import 'package:saimpex_vendor/water/view/account/coupons_view.dart';
 import 'package:saimpex_vendor/water/view/account/received_payouts_view.dart';
 import 'package:saimpex_vendor/water/view/account/store_profile_view.dart';
-import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class HomeCleaningAccountView extends StatefulWidget {
   const HomeCleaningAccountView({super.key, required this.controller});
@@ -361,6 +362,8 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
                       padding: const EdgeInsets.fromLTRB(16, 6, 16, 24),
                       children: [
                         _buildProfileCard(),
+                        const SizedBox(height: 14),
+                        EditProfileDetailsButton(onReturn: _loadProfile),
                         const SizedBox(height: 18),
                         _buildLanguageSection(),
                         const SizedBox(height: 18),
@@ -500,18 +503,9 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
         _text(vendor?['name']) ??
         '';
     final image = _text(vendor?['image']);
-    final imageUrl = image == null
-        ? null
-        : (image.startsWith('http') ? image : '${ApiConfigs.IMAGE_URL}$image');
     final totalReviews = int.tryParse('${vendor?['total_reviews'] ?? 0}') ?? 0;
     final rating = double.tryParse('${vendor?['rating'] ?? ''}');
     final isActive = vendor?['status']?.toString() == '1';
-    const imagePlaceholder = Icon(
-      Icons.storefront_outlined,
-      color: HomeCleaningAccountView._orange,
-      size: 30,
-    );
-
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
@@ -532,22 +526,11 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
           Stack(
             clipBehavior: Clip.none,
             children: [
-              Container(
-                width: 68,
-                height: 68,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF7F7F8),
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: const Color(0xFFE8E8E8)),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: imageUrl == null
-                    ? imagePlaceholder
-                    : AppNetworkImage(
-                        imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, _, _) => imagePlaceholder,
-                      ),
+              NameLetterAvatar(
+                name: storeName,
+                image: image,
+                size: 68,
+                radius: 18,
               ),
               if (isActive)
                 Positioned(

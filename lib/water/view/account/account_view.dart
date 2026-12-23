@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/utils/widgets/name_letter_avatar.dart';
+import 'package:saimpex_vendor/view/profile/widgets/edit_profile_details_button.dart';
 import 'package:saimpex_vendor/water/core/water_api.dart';
 import 'package:saimpex_vendor/view/settings/category_requests_screen.dart';
 import 'package:saimpex_vendor/view/settings/order_rules_screen.dart';
@@ -14,7 +16,6 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/login/login.dart';
 import 'package:saimpex_vendor/water/controller/account_controller.dart';
-import 'package:saimpex_vendor/water/core/constants/app_assets.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 import 'package:saimpex_vendor/water/view/account/store_profile_view.dart';
 import 'package:saimpex_vendor/water/view/account/business_settings_view.dart';
@@ -29,7 +30,6 @@ import 'package:saimpex_vendor/water/view/account/terms_conditions_view.dart';
 import 'package:saimpex_vendor/water/view/account/privacy_security_view.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
-import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key, this.embedded = false});
@@ -393,6 +393,8 @@ class _AccountViewState extends State<AccountView> {
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 28),
               children: [
                 _ProfileCard(controller: controller),
+                const SizedBox(height: 14),
+                EditProfileDetailsButton(onReturn: controller.fetchProfile),
                 const SizedBox(height: 18),
                 _SectionLabel(S.of(context).language),
                 const SizedBox(height: 10),
@@ -752,21 +754,7 @@ class _ProfileCard extends StatelessWidget {
       ),
       child: Column(
         children: [
-          SizedBox(
-            width: 118,
-            height: 118,
-            child: image.isNotEmpty
-                ? ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: AppNetworkImage(
-                      image,
-                      fit: BoxFit.cover,
-                      filterQuality: FilterQuality.high,
-                      errorBuilder: (_, _, _) => _errorPlaceholder(),
-                    ),
-                  )
-                : _errorPlaceholder(),
-          ),
+          NameLetterAvatar(name: name, image: image, size: 118),
           if (name.isNotEmpty) ...[
             const SizedBox(height: 14),
             Text(
@@ -830,30 +818,6 @@ class _ProfileCard extends StatelessWidget {
             ),
           ],
         ],
-      ),
-    );
-  }
-
-  Widget _errorPlaceholder() {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.fieldBorder),
-      ),
-      // Store mark, not the pharmacy cross (V18).
-      alignment: Alignment.center,
-      child: Image.asset(
-        AppAssets.shopOpenIcon,
-        width: 44,
-        height: 44,
-        color: AppColors.primaryOrange,
-        colorBlendMode: BlendMode.srcIn,
-        errorBuilder: (_, _, _) => const Icon(
-          Icons.storefront_outlined,
-          color: AppColors.primaryOrange,
-          size: 40,
-        ),
       ),
     );
   }

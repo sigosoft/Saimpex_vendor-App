@@ -108,12 +108,7 @@ class OtpVerficationAlertDialog extends StatelessWidget {
               child: IconButton(
                 padding: const EdgeInsets.fromLTRB(26, 8, 3, 21),
                 constraints: const BoxConstraints(),
-                icon: Image.asset(
-                  'lib/assets/images/close_icon_big.png',
-                  width: 15,
-                  height: 15,
-                  fit: BoxFit.contain,
-                ),
+                icon: const Icon(Icons.close, size: 15, color: Colors.black87),
                 onPressed: () {
                   Navigator.pop(context);
                 },
