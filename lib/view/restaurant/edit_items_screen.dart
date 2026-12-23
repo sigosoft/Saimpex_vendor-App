@@ -26,6 +26,9 @@ class _VariantItemModel {
   XFile? imageFile;
   String? assetPath;
   String? imageUrl;
+
+  /// The photo was deleted with the bin icon.
+  bool imageRemoved = false;
   final TextEditingController nameCtrl;
   final TextEditingController priceCtrl;
   String selectionRequirement;
@@ -279,6 +282,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                   price: num.parse(v.priceCtrl.text.trim()),
                   selectionRequirement: v.selectionRequirement.toLowerCase(),
                   imagePath: v.imageFile?.path,
+                  removeImage: v.imageRemoved && v.imageFile == null,
                 ))
             .toList();
     if (isVariantsEnabled && validVariants.isEmpty) {
@@ -1290,6 +1294,7 @@ class _EditItemsScreenState extends State<EditItemsScreen> {
                                               item.imageFile = null;
                                               item.assetPath = null;
                                               item.imageUrl = null;
+                                              item.imageRemoved = true;
                                             });
                                           },
                                           child: const Icon(
