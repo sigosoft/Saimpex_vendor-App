@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/pharmacy/model/pharmacy_order_stage.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/utils/live_refresh.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
@@ -1023,6 +1024,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
             partnerName: item.deliveryBoyName,
+            pickedUp: isPickedUpStage(item.status),
             orderId: rawId,
             prescriptionId: item.prescriptionId,
             phone: item.phone,
@@ -1322,6 +1324,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
             accepted: false,
             preparing: false,
             ready: true,
+            pickedUp: isPickedUpStage(order.status),
             delivered: false,
             partnerName: order.deliveryBoyName,
             itemsSummary: _otcItemsSummary(context, order.displayItemsCount, order.displayTotal),
@@ -3831,6 +3834,7 @@ class _ReadyCard extends StatelessWidget {
     this.orderCode = '',
     this.timeAgo = '',
     this.partnerName,
+    this.pickedUp = false,
     this.isSelfPickup = false,
     this.prescriptionId,
     this.orderId,
@@ -3845,6 +3849,7 @@ class _ReadyCard extends StatelessWidget {
   final String orderCode;
   final String timeAgo;
   final String? partnerName;
+  final bool pickedUp;
   final bool isSelfPickup;
   final int? prescriptionId;
 
@@ -3960,7 +3965,10 @@ class _ReadyCard extends StatelessWidget {
                               borderRadius: BorderRadius.circular(20),
                             ),
                             child: Text(
-                              S.of(context).ready.toUpperCase(),
+                              (pickedUp
+                                      ? S.of(context).pickedUp
+                                      : S.of(context).ready)
+                                  .toUpperCase(),
                               style: const TextStyle(
                                 color: Colors.white,
                                 fontSize: 9,
@@ -4917,6 +4925,7 @@ class _OtcNewOrderCard extends StatelessWidget {
     this.accepted = false,
     this.preparing = false,
     this.ready = false,
+    this.pickedUp = false,
     this.delivered = false,
     this.cancelled = false,
     this.partnerName,
@@ -4950,6 +4959,7 @@ class _OtcNewOrderCard extends StatelessWidget {
   final bool accepted;
   final bool preparing;
   final bool ready;
+  final bool pickedUp;
   final bool delivered;
   final bool cancelled;
   final String? partnerName;
@@ -5086,6 +5096,8 @@ class _OtcNewOrderCard extends StatelessWidget {
                                   ? S.of(context).cancelled.toUpperCase()
                                   : (delivered
                                         ? S.of(context).delivered.toUpperCase()
+                                        : pickedUp
+                                        ? S.of(context).pickedUp.toUpperCase()
                                         : ready
                                         ? S.of(context).ready.toUpperCase()
                                         : preparing

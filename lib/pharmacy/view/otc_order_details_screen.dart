@@ -12,6 +12,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
     this.preparing = false,
     this.ready = false,
     this.partnerAssigned = false,
+    this.pickedUp = false,
     this.delivered = false,
     this.cancelled = false,
     this.isLoading = false,
@@ -48,6 +49,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
   final bool preparing;
   final bool ready;
   final bool partnerAssigned;
+  final bool pickedUp;
   final bool delivered;
   final bool cancelled;
   final bool isLoading;
@@ -377,8 +379,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
       ),
       _TimelineStep(
         title: S.current.pharmacyOtcPartnerAssigned,
-        // No log time for these two steps; the "ready" time was repeated
-        // here, so they show no time.
+        // No time: the "ready" time was repeated here.
         subtitle: null,
         icon: Icons.delivery_dining,
         customIcon: _TimelineCustomIcon.scooter,
@@ -386,9 +387,9 @@ class _OtcOrderDetailsPage extends StatelessWidget {
       ),
       _TimelineStep(
         title: S.current.pharmacyOtcPickedUpByRider,
-        subtitle: null,
+        subtitle: getLogTime(7),
         icon: Icons.check_rounded,
-        completed: delivered,
+        completed: pickedUp || delivered,
       ),
       _TimelineStep(
         title: S.current.pharmacyOtcOrderDelivered,
