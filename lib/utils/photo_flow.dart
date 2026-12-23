@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
+import 'package:saimpex_vendor/utils/repeated_photo.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 /// One place for what happens to a photo after the vendor picks it:
@@ -18,6 +19,21 @@ import 'package:saimpex_vendor/utils/utils.dart';
 ///
 /// Returns null when the vendor cancels the crop.
 Future<XFile?> cropAndEnhance(
+  BuildContext context,
+  XFile picked, {
+  bool enhance = true,
+}) async {
+  final result = await _cropAndEnhance(context, picked, enhance: enhance);
+  if (result != null) {
+    await rememberPickedPhoto(
+      pickedPath: picked.path,
+      uploadPath: result.path,
+    );
+  }
+  return result;
+}
+
+Future<XFile?> _cropAndEnhance(
   BuildContext context,
   XFile picked, {
   bool enhance = true,
