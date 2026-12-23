@@ -54,7 +54,13 @@ class BatchTripCard extends StatefulWidget {
   State<BatchTripCard> createState() => BatchTripCardState();
 }
 
-class BatchTripCardState extends State<BatchTripCard> {
+class BatchTripCardState extends State<BatchTripCard>
+    with AutomaticKeepAliveClientMixin {
+  /// Keeps refreshing while scrolled out of view: laundry's button at the
+  /// bottom of the page depends on it.
+  @override
+  bool get wantKeepAlive => true;
+
   static const _every = Duration(seconds: 30);
   static const _green = Color(0xFF16A34A);
   static const _grey = Color(0xFF9CA3AF);
@@ -136,6 +142,7 @@ class BatchTripCardState extends State<BatchTripCard> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final trip = _trip;
     if (trip == null || trip.orders.isEmpty) return const SizedBox.shrink();
     final s = S.of(context);
