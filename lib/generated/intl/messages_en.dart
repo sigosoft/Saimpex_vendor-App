@@ -531,6 +531,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "callFailed": MessageLookupByLibrary.simpleMessage(
       "The call could not be connected",
     ),
+    "callFullScreenBody": MessageLookupByLibrary.simpleMessage(
+      "Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.",
+    ),
+    "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
+      "Show calls on the lock screen",
+    ),
     "callInApp": MessageLookupByLibrary.simpleMessage("Call in app"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "Allow microphone access in Settings to make calls.",

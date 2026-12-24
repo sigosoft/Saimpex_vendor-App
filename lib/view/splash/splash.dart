@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:saimpex_vendor/calls/call_permissions.dart';
+import 'package:saimpex_vendor/calls/call_system.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/utils/widgets/common_background.dart';
 import '../../utils/utils.dart';
@@ -33,6 +35,12 @@ class _SplashState extends State<Splash> {
         DioClient().updateToken(token.toString());
       }
       await VendorAppRouter.goToSelectedApp();
+      // Accept was tapped on a driver's call while the app was closed: join it.
+      // Then, once, ask for lock-screen calls (Android 14+).
+      Future.delayed(const Duration(milliseconds: 600), () async {
+        await CallSystem.resumeAcceptedCall();
+        await CallPermissions.ensureFullScreenCalls();
+      });
     } else {
       Get.offAll(() => LoginScreen());
     }

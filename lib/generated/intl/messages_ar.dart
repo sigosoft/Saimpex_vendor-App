@@ -524,6 +524,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "callEndConfirmYes": MessageLookupByLibrary.simpleMessage("إنهاء المكالمة"),
     "callEnded": MessageLookupByLibrary.simpleMessage("انتهت المكالمة"),
     "callFailed": MessageLookupByLibrary.simpleMessage("تعذر إجراء المكالمة"),
+    "callFullScreenBody": MessageLookupByLibrary.simpleMessage(
+      "اسمح لـ SAIMPEX بعرض شاشة المكالمة عندما يتصل بك سائق وهاتفك مقفل. وإلا ستصلك إشعارات فقط.",
+    ),
+    "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
+      "إظهار المكالمات على شاشة القفل",
+    ),
     "callInApp": MessageLookupByLibrary.simpleMessage("اتصال داخل التطبيق"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "اسمح بالوصول إلى الميكروفون من الإعدادات لإجراء المكالمات.",

@@ -3901,5 +3901,9 @@
   "callUsingPhone": "لا يوجد اتصال بالإنترنت. جارٍ فتح مكالمة هاتفية بدلاً من ذلك…",
   "@callUsingPhone": {},
   "callInApp": "اتصال داخل التطبيق",
-  "@callInApp": {}
+  "@callInApp": {},
+  "callFullScreenTitle": "إظهار المكالمات على شاشة القفل",
+  "@callFullScreenTitle": {},
+  "callFullScreenBody": "اسمح لـ SAIMPEX بعرض شاشة المكالمة عندما يتصل بك سائق وهاتفك مقفل. وإلا ستصلك إشعارات فقط.",
+  "@callFullScreenBody": {}
 }

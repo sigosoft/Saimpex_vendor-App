@@ -3902,5 +3902,9 @@
   "callUsingPhone": "Pas de connexion internet. Ouverture d’un appel téléphonique…",
   "@callUsingPhone": {},
   "callInApp": "Appeler dans l’appli",
-  "@callInApp": {}
+  "@callInApp": {},
+  "callFullScreenTitle": "Afficher les appels sur l’écran verrouillé",
+  "@callFullScreenTitle": {},
+  "callFullScreenBody": "Autorisez SAIMPEX à afficher l’écran d’appel quand un livreur vous appelle et que votre téléphone est verrouillé. Sinon, vous ne recevez qu’une notification.",
+  "@callFullScreenBody": {}
 }
