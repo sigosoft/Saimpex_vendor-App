@@ -23,6 +23,7 @@ import 'package:saimpex_vendor/utils/printing/order_print_service.dart';
 import '../../configs/ApiConfigs.dart';
 import '../../controller/order_details_controller.dart';
 import '../../generated/l10n.dart';
+import 'package:saimpex_vendor/calls/call_manager.dart';
 // ignore: unused_import
 import '../../model/OrderDetailsModel.dart';
 import '../../utils/widgets/custom_app_bar.dart';
@@ -2285,6 +2286,40 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                 ),
               ),
             ],
+          ),
+          // Free internet call to the driver inside the app (Agora). With no
+          // internet, or when the call cannot be set up, it opens the phone dialer
+          // with the driver's number instead (CallManager).
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            height: 40,
+            child: ElevatedButton.icon(
+              onPressed: () => CallManager.to.startOutgoing(
+                orderId: int.tryParse(widget.orderId) ?? 0,
+                name: name.trim() == 'null' ? '' : name.trim(),
+                image: image.trim() == 'null' ? '' : image.trim(),
+                phone: (phone ?? '').trim().isEmpty || phone == 'null'
+                    ? ''
+                    : _dialNumber(countryCode, phone ?? ''),
+              ),
+              icon: const Icon(Icons.call_rounded, size: 16, color: Colors.white),
+              label: Text(
+                S.of(context).callInApp,
+                style: appFont('Rubik',
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.white,
+                ),
+              ),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: const Color(0xFFFF5216),
+                elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+            ),
           ),
           // Phone (tap to call) and a button that opens the in-app chat with the
           // driver. Hidden when the order detail sends no driver phone.
