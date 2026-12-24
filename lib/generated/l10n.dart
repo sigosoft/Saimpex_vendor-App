@@ -16702,6 +16702,236 @@ class S {
       args: [],
     );
   }
+
+  /// `Calling…`
+  String get callCalling {
+    return Intl.message('Calling…', name: 'callCalling', desc: '', args: []);
+  }
+
+  /// `Ringing…`
+  String get callRinging {
+    return Intl.message('Ringing…', name: 'callRinging', desc: '', args: []);
+  }
+
+  /// `Connecting…`
+  String get callConnecting {
+    return Intl.message(
+      'Connecting…',
+      name: 'callConnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reconnecting…`
+  String get callReconnecting {
+    return Intl.message(
+      'Reconnecting…',
+      name: 'callReconnecting',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call ended`
+  String get callEnded {
+    return Intl.message('Call ended', name: 'callEnded', desc: '', args: []);
+  }
+
+  /// `User is busy`
+  String get callUserBusy {
+    return Intl.message(
+      'User is busy',
+      name: 'callUserBusy',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No answer`
+  String get callNoAnswer {
+    return Intl.message('No answer', name: 'callNoAnswer', desc: '', args: []);
+  }
+
+  /// `Call declined`
+  String get callDeclined {
+    return Intl.message(
+      'Call declined',
+      name: 'callDeclined',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Poor connection`
+  String get callPoorConnection {
+    return Intl.message(
+      'Poor connection',
+      name: 'callPoorConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The call could not be connected`
+  String get callFailed {
+    return Intl.message(
+      'The call could not be connected',
+      name: 'callFailed',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Mute`
+  String get callMute {
+    return Intl.message('Mute', name: 'callMute', desc: '', args: []);
+  }
+
+  /// `Speaker`
+  String get callSpeaker {
+    return Intl.message('Speaker', name: 'callSpeaker', desc: '', args: []);
+  }
+
+  /// `End`
+  String get callEnd {
+    return Intl.message('End', name: 'callEnd', desc: '', args: []);
+  }
+
+  /// `Order {code}`
+  String callOrder(String code) {
+    return Intl.message(
+      'Order $code',
+      name: 'callOrder',
+      desc: '',
+      args: [code],
+    );
+  }
+
+  /// `Microphone needed`
+  String get callMicTitle {
+    return Intl.message(
+      'Microphone needed',
+      name: 'callMicTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `SAIMPEX uses the microphone only during the call so you can talk to the driver. Calls are not recorded and phone numbers are never shared.`
+  String get callMicRationale {
+    return Intl.message(
+      'SAIMPEX uses the microphone only during the call so you can talk to the driver. Calls are not recorded and phone numbers are never shared.',
+      name: 'callMicRationale',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow microphone access in Settings to make calls.`
+  String get callMicDenied {
+    return Intl.message(
+      'Allow microphone access in Settings to make calls.',
+      name: 'callMicDenied',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open settings`
+  String get callOpenSettings {
+    return Intl.message(
+      'Open settings',
+      name: 'callOpenSettings',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get callNotNow {
+    return Intl.message('Not now', name: 'callNotNow', desc: '', args: []);
+  }
+
+  /// `Continue`
+  String get callContinue {
+    return Intl.message('Continue', name: 'callContinue', desc: '', args: []);
+  }
+
+  /// `End this call?`
+  String get callEndConfirm {
+    return Intl.message(
+      'End this call?',
+      name: 'callEndConfirm',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `End call`
+  String get callEndConfirmYes {
+    return Intl.message(
+      'End call',
+      name: 'callEndConfirmYes',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancel`
+  String get callCancel {
+    return Intl.message('Cancel', name: 'callCancel', desc: '', args: []);
+  }
+
+  /// `You are already on a call.`
+  String get callAlreadyInCall {
+    return Intl.message(
+      'You are already on a call.',
+      name: 'callAlreadyInCall',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Free call over the internet. Phone numbers stay private.`
+  String get callPrivacyNote {
+    return Intl.message(
+      'Free call over the internet. Phone numbers stay private.',
+      name: 'callPrivacyNote',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Driver`
+  String get callDriver {
+    return Intl.message('Driver', name: 'callDriver', desc: '', args: []);
+  }
+
+  /// `Call by phone`
+  String get callByPhone {
+    return Intl.message(
+      'Call by phone',
+      name: 'callByPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No internet connection. Opening a phone call instead…`
+  String get callUsingPhone {
+    return Intl.message(
+      'No internet connection. Opening a phone call instead…',
+      name: 'callUsingPhone',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call in app`
+  String get callInApp {
+    return Intl.message('Call in app', name: 'callInApp', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
