@@ -16908,6 +16908,36 @@ class S {
     return Intl.message('Driver', name: 'callDriver', desc: '', args: []);
   }
 
+  /// `Internet call not working`
+  String get callSwitchTitle {
+    return Intl.message(
+      'Internet call not working',
+      name: 'callSwitchTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The internet call could not connect. Do you want to switch to a direct phone call?`
+  String get callSwitchBody {
+    return Intl.message(
+      'The internet call could not connect. Do you want to switch to a direct phone call?',
+      name: 'callSwitchBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call directly`
+  String get callSwitchYes {
+    return Intl.message(
+      'Call directly',
+      name: 'callSwitchYes',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Call by phone`
   String get callByPhone {
     return Intl.message(
@@ -16928,9 +16958,9 @@ class S {
     );
   }
 
-  /// `Call in app`
+  /// `Call`
   String get callInApp {
-    return Intl.message('Call in app', name: 'callInApp', desc: '', args: []);
+    return Intl.message('Call', name: 'callInApp', desc: '', args: []);
   }
 
   /// `Show calls on the lock screen`

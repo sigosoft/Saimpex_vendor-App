@@ -2288,70 +2288,46 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
             ],
           ),
           // Free internet call to the driver inside the app (Agora). With no
-          // internet, or when the call cannot be set up, it opens the phone dialer
-          // with the driver's number instead (CallManager).
+          // internet, or when the call cannot be set up, it asks whether to switch
+          // to a direct phone call (CallManager). The driver's number is not shown.
           const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            height: 40,
-            child: ElevatedButton.icon(
-              onPressed: () => CallManager.to.startOutgoing(
-                orderId: int.tryParse(widget.orderId) ?? 0,
-                name: name.trim() == 'null' ? '' : name.trim(),
-                image: image.trim() == 'null' ? '' : image.trim(),
-                phone: (phone ?? '').trim().isEmpty || phone == 'null'
-                    ? ''
-                    : _dialNumber(countryCode, phone ?? ''),
-              ),
-              icon: const Icon(Icons.call_rounded, size: 16, color: Colors.white),
-              label: Text(
-                S.of(context).callInApp,
-                style: appFont('Rubik',
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFFFF5216),
-                elevation: 0,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-            ),
-          ),
-          // Phone (tap to call) and a button that opens the in-app chat with the
-          // driver. Hidden when the order detail sends no driver phone.
-          if ((phone ?? '').trim().isNotEmpty && phone != 'null') ...[
-            const SizedBox(height: 16),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                InkWell(
-                  onTap: () => launchUrl(
-                    Uri.parse("tel:${_dialNumber(countryCode, phone ?? "")}"),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(
-                        Icons.phone_outlined,
-                        size: 16,
-                        color: Color(0xFFFF5216),
+          Row(
+            children: [
+              Expanded(
+                child: SizedBox(
+                  height: 40,
+                  child: ElevatedButton.icon(
+                    onPressed: () => CallManager.to.startOutgoing(
+                      orderId: int.tryParse(widget.orderId) ?? 0,
+                      name: name.trim() == 'null' ? '' : name.trim(),
+                      image: image.trim() == 'null' ? '' : image.trim(),
+                      phone: (phone ?? '').trim().isEmpty || phone == 'null'
+                          ? ''
+                          : _dialNumber(countryCode, phone ?? ''),
+                    ),
+                    icon: const Icon(Icons.call_rounded, size: 16, color: Colors.white),
+                    label: Text(
+                      S.of(context).callInApp,
+                      style: appFont('Rubik',
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.white,
                       ),
-                      const SizedBox(width: 8),
-                      Text(
-                        _dialNumber(countryCode, phone ?? ""),
-                        textDirection: TextDirection.ltr,
-                        style: appFont('Rubik',
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFF1E293B),
-                        ),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFFFF5216),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
-                    ],
+                    ),
                   ),
                 ),
+              ),
+              // Opens the in-app chat with the driver. Hidden when the order
+              // detail sends no driver phone.
+              if ((phone ?? '').trim().isNotEmpty && phone != 'null') ...[
+                const SizedBox(width: 12),
                 InkWell(
                   onTap: () => _openDriverChat(
                     driverUserId: driverUserId,
@@ -2373,8 +2349,8 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                   ),
                 ),
               ],
-            ),
-          ],
+            ],
+          ),
         ],
       ),
     );

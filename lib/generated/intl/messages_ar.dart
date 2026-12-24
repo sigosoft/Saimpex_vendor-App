@@ -530,7 +530,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
       "إظهار المكالمات على شاشة القفل",
     ),
-    "callInApp": MessageLookupByLibrary.simpleMessage("اتصال داخل التطبيق"),
+    "callInApp": MessageLookupByLibrary.simpleMessage("اتصال"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "اسمح بالوصول إلى الميكروفون من الإعدادات لإجراء المكالمات.",
     ),
@@ -552,6 +552,13 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "callRinging": MessageLookupByLibrary.simpleMessage("يرن…"),
     "callSpeaker": MessageLookupByLibrary.simpleMessage("مكبر الصوت"),
+    "callSwitchBody": MessageLookupByLibrary.simpleMessage(
+      "تعذر اتصال مكالمة الإنترنت. هل تريد التحويل إلى مكالمة هاتفية مباشرة؟",
+    ),
+    "callSwitchTitle": MessageLookupByLibrary.simpleMessage(
+      "مكالمة الإنترنت لا تعمل",
+    ),
+    "callSwitchYes": MessageLookupByLibrary.simpleMessage("اتصال مباشر"),
     "callUs": MessageLookupByLibrary.simpleMessage("اتصل بنا"),
     "callUserBusy": MessageLookupByLibrary.simpleMessage("المستخدم مشغول"),
     "callUsingPhone": MessageLookupByLibrary.simpleMessage(

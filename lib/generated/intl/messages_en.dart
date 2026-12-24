@@ -537,7 +537,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
       "Show calls on the lock screen",
     ),
-    "callInApp": MessageLookupByLibrary.simpleMessage("Call in app"),
+    "callInApp": MessageLookupByLibrary.simpleMessage("Call"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "Allow microphone access in Settings to make calls.",
     ),
@@ -559,6 +559,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "callReconnecting": MessageLookupByLibrary.simpleMessage("Reconnecting…"),
     "callRinging": MessageLookupByLibrary.simpleMessage("Ringing…"),
     "callSpeaker": MessageLookupByLibrary.simpleMessage("Speaker"),
+    "callSwitchBody": MessageLookupByLibrary.simpleMessage(
+      "The internet call could not connect. Do you want to switch to a direct phone call?",
+    ),
+    "callSwitchTitle": MessageLookupByLibrary.simpleMessage(
+      "Internet call not working",
+    ),
+    "callSwitchYes": MessageLookupByLibrary.simpleMessage("Call directly"),
     "callUs": MessageLookupByLibrary.simpleMessage("Call us"),
     "callUserBusy": MessageLookupByLibrary.simpleMessage("User is busy"),
     "callUsingPhone": MessageLookupByLibrary.simpleMessage(
