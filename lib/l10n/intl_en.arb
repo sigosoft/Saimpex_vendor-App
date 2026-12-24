@@ -3995,5 +3995,9 @@
   "callUsingPhone": "No internet connection. Opening a phone call instead…",
   "@callUsingPhone": {},
   "callInApp": "Call in app",
-  "@callInApp": {}
+  "@callInApp": {},
+  "callFullScreenTitle": "Show calls on the lock screen",
+  "@callFullScreenTitle": {},
+  "callFullScreenBody": "Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.",
+  "@callFullScreenBody": {}
 }

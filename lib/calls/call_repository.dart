@@ -35,6 +35,20 @@ class CallRepository {
     );
   }
 
+  /// The vendor answers a call from the driver (incoming ring, Accept).
+  Future<({CallInfo call, AgoraJoin agora})> accept(int callId) async =>
+      _withToken(await _post('calls/$callId/accept', await deviceInfo()));
+
+  /// Decline. [busy]: the vendor is already on another call.
+  Future<CallInfo> reject(int callId, {bool busy = false}) async =>
+      _call(await _post('calls/$callId/reject', {if (busy) 'reason': 'busy'}));
+
+  /// iOS PushKit token, so the server can ring the phone while the app is
+  /// closed. An empty token clears it (before logout).
+  Future<void> saveVoipToken(String token) async {
+    await _post('calls/voipToken', {'voip_token': token});
+  }
+
   Future<CallInfo> cancel(int callId, {bool noAnswer = false}) async => _call(
     await _post('calls/$callId/cancel', {if (noAnswer) 'reason': 'no_answer'}),
   );

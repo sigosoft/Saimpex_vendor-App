@@ -581,6 +581,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "callFailed": MessageLookupByLibrary.simpleMessage(
       "L\'appel n\'a pas pu être établi",
     ),
+    "callFullScreenBody": MessageLookupByLibrary.simpleMessage(
+      "Autorisez SAIMPEX à afficher l’écran d’appel quand un livreur vous appelle et que votre téléphone est verrouillé. Sinon, vous ne recevez qu’une notification.",
+    ),
+    "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
+      "Afficher les appels sur l’écran verrouillé",
+    ),
     "callInApp": MessageLookupByLibrary.simpleMessage("Appeler dans l’appli"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "Autorisez l\'accès au microphone dans les Réglages pour passer des appels.",
@@ -4381,9 +4387,10 @@ class MessageLookup extends MessageLookupByLibrary {
       "Votre commande a été reçue",
     ),
     "yourOrders": MessageLookupByLibrary.simpleMessage("Vos commandes"),
-    "yourTrustedFoodGroceryDeliveryPartner": MessageLookupByLibrary.simpleMessage(
-      "Votre partenaire de confiance pour la livraison de nourriture et d’épicerie",
-    ),
+    "yourTrustedFoodGroceryDeliveryPartner":
+        MessageLookupByLibrary.simpleMessage(
+          "Votre partenaire de confiance pour la livraison de nourriture et d’épicerie",
+        ),
     "zestyChickenBurger": MessageLookupByLibrary.simpleMessage(
       "Zesty Chicken Burger",
     ),

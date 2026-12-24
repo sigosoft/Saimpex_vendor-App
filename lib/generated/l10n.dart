@@ -1,6 +1,7 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -4876,8 +4877,7 @@ class S {
   get imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg {
     return Intl.message(
       'Image file names must start with restaurant/menus/{filename.extension} (e.g., restaurant/menus/pizza.jpg).',
-      name:
-          'imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg',
+      name: 'imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg',
       desc: '',
       args: [],
     );
@@ -16931,6 +16931,26 @@ class S {
   /// `Call in app`
   String get callInApp {
     return Intl.message('Call in app', name: 'callInApp', desc: '', args: []);
+  }
+
+  /// `Show calls on the lock screen`
+  String get callFullScreenTitle {
+    return Intl.message(
+      'Show calls on the lock screen',
+      name: 'callFullScreenTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.`
+  String get callFullScreenBody {
+    return Intl.message(
+      'Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.',
+      name: 'callFullScreenBody',
+      desc: '',
+      args: [],
+    );
   }
 }
 

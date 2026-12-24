@@ -1,4 +1,6 @@
 import 'package:saimpex_vendor/utils/push_kind.dart';
+import 'package:saimpex_vendor/calls/call_manager.dart';
+import 'package:saimpex_vendor/calls/call_system.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:saimpex_vendor/view/support/support_chat.dart';
 import 'package:saimpex_vendor/view/chat/OrderDriverChat.dart';
@@ -6,6 +8,7 @@ import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:audioplayers/audioplayers.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show Platform;
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -46,9 +49,63 @@ Future<void> _storeNotificationData(Map<String, dynamic> data) async {
   }
 }
 
+/// In-app call pushes (data only, no `notification` part): `incoming_call`
+/// rings through the system call screen, `call_update` ends or updates it.
+/// Returns true when the push was a call push. The same push is ignored when it
+/// comes twice within seconds (setNotifications can run more than once, which
+/// registers a second listener).
+bool handleCallPush(Map<String, dynamic> data, {required bool foreground}) {
+  final type = data['type'];
+  if (type != 'incoming_call' && type != 'call_update') return false;
+  if (_isDuplicateCallPush(data)) return true;
+  switch (type) {
+    case 'incoming_call':
+      // iOS rings through PushKit (AppDelegate), not through FCM.
+      if (Platform.isIOS && !foreground) return true;
+      unawaited(CallSystem.showIncoming(data));
+      return true;
+    case 'call_update':
+      if (foreground && Get.isRegistered<CallManager>()) {
+        CallManager.to.onCallUpdate(data);
+      } else {
+        unawaited(CallSystem.onUpdate(data));
+      }
+      return true;
+  }
+  return true;
+}
+
+final Map<String, DateTime> _recentCallPushes = {};
+
+bool _isDuplicateCallPush(Map<String, dynamic> data) {
+  final now = DateTime.now();
+  _recentCallPushes.removeWhere(
+    (_, at) => now.difference(at) > const Duration(seconds: 8),
+  );
+  final key = '${data['type']}:${data['uuid']}:${data['status']}';
+  if (_recentCallPushes.containsKey(key)) return true;
+  _recentCallPushes[key] = now;
+  return false;
+}
+
+bool _isCallPush(Map<String, dynamic> data) =>
+    data['type'] == 'incoming_call' || data['type'] == 'call_update';
+
 /// Background handler
+@pragma('vm:entry-point')
 Future<void> onBackgroundMessage(RemoteMessage message) async {
   await Firebase.initializeApp();
+  // Calls: awaited, since Android may stop this isolate as soon as the
+  // handler returns, before the system call screen is shown.
+  switch (message.data['type']) {
+    case 'incoming_call':
+      if (Platform.isIOS) return; // iOS rings through PushKit
+      await CallSystem.showIncoming(message.data);
+      return;
+    case 'call_update':
+      await CallSystem.onUpdate(message.data);
+      return;
+  }
   await savename("noti_count", "1");
   // Save flag to indicate notification came in background
   await savename("pending_notification", "1");
@@ -185,8 +242,19 @@ class FCM {
     // Background handler
     FirebaseMessaging.onBackgroundMessage(onBackgroundMessage);
 
+    // In-app calls: system call screen events. A failure here must not stop
+    // the rest of the notification setup.
+    try {
+      await CallSystem.init();
+    } catch (e) {
+      debugPrint('Call system not started: $e');
+    }
+
     // Foreground messages
     FirebaseMessaging.onMessage.listen((message) async {
+      // Call pushes carry an order_id but are never a new order or a plain
+      // notification: handle them first and stop.
+      if (handleCallPush(message.data, foreground: true)) return;
       final effectiveData = getEffectiveData(message.data);
       final String? notificationType = effectiveData['type']?.toString();
       if (notificationType == orderChatType) {
@@ -297,7 +365,9 @@ class FCM {
 
     // Terminated state - Check if app was opened from notification
     FirebaseMessaging.instance.getInitialMessage().then((message) async {
-      if (message != null && message.data.isNotEmpty) {
+      if (message != null &&
+          message.data.isNotEmpty &&
+          !_isCallPush(message.data)) {
         print("App opened from terminated state");
         await savename("pending_notification", "1");
         // Store notification data for later use
@@ -318,7 +388,7 @@ class FCM {
       // Cancel any local notifications that might be showing
       await flutterLocalNotificationsPlugin.cancelAll();
       // Navigate and parse order data if present, regardless of type
-      if (message.data.isNotEmpty) {
+      if (message.data.isNotEmpty && !_isCallPush(message.data)) {
         navigateToAcceptOrderIfLoggedIn(notificationData: message.data);
       }
     });

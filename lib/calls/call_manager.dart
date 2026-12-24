@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io' show Platform;
 
 import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/foundation.dart';
+import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
@@ -13,6 +15,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'call_models.dart';
 import 'call_permissions.dart';
 import 'call_repository.dart';
+import 'call_system.dart';
 
 enum CallPhase { idle, outgoing, connecting, active, reconnecting, ended }
 
@@ -58,6 +61,7 @@ class CallManager extends GetxController {
 
   RtcEngine? _engine;
   bool _starting = false;
+  int? _acceptingId;
   bool _joined = false;
   bool _remoteJoined = false;
   bool screenOpen = false;
@@ -146,6 +150,8 @@ class CallManager extends GetxController {
       call.value = result.call;
       _connectTimer = Timer(_connectLimit, _onConnectTimeout);
       await _join(result.agora);
+      // The ongoing-call notification keeps the call alive in the background.
+      unawaited(CallSystem.startOngoing(result.call, displayName));
       if (phase.value != CallPhase.outgoing) return;
       _ringTimer = Timer(
         Duration(seconds: result.call.ringTimeout),
@@ -245,9 +251,95 @@ class CallManager extends GetxController {
     }
   }
 
+  // ------------------------------------------------------------ incoming
+
+  /// Accept tapped on the system incoming-call screen (the driver is calling).
+  Future<void> acceptFromSystem(CallKitParams params) async {
+    final callId = int.tryParse('${params.extra?['call_id'] ?? ''}');
+    if (callId == null) return;
+    // The same call again (accept event and launch resume both fire when
+    // Accept opened the app): only bring the screen back.
+    if (_acceptingId == callId || (call.value?.id == callId && busy)) {
+      if (!screenOpen) _openScreen();
+      return;
+    }
+    if (busy || _starting) {
+      // Already on another call: refuse this one as busy.
+      unawaited(_quiet(() => _repo.reject(callId, busy: true)));
+      await CallSystem.end(params.id);
+      return;
+    }
+    _starting = true;
+    _acceptingId = callId;
+    try {
+      _reset();
+      _pendingName = params.nameCaller ?? '';
+      _pendingImage = '${params.extra?['caller_image'] ?? ''}';
+      phase.value = CallPhase.connecting;
+      _openScreen();
+      if (!await CallPermissions.ensureMicrophone()) {
+        unawaited(_quiet(() => _repo.reject(callId)));
+        _finish(S.current.callEnded);
+        await CallSystem.end(params.id);
+        return;
+      }
+      final result = await _repo.accept(callId);
+      call.value = result.call;
+      await _join(result.agora);
+    } on CallApiException catch (error) {
+      await CallSystem.end(params.id);
+      _finish(
+        error.call != null ? _statusText(error.call!.status) : error.message,
+      );
+    } catch (error) {
+      debugPrint('Call accept failed: $error');
+      await CallSystem.end(params.id);
+      _finish(S.current.callFailed);
+    } finally {
+      _starting = false;
+      _acceptingId = null;
+    }
+  }
+
+  /// Decline tapped on the system incoming-call screen (app running).
+  Future<void> declineFromSystem(CallKitParams params) async {
+    final callId = int.tryParse('${params.extra?['call_id'] ?? ''}');
+    if (callId == null) return;
+    // Ring closed by a call_update (answered on another phone, cancelled...).
+    if (await CallSystem.isOver(params.id)) return;
+    await _quiet(() => _repo.reject(callId));
+  }
+
+  /// The call was ended from the system UI (notification button, CallKit).
+  Future<void> endedFromSystem(String uuid) async {
+    final current = call.value;
+    if (current == null || current.uuid != uuid || !busy) return;
+    await hangUp(fromSystem: true);
+  }
+
+  /// Foreground `call_update` push.
+  void onCallUpdate(Map<String, dynamic> data) {
+    final current = call.value;
+    final id = int.tryParse('${data['call_id'] ?? ''}');
+    final status = '${data['status'] ?? ''}';
+    final mine = current != null && id == current.id && busy;
+    final accepting = id != null && id == _acceptingId;
+    // "answered" for the call on this phone: it is ours, keep it.
+    if (status == 'answered' && (mine || accepting)) return;
+    unawaited(CallSystem.onUpdate(data));
+    if (!mine || status == 'ringing' || status == 'answered') return;
+    _finish(_statusText(status));
+  }
+
+  /// Brings the call screen back when a call is live but no screen shows it
+  /// (Accept opened the app and its start-up navigation replaced the screen).
+  void showScreenIfLive() {
+    if (busy && !screenOpen) _openScreen();
+  }
+
   // ------------------------------------------------------------ controls
 
-  Future<void> hangUp() async {
+  Future<void> hangUp({bool fromSystem = false}) async {
     final current = call.value;
     final wasPhase = phase.value;
     if (!busy) return;
@@ -259,7 +351,7 @@ class CallManager extends GetxController {
       }
     }
     // Still waiting for initiate: startOutgoing cancels once it returns.
-    _finish(S.current.callEnded);
+    _finish(S.current.callEnded, systemAlreadyEnded: fromSystem);
   }
 
   Future<void> toggleMute() async => setMuted(!muted.value);
@@ -272,9 +364,28 @@ class CallManager extends GetxController {
   Future<void> toggleSpeaker() async {
     final value = !speaker.value;
     speaker.value = value;
+    // Android: the call is a Telecom call, which owns the audio route and
+    // overrides Agora's speaker switch, so ask Telecom. Agora only when the
+    // call is not in Telecom (permission missing) or on iOS.
+    if (await CallSystem.setSpeaker(call.value?.uuid ?? '', value)) return;
     try {
       await _engine?.setEnableSpeakerphone(value);
     } catch (_) {}
+  }
+
+  /// The route changed (button, headset, Bluetooth). On Android Telecom's
+  /// route is the real one; it settles a moment after Agora reports.
+  Future<void> _syncSpeaker(int routing) async {
+    final uuid = call.value?.uuid ?? '';
+    if (Platform.isAndroid && uuid.isNotEmpty) {
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+      final telecom = await CallSystem.speakerOn(uuid);
+      if (telecom != null) {
+        speaker.value = telecom;
+        return;
+      }
+    }
+    speaker.value = routing == 3; // speakerphone
   }
 
   // ------------------------------------------------------------ Agora
@@ -333,7 +444,7 @@ class CallManager extends GetxController {
           // 3 poor, 4 bad, 5 very bad, 6 down; 0 unknown.
           poorNetwork.value = worst >= QualityType.qualityPoor.index;
         },
-        onAudioRoutingChanged: (routing) => speaker.value = routing == 3,
+        onAudioRoutingChanged: (routing) => unawaited(_syncSpeaker(routing)),
         onError: (err, msg) => debugPrint('Agora error $err'),
       ),
     );
@@ -355,12 +466,15 @@ class CallManager extends GetxController {
 
   void _onRemoteJoined() {
     _remoteJoined = true;
+    showScreenIfLive();
     _connectTimer?.cancel();
     _ringTimer?.cancel();
     _pollTimer?.cancel();
     _stopReconnecting();
     if (phase.value == CallPhase.active) return;
     phase.value = CallPhase.active;
+    final current = call.value;
+    if (current != null) unawaited(CallSystem.connected(current.uuid));
     _durationTimer?.cancel();
     _durationTimer = Timer.periodic(
       const Duration(seconds: 1),
@@ -430,7 +544,11 @@ class CallManager extends GetxController {
 
   // ------------------------------------------------------------ end
 
-  void _finish(String message, {Duration? closeAfter}) {
+  void _finish(
+    String message, {
+    bool systemAlreadyEnded = false,
+    Duration? closeAfter,
+  }) {
     if (phase.value == CallPhase.ended || phase.value == CallPhase.idle) {
       return;
     }
@@ -438,6 +556,8 @@ class CallManager extends GetxController {
     phase.value = CallPhase.ended;
     _stopTimers();
     unawaited(_releaseEngine());
+    final uuid = call.value?.uuid ?? '';
+    if (!systemAlreadyEnded) unawaited(CallSystem.end(uuid));
     _closeTimer = Timer(closeAfter ?? const Duration(seconds: 2), () {
       if (phase.value != CallPhase.ended) return;
       phase.value = CallPhase.idle;

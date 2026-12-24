@@ -65,6 +65,11 @@ dependencies:
   # Voice calls with the delivery driver (backend docs/IN_APP_CALLS.md). Same
   # package and version as the delivery and customer apps.
   agora_rtc_engine: ^6.6.4
+  # Patched copy of flutter_callkit_incoming 3.1.6 (same as the delivery app):
+  # the system incoming-call screen and the ongoing-call notification. See
+  # third_party/flutter_callkit_incoming/PATCHED.md.
+  flutter_callkit_incoming:
+    path: third_party/flutter_callkit_incoming
   open_filex: ^4.6.0
   flutter_local_notifications: ^19.5.0
   cached_network_image: ^3.4.1
