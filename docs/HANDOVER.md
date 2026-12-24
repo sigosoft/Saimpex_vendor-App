@@ -272,6 +272,14 @@ Figma "V2 Additions (1 Nov)": My Cleaners 10868:11391, Add Cleaner 10868:11643, 
 - Water, pharmacy and home cleaning show the customer's **Online** dot (`customer_is_online`); the restaurant list item has no dot in its design.
 - `Conversation` model: `orderCode`, `customerIsOnline`, `customerLastSeenAt`. Sending with `order_id` from a booking was already in place (water `ChatView.open(orderId:)`).
 
+### 3.5h In-app call to the driver (✅ `feature/vendor-driver-call`, backend PR #391, `docs/IN_APP_CALLS.md`)
+
+- **Call in app** button on the order's Driver Details card (`lib/view/home/vendor_order_details.dart`) starts a free Agora voice call to the order's assigned driver through `vendorapp/calls/*`. The number tap below it still dials directly.
+- Code: `lib/calls/` (`call_manager.dart` Agora + timers + heartbeat, `call_repository.dart`, `call_permissions.dart`, `call_models.dart`) and `lib/view/call/call_screen.dart`. Same flow and screen as the delivery app, no Figma frame (built in the app style).
+- **Phone fallback:** offline, no server answer within 12 s, 5xx / 404, `calling_unavailable`, or Agora not joined within 15 s → the in-app call is dropped and the phone dialer opens with the driver's number. A talking call that loses the connection ends and the screen offers "Call by phone". Business refusals (`user_busy`, `call_not_allowed`, …) show as messages, no dialer.
+- `pubspec.yaml`: `agora_rtc_engine ^6.6.4`; `dependency_overrides: js: ^0.7.1` because Agora pins `js ^0.6` and `pusher_channels_flutter` 2.6.0 needs `^0.7.1` (js is only used by web builds).
+- **Not done:** the driver calling the vendor (incoming calls, needs push + a system call UI like the delivery app; the delivery app's "Call vendor" stays on the dialer until then); iOS build and test; keeping the microphone alive when the app is backgrounded mid-call (Android foreground service).
+
 ### 3.6 Realtime and push
 
 - Push: Firebase Messaging handlers and local notifications in `lib/view/notifications/notification.dart` (foreground, background, opened-from-tap).
