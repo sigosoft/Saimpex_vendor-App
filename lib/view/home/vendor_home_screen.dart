@@ -559,9 +559,9 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
         final membershipName = _resolveMembershipName(context, membership);
         // No chip until the membership arrives (it showed a red
         // "Expires in 0 days" while the home screen was loading).
-        final expiryText = membership?.expiresInDays == null
+        final expiryText = membership?.daysLeft == null
             ? ''
-            : S.of(context).expiresInDays('${membership!.expiresInDays}');
+            : S.of(context).expiresInDays('${membership!.daysLeft}');
         return CommonBackground(
           resizeToAvoidBottomInset: false,
           child: SizedBox.expand(
