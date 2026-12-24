@@ -5,6 +5,7 @@ import 'package:agora_rtc_engine/agora_rtc_engine.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:dio/dio.dart' show CancelToken;
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show AlertDialog, Text, TextButton;
 import 'package:flutter_callkit_incoming/entities/call_kit_params.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -119,8 +120,7 @@ class CallManager extends GetxController {
         if (phone.trim().isEmpty) {
           _toast(S.current.callFailed);
         } else {
-          _toast(S.current.callUsingPhone);
-          await dial(phone);
+          await offerDirectCall(phone);
         }
         return;
       }
@@ -221,8 +221,34 @@ class CallManager extends GetxController {
       _finish(S.current.callFailed);
       return;
     }
-    _finish(S.current.callUsingPhone);
-    await dial(number);
+    // Close the call screen, then ask: the direct call is the person's choice.
+    _finish(S.current.callFailed, closeAfter: Duration.zero);
+    await Future.delayed(const Duration(milliseconds: 500));
+    await offerDirectCall(number);
+  }
+
+  /// Asks before leaving the in-app call: a direct phone call is made only if
+  /// the person agrees.
+  static Future<void> offerDirectCall(String number) async {
+    final clean = number.trim();
+    if (clean.isEmpty) return;
+    final yes = await Get.dialog<bool>(
+      AlertDialog(
+        title: Text(S.current.callSwitchTitle),
+        content: Text(S.current.callSwitchBody),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(result: false),
+            child: Text(S.current.cancel),
+          ),
+          TextButton(
+            onPressed: () => Get.back(result: true),
+            child: Text(S.current.callSwitchYes),
+          ),
+        ],
+      ),
+    );
+    if (yes == true) await dial(clean);
   }
 
   /// The ended screen's "Call by phone" button.

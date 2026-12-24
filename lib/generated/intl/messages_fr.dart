@@ -587,7 +587,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callFullScreenTitle": MessageLookupByLibrary.simpleMessage(
       "Afficher les appels sur l’écran verrouillé",
     ),
-    "callInApp": MessageLookupByLibrary.simpleMessage("Appeler dans l’appli"),
+    "callInApp": MessageLookupByLibrary.simpleMessage("Appeler"),
     "callMicDenied": MessageLookupByLibrary.simpleMessage(
       "Autorisez l\'accès au microphone dans les Réglages pour passer des appels.",
     ),
@@ -613,6 +613,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "callReconnecting": MessageLookupByLibrary.simpleMessage("Reconnexion…"),
     "callRinging": MessageLookupByLibrary.simpleMessage("Ça sonne…"),
     "callSpeaker": MessageLookupByLibrary.simpleMessage("Haut-parleur"),
+    "callSwitchBody": MessageLookupByLibrary.simpleMessage(
+      "L\'appel internet n\'a pas pu se connecter. Voulez-vous passer à un appel téléphonique direct ?",
+    ),
+    "callSwitchTitle": MessageLookupByLibrary.simpleMessage(
+      "L\'appel internet ne fonctionne pas",
+    ),
+    "callSwitchYes": MessageLookupByLibrary.simpleMessage(
+      "Appeler directement",
+    ),
     "callUs": MessageLookupByLibrary.simpleMessage("Appelez-nous"),
     "callUserBusy": MessageLookupByLibrary.simpleMessage(
       "L\'utilisateur est occupé",
