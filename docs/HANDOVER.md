@@ -478,6 +478,10 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 
 ---
 
+### 4.8 DEV QA report 24-26 Dec
+
+- [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
+
 ## 5. API map
 
 Base: `{BASE_URL}` = `https://<host>/api/vendorapp/`. All routes except `login` need `Authorization: Bearer <token>`. Source of truth: `saimpex-backend-new/routes/vendorapp.php` on `integration/v2`.
