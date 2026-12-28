@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/shared_controllers.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_order_stage.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/utils/live_refresh.dart';
@@ -52,6 +53,14 @@ class PharmacyHome extends StatefulWidget {
 
 class _PharmacyHomeState extends State<PharmacyHome>
     with LiveRefresh<PharmacyHome> {
+  static final _shared = SharedControllers(
+    put: () => Get.put<PharmacyHomeController>(
+      PharmacyHomeController(),
+      permanent: true,
+    ),
+    remove: () => Get.delete<PharmacyHomeController>(force: true),
+  );
+
   late final PharmacyHomeController controller;
 
   /// A paid prescription stayed under Awaiting Payment until the list was
@@ -65,12 +74,13 @@ class _PharmacyHomeState extends State<PharmacyHome>
   @override
   void initState() {
     super.initState();
-    controller = Get.put(PharmacyHomeController());
+    _shared.attach();
+    controller = Get.find<PharmacyHomeController>();
   }
 
   @override
   void dispose() {
-    Get.delete<PharmacyHomeController>();
+    _shared.detach();
     super.dispose();
   }
 

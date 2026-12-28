@@ -85,7 +85,9 @@ class _PreorderBadgeForOrderState extends State<PreorderBadgeForOrder> {
   final PreordersController _preorders =
       Get.isRegistered<PreordersController>()
       ? Get.find<PreordersController>()
-      : Get.put(PreordersController());
+      // permanent: a second Home, opened from a notification, must not
+      // take it away from the badges already listening.
+      : Get.put(PreordersController(), permanent: true);
 
   @override
   void initState() {

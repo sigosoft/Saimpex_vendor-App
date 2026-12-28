@@ -508,7 +508,9 @@ class PharmacyHomeController extends GetxController {
       // The delivery times of pre-orders, for the order cards' badge.
       final preorders = Get.isRegistered<PreordersController>()
           ? Get.find<PreordersController>()
-          : Get.put(PreordersController());
+          // permanent: a second Home, opened from a notification, must not
+          // take it away from the badges already listening.
+          : Get.put(PreordersController(), permanent: true);
       unawaited(preorders.fetch());
 
       final savedVendorType = await getSavedObject("vendorType");

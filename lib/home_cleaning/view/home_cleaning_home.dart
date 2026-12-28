@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:saimpex_vendor/utils/shared_controllers.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -35,6 +36,14 @@ class HomeCleaningHome extends StatefulWidget {
 
 class _HomeCleaningHomeState extends State<HomeCleaningHome>
     with WidgetsBindingObserver {
+  static final _shared = SharedControllers(
+    put: () => Get.put<HomeCleaningController>(
+      HomeCleaningController(),
+      permanent: true,
+    ),
+    remove: () => Get.delete<HomeCleaningController>(force: true),
+  );
+
   late final HomeCleaningController controller;
 
   /// Live bookings (VA-28): new bookings only showed after a pull-to-refresh.
@@ -49,9 +58,8 @@ class _HomeCleaningHomeState extends State<HomeCleaningHome>
   @override
   void initState() {
     super.initState();
-    controller = Get.isRegistered<HomeCleaningController>()
-        ? Get.find<HomeCleaningController>()
-        : Get.put(HomeCleaningController());
+    _shared.attach();
+    controller = Get.find<HomeCleaningController>();
     WidgetsBinding.instance.addObserver(this);
     _pushSub = FirebaseMessaging.onMessage.listen((_) {
       // Several pushes can arrive together; one refresh is enough.
@@ -67,6 +75,7 @@ class _HomeCleaningHomeState extends State<HomeCleaningHome>
     _stopPolling();
     _pushDebounce?.cancel();
     _pushSub?.cancel();
+    _shared.detach();
     super.dispose();
   }
 
