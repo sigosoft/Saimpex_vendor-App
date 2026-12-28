@@ -37,8 +37,12 @@ class CallkitNotificationService : Service() {
                 data?.let {
                     if (it.getBoolean(CallkitConstants.EXTRA_CALLKIT_CALLING_SHOW, true)) {
                         ContextCompat.startForegroundService(context, intent)
-                    } else {
-                        context.startService(intent)
+                    } else if (action == CallkitConstants.ACTION_CALL_ACCEPT) {
+                        // Patched (see PATCHED.md): no ongoing-call notification, so no
+                        // service. A failed start here would lose the Accept.
+                        FlutterCallkitIncomingPlugin.getInstance()
+                            ?.getCallkitNotificationManager()
+                            ?.clearIncomingNotification(it, true)
                     }
                 }
             } else {

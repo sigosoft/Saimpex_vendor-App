@@ -22,9 +22,12 @@
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Incoming calls from the driver (flutter_callkit_incoming): the plugin adds
-         WAKE_LOCK, USE_FULL_SCREEN_INTENT, MANAGE_OWN_CALLS and
-         FOREGROUND_SERVICE_PHONE_CALL / MICROPHONE. Voice only and no phone-state
-         reading: drop these so Play asks for no declaration for them. -->
+         WAKE_LOCK, USE_FULL_SCREEN_INTENT and MANAGE_OWN_CALLS. No foreground
+         service, camera or phone-state reading: drop these so Play asks for no
+         declaration (and no demo video) for them. A call therefore only carries
+         sound while the app is on screen. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_PHONE_CALL" tools:node="remove"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" tools:node="remove"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" tools:node="remove"/>
     <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" tools:node="remove"/>
@@ -88,11 +91,14 @@
             android:name="com.yalantis.ucrop.UCropActivity"
             android:screenOrientation="portrait"
             android:theme="@style/Theme.AppCompat.Light.NoActionBar"/>
-        <!-- Ongoing call notification: voice only, so no camera service type. -->
+        <!-- The ongoing-call foreground service is not used (see CallSystem:
+             callingNotification off). The Telecom service stays, without a type. -->
         <service
             android:name="com.hiennv.flutter_callkit_incoming.CallkitNotificationService"
-            android:foregroundServiceType="phoneCall|microphone"
-            tools:replace="android:foregroundServiceType"/>
+            tools:node="remove"/>
+        <service
+            android:name="com.hiennv.flutter_callkit_incoming.CallkitConnectionService"
+            tools:remove="android:foregroundServiceType"/>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

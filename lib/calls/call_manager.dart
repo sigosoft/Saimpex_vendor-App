@@ -150,7 +150,6 @@ class CallManager extends GetxController {
       call.value = result.call;
       _connectTimer = Timer(_connectLimit, _onConnectTimeout);
       await _join(result.agora);
-      // The ongoing-call notification keeps the call alive in the background.
       unawaited(CallSystem.startOngoing(result.call, displayName));
       if (phase.value != CallPhase.outgoing) return;
       _ringTimer = Timer(

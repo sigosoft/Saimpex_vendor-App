@@ -15,10 +15,9 @@ import 'call_repository.dart';
 import 'call_texts.dart';
 
 /// The phone's own call screens (vendor app: the driver calls the vendor).
-/// The Android full-screen incoming call and
-/// ongoing-call notification (flutter_callkit_incoming, a foreground service
-/// of type phoneCall/microphone that keeps a call alive in the background),
-/// and CallKit + PushKit on iOS.
+/// The Android full-screen incoming call (flutter_callkit_incoming) and
+/// CallKit + PushKit on iOS. Android has no ongoing-call foreground service,
+/// so a call only carries sound while the app is on screen.
 ///
 /// Incoming rings arrive as a data-only FCM push `incoming_call` (Android, and
 /// iOS while the app runs) or as a PushKit VoIP push (iOS, app closed; see
@@ -141,8 +140,7 @@ class CallSystem {
     }
   }
 
-  /// Outgoing or accepted call in the system UI (ongoing-call notification /
-  /// CallKit), so it survives the app going to the background.
+  /// Outgoing or accepted call in the system UI (Telecom / CallKit).
   static Future<void> startOngoing(CallInfo call, String name) async {
     if (call.uuid.isEmpty) return;
     final texts = await CallTexts.load();
@@ -319,6 +317,9 @@ class CallSystem {
       isShowCallback: false,
       subtitle: texts.missed,
     ),
+    // No ongoing-call foreground service: Play asks for a declaration with a
+    // demo video for it. The manifest removes the service and its permissions.
+    callingNotification: const NotificationParams(showNotification: false),
     android: AndroidParams(
       isCustomNotification: true,
       isShowLogo: false,
