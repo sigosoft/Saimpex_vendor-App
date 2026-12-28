@@ -1,17 +1,45 @@
 class ApiConfigs {
   /// Server choice at build time, so nobody edits this file for a release:
-  /// dev by default; the live store build adds
-  /// `--dart-define=SAIMPEX_LIVE=true`.
-  static const bool isLive = bool.fromEnvironment('SAIMPEX_LIVE');
+  ///   flutter build apk --release                           -> staging (default)
+  ///   flutter build apk --release --dart-define=SAIMPEX_ENV=dev
+  ///   flutter build apk --release --dart-define=SAIMPEX_ENV=live
+  /// Staging is the default because testing moved there (India-based test
+  /// stores and locations, 21 Dec 2026), as in the delivery app.
+  /// The old `--dart-define=SAIMPEX_LIVE=true` still means live.
+  static const String _env = String.fromEnvironment(
+    'SAIMPEX_ENV',
+    defaultValue: 'staging',
+  );
+  static const bool _liveFlag = bool.fromEnvironment('SAIMPEX_LIVE');
 
-  static String BASE_URL = isLive
-      ? "https://api.saimpexenterprise.com/api/vendorapp/" // LIVE
-      : "https://dev.saimpexenterprise.com/api/vendorapp/"; // DEV / test
+  static const String _liveHost = "https://api.saimpexenterprise.com";
+  static const String _stagingHost = "https://staging.saimpexenterprise.com";
+  static const String _devHost = "https://dev.saimpexenterprise.com";
+
+  /// Which server this build talks to: staging, dev or live.
+  static String get env => _liveFlag ? 'live' : _env;
+
+  static bool get isLive => env == 'live';
+
+  static String get host {
+    switch (env) {
+      case 'live':
+        return _liveHost;
+      case 'staging':
+        return _stagingHost;
+      case 'dev':
+        return _devHost;
+      default:
+        throw StateError(
+          "SAIMPEX_ENV must be 'staging', 'dev' or 'live', got '$_env'",
+        );
+    }
+  }
+
+  static String BASE_URL = "$host/api/vendorapp/";
 
   // Base image URL, same server as BASE_URL.
-  static String IMAGE_URL = isLive
-      ? "https://api.saimpexenterprise.com/storage/" // LIVE
-      : "https://dev.saimpexenterprise.com/storage/"; // DEV / test
+  static String IMAGE_URL = "$host/storage/";
 
   /// Android package name for Play Store link
   static const String androidPackageName = "saimpex.vendor";
