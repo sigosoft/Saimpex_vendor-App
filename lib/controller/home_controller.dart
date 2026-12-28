@@ -90,7 +90,7 @@ class HomeController extends GetxController {
           unreadChatCount = 0;
           update();
           // Reload chat data if needed
-          final ChatController chatController = Get.put(ChatController());
+          final ChatController chatController = Get.put(ChatController(), permanent: true);
           await chatController.getAllConversations(context);
           // Refresh count after viewing
           fetchUnreadChatCount();

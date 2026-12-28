@@ -314,12 +314,17 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
             child: imageUrl.isNotEmpty
-                ? CachedNetworkImage(
-                    imageUrl: imageUrl,
-                    width: double.infinity,
-                    height: 190,
-                    fit: BoxFit.cover,
-                    errorWidget: (_, _, _) => _noImage(),
+                // contain: show the whole photo, like the list. cover zoomed in
+                // and cut the top and bottom off a square product photo.
+                ? ColoredBox(
+                    color: Colors.white,
+                    child: CachedNetworkImage(
+                      imageUrl: imageUrl,
+                      width: double.infinity,
+                      height: 240,
+                      fit: BoxFit.contain,
+                      errorWidget: (_, _, _) => _noImage(),
+                    ),
                   )
                 // No sample burger photo for items without an image.
                 : _noImage(),

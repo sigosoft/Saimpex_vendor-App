@@ -5,6 +5,7 @@ import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/order_fulfillment.dart';
 import 'package:saimpex_vendor/view/home/widgets/order_fulfillment_badge.dart';
 import 'package:saimpex_vendor/view/home/widgets/preorder_badge.dart';
+import 'package:saimpex_vendor/view/home/widgets/accept_countdown.dart';
 
 class VendorOrderCard extends StatelessWidget {
   final String orderId;
@@ -27,6 +28,8 @@ class VendorOrderCard extends StatelessWidget {
   final dynamic isSelfPickup;
   /// Delivery time when this order is a pre-order.
   final DateTime? scheduledFor;
+  /// BUG-028: accept by this time (null = no countdown).
+  final DateTime? acceptBy;
   final VoidCallback? onMarkSelfPickupCompleted;
 
   const VendorOrderCard({
@@ -50,6 +53,7 @@ class VendorOrderCard extends StatelessWidget {
     this.deliveryType,
     this.isSelfPickup,
     this.scheduledFor,
+    this.acceptBy,
     this.onMarkSelfPickupCompleted,
   });
 
@@ -139,6 +143,8 @@ class VendorOrderCard extends StatelessWidget {
                           ),
                           if (scheduledFor != null)
                             PreorderBadge(scheduledFor: scheduledFor!),
+                          if (acceptBy != null)
+                            AcceptCountdown(deadline: acceptBy!),
                         ],
                       ),
                       if (type?.trim().toLowerCase().contains("basket") ==

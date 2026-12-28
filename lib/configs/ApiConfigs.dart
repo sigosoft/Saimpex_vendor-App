@@ -176,6 +176,9 @@ class ApiEndPoints {
   static String imageEnhance = "image-enhance/food-photo-pipeline";
   /// Photoroom cut-out + Cloudinary crop/relight. Returns `data.enhanced_url`.
   static String foodPhotoEnhance = "image-enhance/food-photo-pipeline";
+
+  /// Improve a photo and keep its background (uploads it; the app builds the improved link).
+  static String imageImprove = "image-enhance/improve";
   static String getDeliveryBoys = "deliveryBoys";
   static String AddDeliveryBoy = "addDeliveryBoy";
   static String UpdateDeliveryBoy = "updateDeliveryBoy";

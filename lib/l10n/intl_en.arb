@@ -4005,5 +4005,38 @@
   "callFullScreenTitle": "Show calls on the lock screen",
   "@callFullScreenTitle": {},
   "callFullScreenBody": "Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.",
-  "@callFullScreenBody": {}
+  "@callFullScreenBody": {},
+  "rsClosedAllDay": "Closed all day (weekly off)",
+  "@rsClosedAllDay": {},
+  "rsAcceptWithin": "Accept within",
+  "@rsAcceptWithin": {},
+  "rsPrepTimeTitle": "Preparation time",
+  "@rsPrepTimeTitle": {},
+  "rsMinAbbr": "min",
+  "@rsMinAbbr": {},
+  "photoCheckTitle": "Check your photo",
+  "photoIssueBlurry": "It looks blurry. Hold the phone steady and tap the screen to focus.",
+  "photoIssueDark": "It is too dark. Take it near a window or in good light.",
+  "photoIssueBright": "It is overexposed. Avoid direct sun and the flash.",
+  "photoIssueLowRes": "It is small ({width} x {height} px). Use a larger photo for a sharp result.",
+  "@photoIssueLowRes": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      }
+    }
+  },
+  "photoChooseAnother": "Choose another photo",
+  "photoUseAnyway": "Use anyway",
+  "photoEnhanceTitle": "Improve this photo",
+  "photoEnhanceKeep": "Keep my background",
+  "photoEnhanceKeepHint": "Improves light, colour and sharpness",
+  "photoEnhanceRemove": "Remove background",
+  "photoEnhanceRemoveHint": "Product on a clean white background",
+  "photoEnhanceAsIs": "Use as it is",
+  "photoEnhanceAsIsHint": "No changes",
+  "photoEnhanceContinue": "Continue"
 }

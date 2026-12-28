@@ -11,6 +11,7 @@ import 'package:saimpex_vendor/home_cleaning/controller/cleaning_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_kind.dart';
 import 'package:saimpex_vendor/home_cleaning/view/service_kind_blocks.dart';
+import 'package:saimpex_vendor/utils/widgets/word_fit_text.dart';
 import 'package:saimpex_vendor/home_cleaning/view/add_service_view.dart'
     show cleaningIssueIcon, cleaningIssueLabel;
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/assign_cleaner_view.dart';
@@ -236,6 +237,14 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
           const SizedBox(height: 8),
         ],
         _CarWashSlot(key: _serviceKey, booking: b),
+        // HS-12: with no `vehicles` from the server the vehicle cards (and
+        // the service name on them) are hidden, which left only customer,
+        // slot and payment. Show the service card then, so the booked
+        // package is never missing.
+        if (b.raw['vehicles'] is! List || (b.raw['vehicles'] as List).isEmpty) ...[
+          const SizedBox(height: 12),
+          _ServiceCard(booking: b),
+        ],
       ] else if (ServiceKinds.isLaundry) ...[
         // Laundry (Figma, 6 Nov): image, name, turnaround tag and the
         // estimated / actual weight with prices.
@@ -1094,11 +1103,10 @@ class _IssueTile extends StatelessWidget {
             child: cleaningIssueIcon(issue, size: 20),
           ),
           const SizedBox(height: 6),
-          Text(
+          WordFitText(
             cleaningIssueLabel(context, issue),
             textAlign: TextAlign.center,
             maxLines: 2,
-            overflow: TextOverflow.ellipsis,
             style: appFont('Inter',
               color: const Color(0xFF2D3748),
               fontWeight: FontWeight.w600,
@@ -1485,7 +1493,7 @@ class _AssignedCleanerCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(cleaner.name, style: cleanerText(15, FontWeight.w600, cleanerInk)),
               Text(
-                [if (cleaner.rating != null) '${cleaner.rating!.toStringAsFixed(1)} ★', if ((cleaner.phone ?? '').isNotEmpty) ltrIsolate(cleaner.phone!)].join(' • '),
+                [if (cleaner.rating != null) '${cleaner.rating!.toStringAsFixed(1)} ★', if ((cleaner.phone ?? '').isNotEmpty) ltrIsolate(cleanerPhoneLabel(cleaner.phone))].join(' • '),
                 style: cleanerText(12, FontWeight.w400, cleanerMuted),
               ),
             ]),

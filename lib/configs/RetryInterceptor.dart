@@ -12,7 +12,7 @@ import 'package:saimpex_vendor/model/login_model.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/login/login.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:saimpex_vendor/utils/end_session.dart';
 
 class RetryInterceptor extends Interceptor {
   final Dio dio;
@@ -127,10 +127,10 @@ class RetryInterceptor extends Interceptor {
 
   Future<void> _logoutAndRedirect() async {
     try {
-      final prefs = await SharedPreferences.getInstance();
-      await clearPrefsKeepLanguage(prefs);
-      await savename("@isFirstLaunch", "true");
-      
+      // The server ended the session: end it on the phone too, push token
+      // included, so this phone gets no more pushes for the account.
+      await endVendorSession();
+
       Fluttertoast.showToast(
         msg: S.current.errorSessionExpired,
         toastLength: Toast.LENGTH_SHORT,

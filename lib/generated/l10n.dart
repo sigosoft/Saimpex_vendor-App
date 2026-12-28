@@ -1,7 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-
 import 'intl/messages_all.dart';
 
 // **************************************************************************
@@ -4877,7 +4876,8 @@ class S {
   get imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg {
     return Intl.message(
       'Image file names must start with restaurant/menus/{filename.extension} (e.g., restaurant/menus/pizza.jpg).',
-      name: 'imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg',
+      name:
+          'imageFileNamesMustStartWithRestaurantmenusfilenameextensionEgRestaurantmenuspizzajpg',
       desc: '',
       args: [],
     );
@@ -16978,6 +16978,191 @@ class S {
     return Intl.message(
       'Allow SAIMPEX to show the call screen when a driver calls you and your phone is locked. Otherwise you only get a notification.',
       name: 'callFullScreenBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Closed all day (weekly off)`
+  String get rsClosedAllDay {
+    return Intl.message(
+      'Closed all day (weekly off)',
+      name: 'rsClosedAllDay',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Accept within`
+  String get rsAcceptWithin {
+    return Intl.message(
+      'Accept within',
+      name: 'rsAcceptWithin',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Preparation time`
+  String get rsPrepTimeTitle {
+    return Intl.message(
+      'Preparation time',
+      name: 'rsPrepTimeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `min`
+  String get rsMinAbbr {
+    return Intl.message('min', name: 'rsMinAbbr', desc: '', args: []);
+  }
+
+  /// `Check your photo`
+  String get photoCheckTitle {
+    return Intl.message(
+      'Check your photo',
+      name: 'photoCheckTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It looks blurry. Hold the phone steady and tap the screen to focus.`
+  String get photoIssueBlurry {
+    return Intl.message(
+      'It looks blurry. Hold the phone steady and tap the screen to focus.',
+      name: 'photoIssueBlurry',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is too dark. Take it near a window or in good light.`
+  String get photoIssueDark {
+    return Intl.message(
+      'It is too dark. Take it near a window or in good light.',
+      name: 'photoIssueDark',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is overexposed. Avoid direct sun and the flash.`
+  String get photoIssueBright {
+    return Intl.message(
+      'It is overexposed. Avoid direct sun and the flash.',
+      name: 'photoIssueBright',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `It is small ({width} x {height} px). Use a larger photo for a sharp result.`
+  String photoIssueLowRes(int width, int height) {
+    return Intl.message(
+      'It is small ($width x $height px). Use a larger photo for a sharp result.',
+      name: 'photoIssueLowRes',
+      desc: '',
+      args: [width, height],
+    );
+  }
+
+  /// `Choose another photo`
+  String get photoChooseAnother {
+    return Intl.message(
+      'Choose another photo',
+      name: 'photoChooseAnother',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use anyway`
+  String get photoUseAnyway {
+    return Intl.message(
+      'Use anyway',
+      name: 'photoUseAnyway',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Improve this photo`
+  String get photoEnhanceTitle {
+    return Intl.message(
+      'Improve this photo',
+      name: 'photoEnhanceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Keep my background`
+  String get photoEnhanceKeep {
+    return Intl.message(
+      'Keep my background',
+      name: 'photoEnhanceKeep',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Improves light, colour and sharpness`
+  String get photoEnhanceKeepHint {
+    return Intl.message(
+      'Improves light, colour and sharpness',
+      name: 'photoEnhanceKeepHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Remove background`
+  String get photoEnhanceRemove {
+    return Intl.message(
+      'Remove background',
+      name: 'photoEnhanceRemove',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Product on a clean white background`
+  String get photoEnhanceRemoveHint {
+    return Intl.message(
+      'Product on a clean white background',
+      name: 'photoEnhanceRemoveHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Use as it is`
+  String get photoEnhanceAsIs {
+    return Intl.message(
+      'Use as it is',
+      name: 'photoEnhanceAsIs',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No changes`
+  String get photoEnhanceAsIsHint {
+    return Intl.message(
+      'No changes',
+      name: 'photoEnhanceAsIsHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Continue`
+  String get photoEnhanceContinue {
+    return Intl.message(
+      'Continue',
+      name: 'photoEnhanceContinue',
       desc: '',
       args: [],
     );
