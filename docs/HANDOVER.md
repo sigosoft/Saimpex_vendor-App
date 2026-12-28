@@ -497,7 +497,7 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 
 ### 4.9 State at the end of 4 Dec
 
-> **28 Dec:** the `release/aab-18` branch (the code of Play build 21) is now merged into `main`. It brings #165, #167, #168, #170, #175, #177, #178, #179, #181, #183, #184, #185, #186 and the photo work of #193 (except its last commit, 6ed24b5), #196, #197 and #198, so where the tables below call these open or not started, that is history. "Remove background" uses `image-enhance/food-photo-pipeline`; "Keep my background" uses `image-enhance/improve`.
+> **28 Dec:** the `release/aab-18` branch (the code of Play build 21) is now merged into `main`. It brings #165, #167, #168, #170, #175, #177, #178, #179, #181, #183, #184, #185, #186 and the photo work of #193 (except its last commit, 6ed24b5), #196, #197 and #198, so where the tables below call these open or not started, that is history. "Remove background" uses `image-enhance/food-photo-pipeline` for restaurant items, menus and categories, and `image-enhance` for other product and service photos; "Keep my background" uses `image-enhance/improve` everywhere.
 
 **Open PRs.** All are mergeable. None is merged or tested on a phone yet.
 
