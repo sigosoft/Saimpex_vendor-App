@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -5,6 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart' hide FormData;
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
+import 'package:saimpex_vendor/controller/preorders_controller.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/model/home_model.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_pending_orders_model.dart';
@@ -502,6 +504,12 @@ class PharmacyHomeController extends GetxController {
         update();
         return;
       }
+
+      // The delivery times of pre-orders, for the order cards' badge.
+      final preorders = Get.isRegistered<PreordersController>()
+          ? Get.find<PreordersController>()
+          : Get.put(PreordersController());
+      unawaited(preorders.fetch());
 
       final savedVendorType = await getSavedObject("vendorType");
       final savedAppType = await getSavedObject(VendorAppRouter.storageKey);

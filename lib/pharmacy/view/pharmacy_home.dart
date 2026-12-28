@@ -22,6 +22,7 @@ import 'package:saimpex_vendor/utils/widgets/no_data_widget.dart';
 import 'package:saimpex_vendor/water/core/constants/app_assets.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
 import 'package:saimpex_vendor/utils/localization_service.dart';
+import 'package:saimpex_vendor/view/home/widgets/preorder_badge.dart';
 import 'package:saimpex_vendor/view/home/widgets/vendor_membership_card.dart';
 import 'package:saimpex_vendor/utils/widgets/error_retry_view.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
@@ -5236,6 +5237,11 @@ class _OtcNewOrderCard extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
+            // When a pre-order is wanted, so it isn't prepared too early.
+            PreorderBadgeForOrder(
+              orderId: orderRawId,
+              padding: const EdgeInsets.only(top: 10),
             ),
             const SizedBox(height: 14),
             if (scheduled)

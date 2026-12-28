@@ -481,6 +481,7 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
+- [x] **Pharmacy pre-orders** (`fix/pharmacy-preorder-time`, 28 Dec): pharmacy order cards and order details show the "Pre-order · 28/12 14:00" badge (`PreorderBadgeForOrder`). The pharmacy lists carry no `scheduled_for`, so the time comes from `GET vendorapp/preorders`.
 
 ## 5. API map
 

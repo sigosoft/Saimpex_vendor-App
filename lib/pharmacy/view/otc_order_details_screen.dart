@@ -473,6 +473,11 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                                     customerId: order?.userId,
                                   ),
                                 ),
+                                PreorderBadgeForOrder(
+                                  orderId: orderRawId ?? orderId,
+                                  loadIfUnknown: true,
+                                  padding: const EdgeInsets.only(top: 12),
+                                ),
                                 batchTrip,
                                 // Figma: the rider card while the order is out (not once delivered).
                                 if (partnerAssigned && !delivered) ...[
