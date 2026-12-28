@@ -108,6 +108,9 @@ Future<void> onBackgroundMessage(RemoteMessage message) async {
       return;
   }
   await savename("noti_count", "1");
+  // A silent delivery update must not open its order the next time the app
+  // starts: it is only for the notification log.
+  if (isSilentPush(message.data)) return;
   // Save flag to indicate notification came in background
   await savename("pending_notification", "1");
   // Store notification data for later use
