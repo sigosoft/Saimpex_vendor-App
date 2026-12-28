@@ -97,3 +97,10 @@ status bar, name in Rubik Bold 24sp, "Customer · Order …" in Rubik 13sp at
 privacy line (passed as `extra.privacy_note`). Rubik from `res/font`. No
 ripple animation. `llBackgroundAnimation` and `ivLogo` stay, hidden, for the
 activity code.
+
+## Change 7: Accept without the ongoing-call service
+
+`android/.../CallkitNotificationService.kt`, `startServiceWithAction()`: when the
+ongoing-call notification is off, no service is started; Accept only clears the
+incoming notification. The app removes the service from its manifest, and a
+failed start in the background would lose the Accept.
