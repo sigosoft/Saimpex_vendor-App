@@ -5,6 +5,9 @@
 /// from a notification, GetX closed the new copies instead of the old ones,
 /// so the chat stopped updating and its text box was unusable. [put] must
 /// register them as `permanent`, [remove] must delete them with `force`.
+///
+/// Write the type, `Get.put<XController>(...)`: as `() => Get.put(X())` it is
+/// registered under `void` and never found.
 class SharedControllers {
   SharedControllers({required this.put, required this.remove});
 

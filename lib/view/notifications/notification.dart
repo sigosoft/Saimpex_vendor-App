@@ -578,7 +578,13 @@ class FCM {
       });
       return;
     }
-    if (effective['type']?.toString() == preorderReminderType) {
+    // Other sections open their own order screen below: Home() is the
+    // restaurant / grocery one, and a pharmacy's reminder opened it.
+    final reminderSection = VendorAppTypeX.fromStorage(
+      (await getSavedObject(VendorAppRouter.storageKey))?.toString(),
+    );
+    if (effective['type']?.toString() == preorderReminderType &&
+        reminderSection == VendorAppType.groceryRestaurant) {
       final orderId = effective['order_id']?.toString() ?? '';
       if (orderId.isEmpty || !await isUserLoggedIn()) return;
       Future.delayed(const Duration(milliseconds: 300), () {

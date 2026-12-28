@@ -481,6 +481,7 @@ Abhinav's report and the 1 Dec bug meeting (Asana, Saimpex_V2, tasks for Stephy 
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
+- [x] A preorder reminder opened the restaurant Home for a pharmacy (`fix/reminder-opens-own-section`): it now opens the vendor's own section and order screen. The pharmacy and service homes also keep their controllers when opened again.
 
 ## 5. API map
 
