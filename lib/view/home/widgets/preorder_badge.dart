@@ -107,7 +107,12 @@ class _PreorderBadgeForOrderState extends State<PreorderBadgeForOrder> {
         if (order == null) return const SizedBox.shrink();
         return Padding(
           padding: widget.padding,
-          child: PreorderBadge(scheduledFor: order.scheduledFor),
+          // Its own width: a list stretched it across the screen.
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            heightFactor: 1,
+            child: PreorderBadge(scheduledFor: order.scheduledFor),
+          ),
         );
       },
     );

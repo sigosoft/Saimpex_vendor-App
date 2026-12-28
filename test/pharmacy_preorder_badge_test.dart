@@ -66,6 +66,24 @@ void main() {
     });
   }
 
+  testWidgets('the badge keeps its own width in a list', (t) async {
+    await preorders.fetch();
+    await t.pumpWidget(
+      _app(
+        Expanded(
+          child: ListView(
+            children: const [PreorderBadgeForOrder(orderId: 1943)],
+          ),
+        ),
+      ),
+    );
+    await t.pumpAndSettle();
+    final badge = t.getRect(find.byType(PreorderBadge));
+    expect(badge.left, 0);
+    expect(badge.width, lessThan(400));
+    expect(badge.height, lessThan(40));
+  });
+
   testWidgets('a normal order shows nothing and takes no space', (t) async {
     await preorders.fetch();
     await t.pumpWidget(
