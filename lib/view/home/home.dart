@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/shared_controllers.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -22,6 +23,21 @@ class Home extends StatefulWidget {
 }
 
 class _HomeState extends State<Home> {
+  static final _shared = SharedControllers(
+    put: () {
+      Get.put(HomeController(), permanent: true);
+      Get.put(ProfileController(), permanent: true);
+      // Listens for chat events on every tab.
+      Get.put(ChatController(), permanent: true);
+    },
+    // After logout the next vendor must not see this one's data.
+    remove: () {
+      Get.delete<HomeController>(force: true);
+      Get.delete<ProfileController>(force: true);
+      Get.delete<ChatController>(force: true);
+    },
+  );
+
   late final HomeController homescreenController;
   final FlutterLocalization localization = FlutterLocalization.instance;
   final List<Widget> _screens = [
@@ -34,13 +50,18 @@ class _HomeState extends State<Home> {
   @override
   void initState() {
     super.initState();
-    homescreenController = Get.put(HomeController());
-    Get.put(ProfileController());
-    Get.put(ChatController()); // Initialize ChatController globally to listen for Pusher events
+    _shared.attach();
+    homescreenController = Get.find<HomeController>();
     homescreenController.selectedcurrentIndex = widget.initialIndex ?? 0;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       homescreenController.update();
     });
+  }
+
+  @override
+  void dispose() {
+    _shared.detach();
+    super.dispose();
   }
 
   Future<bool> _onWillPop() async {

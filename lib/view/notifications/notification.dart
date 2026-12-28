@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/open_over_home.dart';
 import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/calls/call_manager.dart';
 import 'package:saimpex_vendor/calls/call_system.dart';
@@ -582,8 +583,10 @@ class FCM {
       if (orderId.isEmpty || !await isUserLoggedIn()) return;
       Future.delayed(const Duration(milliseconds: 300), () {
         if (Get.context == null) return;
-        Get.offAll(() => Home());
-        Get.to(() => VendorOrderDetails(orderId: orderId));
+        openOverHome(
+          () => Home(),
+          () => VendorOrderDetails(orderId: orderId),
+        );
       });
       return;
     }
@@ -689,14 +692,16 @@ class FCM {
           if (Get.isRegistered<HomeController>()) {
             Get.find<HomeController>().targetOrderStatusTab = targetTab;
           } else {
-            Get.put(HomeController()).targetOrderStatusTab = targetTab;
+            Get.put(HomeController(), permanent: true).targetOrderStatusTab =
+                targetTab;
           }
-          Get.offAll(() => Home());
-          if (openOrderId.isNotEmpty) {
-            Future.delayed(const Duration(milliseconds: 300), () {
-              if (Get.context == null) return;
-              Get.to(() => VendorOrderDetails(orderId: openOrderId));
-            });
+          if (openOrderId.isEmpty) {
+            Get.offAll(() => Home());
+          } else {
+            openOverHome(
+              () => Home(),
+              () => VendorOrderDetails(orderId: openOrderId),
+            );
           }
         }
       });
