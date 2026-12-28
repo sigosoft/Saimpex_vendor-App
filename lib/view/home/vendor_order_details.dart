@@ -118,13 +118,17 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
         children: [
           const Icon(Icons.schedule, size: 16, color: preorderColor),
           const SizedBox(width: 6),
-          Text(
-            '${S.of(context).scheduledForTime(formatPreorderTime(time))} · '
-            '${preorderDueText(time)}',
-            style: appFont('Rubik', 
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: preorderColor,
+          // Flexible: a long date or a narrow card wraps to a second line
+          // instead of overflowing (the yellow-black "OVERFLOWED BY 21 PIXELS").
+          Flexible(
+            child: Text(
+              '${S.of(context).scheduledForTime(formatPreorderTime(time))} · '
+              '${preorderDueText(time)}',
+              style: appFont('Rubik', 
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: preorderColor,
+              ),
             ),
           ),
         ],
@@ -545,6 +549,9 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                     ),
                                     const SizedBox(height: 8),
                                     Row(
+                                      // Top-aligned: centred, a short address floated in
+                                      // the middle of the taller map with blank gaps.
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Expanded(
                                           child: Text(
@@ -2156,7 +2163,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
         onPressed: () async {
           final chat = Get.isRegistered<ChatController>()
               ? Get.find<ChatController>()
-              : Get.put(ChatController());
+              : Get.put(ChatController(), permanent: true);
           if (chat.conversations.isEmpty) {
             await chat.getAllConversations(context, quiet: true);
           }

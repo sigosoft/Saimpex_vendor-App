@@ -1436,7 +1436,7 @@ class _ImagesPreviewList extends StatelessWidget {
                 netPath,
                 width: 95,
                 height: 110,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => const Center(
                   child: Icon(
                     Icons.medication_rounded,
@@ -1450,7 +1450,7 @@ class _ImagesPreviewList extends StatelessWidget {
                 _resolveImageUrl(netPath),
                 width: 95,
                 height: 110,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
                 errorBuilder: (_, __, ___) => const Center(
                   child: Icon(
                     Icons.medication_rounded,
@@ -1467,7 +1467,7 @@ class _ImagesPreviewList extends StatelessWidget {
               File(img.path),
               width: 95,
               height: 110,
-              fit: BoxFit.cover,
+              fit: BoxFit.contain,
             );
           }
 

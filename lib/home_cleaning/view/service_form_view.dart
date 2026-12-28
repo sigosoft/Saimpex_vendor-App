@@ -534,9 +534,9 @@ class _ServiceFormViewState extends State<ServiceFormView> {
 }
 
 Widget _thumb(File? file, String? url) {
-  if (file != null) return Image.file(file, fit: BoxFit.cover);
+  if (file != null) return Image.file(file, fit: BoxFit.contain);
   if (url != null && url.isNotEmpty) {
-    return AppNetworkImage(url, fit: BoxFit.cover, errorBuilder: (_, __, ___) => const ColoredBox(color: _field));
+    return AppNetworkImage(url, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const ColoredBox(color: _field));
   }
   return const ColoredBox(color: _field, child: Icon(Icons.image_outlined, color: _muted));
 }

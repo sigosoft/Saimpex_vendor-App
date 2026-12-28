@@ -27,6 +27,7 @@ import 'package:saimpex_vendor/water/view/account/business_settings_view.dart';
 import 'package:saimpex_vendor/water/view/account/coupons_view.dart';
 import 'package:saimpex_vendor/water/view/account/received_payouts_view.dart';
 import 'package:saimpex_vendor/water/view/account/store_profile_view.dart';
+import 'package:saimpex_vendor/utils/end_session.dart';
 
 class HomeCleaningAccountView extends StatefulWidget {
   const HomeCleaningAccountView({super.key, required this.controller});
@@ -201,7 +202,9 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
       try {
         await DioClient().post(ApiEndPoints.logout);
       } catch (_) {}
-      await savename('token', '');
+      // Was only the token: the saved username and password logged the
+      // phone in again on the next "session expired" (push after logout).
+      await endVendorSession();
       Get.offAll(() => const LoginScreen());
     }
   }
@@ -318,7 +321,9 @@ class _HomeCleaningAccountViewState extends State<HomeCleaningAccountView> {
       try {
         await DioClient().get(ApiEndPoints.deleteAccount);
       } catch (_) {}
-      await savename('token', '');
+      // Was only the token: the saved username and password logged the
+      // phone in again on the next "session expired" (push after logout).
+      await endVendorSession();
       Get.offAll(() => const LoginScreen());
     }
   }

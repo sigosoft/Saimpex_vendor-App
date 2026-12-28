@@ -33,6 +33,7 @@ import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:saimpex_vendor/utils/end_session.dart';
 
 class ProfileController extends GetxController {
   final FlutterLocalization localization = FlutterLocalization.instance;
@@ -635,9 +636,7 @@ class ProfileController extends GetxController {
             ),
           );
         }
-        final prefs = await SharedPreferences.getInstance();
-        await clearPrefsKeepLanguage(prefs);
-        await savename("@isFirstLaunch", "true");
+        await endVendorSession();
         Get.offAll(const LoginScreen());
       } else {
         if (context.mounted) {
@@ -1694,6 +1693,15 @@ class ProfileController extends GetxController {
         final h = findHourForDay(dayId);
         if (h == null) {
           return {"day_id": dayId, "is_24h": 1, "hours": <dynamic>[]};
+        }
+        if (h.isClosed == true && h.isOpen24h != 1) {
+          // Weekly off: the server keeps the day as Closed with no slots.
+          return {
+            "day_id": dayId,
+            "is_24h": 2,
+            "is_closed": 1,
+            "hours": <dynamic>[],
+          };
         }
         final isOpen24 = h.isOpen24h == 1;
         if (isOpen24) {

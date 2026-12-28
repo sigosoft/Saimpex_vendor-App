@@ -19,6 +19,23 @@ bool isCancellationPush({String? title, String? body, Object? status}) {
 /// new order.
 const String orderUpdatePushType = 'other_order_request';
 
+/// Push types that are never a new order. `order_status_changed` is what the
+/// kitchen's Prepare / Ready now send (backend #206), `chat_message` is a
+/// customer's chat message (backend #219): its title is the customer's name
+/// and its body the message, which may well contain the word "order".
+const Set<String> _notNewOrderTypes = {
+  orderUpdatePushType,
+  'order_status_changed',
+  'chat_message',
+};
+
+/// True for a push the server marks `silent = "1"`: the restaurant's delivery
+/// updates after pickup (picked up, delivery started, delivery completed).
+/// They get no sound and no pop-up; the vendor reads them only in the in-app
+/// notification log (client meeting, 7 Dec 2026).
+bool isSilentPush(Map<String, dynamic> data) =>
+    data['silent']?.toString().trim() == '1';
+
 /// True when a push announces a new order (ring, "New order!" popup).
 ///
 /// Status updates on an existing order are not new orders, even though they
@@ -32,11 +49,17 @@ bool isNewOrderPush({
   Object? status,
   bool hasOrderInfo = false,
 }) {
-  if (type == orderUpdatePushType) return false;
+  if (_notNewOrderTypes.contains(type)) return false;
   if (isCancellationPush(title: title, body: body, status: status)) {
     return false;
   }
-  if (type == 'new_order_request' || type == 'order_request') return true;
+  // A new laundry / car wash / cleaning / gas booking (backend `main`, 3 Dec)
+  // rings like a new order (HS-15: no alert for new bookings).
+  if (type == 'new_order_request' ||
+      type == 'order_request' ||
+      type == 'new_service_booking') {
+    return true;
+  }
   final text = '${title ?? ''} ${body ?? ''}'.toLowerCase();
   return hasOrderInfo || text.contains('order');
 }

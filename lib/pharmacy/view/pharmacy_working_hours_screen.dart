@@ -254,6 +254,7 @@ class _PharmacyWorkingHoursScreenState extends State<PharmacyWorkingHoursScreen>
           return {
             "day_id": dayId,
             "is_24h": 2,
+            if (d.closed) "is_closed": 1, // weekly off
             "hours": <dynamic>[],
           };
         }

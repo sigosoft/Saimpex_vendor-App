@@ -108,6 +108,9 @@ Future<void> onBackgroundMessage(RemoteMessage message) async {
       return;
   }
   await savename("noti_count", "1");
+  // A silent delivery update must not open its order the next time the app
+  // starts: it is only for the notification log.
+  if (isSilentPush(message.data)) return;
   // Save flag to indicate notification came in background
   await savename("pending_notification", "1");
   // Store notification data for later use
@@ -258,6 +261,16 @@ class FCM {
       if (handleCallPush(message.data, foreground: true)) return;
       final effectiveData = getEffectiveData(message.data);
       final String? notificationType = effectiveData['type']?.toString();
+
+      // Delivery updates after pickup: no local notification, sound or
+      // pop-up. They are in the notification log; just refresh the lists.
+      if (isSilentPush(message.data) || isSilentPush(effectiveData)) {
+        incrementNotiCount();
+        await _storeNotificationData(message.data);
+        await refreshHomeUI();
+        return;
+      }
+
       if (notificationType == orderChatType) {
         // The order's driver wrote. It carries an order_id but is not a new
         // order: never ring. If that chat is open, just refresh it.
@@ -1174,13 +1187,17 @@ class FCM {
 
     if (isOrderRequest) {
       var orderNumber = orderNumberVal ?? orderId ?? '';
+      // A service booking says "New booking!", like the in-app popup (HS-15).
+      final isBooking = effectiveData['is_booking']?.toString() == '1' ||
+          notificationType == newServiceBookingType;
+      String tr(String key) => _t(isBooking ? '${key}Booking' : key);
       // In the app language (was English only).
-      title = _t('title');
+      title = tr('title');
       if (orderNumber.isNotEmpty) {
         final formattedOrderNumber = cleanOrderNumber(orderNumber);
-        body = '${_t('received')} $formattedOrderNumber';
+        body = '${tr('received')} $formattedOrderNumber';
       } else {
-        body = _t('title');
+        body = tr('title');
       }
     }
 
