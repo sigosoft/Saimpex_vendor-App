@@ -2,6 +2,7 @@ import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_order.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 
 class PharmacyPrescriptionsModel {
   final bool? status;
@@ -104,6 +105,9 @@ class PrescriptionItem {
   final String? quotedAt;
   final String? paymentRequestedAt;
   final Map<String, dynamic>? rawJson;
+
+  /// The customer's profile photo, null when they have none.
+  String? get customerImage => customerPhotoOf(rawJson);
 
   PrescriptionItem({
     this.prescriptionId,

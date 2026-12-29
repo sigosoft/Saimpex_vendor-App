@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/shared_controllers.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_order_stage.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
@@ -697,6 +698,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _PrescriptionOrderCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
@@ -768,6 +770,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _PrescriptionOrderCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
@@ -839,6 +842,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _PrescriptionOrderCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
@@ -901,6 +905,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _AwaitingPaymentCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             quotationAmount: item.displayQuotationAmount,
@@ -1031,6 +1036,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _ReadyCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
@@ -1086,6 +1092,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _DeliveredCard(
             customerName: item.displayCustomerName,
+            customerImage: item.customerImage,
             orderCode: item.displayOrderCode,
             timeAgo: item.displayTimeAgo,
             isSelfPickup: item.isSelfPickupBool,
@@ -1134,6 +1141,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1206,6 +1214,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1265,6 +1274,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1326,6 +1336,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1379,6 +1390,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1431,6 +1443,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: order.displayCustomerName,
+            customerImage: order.customerImage,
             orderId: order.displayOrderCode,
             timeAgo: order.displayTimeAgo,
             selfPickup: order.isSelfPickupBool,
@@ -1523,6 +1536,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
         widgets.add(
           _OtcNewOrderCard(
             customerName: customerName,
+            customerImage: customerPhotoOf(order.rawJson),
             orderId: orderCode,
             timeAgo: timeAgo,
             selfPickup: isSelfPickup,
@@ -1586,6 +1600,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _PrescriptionOrderCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1610,6 +1625,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _PrescriptionOrderCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1625,6 +1641,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _AwaitingPaymentCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               quotationAmount: order.total?.toString(),
@@ -1638,6 +1655,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _ToPrepareCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1651,6 +1669,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _PreparingCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1664,6 +1683,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _ReadyCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1678,6 +1698,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _DeliveredCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -1692,6 +1713,7 @@ class _PharmacyHomeState extends State<PharmacyHome>
           widgets.add(
             _PrescriptionOrderCard(
               customerName: customerName,
+              customerImage: customerPhotoOf(order.rawJson),
               orderCode: orderCode,
               timeAgo: timeAgo,
               isSelfPickup: isSelfPickup,
@@ -2614,6 +2636,7 @@ Widget _prescriptionOrderCard(
   final status = order.status ?? 2;
   return _OtcNewOrderCard(
     customerName: order.displayCustomerName,
+    customerImage: order.customerImage,
     orderId: order.displayOrderCode,
     timeAgo: order.displayTimeAgo,
     selfPickup: order.isSelfPickupBool,
@@ -2661,6 +2684,7 @@ void _refreshListOnReturn(Object? _) {
 
 class _PrescriptionOrderCard extends StatelessWidget {
   const _PrescriptionOrderCard({
+    this.customerImage,
     this.customerName = '',
     this.orderCode = '',
     this.timeAgo = '',
@@ -2681,6 +2705,7 @@ class _PrescriptionOrderCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final PharmacyOrderNotesType notesType;
@@ -2796,15 +2821,11 @@ class _PrescriptionOrderCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: _avatarBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
+                  CustomerAvatar(
+                    image: customerImage,
+                    size: 44,
+                    background: _avatarBg,
+                    letter: Text(
                       customerName.trim().isNotEmpty
                           ? customerName.trim().substring(0, 1).toUpperCase()
                           : (orderCode.trim().isNotEmpty ? '#' : 'C'),
@@ -3158,6 +3179,7 @@ class _PrescriptionThumb extends StatelessWidget {
 
 class _ToPrepareCard extends StatelessWidget {
   const _ToPrepareCard({
+    this.customerImage,
     this.scheduled = false,
     this.customerName = '',
     this.orderCode = '',
@@ -3175,6 +3197,7 @@ class _ToPrepareCard extends StatelessWidget {
 
   final bool scheduled;
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final bool isSelfPickup;
@@ -3241,15 +3264,11 @@ class _ToPrepareCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: _avatarBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
+                  CustomerAvatar(
+                    image: customerImage,
+                    size: 44,
+                    background: _avatarBg,
+                    letter: Text(
                       customerName.isNotEmpty
                           ? customerName.substring(0, 1).toUpperCase()
                           : 'C',
@@ -3519,6 +3538,7 @@ class _ToPrepareCard extends StatelessWidget {
 
 class _PreparingCard extends StatelessWidget {
   const _PreparingCard({
+    this.customerImage,
     this.customerName = '',
     this.orderCode = '',
     this.timeAgo = '',
@@ -3532,6 +3552,7 @@ class _PreparingCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final bool isSelfPickup;
@@ -3595,15 +3616,11 @@ class _PreparingCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: _avatarBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
+                  CustomerAvatar(
+                    image: customerImage,
+                    size: 44,
+                    background: _avatarBg,
+                    letter: Text(
                       customerName.isNotEmpty
                           ? customerName.substring(0, 1).toUpperCase()
                           : 'C',
@@ -3841,6 +3858,7 @@ class _PreparingCard extends StatelessWidget {
 
 class _ReadyCard extends StatelessWidget {
   const _ReadyCard({
+    this.customerImage,
     this.customerName = '',
     this.orderCode = '',
     this.timeAgo = '',
@@ -3857,6 +3875,7 @@ class _ReadyCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final String? partnerName;
@@ -3926,15 +3945,11 @@ class _ReadyCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: _avatarBg,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: customerImage,
+                  size: 44,
+                  background: _avatarBg,
+                  letter: Text(
                     customerName.isNotEmpty
                         ? customerName.substring(0, 1).toUpperCase()
                         : 'C',
@@ -4224,6 +4239,7 @@ class _ReadyCard extends StatelessWidget {
 
 class _DeliveredCard extends StatelessWidget {
   const _DeliveredCard({
+    this.customerImage,
     this.customerName = '',
     this.orderCode = '',
     this.timeAgo = '',
@@ -4238,6 +4254,7 @@ class _DeliveredCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final bool isSelfPickup;
@@ -4302,15 +4319,11 @@ class _DeliveredCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: _avatarBg,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: customerImage,
+                  size: 44,
+                  background: _avatarBg,
+                  letter: Text(
                     customerName.isNotEmpty
                         ? customerName.substring(0, 1).toUpperCase()
                         : 'C',
@@ -4568,6 +4581,7 @@ class _ScheduledPill extends StatelessWidget {
 
 class _AwaitingPaymentCard extends StatelessWidget {
   const _AwaitingPaymentCard({
+    this.customerImage,
     this.customerName = '',
     this.orderCode = '',
     this.timeAgo = '',
@@ -4582,6 +4596,7 @@ class _AwaitingPaymentCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderCode;
   final String timeAgo;
   final String? quotationAmount;
@@ -4648,15 +4663,11 @@ class _AwaitingPaymentCard extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Container(
-                    width: 44,
-                    height: 44,
-                    alignment: Alignment.center,
-                    decoration: const BoxDecoration(
-                      color: _avatarBg,
-                      shape: BoxShape.circle,
-                    ),
-                    child: Text(
+                  CustomerAvatar(
+                    image: customerImage,
+                    size: 44,
+                    background: _avatarBg,
+                    letter: Text(
                       customerName.isNotEmpty
                           ? customerName.substring(0, 1).toUpperCase()
                           : 'C',
@@ -4925,6 +4936,7 @@ class _AwaitingPaymentCard extends StatelessWidget {
 
 class _OtcNewOrderCard extends StatelessWidget {
   const _OtcNewOrderCard({
+    this.customerImage,
     this.customerName = '',
     this.orderId = '',
     this.timeAgo = '',
@@ -4954,6 +4966,7 @@ class _OtcNewOrderCard extends StatelessWidget {
   });
 
   final String customerName;
+  final String? customerImage;
   final String orderId;
   final String timeAgo;
   final bool selfPickup;
@@ -5043,15 +5056,11 @@ class _OtcNewOrderCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  width: 44,
-                  height: 44,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: _avatarBg,
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: customerImage,
+                  size: 44,
+                  background: _avatarBg,
+                  letter: Text(
                     initial,
                     style: const TextStyle(
                       color: _avatarText,

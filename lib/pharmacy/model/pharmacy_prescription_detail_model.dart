@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 
 class PharmacyPrescriptionDetailModel {
@@ -138,6 +139,7 @@ class PharmacyPrescriptionDetailPrescription {
   final int? orderId;
   final String? createdAt;
   final String? customerName;
+  final String? customerImage;
   final String? customerMobile;
   final String? customerEmail;
 
@@ -158,6 +160,7 @@ class PharmacyPrescriptionDetailPrescription {
     this.orderId,
     this.createdAt,
     this.customerName,
+    this.customerImage,
     this.customerMobile,
     this.customerEmail,
   });
@@ -192,6 +195,7 @@ class PharmacyPrescriptionDetailPrescription {
           : int.tryParse(json['order_id']?.toString() ?? ''),
       createdAt: json['created_at']?.toString(),
       customerName: json['customer_name']?.toString(),
+      customerImage: customerPhotoOf(json),
       customerMobile: json['customer_mobile']?.toString(),
       customerEmail: json['customer_email']?.toString(),
     );

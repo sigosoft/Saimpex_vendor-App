@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/shared_controllers.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
@@ -1187,10 +1188,11 @@ class _BookingCard extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              CircleAvatar(
-                radius: 20,
-                backgroundColor: const Color(0xFFFDECEC),
-                child: Text(
+              CustomerAvatar(
+                image: booking.customerImage,
+                size: 40,
+                background: const Color(0xFFFDECEC),
+                letter: Text(
                   booking.initial,
                   style: appFont('Inter', 
                     color: _orange,

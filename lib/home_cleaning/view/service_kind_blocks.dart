@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
@@ -629,10 +630,11 @@ class _VerifyWeightSheetState extends State<_VerifyWeightSheet> {
             // Figma Verify Weight: the customer, booking code and service
             // above the estimate.
             Row(children: [
-              CircleAvatar(
-                radius: 18,
-                backgroundColor: const Color(0xFFFDECEC),
-                child: Text(widget.booking.initial, style: _t(14, FontWeight.w700, _orange)),
+              CustomerAvatar(
+                image: widget.booking.customerImage,
+                size: 36,
+                background: const Color(0xFFFDECEC),
+                letter: Text(widget.booking.initial, style: _t(14, FontWeight.w700, _orange)),
               ),
               const SizedBox(width: 10),
               Expanded(

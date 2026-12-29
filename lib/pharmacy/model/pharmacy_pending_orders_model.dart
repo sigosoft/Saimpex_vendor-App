@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
@@ -187,6 +188,9 @@ class PharmacyPendingOrderItem {
       rawJson: json,
     );
   }
+
+  /// The customer's profile photo, null when they have none.
+  String? get customerImage => customerPhotoOf(rawJson);
 
   int? get resolvedId => orderId ?? id;
 

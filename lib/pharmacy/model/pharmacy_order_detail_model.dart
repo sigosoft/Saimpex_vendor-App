@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 
@@ -120,6 +121,7 @@ class PharmacyOrderDetailOrder {
   String? createdAt;
   String? updatedAt;
   String? customerName;
+  String? customerImage;
   String? customerMobile;
   String? customerEmail;
   String? customerAddress;
@@ -227,6 +229,7 @@ class PharmacyOrderDetailOrder {
     createdAt = json['created_at']?.toString();
     updatedAt = json['updated_at']?.toString();
     customerName = json['customer_name']?.toString();
+    customerImage = customerPhotoOf(json);
     customerMobile = json['customer_mobile']?.toString();
     customerEmail = json['customer_email']?.toString();
     customerAddress = json['customer_address']?.toString();
