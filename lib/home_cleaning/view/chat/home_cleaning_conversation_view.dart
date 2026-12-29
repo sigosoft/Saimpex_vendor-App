@@ -820,7 +820,8 @@ class _HomeCleaningConversationViewState
             16,
             8,
             16,
-            MediaQuery.viewInsetsOf(context).bottom + 12,
+            // The Scaffold already moves up for the keyboard.
+            12,
           ),
           decoration: const BoxDecoration(
             color: HomeCleaningConversationView._bgCream,
