@@ -926,7 +926,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Couldn\'t load messages.",
     ),
     "cleaningSvcChatUnavailable": MessageLookupByLibrary.simpleMessage(
-      "Chat with this customer isn\'t available yet.",
+      "You can\'t chat with this customer: they have no app account. Please call them instead.",
     ),
     "cleaningSvcGenericError": MessageLookupByLibrary.simpleMessage(
       "Something went wrong. Please try again.",

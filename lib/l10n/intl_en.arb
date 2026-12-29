@@ -2272,7 +2272,7 @@
   "@cleaningSvcAddOneSpace": {},
   "cleaningSvcChatLoadError": "Couldn't load messages.",
   "@cleaningSvcChatLoadError": {},
-  "cleaningSvcChatUnavailable": "Chat with this customer isn't available yet.",
+  "cleaningSvcChatUnavailable": "You can't chat with this customer: they have no app account. Please call them instead.",
   "@cleaningSvcChatUnavailable": {},
   "cleaningSvcGenericError": "Something went wrong. Please try again.",
   "@cleaningSvcGenericError": {},

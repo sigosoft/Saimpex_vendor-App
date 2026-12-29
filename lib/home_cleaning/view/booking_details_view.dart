@@ -18,6 +18,7 @@ import 'package:saimpex_vendor/home_cleaning/view/cleaners/assign_cleaner_view.d
 import 'package:saimpex_vendor/home_cleaning/view/cleaners/cleaner_widgets.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_conversation_view.dart';
+import 'package:saimpex_vendor/utils/utils.dart' show showToast;
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_action.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
@@ -698,11 +699,21 @@ class _CustomerCard extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     HapticFeedback.lightImpact();
+                    if (!b.canChat) {
+                      showToast(
+                        context,
+                        S.of(context).cleaningSvcChatUnavailable,
+                      );
+                      return;
+                    }
                     Navigator.of(context).push(
                       MaterialPageRoute<void>(
                         builder: (_) => HomeCleaningConversationView(
                           customerName: b.displayName,
                           orderId: b.displayCode,
+                          customerId: b.customerId,
+                          customerPhone: b.customerPhone,
+                          bookingId: b.id,
                         ),
                       ),
                     );
@@ -712,7 +723,9 @@ class _CustomerCard extends StatelessWidget {
                     width: 44,
                     height: 44,
                     decoration: BoxDecoration(
-                      color: BookingDetailsView._orange,
+                      color: b.canChat
+                          ? BookingDetailsView._orange
+                          : const Color(0xFFBDBDBD),
                       borderRadius: BorderRadius.circular(14),
                     ),
                     alignment: Alignment.center,

@@ -94,6 +94,8 @@ class CleaningBooking {
     this.orderCode,
     this.customerName,
     this.customerPhone,
+    this.customerId,
+    this.isWalkIn = false,
     this.serviceEn,
     this.serviceFr,
     this.serviceAr,
@@ -128,6 +130,17 @@ class CleaningBooking {
   final String? orderCode;
   final String? customerName;
   final String? customerPhone;
+
+  /// The customer's app account, for the chat. Null on servers that don't send
+  /// it yet and for a walk-in customer without an account.
+  final int? customerId;
+
+  /// Ticket made at the store's counter (desktop POS).
+  final bool isWalkIn;
+
+  /// False only when the server says this customer has no app account.
+  bool get canChat =>
+      customerId != null || !isWalkIn || !raw.containsKey('customer_id');
   final String? serviceEn;
   final String? serviceFr;
   final String? serviceAr;
@@ -276,6 +289,8 @@ class CleaningBooking {
       customerPhone: _str(json['customer_phone']) ??
           _str(json['customer_mobile']) ??
           _str(json['phone']),
+      customerId: _int(json['customer_id']),
+      isWalkIn: json['walk_in'] == true || json['walk_in'].toString() == '1',
       serviceEn: _str(json['service_name_en']) ?? _str(json['service']),
       serviceFr: _str(json['service_name_fr']),
       serviceAr: _str(json['service_name_ar']),

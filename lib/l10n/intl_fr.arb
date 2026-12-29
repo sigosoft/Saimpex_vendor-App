@@ -2336,7 +2336,7 @@
   "@cleaningSvcAddOneSpace": {},
   "cleaningSvcChatLoadError": "Impossible de charger les messages.",
   "@cleaningSvcChatLoadError": {},
-  "cleaningSvcChatUnavailable": "La discussion avec ce client n'est pas encore disponible.",
+  "cleaningSvcChatUnavailable": "Impossible de discuter avec ce client : il n'a pas de compte dans l'application. Veuillez l'appeler.",
   "@cleaningSvcChatUnavailable": {},
   "cleaningSvcGenericError": "Une erreur s'est produite. Veuillez réessayer.",
   "@cleaningSvcGenericError": {},

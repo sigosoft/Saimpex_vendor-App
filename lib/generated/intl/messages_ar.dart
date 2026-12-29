@@ -915,7 +915,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تعذر تحميل الرسائل.",
     ),
     "cleaningSvcChatUnavailable": MessageLookupByLibrary.simpleMessage(
-      "المحادثة مع هذا العميل غير متاحة بعد.",
+      "لا يمكنك محادثة هذا العميل لأنه لا يملك حسابًا في التطبيق. يرجى الاتصال به.",
     ),
     "cleaningSvcGenericError": MessageLookupByLibrary.simpleMessage(
       "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
