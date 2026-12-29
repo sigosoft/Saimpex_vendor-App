@@ -5,7 +5,7 @@ import 'package:saimpex_vendor/utils/utils.dart'
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/controller/cleaning_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaning_booking.dart';
-import 'package:saimpex_vendor/home_cleaning/view/add_service_view.dart' show cleaningIssueLabel, cleaningPropertyLabel;
+import 'package:saimpex_vendor/home_cleaning/view/add_service_view.dart' show cleaningIssueLabel, cleaningPropertyLabel, cleaningUnitIsArea, cleaningUnitLabel;
 import 'package:saimpex_vendor/utils/bidi_text.dart';
 
 /// Locale-aware formatting shared by the home list and the details screen.
@@ -96,9 +96,17 @@ class CleaningBookingFormat {
       _ => line.name,
     };
     if (line.isSpace || line.isAddon || line.quantity > 1) {
-      return '$name × ${line.quantity}';
+      return '$name × ${quantity(context, line)}';
     }
     return name;
+  }
+
+  /// "4", or "80 m²" for a space priced by its area.
+  static String quantity(BuildContext context, CleaningBookingLine line) {
+    final unit = line.unit;
+    return unit != null && line.isSpace && cleaningUnitIsArea(unit)
+        ? '${line.quantity} ${cleaningUnitLabel(context, unit)}'
+        : '${line.quantity}';
   }
 
   static String? paymentType(BuildContext context, String? type) {

@@ -10,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/controller/services_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_item_model.dart';
+import 'package:saimpex_vendor/home_cleaning/view/service_form_view.dart' show servicePhotoBox, servicePhotoThumb;
 import 'package:saimpex_vendor/utils/localization_service.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
@@ -25,6 +26,11 @@ String cleaningUnitLabel(BuildContext context, String unit) {
       return S.of(context).cleaningUnitHour;
     case 'Sq. Ft':
       return S.of(context).cleaningUnitSqFt;
+    case CleaningServiceValues.unitSquareMetre:
+    case 'Per m²':
+      return S.of(context).cleaningUnitSqMetre;
+    case CleaningServiceValues.unitWholeProperty:
+      return S.of(context).cleaningUnitWholeProperty;
     case 'Piece':
       return S.of(context).cleaningUnitPiece;
     // Laundry pricing units (V17).
@@ -40,6 +46,12 @@ String cleaningUnitLabel(BuildContext context, String unit) {
       return unit;
   }
 }
+
+/// Units whose quantity is an area, not a count.
+bool cleaningUnitIsArea(String unit) =>
+    unit == CleaningServiceValues.unitSquareMetre ||
+    unit == 'Per m²' ||
+    unit == 'Sq. Ft';
 
 /// Localised label for a property type stored as its English value
 /// (`Apartment`, `Villa`; API doc `serviceOptions`); others as stored.
@@ -108,16 +120,36 @@ class SpacePricingItem {
     required this.name,
     required this.rate,
     required this.unit,
+    this.photo = const OptionPhoto(),
   });
 
   String name;
   String rate;
   String unit;
+  final OptionPhoto photo;
 }
 
-/// Add-ons have a name and a price only: the backend stores no unit for them.
+/// Optional photo of a space or add-on: stored on the server, newly picked,
+/// or none.
+class OptionPhoto {
+  const OptionPhoto({this.path, this.url, this.file});
+
+  /// Stored path, sent back on save.
+  final String? path;
+  final String? url;
+  final File? file;
+
+  bool get isEmpty => file == null && (url ?? '').isEmpty;
+}
+
 class AddonPricingItem {
-  AddonPricingItem({required this.name, required this.rate, this.unit});
+  AddonPricingItem({
+    required this.name,
+    required this.rate,
+    this.unit,
+    this.detail,
+    this.photo = const OptionPhoto(),
+  });
 
   String name;
   String rate;
@@ -125,6 +157,10 @@ class AddonPricingItem {
   /// Add-on price unit (API doc §6.40): unit | hour | room | piece, or null
   /// for a flat price.
   String? unit;
+
+  /// Description set on the web, kept as it is.
+  final String? detail;
+  final OptionPhoto photo;
 }
 
 class AddServiceView extends StatefulWidget {
@@ -201,6 +237,7 @@ class _AddServiceViewState extends State<AddServiceView> {
               name: sp.name,
               rate: formatServicePrice(sp.price),
               unit: sp.unit ?? 'Room',
+              photo: OptionPhoto(path: sp.imagePath, url: sp.imageUrl),
             ),
           )
           .toList();
@@ -210,6 +247,8 @@ class _AddServiceViewState extends State<AddServiceView> {
               name: a.name,
               rate: formatServicePrice(a.price),
               unit: a.unit,
+              detail: a.detail,
+              photo: OptionPhoto(path: a.imagePath, url: a.imageUrl),
             ),
           )
           .toList();
@@ -264,6 +303,11 @@ class _AddServiceViewState extends State<AddServiceView> {
   }
 
   Future<void> _pickImage() async {
+    final file = await _pickPhoto();
+    if (file != null && mounted) setState(() => _pickedImage = file);
+  }
+
+  Future<File?> _pickPhoto() async {
     try {
       final XFile? image = await _picker.pickImage(maxWidth: 1600, maxHeight: 1600,
         source: ImageSource.gallery,
@@ -272,12 +316,95 @@ class _AddServiceViewState extends State<AddServiceView> {
       final processed = image == null || !mounted
           ? null
           : await cropAndEnhance(context, image);
-      if (processed != null) {
-        setState(() {
-          _pickedImage = File(processed.path);
-        });
-      }
-    } catch (_) {}
+      return processed == null ? null : File(processed.path);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Photo box of the space and add-on sheets; the photo is optional.
+  Widget _optionPhotoField(
+    BuildContext context,
+    OptionPhoto photo,
+    ValueChanged<OptionPhoto> onChanged,
+  ) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          S.of(context).cleaningOptionPhoto,
+          style: appFont(
+            'Inter',
+            color: const Color(0xFF616161),
+            fontWeight: FontWeight.w500,
+            fontSize: 12,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Stack(
+          children: [
+            SizedBox(
+              width: double.infinity,
+              child: servicePhotoBox(
+                file: photo.file,
+                url: photo.url,
+                height: 96,
+                onTap: () async {
+                  final file = await _pickPhoto();
+                  if (file != null && context.mounted) {
+                    onChanged(OptionPhoto(file: file));
+                  }
+                },
+              ),
+            ),
+            if (!photo.isEmpty)
+              PositionedDirectional(
+                top: 0,
+                end: 0,
+                child: IconButton(
+                  tooltip: S.of(context).delete,
+                  onPressed: () => onChanged(const OptionPhoto()),
+                  icon: const Icon(
+                    Icons.cancel_rounded,
+                    color: Color(0xFFE53935),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+  }
+
+  /// Photo of a space or add-on in the list; nothing when it has none.
+  List<Widget> _optionThumb(OptionPhoto photo) => [
+    if (!photo.isEmpty) ...[
+      ClipRRect(
+        borderRadius: BorderRadius.circular(8),
+        child: SizedBox(
+          width: 36,
+          height: 36,
+          child: servicePhotoThumb(photo.file, photo.url),
+        ),
+      ),
+      const SizedBox(width: 10),
+    ],
+  ];
+
+  Widget _rowIcon(IconData icon, Color color, String label, VoidCallback onTap) {
+    return Semantics(
+      button: true,
+      label: label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(8),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+          child: Icon(icon, size: 18, color: color),
+        ),
+      ),
+    );
   }
 
   void _resetAll() {
@@ -342,6 +469,8 @@ class _AddServiceViewState extends State<AddServiceView> {
                 name: sp.name,
                 unit: sp.unit,
                 price: double.tryParse(sp.rate) ?? 0,
+                imagePath: sp.photo.path,
+                imageFile: sp.photo.file,
               ),
             )
             .toList(),
@@ -351,6 +480,9 @@ class _AddServiceViewState extends State<AddServiceView> {
                 name: a.name,
                 price: double.tryParse(a.rate) ?? 0,
                 unit: a.unit,
+                detail: a.detail,
+                imagePath: a.photo.path,
+                imageFile: a.photo.file,
               ),
             )
             .toList(),
@@ -372,7 +504,8 @@ class _AddServiceViewState extends State<AddServiceView> {
     final nameCtrl = TextEditingController(text: editingItem?.name ?? '');
     final priceCtrl = TextEditingController(text: editingItem?.rate ?? '');
     String currentUnit = editingItem?.unit ?? 'Room';
-    final units = ['Room', 'Unit', 'Hour', 'Sq. Ft'];
+    var photo = editingItem?.photo ?? const OptionPhoto();
+    final units = [...CleaningServiceValues.spaceUnits];
     if (!units.contains(currentUnit)) units.add(currentUnit);
 
     showModalBottomSheet<void>(
@@ -393,7 +526,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -432,6 +565,11 @@ class _AddServiceViewState extends State<AddServiceView> {
                     ],
                   ),
                   const SizedBox(height: 6),
+                  _optionPhotoField(
+                    context,
+                    photo,
+                    (value) => setModalState(() => photo = value),
+                  ),
                   Text(
                     S.of(context).cleaningSpaceName,
                     style: appFont('Inter', 
@@ -628,6 +766,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                                       name: name,
                                       rate: price,
                                       unit: currentUnit,
+                                      photo: photo,
                                     );
                                   } else {
                                     _spaces.add(
@@ -635,6 +774,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                                         name: name,
                                         rate: price,
                                         unit: currentUnit,
+                                        photo: photo,
                                       ),
                                     );
                                   }
@@ -665,7 +805,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                     ],
                   ),
                 ],
-              ),
+              )),
             );
           },
         );
@@ -677,6 +817,7 @@ class _AddServiceViewState extends State<AddServiceView> {
     final nameCtrl = TextEditingController(text: editingItem?.name ?? '');
     final priceCtrl = TextEditingController(text: editingItem?.rate ?? '');
     String? unit = editingItem?.unit;
+    var photo = editingItem?.photo ?? const OptionPhoto();
 
     showModalBottomSheet<void>(
       context: context,
@@ -696,7 +837,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
-              child: Column(
+              child: SingleChildScrollView(child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -735,6 +876,11 @@ class _AddServiceViewState extends State<AddServiceView> {
                     ],
                   ),
                   const SizedBox(height: 6),
+                  _optionPhotoField(
+                    context,
+                    photo,
+                    (value) => setModalState(() => photo = value),
+                  ),
                   Text(
                     S.of(context).cleaningAddonName,
                     style: appFont('Inter', 
@@ -905,10 +1051,12 @@ class _AddServiceViewState extends State<AddServiceView> {
                                       name: name,
                                       rate: price,
                                       unit: unit,
+                                      detail: editingItem.detail,
+                                      photo: photo,
                                     );
                                   } else {
                                     _addons.add(
-                                      AddonPricingItem(name: name, rate: price, unit: unit),
+                                      AddonPricingItem(name: name, rate: price, unit: unit, photo: photo),
                                     );
                                   }
                                 });
@@ -938,7 +1086,7 @@ class _AddServiceViewState extends State<AddServiceView> {
                     ],
                   ),
                 ],
-              ),
+              )),
             );
           },
         );
@@ -2038,6 +2186,7 @@ class _AddServiceViewState extends State<AddServiceView> {
               ),
               child: Row(
                 children: [
+                  ..._optionThumb(_spaces[i].photo),
                   Expanded(
                     child: Text(
                       _spaces[i].name,
@@ -2081,15 +2230,18 @@ class _AddServiceViewState extends State<AddServiceView> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  InkWell(
-                    onTap: () =>
-                        _showAddSpaceDialog(editingItem: _spaces[i], index: i),
-                    child: const Icon(
-                      Icons.edit_outlined,
-                      size: 16,
-                      color: AddServiceView._orange,
-                    ),
+                  const SizedBox(width: 4),
+                  _rowIcon(
+                    Icons.edit_outlined,
+                    AddServiceView._orange,
+                    S.of(context).edit,
+                    () => _showAddSpaceDialog(editingItem: _spaces[i], index: i),
+                  ),
+                  _rowIcon(
+                    Icons.delete_outline,
+                    const Color(0xFFE53935),
+                    S.of(context).delete,
+                    () => setState(() => _spaces.removeAt(i)),
                   ),
                 ],
               ),
@@ -2161,6 +2313,7 @@ class _AddServiceViewState extends State<AddServiceView> {
               ),
               child: Row(
                 children: [
+                  ..._optionThumb(_addons[i].photo),
                   Expanded(
                     child: Text(
                       _addons[i].name,
@@ -2204,15 +2357,18 @@ class _AddServiceViewState extends State<AddServiceView> {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                  InkWell(
-                    onTap: () =>
-                        _showAddAddonDialog(editingItem: _addons[i], index: i),
-                    child: const Icon(
-                      Icons.edit_outlined,
-                      size: 16,
-                      color: AddServiceView._orange,
-                    ),
+                  const SizedBox(width: 4),
+                  _rowIcon(
+                    Icons.edit_outlined,
+                    AddServiceView._orange,
+                    S.of(context).edit,
+                    () => _showAddAddonDialog(editingItem: _addons[i], index: i),
+                  ),
+                  _rowIcon(
+                    Icons.delete_outline,
+                    const Color(0xFFE53935),
+                    S.of(context).delete,
+                    () => setState(() => _addons.removeAt(i)),
                   ),
                 ],
               ),

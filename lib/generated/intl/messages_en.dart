@@ -803,6 +803,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningOffline": MessageLookupByLibrary.simpleMessage("Offline"),
     "cleaningOnline": MessageLookupByLibrary.simpleMessage("Online"),
     "cleaningOpenStatus": MessageLookupByLibrary.simpleMessage("Open"),
+    "cleaningOptionPhoto": MessageLookupByLibrary.simpleMessage(
+      "Photo (optional)",
+    ),
     "cleaningOtherReason": MessageLookupByLibrary.simpleMessage("Other Reason"),
     "cleaningPestAnts": MessageLookupByLibrary.simpleMessage("Ants"),
     "cleaningPestBedBugs": MessageLookupByLibrary.simpleMessage("Bed Bugs"),
@@ -951,7 +954,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningUnitPiece": MessageLookupByLibrary.simpleMessage("Piece"),
     "cleaningUnitRoom": MessageLookupByLibrary.simpleMessage("Room"),
     "cleaningUnitSqFt": MessageLookupByLibrary.simpleMessage("Sq. Ft"),
+    "cleaningUnitSqMetre": MessageLookupByLibrary.simpleMessage("m²"),
     "cleaningUnitUnit": MessageLookupByLibrary.simpleMessage("Unit"),
+    "cleaningUnitWholeProperty": MessageLookupByLibrary.simpleMessage(
+      "Whole property",
+    ),
     "cleaningUpcoming": MessageLookupByLibrary.simpleMessage("Upcoming"),
     "cleaningVendorProfile": MessageLookupByLibrary.simpleMessage(
       "Vendor Profile",

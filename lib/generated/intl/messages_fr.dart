@@ -891,6 +891,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningOffline": MessageLookupByLibrary.simpleMessage("Hors ligne"),
     "cleaningOnline": MessageLookupByLibrary.simpleMessage("En ligne"),
     "cleaningOpenStatus": MessageLookupByLibrary.simpleMessage("Ouvert"),
+    "cleaningOptionPhoto": MessageLookupByLibrary.simpleMessage(
+      "Photo (facultatif)",
+    ),
     "cleaningOtherReason": MessageLookupByLibrary.simpleMessage("Autre motif"),
     "cleaningPestAnts": MessageLookupByLibrary.simpleMessage("Fourmis"),
     "cleaningPestBedBugs": MessageLookupByLibrary.simpleMessage(
@@ -1049,7 +1052,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningUnitPiece": MessageLookupByLibrary.simpleMessage("Pièce"),
     "cleaningUnitRoom": MessageLookupByLibrary.simpleMessage("Pièce"),
     "cleaningUnitSqFt": MessageLookupByLibrary.simpleMessage("pi²"),
+    "cleaningUnitSqMetre": MessageLookupByLibrary.simpleMessage("m²"),
     "cleaningUnitUnit": MessageLookupByLibrary.simpleMessage("Unité"),
+    "cleaningUnitWholeProperty": MessageLookupByLibrary.simpleMessage(
+      "Logement entier",
+    ),
     "cleaningUpcoming": MessageLookupByLibrary.simpleMessage("À venir"),
     "cleaningVendorProfile": MessageLookupByLibrary.simpleMessage(
       "Profil du prestataire",

@@ -322,7 +322,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
           children: [
             Text(s.serviceImage, style: _t(13, FontWeight.w600, _muted)),
             const SizedBox(height: 8),
-            _imageBox(file: _image, url: _imageUrl, height: 160, hint: s.cleaningImageFormatsHint, onTap: () async {
+            servicePhotoBox(file: _image, url: _imageUrl, height: 160, hint: s.cleaningImageFormatsHint, onTap: () async {
               final f = await _pick();
               if (f != null) setState(() => _image = f);
             }),
@@ -504,7 +504,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
           if (!noImage) ...[
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: SizedBox(width: 48, height: 48, child: _thumb(row.imageFile, row.imageUrl)),
+              child: SizedBox(width: 48, height: 48, child: servicePhotoThumb(row.imageFile, row.imageUrl)),
             ),
             const SizedBox(width: 10),
           ],
@@ -533,7 +533,7 @@ class _ServiceFormViewState extends State<ServiceFormView> {
       );
 }
 
-Widget _thumb(File? file, String? url) {
+Widget servicePhotoThumb(File? file, String? url) {
   if (file != null) return Image.file(file, fit: BoxFit.contain);
   if (url != null && url.isNotEmpty) {
     return AppNetworkImage(url, fit: BoxFit.contain, errorBuilder: (_, __, ___) => const ColoredBox(color: _field));
@@ -541,7 +541,7 @@ Widget _thumb(File? file, String? url) {
   return const ColoredBox(color: _field, child: Icon(Icons.image_outlined, color: _muted));
 }
 
-Widget _imageBox({File? file, String? url, required double height, String? hint, required VoidCallback onTap}) => InkWell(
+Widget servicePhotoBox({File? file, String? url, required double height, String? hint, required VoidCallback onTap}) => InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
       child: Container(
@@ -553,7 +553,7 @@ Widget _imageBox({File? file, String? url, required double height, String? hint,
         ),
         clipBehavior: Clip.antiAlias,
         child: file != null || (url != null && url.isNotEmpty)
-            ? _thumb(file, url)
+            ? servicePhotoThumb(file, url)
             : Builder(
                 builder: (context) => Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                   const Icon(Icons.add_a_photo_outlined, color: _orange, size: 28),
@@ -678,7 +678,7 @@ class _RowSheetState extends State<_RowSheet> {
             ]),
             if (!_distance) ...[
               label(s.itemImage),
-              _imageBox(file: _file, url: widget.initial?.imageUrl, height: 120, hint: s.cleaningImageFormatsHint, onTap: () async {
+              servicePhotoBox(file: _file, url: widget.initial?.imageUrl, height: 120, hint: s.cleaningImageFormatsHint, onTap: () async {
                 final f = await widget.pick();
                 if (f != null) setState(() => _file = f);
               }),
