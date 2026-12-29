@@ -518,6 +518,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callCancel": MessageLookupByLibrary.simpleMessage("إلغاء"),
     "callConnecting": MessageLookupByLibrary.simpleMessage("جارٍ التوصيل…"),
     "callContinue": MessageLookupByLibrary.simpleMessage("متابعة"),
+    "callCustomer": MessageLookupByLibrary.simpleMessage("اتصل بالعميل"),
     "callDeclined": MessageLookupByLibrary.simpleMessage("تم رفض المكالمة"),
     "callDriver": MessageLookupByLibrary.simpleMessage("السائق"),
     "callEnd": MessageLookupByLibrary.simpleMessage("إنهاء"),
@@ -593,12 +594,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "carWashMarkVehiclesReceived": MessageLookupByLibrary.simpleMessage(
       "تم استلام المركبات",
     ),
+    "carWashReachedLocation": MessageLookupByLibrary.simpleMessage(
+      "وصلت إلى الموقع",
+    ),
     "carWashReadyForPickup": MessageLookupByLibrary.simpleMessage(
       "جاهزة للاستلام",
     ),
     "carWashServiceLocation": MessageLookupByLibrary.simpleMessage(
       "مكان الخدمة",
     ),
+    "carWashStartTrip": MessageLookupByLibrary.simpleMessage("بدء الرحلة"),
+    "carWashStartWash": MessageLookupByLibrary.simpleMessage("بدء الغسيل"),
+    "carWashStatusArrived": MessageLookupByLibrary.simpleMessage("وصل"),
     "carWashVehicles": MessageLookupByLibrary.simpleMessage("المركبات"),
     "carWashWaitingForVehicle": MessageLookupByLibrary.simpleMessage(
       "بانتظار المركبة",
@@ -1290,6 +1297,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("الاسم الكامل"),
     "gallery": MessageLookupByLibrary.simpleMessage("المعرض"),
     "gasEmptyCylindersToCollect": m32,
+    "getDirections": MessageLookupByLibrary.simpleMessage("الاتجاهات"),
     "goToDashboard": MessageLookupByLibrary.simpleMessage(
       "اذهب إلى لوحة التحكم",
     ),
@@ -1605,6 +1613,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "logout": MessageLookupByLibrary.simpleMessage("تسجيل الخروج"),
     "lunchMenu": MessageLookupByLibrary.simpleMessage("قائمة الغداء"),
     "mAgo": MessageLookupByLibrary.simpleMessage("منذ"),
+    "mapsOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "تعذر فتح تطبيق الخرائط.",
+    ),
     "markAsBusy": MessageLookupByLibrary.simpleMessage("وضع مشغول"),
     "markAsBusyHelp": MessageLookupByLibrary.simpleMessage(
       "يراك العملاء مشغولًا ولا يمكنهم الحجز الآن.",

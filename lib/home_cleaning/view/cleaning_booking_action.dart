@@ -70,7 +70,13 @@ Future<CleaningBooking?> runCleaningBookingAction(
     if (status != null) {
       final label = booking.isNew
           ? S.of(context).cleaningAcceptBooking
-          : ServiceKinds.actionLabel(context, booking.status, needsCleaner: booking.needsCleaner);
+          : ServiceKinds.actionLabel(
+              context,
+              booking.status,
+              needsCleaner: booking.needsCleaner,
+              atCustomer: booking.isAtCustomer,
+              nextStatus: status,
+            );
       if (!await _confirmStep(context, booking, label)) return null;
     }
   }

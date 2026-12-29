@@ -525,6 +525,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callCancel": MessageLookupByLibrary.simpleMessage("Cancel"),
     "callConnecting": MessageLookupByLibrary.simpleMessage("Connecting…"),
     "callContinue": MessageLookupByLibrary.simpleMessage("Continue"),
+    "callCustomer": MessageLookupByLibrary.simpleMessage("Call Customer"),
     "callDeclined": MessageLookupByLibrary.simpleMessage("Call declined"),
     "callDriver": MessageLookupByLibrary.simpleMessage("Driver"),
     "callEnd": MessageLookupByLibrary.simpleMessage("End"),
@@ -600,12 +601,18 @@ class MessageLookup extends MessageLookupByLibrary {
     "carWashMarkVehiclesReceived": MessageLookupByLibrary.simpleMessage(
       "Mark Vehicles Received",
     ),
+    "carWashReachedLocation": MessageLookupByLibrary.simpleMessage(
+      "Reached Location",
+    ),
     "carWashReadyForPickup": MessageLookupByLibrary.simpleMessage(
       "Ready for Pickup",
     ),
     "carWashServiceLocation": MessageLookupByLibrary.simpleMessage(
       "Service location",
     ),
+    "carWashStartTrip": MessageLookupByLibrary.simpleMessage("Start Trip"),
+    "carWashStartWash": MessageLookupByLibrary.simpleMessage("Start Wash"),
+    "carWashStatusArrived": MessageLookupByLibrary.simpleMessage("ARRIVED"),
     "carWashVehicles": MessageLookupByLibrary.simpleMessage("Vehicles"),
     "carWashWaitingForVehicle": MessageLookupByLibrary.simpleMessage(
       "Waiting for Vehicle",
@@ -1325,6 +1332,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Full name"),
     "gallery": MessageLookupByLibrary.simpleMessage("Gallery"),
     "gasEmptyCylindersToCollect": m32,
+    "getDirections": MessageLookupByLibrary.simpleMessage("Get Directions"),
     "goToDashboard": MessageLookupByLibrary.simpleMessage("Go to Dashboard"),
     "gotIt": MessageLookupByLibrary.simpleMessage("Got It"),
     "grilledChicken": MessageLookupByLibrary.simpleMessage("Grilled Chicken"),
@@ -1632,6 +1640,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "logout": MessageLookupByLibrary.simpleMessage("Logout"),
     "lunchMenu": MessageLookupByLibrary.simpleMessage("Lunch Menu"),
     "mAgo": MessageLookupByLibrary.simpleMessage("m ago"),
+    "mapsOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Could not open the maps app.",
+    ),
     "markAsBusy": MessageLookupByLibrary.simpleMessage("Mark as busy"),
     "markAsBusyHelp": MessageLookupByLibrary.simpleMessage(
       "Customers see you as busy and can\'t book for now.",

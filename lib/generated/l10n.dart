@@ -17192,6 +17192,76 @@ class S {
       args: [],
     );
   }
+
+  /// `Start Trip`
+  String get carWashStartTrip {
+    return Intl.message(
+      'Start Trip',
+      name: 'carWashStartTrip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Reached Location`
+  String get carWashReachedLocation {
+    return Intl.message(
+      'Reached Location',
+      name: 'carWashReachedLocation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Start Wash`
+  String get carWashStartWash {
+    return Intl.message(
+      'Start Wash',
+      name: 'carWashStartWash',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `ARRIVED`
+  String get carWashStatusArrived {
+    return Intl.message(
+      'ARRIVED',
+      name: 'carWashStatusArrived',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get Directions`
+  String get getDirections {
+    return Intl.message(
+      'Get Directions',
+      name: 'getDirections',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Call Customer`
+  String get callCustomer {
+    return Intl.message(
+      'Call Customer',
+      name: 'callCustomer',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Could not open the maps app.`
+  String get mapsOpenFailed {
+    return Intl.message(
+      'Could not open the maps app.',
+      name: 'mapsOpenFailed',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
