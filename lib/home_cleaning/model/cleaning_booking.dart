@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/home_cleaning/controller/cleaning_api.dart';
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/model/service_kind.dart';
@@ -134,6 +135,9 @@ class CleaningBooking {
   /// The customer's app account, for the chat. Null on servers that don't send
   /// it yet and for a walk-in customer without an account.
   final int? customerId;
+
+  /// Profile photo (`customer_image`), null when the customer has none.
+  String? get customerImage => customerPhotoOf(raw);
 
   /// Ticket made at the store's counter (desktop POS).
   final bool isWalkIn;

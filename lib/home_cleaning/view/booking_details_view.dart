@@ -1,3 +1,5 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
+import 'package:saimpex_vendor/utils/vendor_initials.dart';
 import 'package:saimpex_vendor/model/batch_trip.dart';
 import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
@@ -654,10 +656,11 @@ class _CustomerCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: const Color(0xFFFDECEC),
-                  child: Text(
+                CustomerAvatar(
+                  image: b.customerImage,
+                  size: 44,
+                  background: const Color(0xFFFDECEC),
+                  letter: Text(
                     b.initial,
                     style: appFont('Inter', 
                       color: BookingDetailsView._orange,
@@ -712,6 +715,7 @@ class _CustomerCard extends StatelessWidget {
                           customerName: b.displayName,
                           orderId: b.displayCode,
                           customerId: b.customerId,
+                          avatarUrl: storeImageNetworkUrl(b.customerImage),
                           customerPhone: b.customerPhone,
                           bookingId: b.id,
                         ),

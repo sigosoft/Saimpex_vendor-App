@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/water/core/water_api.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -1483,10 +1484,11 @@ class _OrderCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: _avatarBg,
-                  child: Text(
+                CustomerAvatar(
+                  image: customerPhotoOf(order.orderData?.rawJson),
+                  size: 44,
+                  background: _avatarBg,
+                  letter: Text(
                     order.customerName[0].toUpperCase(),
                     style: const TextStyle(
                       color: _avatarLetter,
@@ -2232,10 +2234,11 @@ class _SubscriptionOrderCard extends StatelessWidget {
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: _avatarBg,
-                  child: Text(
+                CustomerAvatar(
+                  image: order.customerAvatar,
+                  size: 44,
+                  background: _avatarBg,
+                  letter: Text(
                     order.customerName[0].toUpperCase(),
                     style: const TextStyle(
                       color: _avatarLetter,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/no_image_box.dart';
 import 'package:flutter/services.dart';
@@ -560,10 +561,11 @@ class _CustomerCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: AppColors.avatarPink,
-                  child: Text(
+                CustomerAvatar(
+                  image: order.customerAvatar,
+                  size: 44,
+                  background: AppColors.avatarPink,
+                  letter: Text(
                     order.customerName.isEmpty ? '?' : order.customerName[0].toUpperCase(),
                     style: const TextStyle(
                       color: AppColors.avatarText,

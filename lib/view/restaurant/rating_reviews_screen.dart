@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -130,10 +131,11 @@ class _RatingReviewsScreenState extends State<RatingReviewsScreen> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  CircleAvatar(
-                    radius: 20,
-                    backgroundColor: const Color(0xFFDCFCE7),
-                    child: Text(
+                  CustomerAvatar(
+                    image: review.userImage,
+                    size: 40,
+                    background: const Color(0xFFDCFCE7),
+                    letter: Text(
                       (review.username?.isNotEmpty == true)
                           ? review.username![0].toUpperCase()
                           : "S",

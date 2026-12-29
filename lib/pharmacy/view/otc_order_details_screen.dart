@@ -454,6 +454,7 @@ class _OtcOrderDetailsPage extends StatelessWidget {
                               children: [
                                 _OtcCustomerCard(
                                   initial: initial,
+                                  image: order?.customerImage,
                                   name: name,
                                   phone: phone,
                                   requestId: requestId,
@@ -733,6 +734,7 @@ class _OtcDetailsHeader extends StatelessWidget {
 class _OtcCustomerCard extends StatelessWidget {
   const _OtcCustomerCard({
     required this.initial,
+    this.image,
     required this.name,
     required this.phone,
     required this.requestId,
@@ -748,6 +750,7 @@ class _OtcCustomerCard extends StatelessWidget {
   });
 
   final String initial;
+  final String? image;
   final String name;
   final String phone;
   final String requestId;
@@ -859,15 +862,11 @@ class _OtcCustomerCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFF0F0),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: image,
+                  size: 46,
+                  background: const Color(0xFFFFF0F0),
+                  letter: Text(
                     initial,
                     style: appFont('Inter', 
                       color: const Color(0xFFE24B3B),

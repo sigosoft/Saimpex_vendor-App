@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 import 'package:flutter/material.dart';
@@ -302,10 +303,11 @@ class _SubscriptionCalendarViewState extends State<SubscriptionCalendarView> {
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          CircleAvatar(
-            radius: 18,
-            backgroundColor: const Color(0xFFFFEDE4),
-            child: Text(name.isEmpty ? '?' : name[0].toUpperCase(), style: _t(14, FontWeight.w700, _orange)),
+          CustomerAvatar(
+            image: customerPhotoOf(d),
+            size: 36,
+            background: const Color(0xFFFFEDE4),
+            letter: Text(name.isEmpty ? '?' : name[0].toUpperCase(), style: _t(14, FontWeight.w700, _orange)),
           ),
           const SizedBox(width: 10),
           Expanded(

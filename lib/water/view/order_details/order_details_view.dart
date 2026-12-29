@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:saimpex_vendor/utils/payment_type.dart';
 import 'package:saimpex_vendor/utils/widgets/no_image_box.dart';
@@ -673,6 +674,7 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
                   orderType: isDelivery ? S.of(context).delivery : S.of(context).selfPickup,
                   isDelivery: isDelivery,
                   status: currentStatus,
+                  customerImage: customerAvatar,
                   isExpress: isExpress,
                   addressTitle: addressTitle,
                   fullAddress: fullAddress,
@@ -898,6 +900,7 @@ class _Header extends StatelessWidget {
 class _CustomerCard extends StatelessWidget {
   const _CustomerCard({
     required this.customerName,
+    this.customerImage,
     required this.customerPhone,
     required this.orderId,
     required this.placedTime,
@@ -912,6 +915,7 @@ class _CustomerCard extends StatelessWidget {
 
   final bool isExpress;
   final String customerName;
+  final String? customerImage;
   final String customerPhone;
   final String orderId;
   final String placedTime;
@@ -1004,10 +1008,11 @@ class _CustomerCard extends StatelessWidget {
           _SoftPill(
             child: Row(
               children: [
-                CircleAvatar(
-                  radius: 22,
-                  backgroundColor: const Color(0xFFFFE4E8),
-                  child: Text(
+                CustomerAvatar(
+                  image: customerImage,
+                  size: 44,
+                  background: const Color(0xFFFFE4E8),
+                  letter: Text(
                     initial,
                     style: const TextStyle(
                       color: Color(0xFFC62828),

@@ -290,6 +290,7 @@ class _PharmacyCreateQuotationScreenState
                         children: [
                           _CustomerCard(
                             initial: initial,
+                            image: prescObj?.customerImage,
                             name: effectiveCustomerName,
                             phone: effectivePhone,
                             requestId: effectiveRequestId,

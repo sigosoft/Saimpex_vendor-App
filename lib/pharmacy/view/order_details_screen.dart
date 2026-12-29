@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/utils/widgets/customer_avatar.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_order_stage.dart';
 import 'package:saimpex_vendor/utils/widgets/batch_trip_card.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -1220,6 +1221,7 @@ class _PharmacyOrderDetailsScreenState
                                 if (paidStage)
                                   _ToPrepareInfoCard(
                                     initial: initial,
+                                    image: prescObj?.customerImage,
                                     name: effectiveCustomerName,
                                     phone: effectivePhone,
                                     requestId: effectiveRequestId,
@@ -1242,6 +1244,7 @@ class _PharmacyOrderDetailsScreenState
                                 else
                                   _CustomerCard(
                                     initial: initial,
+                                    image: prescObj?.customerImage,
                                     name: effectiveCustomerName,
                                     phone: effectivePhone,
                                     requestId: effectiveRequestId,
@@ -1419,6 +1422,7 @@ class _PharmacyOrderDetailsScreenState
 class _CustomerCard extends StatelessWidget {
   const _CustomerCard({
     required this.initial,
+    this.image,
     required this.name,
     required this.phone,
     required this.requestId,
@@ -1430,6 +1434,7 @@ class _CustomerCard extends StatelessWidget {
   });
 
   final String initial;
+  final String? image;
   final String name;
   final String phone;
   final String requestId;
@@ -1548,15 +1553,11 @@ class _CustomerCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 48,
-                  height: 48,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFEBEE),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: image,
+                  size: 48,
+                  background: const Color(0xFFFFEBEE),
+                  letter: Text(
                     initial,
                     style: appFont('Inter', 
                       color: _avatarLetter,
@@ -2177,6 +2178,7 @@ class _VoiceWaveformPainter extends CustomPainter {
 class _ToPrepareInfoCard extends StatelessWidget {
   const _ToPrepareInfoCard({
     required this.initial,
+    this.image,
     required this.name,
     required this.phone,
     required this.requestId,
@@ -2199,6 +2201,7 @@ class _ToPrepareInfoCard extends StatelessWidget {
   final bool cancelled;
   final bool selfPickup;
   final String initial;
+  final String? image;
   final String name;
   final String phone;
   final String requestId;
@@ -2299,15 +2302,11 @@ class _ToPrepareInfoCard extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  alignment: Alignment.center,
-                  decoration: const BoxDecoration(
-                    color: Color(0xFFFFF0F0),
-                    shape: BoxShape.circle,
-                  ),
-                  child: Text(
+                CustomerAvatar(
+                  image: image,
+                  size: 46,
+                  background: const Color(0xFFFFF0F0),
+                  letter: Text(
                     initial,
                     style: appFont('Inter', 
                       color: const Color(0xFFE24B3B),
