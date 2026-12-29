@@ -511,6 +511,7 @@ class _AddServiceViewState extends State<AddServiceView> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return StatefulBuilder(
@@ -692,6 +693,8 @@ class _AddServiceViewState extends State<AddServiceView> {
                                 fontSize: 12.5,
                               ),
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                             ),
@@ -822,6 +825,7 @@ class _AddServiceViewState extends State<AddServiceView> {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
+      useSafeArea: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) {
         return StatefulBuilder(
@@ -956,6 +960,8 @@ class _AddServiceViewState extends State<AddServiceView> {
                                 fontSize: 12.5,
                               ),
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
                               isDense: true,
                               contentPadding: EdgeInsets.zero,
                             ),
@@ -2123,6 +2129,8 @@ class _AddServiceViewState extends State<AddServiceView> {
                                 ),
                                 decoration: const InputDecoration(
                                   border: InputBorder.none,
+                                  enabledBorder: InputBorder.none,
+                                  focusedBorder: InputBorder.none,
                                   isDense: true,
                                   contentPadding: EdgeInsets.zero,
                                 ),
