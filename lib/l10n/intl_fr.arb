@@ -3948,5 +3948,12 @@
   "photoEnhanceContinue": "Continuer",
   "cleaningUnitSqMetre": "m²",
   "cleaningUnitWholeProperty": "Logement entier",
-  "cleaningOptionPhoto": "Photo (facultatif)"
+  "cleaningOptionPhoto": "Photo (facultatif)",
+  "carWashStartTrip": "Démarrer le trajet",
+  "carWashReachedLocation": "Arrivé sur place",
+  "carWashStartWash": "Commencer le lavage",
+  "carWashStatusArrived": "ARRIVÉ",
+  "getDirections": "Itinéraire",
+  "callCustomer": "Appeler le client",
+  "mapsOpenFailed": "Impossible d'ouvrir l'application de cartes."
 }

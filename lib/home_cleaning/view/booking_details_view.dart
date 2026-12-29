@@ -21,7 +21,9 @@ import 'package:saimpex_vendor/home_cleaning/view/cleaners/cleaner_widgets.dart'
 import 'package:saimpex_vendor/home_cleaning/model/cleaner.dart';
 import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_conversation_view.dart';
 import 'package:saimpex_vendor/utils/utils.dart' show showToast;
+import 'package:saimpex_vendor/calls/call_manager.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_action.dart';
+import 'package:saimpex_vendor/home_cleaning/view/customer_visit_actions.dart';
 import 'package:saimpex_vendor/home_cleaning/view/cleaning_booking_format.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
@@ -335,6 +337,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
           address: carWashPlaceLabel(S.of(context), b.address!),
           latitude: b.latitude,
           longitude: b.longitude,
+          phone: b.customerPhone,
         ),
       ],
       // Laundry (Figma): the dark PAYMENT DETAILS card carries its own
@@ -355,7 +358,13 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
         const SizedBox(height: 16),
         if (b.isInProgress || b.isAccepted || b.isReady)
           _primaryButton(
-            ServiceKinds.actionLabel(context, b.status, needsCleaner: b.needsCleaner),
+            ServiceKinds.actionLabel(
+              context,
+              b.status,
+              needsCleaner: b.needsCleaner,
+              atCustomer: b.isAtCustomer,
+              nextStatus: b.resolvedNextStatus,
+            ),
             () => _act(reject: false),
           )
         else
@@ -590,7 +599,7 @@ class _CustomerCard extends StatelessWidget {
     final phone = b.customerPhone;
     final created = b.createdAt;
     final ({String label, Color color}) pill = !ServiceKinds.isCleaning
-        ? ServiceKinds.statusPill(context, b.status)
+        ? ServiceKinds.statusPill(context, b.status, atCustomer: b.isAtCustomer)
         : b.isInProgress
         ? (label: S.of(context).cleaningStatusInProgress, color: const Color(0xFF1E6BE6))
         : b.isCompleted
@@ -699,6 +708,29 @@ class _CustomerCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (phone != null) ...[
+                  Tooltip(
+                    message: S.of(context).callCustomer,
+                    child: InkWell(
+                      onTap: () {
+                        HapticFeedback.lightImpact();
+                        CallManager.dial(phone);
+                      },
+                      borderRadius: BorderRadius.circular(14),
+                      child: Container(
+                        width: 44,
+                        height: 44,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(14),
+                          border: Border.all(color: BookingDetailsView._orange),
+                        ),
+                        child: const Icon(Icons.phone_outlined, size: 20, color: BookingDetailsView._orange),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                ],
                 InkWell(
                   onTap: () {
                     HapticFeedback.lightImpact();
@@ -1023,6 +1055,10 @@ class _CarWashLocationCard extends StatelessWidget {
               ],
             ),
           ],
+          if (b.isAtCustomer) ...[
+            const SizedBox(height: 14),
+            CustomerVisitButtons(latitude: b.latitude, longitude: b.longitude, phone: b.customerPhone),
+          ],
         ],
       ),
     );
@@ -1214,7 +1250,7 @@ class _ProductsCard extends StatelessWidget {
 }
 
 class _LocationCard extends StatelessWidget {
-  const _LocationCard({required this.address, this.label, this.latitude, this.longitude});
+  const _LocationCard({required this.address, this.label, this.latitude, this.longitude, this.phone});
 
   /// Saved address title, e.g. "Sahara View Home" (`address_label`, §6.40).
   final String? label;
@@ -1222,6 +1258,7 @@ class _LocationCard extends StatelessWidget {
   final String address;
   final double? latitude;
   final double? longitude;
+  final String? phone;
 
   @override
   Widget build(BuildContext context) {
@@ -1282,12 +1319,17 @@ class _LocationCard extends StatelessWidget {
               ],
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+            child: CustomerVisitButtons(latitude: latitude, longitude: longitude, phone: phone),
+          ),
         ],
       ),
     );
   }
 }
 
+/// The customer's pin; a tap opens directions to it.
 class _BookingMap extends StatelessWidget {
   const _BookingMap({required this.target});
 
@@ -1295,8 +1337,11 @@ class _BookingMap extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: GoogleMap(
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: () => openDirections(context, target.latitude, target.longitude),
+      child: IgnorePointer(
+        child: GoogleMap(
         initialCameraPosition: CameraPosition(target: target, zoom: 15.2),
         markers: {
           Marker(markerId: const MarkerId('booking'), position: target),
@@ -1310,6 +1355,7 @@ class _BookingMap extends StatelessWidget {
         mapToolbarEnabled: false,
         compassEnabled: false,
         liteModeEnabled: true,
+        ),
       ),
     );
   }

@@ -573,6 +573,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "callCancel": MessageLookupByLibrary.simpleMessage("Annuler"),
     "callConnecting": MessageLookupByLibrary.simpleMessage("Connexion…"),
     "callContinue": MessageLookupByLibrary.simpleMessage("Continuer"),
+    "callCustomer": MessageLookupByLibrary.simpleMessage("Appeler le client"),
     "callDeclined": MessageLookupByLibrary.simpleMessage("Appel refusé"),
     "callDriver": MessageLookupByLibrary.simpleMessage("Livreur"),
     "callEnd": MessageLookupByLibrary.simpleMessage("Raccrocher"),
@@ -662,12 +663,22 @@ class MessageLookup extends MessageLookupByLibrary {
     "carWashMarkVehiclesReceived": MessageLookupByLibrary.simpleMessage(
       "Véhicules reçus",
     ),
+    "carWashReachedLocation": MessageLookupByLibrary.simpleMessage(
+      "Arrivé sur place",
+    ),
     "carWashReadyForPickup": MessageLookupByLibrary.simpleMessage(
       "Prête à récupérer",
     ),
     "carWashServiceLocation": MessageLookupByLibrary.simpleMessage(
       "Lieu du service",
     ),
+    "carWashStartTrip": MessageLookupByLibrary.simpleMessage(
+      "Démarrer le trajet",
+    ),
+    "carWashStartWash": MessageLookupByLibrary.simpleMessage(
+      "Commencer le lavage",
+    ),
+    "carWashStatusArrived": MessageLookupByLibrary.simpleMessage("ARRIVÉ"),
     "carWashVehicles": MessageLookupByLibrary.simpleMessage("Véhicules"),
     "carWashWaitingForVehicle": MessageLookupByLibrary.simpleMessage(
       "En attente du véhicule",
@@ -1451,6 +1462,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullName": MessageLookupByLibrary.simpleMessage("Nom complet"),
     "gallery": MessageLookupByLibrary.simpleMessage("Galerie"),
     "gasEmptyCylindersToCollect": m32,
+    "getDirections": MessageLookupByLibrary.simpleMessage("Itinéraire"),
     "goToDashboard": MessageLookupByLibrary.simpleMessage(
       "Aller au tableau de bord",
     ),
@@ -1804,6 +1816,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "logout": MessageLookupByLibrary.simpleMessage("Déconnexion"),
     "lunchMenu": MessageLookupByLibrary.simpleMessage("Menu du Déjeuner"),
     "mAgo": MessageLookupByLibrary.simpleMessage("il y a"),
+    "mapsOpenFailed": MessageLookupByLibrary.simpleMessage(
+      "Impossible d\'ouvrir l\'application de cartes.",
+    ),
     "markAsBusy": MessageLookupByLibrary.simpleMessage("Marquer comme occupé"),
     "markAsBusyHelp": MessageLookupByLibrary.simpleMessage(
       "Les clients vous voient occupé et ne peuvent pas réserver pour l\'instant.",

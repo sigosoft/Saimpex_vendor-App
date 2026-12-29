@@ -4041,5 +4041,12 @@
   "photoEnhanceContinue": "Continue",
   "cleaningUnitSqMetre": "m²",
   "cleaningUnitWholeProperty": "Whole property",
-  "cleaningOptionPhoto": "Photo (optional)"
+  "cleaningOptionPhoto": "Photo (optional)",
+  "carWashStartTrip": "Start Trip",
+  "carWashReachedLocation": "Reached Location",
+  "carWashStartWash": "Start Wash",
+  "carWashStatusArrived": "ARRIVED",
+  "getDirections": "Get Directions",
+  "callCustomer": "Call Customer",
+  "mapsOpenFailed": "Could not open the maps app."
 }

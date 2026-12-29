@@ -41,6 +41,9 @@ class ServiceKinds {
   /// Server statuses under each filter chip, in order.
   static List<List<int>> get tabStatuses => isCleaning
       ? const [[1], [2, 8], [3], [9], [10]]
+      : isCarWash
+      // 8 on the way, 6 arrived: bookings at the customer's place.
+      ? const [[1], [2, 8, 6], [3], [4], [9], [10]]
       : const [[1], [2], [3], [4], [9], [10]];
 
   static List<String> tabLabels(BuildContext context) {
@@ -86,7 +89,7 @@ class ServiceKinds {
 
   // ── Status pill and next action ───────────────────────────────────────
 
-  static ({String label, Color color}) statusPill(BuildContext context, int status) {
+  static ({String label, Color color}) statusPill(BuildContext context, int status, {bool atCustomer = false}) {
     final s = S.of(context);
     const green = Color(0xFF009624);
     const blue = Color(0xFF1E6BE6);
@@ -106,6 +109,9 @@ class ServiceKinds {
         return (label: s.laundryWaitingForPickup, color: orange);
       case ServiceKind.carWash:
         if (status == 9) return (label: s.bookingStatusCompleted, color: green);
+        if (status == 8) return (label: s.cleaningBookingStatusOnTheWay, color: green);
+        if (status == 6) return (label: s.carWashStatusArrived, color: green);
+        if (status == 2 && atCustomer) return (label: s.cleaningStatusAccepted, color: green);
         if (status == 4) return (label: s.carWashReadyForPickup, color: green);
         return (label: s.carWashWaitingForVehicle, color: orange);
     }
@@ -113,8 +119,26 @@ class ServiceKinds {
 
   /// Label of the main button for a booking in [status] (not new, not
   /// done), matching the server's next step.
-  static String actionLabel(BuildContext context, int status, {bool needsCleaner = false}) {
+  ///
+  /// Car wash [atCustomer]: named after the step it leads to ([nextStatus]),
+  /// so the button is right whichever steps the server has.
+  static String actionLabel(
+    BuildContext context,
+    int status, {
+    bool needsCleaner = false,
+    bool atCustomer = false,
+    int? nextStatus,
+  }) {
     final s = S.of(context);
+    if (isCarWash && atCustomer) {
+      return switch (nextStatus) {
+        8 => s.carWashStartTrip,
+        6 => s.carWashReachedLocation,
+        3 => s.carWashStartWash,
+        4 => s.carWashMarkReadyForPickup,
+        _ => s.cleaningMarkAsCompleted,
+      };
+    }
     if (isCleaning && needsCleaner) return s.assignCleaner;
     switch (current) {
       case ServiceKind.homeCleaning:

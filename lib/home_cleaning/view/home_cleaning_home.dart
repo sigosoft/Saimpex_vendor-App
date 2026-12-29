@@ -1091,7 +1091,7 @@ class _Filters extends StatelessWidget {
 
 /// Status pill text + colour shared by the list card.
 ({String label, Color color}) _statusPill(BuildContext context, CleaningBooking b) {
-  if (!ServiceKinds.isCleaning) return ServiceKinds.statusPill(context, b.status);
+  if (!ServiceKinds.isCleaning) return ServiceKinds.statusPill(context, b.status, atCustomer: b.isAtCustomer);
   // Figma home cleaning: the New card carries the same header with a NEW pill.
   if (b.isNew) {
     return (label: S.of(context).cleaningStatusNew, color: const Color(0xFFF3AA00));
@@ -1500,7 +1500,13 @@ class _BookingCard extends StatelessWidget {
                   child: busy
                       ? const _ButtonSpinner()
                       : Text(
-                          ServiceKinds.actionLabel(context, booking.status, needsCleaner: booking.needsCleaner),
+                          ServiceKinds.actionLabel(
+                            context,
+                            booking.status,
+                            needsCleaner: booking.needsCleaner,
+                            atCustomer: booking.isAtCustomer,
+                            nextStatus: booking.resolvedNextStatus,
+                          ),
                           style: appFont('Inter', 
                             color: Colors.white,
                             fontWeight: FontWeight.w700,

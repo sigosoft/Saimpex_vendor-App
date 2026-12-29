@@ -3947,5 +3947,12 @@
   "photoEnhanceContinue": "متابعة",
   "cleaningUnitSqMetre": "م²",
   "cleaningUnitWholeProperty": "العقار بالكامل",
-  "cleaningOptionPhoto": "صورة (اختياري)"
+  "cleaningOptionPhoto": "صورة (اختياري)",
+  "carWashStartTrip": "بدء الرحلة",
+  "carWashReachedLocation": "وصلت إلى الموقع",
+  "carWashStartWash": "بدء الغسيل",
+  "carWashStatusArrived": "وصل",
+  "getDirections": "الاتجاهات",
+  "callCustomer": "اتصل بالعميل",
+  "mapsOpenFailed": "تعذر فتح تطبيق الخرائط."
 }

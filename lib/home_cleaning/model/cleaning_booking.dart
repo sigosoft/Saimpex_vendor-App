@@ -21,10 +21,22 @@ class CleaningStatus {
   /// Laundry / car wash: Ready for Delivery / Ready for Pickup.
   static const int ready = 4;
 
+  /// Car wash at the customer's place: the washer has reached the location.
+  static const int arrived = 6;
+
   /// Next status when the server does not send `next_status`. Laundry and
   /// car wash go 1 → 2 → 3 → 4 → 9; Ready had no next step, so "Mark as
   /// Delivered" did nothing (test day V-B16).
-  static int? fallbackNext(int status) => ServiceKinds.isCleaning
+  static int? fallbackNext(int status, {bool atCustomer = false}) => atCustomer
+      ? switch (status) {
+          newBooking => accepted,
+          accepted => onTheWay,
+          onTheWay => arrived,
+          arrived => inProgress,
+          inProgress || ready => completed,
+          _ => null,
+        }
+      : ServiceKinds.isCleaning
       ? switch (status) {
           newBooking => accepted,
           accepted => onTheWay,
@@ -198,14 +210,27 @@ class CleaningBooking {
 
   bool get isNew => status == CleaningStatus.newBooking;
   bool get isAccepted =>
-      status == CleaningStatus.accepted || status == CleaningStatus.onTheWay;
+      status == CleaningStatus.accepted ||
+      status == CleaningStatus.onTheWay ||
+      status == CleaningStatus.arrived;
   bool get isOnTheWay => status == CleaningStatus.onTheWay;
   bool get isInProgress => status == CleaningStatus.inProgress;
   bool get isCompleted => status == CleaningStatus.completed;
   bool get isCancelled => status == CleaningStatus.cancelled;
   bool get isPaid => paymentStatus == 2;
 
-  int? get resolvedNextStatus => nextStatus ?? CleaningStatus.fallbackNext(status);
+  /// Car wash at the customer's home, workplace or another address: the
+  /// washer travels, there is no vehicle to receive or hand back.
+  bool get isAtCustomer {
+    if (!ServiceKinds.isCarWash) return false;
+    final place = (_str(raw['place']) ?? '').toLowerCase();
+    if (place.isNotEmpty) return const {'home', 'workplace', 'other'}.contains(place);
+    final label = _str(raw['service_location']) ?? _str(raw['location']);
+    return const {'At Home/Workplace', 'At Home', 'At Workplace', 'At Another Address'}.contains(label);
+  }
+
+  int? get resolvedNextStatus =>
+      nextStatus ?? CleaningStatus.fallbackNext(status, atCustomer: isAtCustomer);
 
   /// Laundry weight top-up still owed by the customer.
   double get additionalPayment =>
