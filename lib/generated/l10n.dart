@@ -17167,6 +17167,31 @@ class S {
       args: [],
     );
   }
+
+  /// `m²`
+  String get cleaningUnitSqMetre {
+    return Intl.message('m²', name: 'cleaningUnitSqMetre', desc: '', args: []);
+  }
+
+  /// `Whole property`
+  String get cleaningUnitWholeProperty {
+    return Intl.message(
+      'Whole property',
+      name: 'cleaningUnitWholeProperty',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Photo (optional)`
+  String get cleaningOptionPhoto {
+    return Intl.message(
+      'Photo (optional)',
+      name: 'cleaningOptionPhoto',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

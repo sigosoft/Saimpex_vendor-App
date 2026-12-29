@@ -798,6 +798,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningOffline": MessageLookupByLibrary.simpleMessage("غير متصل"),
     "cleaningOnline": MessageLookupByLibrary.simpleMessage("متصل"),
     "cleaningOpenStatus": MessageLookupByLibrary.simpleMessage("مفتوح"),
+    "cleaningOptionPhoto": MessageLookupByLibrary.simpleMessage(
+      "صورة (اختياري)",
+    ),
     "cleaningOtherReason": MessageLookupByLibrary.simpleMessage("سبب آخر"),
     "cleaningPestAnts": MessageLookupByLibrary.simpleMessage("النمل"),
     "cleaningPestBedBugs": MessageLookupByLibrary.simpleMessage("بق الفراش"),
@@ -940,7 +943,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "cleaningUnitPiece": MessageLookupByLibrary.simpleMessage("قطعة"),
     "cleaningUnitRoom": MessageLookupByLibrary.simpleMessage("غرفة"),
     "cleaningUnitSqFt": MessageLookupByLibrary.simpleMessage("قدم²"),
+    "cleaningUnitSqMetre": MessageLookupByLibrary.simpleMessage("م²"),
     "cleaningUnitUnit": MessageLookupByLibrary.simpleMessage("وحدة"),
+    "cleaningUnitWholeProperty": MessageLookupByLibrary.simpleMessage(
+      "العقار بالكامل",
+    ),
     "cleaningUpcoming": MessageLookupByLibrary.simpleMessage("القادمة"),
     "cleaningVendorProfile": MessageLookupByLibrary.simpleMessage(
       "ملف المزوّد",

@@ -177,11 +177,32 @@ class CleaningServicesApi {
         filename: image.path.split(Platform.pathSeparator).last,
       );
     }
+    final form = dio.FormData.fromMap(fields);
+    // Row photos go up as `<rows>[i][image]`, i being the row's place in the
+    // JSON list above.
+    Future<void> addPhotos(String key, List<File?> photos) async {
+      for (var i = 0; i < photos.length; i++) {
+        final photo = photos[i];
+        if (photo == null) continue;
+        form.files.add(
+          MapEntry(
+            '$key[$i][image]',
+            await dio.MultipartFile.fromFile(
+              photo.path,
+              filename: photo.path.split(Platform.pathSeparator).last,
+            ),
+          ),
+        );
+      }
+    }
+
+    await addPhotos('spaces', [for (final s in spaces) s.imageFile]);
+    await addPhotos('addons', [for (final a in addons) a.imageFile]);
     final endpoint = serviceItemId == null
         ? ApiEndPoints.addServiceItem
         : ApiEndPoints.updateServiceItem;
     final body = await _call(
-      () => DioClient().post(endpoint, body: dio.FormData.fromMap(fields)),
+      () => DioClient().post(endpoint, body: form),
     );
     return serverMessage(body);
   }

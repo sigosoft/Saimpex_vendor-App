@@ -3,6 +3,8 @@
 /// addServiceItem, updateServiceItem).
 library;
 
+import 'dart:io';
+
 double? _toDouble(dynamic value) {
   if (value == null) return null;
   if (value is num) return value.toDouble();
@@ -57,6 +59,12 @@ class CleaningServiceValues {
   static const propertyVilla = 'Villa';
   static const supplyCustomer = 'customer';
   static const supplyVendor = 'vendor';
+
+  /// Space units, stored as these English values (the server charges
+  /// price x quantity for all of them).
+  static const unitSquareMetre = 'm²';
+  static const unitWholeProperty = 'Whole property';
+  static const spaceUnits = ['Room', unitSquareMetre, unitWholeProperty, 'Unit', 'Hour', 'Sq. Ft'];
 }
 
 class CleaningServiceType {
@@ -104,13 +112,28 @@ class CleaningServiceType {
 }
 
 class CleaningServiceSpace {
-  CleaningServiceSpace({required this.name, required this.price, this.unit});
+  CleaningServiceSpace({
+    required this.name,
+    required this.price,
+    this.unit,
+    this.imagePath,
+    this.imageUrl,
+    this.imageFile,
+  });
 
   String name;
   double price;
 
-  /// Stored as the English unit value ('Room', 'Unit', 'Hour', 'Sq. Ft').
+  /// Stored as the English value ([CleaningServiceValues.spaceUnits]).
   String? unit;
+
+  /// Optional photo. The server rebuilds the rows on every save, so the stored
+  /// path must be sent back or the photo is lost.
+  final String? imagePath;
+  final String? imageUrl;
+
+  /// Newly picked photo, uploaded on save.
+  final File? imageFile;
 
   static CleaningServiceSpace? fromJson(dynamic json) {
     if (json is! Map) return null;
@@ -120,20 +143,43 @@ class CleaningServiceSpace {
       name: name,
       price: _toDouble(json['price']) ?? 0,
       unit: _toText(json['unit']),
+      imagePath: _toText(json['image']),
+      imageUrl: _toText(json['image_url']),
     );
   }
 
-  Map<String, dynamic> toJson() => {'name': name, 'unit': unit, 'price': price};
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'unit': unit,
+    'price': price,
+    'image': ?imagePath,
+  };
 }
 
 class CleaningServiceAddon {
-  CleaningServiceAddon({required this.name, required this.price, this.unit});
+  CleaningServiceAddon({
+    required this.name,
+    required this.price,
+    this.unit,
+    this.detail,
+    this.imagePath,
+    this.imageUrl,
+    this.imageFile,
+  });
 
   String name;
   double price;
 
   /// unit | hour | room | piece, or null for a flat price (§6.40).
   String? unit;
+
+  /// Description set on the web; sent back as it is.
+  final String? detail;
+
+  /// Optional photo, as in [CleaningServiceSpace].
+  final String? imagePath;
+  final String? imageUrl;
+  final File? imageFile;
 
   static CleaningServiceAddon? fromJson(dynamic json) {
     if (json is! Map) return null;
@@ -143,10 +189,19 @@ class CleaningServiceAddon {
       name: name,
       price: _toDouble(json['price']) ?? 0,
       unit: _toText(json['unit']),
+      detail: _toText(json['detail']),
+      imagePath: _toText(json['image']),
+      imageUrl: _toText(json['image_url']),
     );
   }
 
-  Map<String, dynamic> toJson() => {'name': name, 'price': price, 'unit': unit};
+  Map<String, dynamic> toJson() => {
+    'name': name,
+    'price': price,
+    'unit': unit,
+    'detail': ?detail,
+    'image': ?imagePath,
+  };
 }
 
 class CleaningServiceItem {

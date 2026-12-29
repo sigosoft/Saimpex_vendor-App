@@ -4038,5 +4038,8 @@
   "photoEnhanceRemoveHint": "Product on a clean white background",
   "photoEnhanceAsIs": "Use as it is",
   "photoEnhanceAsIsHint": "No changes",
-  "photoEnhanceContinue": "Continue"
+  "photoEnhanceContinue": "Continue",
+  "cleaningUnitSqMetre": "m²",
+  "cleaningUnitWholeProperty": "Whole property",
+  "cleaningOptionPhoto": "Photo (optional)"
 }

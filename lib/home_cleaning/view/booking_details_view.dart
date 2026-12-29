@@ -1026,7 +1026,7 @@ class _LinesCard extends StatelessWidget {
             if (i > 0) const SizedBox(height: 10),
             _SpaceTile(
               title: lines[i].name,
-              detail: ltrIsolate('${CleaningBookingFormat.money(lines[i].price)} x ${lines[i].quantity}'),
+              detail: ltrIsolate('${CleaningBookingFormat.money(lines[i].price)} x ${CleaningBookingFormat.quantity(context, lines[i])}'),
               total: CleaningBookingFormat.money(lines[i].lineTotal),
             ),
           ],

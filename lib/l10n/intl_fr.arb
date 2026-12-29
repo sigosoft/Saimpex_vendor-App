@@ -3945,5 +3945,8 @@
   "photoEnhanceRemoveHint": "Produit sur un fond blanc uni",
   "photoEnhanceAsIs": "Utiliser telle quelle",
   "photoEnhanceAsIsHint": "Aucune modification",
-  "photoEnhanceContinue": "Continuer"
+  "photoEnhanceContinue": "Continuer",
+  "cleaningUnitSqMetre": "m²",
+  "cleaningUnitWholeProperty": "Logement entier",
+  "cleaningOptionPhoto": "Photo (facultatif)"
 }
