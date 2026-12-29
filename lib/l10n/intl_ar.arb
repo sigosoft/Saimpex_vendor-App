@@ -2335,7 +2335,7 @@
   "@cleaningSvcAddOneSpace": {},
   "cleaningSvcChatLoadError": "تعذر تحميل الرسائل.",
   "@cleaningSvcChatLoadError": {},
-  "cleaningSvcChatUnavailable": "المحادثة مع هذا العميل غير متاحة بعد.",
+  "cleaningSvcChatUnavailable": "لا يمكنك محادثة هذا العميل لأنه لا يملك حسابًا في التطبيق. يرجى الاتصال به.",
   "@cleaningSvcChatUnavailable": {},
   "cleaningSvcGenericError": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
   "@cleaningSvcGenericError": {},

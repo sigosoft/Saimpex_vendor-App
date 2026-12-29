@@ -9308,10 +9308,10 @@ class S {
     );
   }
 
-  /// `Chat with this customer isn't available yet.`
+  /// `You can't chat with this customer: they have no app account. Please call them instead.`
   String get cleaningSvcChatUnavailable {
     return Intl.message(
-      'Chat with this customer isn\'t available yet.',
+      'You can\'t chat with this customer: they have no app account. Please call them instead.',
       name: 'cleaningSvcChatUnavailable',
       desc: '',
       args: [],

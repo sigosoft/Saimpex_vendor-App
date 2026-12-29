@@ -552,6 +552,7 @@ class ChatController extends GetxController {
     ImageSource source = ImageSource.gallery,
     int? conversationId,
     int? customerId,
+    int? orderId,
   }) async {
     try {
       final ImagePicker picker = ImagePicker();
@@ -566,6 +567,7 @@ class ChatController extends GetxController {
           File(image.path),
           conversationId: conversationId,
           customerId: customerId,
+          orderId: orderId,
         );
       }
     } catch (e) {
@@ -578,6 +580,7 @@ class ChatController extends GetxController {
     File imageFile, {
     int? conversationId,
     int? customerId,
+    int? orderId,
   }) async {
     try {
       isSendingMessage = true;
@@ -616,6 +619,7 @@ class ChatController extends GetxController {
       } else if (customerId != null) {
         body["customer_id"] = customerId;
       }
+      if (orderId != null) body["order_id"] = orderId;
 
       var token = await getSavedObject("token");
       if (token != null && token.toString().isNotEmpty && token.toString() != 'null') {
@@ -852,6 +856,7 @@ class ChatController extends GetxController {
     String filePath, {
     int? conversationId,
     int? customerId,
+    int? orderId,
     required int duration,
   }) async {
     try {
@@ -872,6 +877,7 @@ class ChatController extends GetxController {
       } else if (customerId != null) {
         body["customer_id"] = customerId;
       }
+      if (orderId != null) body["order_id"] = orderId;
 
       var token = await getSavedObject("token");
       DioClient().updateToken(token);

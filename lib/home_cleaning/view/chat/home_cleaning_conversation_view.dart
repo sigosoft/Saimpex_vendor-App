@@ -12,6 +12,7 @@ import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/home_cleaning/controller/services_api.dart';
 import 'package:saimpex_vendor/home_cleaning/view/chat/home_cleaning_messages_view.dart';
 import 'package:saimpex_vendor/model/conversations_model.dart';
+import 'package:saimpex_vendor/model/customer_search_model.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/widgets/app_network_image.dart';
 
@@ -67,10 +68,23 @@ class ChatMessage {
   }
 }
 
+/// The store's own customer with exactly this phone number, or null. The
+/// server search matches part of a number, and names are not unique, so
+/// anything but one exact match must not open a chat.
+int? customerIdByPhone(List<Customer> customers, String? phone) {
+  final wanted = phone?.trim() ?? '';
+  if (wanted.isEmpty) return null;
+  final ids = {
+    for (final c in customers)
+      if (c.id != null && c.mobile?.trim() == wanted) c.id!,
+  };
+  return ids.length == 1 ? ids.first : null;
+}
+
 /// Chat with one customer. Opened with the [conversationId] when known; from
-/// a booking only the customer is known, so the conversation is looked up by
-/// [customerId] (or, failing that, by name) and created on the first message
-/// when it does not exist yet.
+/// a booking, the conversation is looked up by [customerId] (or, when the
+/// server does not send it, by [customerPhone]) and created on the first
+/// message when it does not exist yet.
 class HomeCleaningConversationView extends StatefulWidget {
   const HomeCleaningConversationView({
     super.key,
@@ -78,6 +92,8 @@ class HomeCleaningConversationView extends StatefulWidget {
     this.orderId,
     this.conversationId,
     this.customerId,
+    this.customerPhone,
+    this.bookingId,
     this.avatarUrl,
   });
 
@@ -85,6 +101,10 @@ class HomeCleaningConversationView extends StatefulWidget {
   final String? orderId;
   final int? conversationId;
   final int? customerId;
+  final String? customerPhone;
+
+  /// Links the messages to this booking.
+  final int? bookingId;
   final String? avatarUrl;
 
   static const _orange = Color(0xFFFF5216);
@@ -156,20 +176,12 @@ class _HomeCleaningConversationViewState
   /// Finds the existing conversation with this customer, if any.
   Future<void> _resolveConversation() async {
     if (_conversationId != null && _conversationId! > 0) return;
+    if (_customerId == null) await _resolveCustomer();
+    if (_customerId == null) return;
     Conversation? find() {
-      Conversation? match;
-      if (_customerId != null) {
-        match = _chat.conversations.firstWhereOrNull(
-          (c) => c.customerId == _customerId || c.customer?.id == _customerId,
-        );
-      }
-      final name = widget.customerName.trim().toLowerCase();
-      if (match == null && _customerId == null && name.isNotEmpty) {
-        match = _chat.conversations.firstWhereOrNull(
-          (c) => c.customer?.name?.trim().toLowerCase() == name,
-        );
-      }
-      return match;
+      return _chat.conversations.firstWhereOrNull(
+        (c) => c.customerId == _customerId || c.customer?.id == _customerId,
+      );
     }
 
     var match = _chat.conversations.isEmpty ? null : find();
@@ -182,6 +194,25 @@ class _HomeCleaningConversationViewState
       _customerId ??= match.customerId ?? match.customer?.id;
       _avatarUrl ??= cleaningChatImageUrl(match.customer?.image ?? match.image);
     }
+  }
+
+  /// GET customers/search: only customers who ordered from this store.
+  Future<void> _resolveCustomer() async {
+    final phone = widget.customerPhone?.trim() ?? '';
+    if (phone.isEmpty) return;
+    final response = await DioClient().get(
+      ApiEndPoints.customerSearch,
+      query: {'search': phone},
+    );
+    final data = response.data;
+    final body = data is Map ? Map<String, dynamic>.from(data) : null;
+    if (!CleaningServicesApi.isOk(body)) {
+      throw CleaningApiException(CleaningServicesApi.serverMessage(body));
+    }
+    _customerId = customerIdByPhone(
+      CustomerSearchModel.fromJson({'data': body!['data']}).data ?? const [],
+      phone,
+    );
   }
 
   Future<void> _fetch({bool quiet = false}) async {
@@ -284,6 +315,7 @@ class _HomeCleaningConversationViewState
         body: dio.FormData.fromMap({
           'message': text,
           'message_type': 'text',
+          'order_id': ?widget.bookingId,
           ..._target(),
         }),
       );
@@ -331,6 +363,7 @@ class _HomeCleaningConversationViewState
         context,
         conversationId: _conversationId,
         customerId: _conversationId == null ? _customerId : null,
+        orderId: widget.bookingId,
       );
       _adoptControllerConversation();
       await _fetch(quiet: true);
@@ -357,6 +390,7 @@ class _HomeCleaningConversationViewState
         path,
         conversationId: _conversationId,
         customerId: _conversationId == null ? _customerId : null,
+        orderId: widget.bookingId,
         duration: duration < 1 ? 1 : duration,
       );
       _adoptControllerConversation();
@@ -429,7 +463,8 @@ class _HomeCleaningConversationViewState
             children: [
               _buildTopBar(),
               Expanded(child: _buildBody()),
-              _buildInputBar(),
+              // Without an account to write to, typing would only fail.
+              if (_canSend) _buildInputBar(),
             ],
           ),
         ),
@@ -785,7 +820,8 @@ class _HomeCleaningConversationViewState
             16,
             8,
             16,
-            MediaQuery.viewInsetsOf(context).bottom + 12,
+            // The Scaffold already moves up for the keyboard.
+            12,
           ),
           decoration: const BoxDecoration(
             color: HomeCleaningConversationView._bgCream,
