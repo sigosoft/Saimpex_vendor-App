@@ -740,7 +740,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
           ),
         ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+      Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // Left: ID + date
@@ -809,12 +812,15 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   color: const Color(0xFF333E63),
                 ),
               ),
-              // SAIMPEX commission and the vendor's net (VA-12).
-              EarningsBreakdown(
-                commission: order['commission'],
-                net: order['net'],
-              ),
             ],
+          ),
+        ],
+      ),
+          // SAIMPEX commission and the vendor's net (VA-12), on their own
+          // line: next to the order number they squeezed it and the date.
+          EarningsBreakdown(
+            commission: order['commission'],
+            net: order['net'],
           ),
         ],
       ),
