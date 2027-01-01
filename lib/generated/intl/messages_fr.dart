@@ -410,6 +410,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "Un coupon est déjà appliqué à cette commande. Si vous souhaitez appliquer celui-ci, veuillez supprimer le coupon déjà appliqué",
         ),
     "amount": MessageLookupByLibrary.simpleMessage("Montant"),
+    "announcement": MessageLookupByLibrary.simpleMessage("Annonce"),
     "anonymous": MessageLookupByLibrary.simpleMessage("Anonyme"),
     "applied": MessageLookupByLibrary.simpleMessage("Appliqué"),
     "apply": MessageLookupByLibrary.simpleMessage("Appliquer"),
@@ -544,6 +545,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "blocked": MessageLookupByLibrary.simpleMessage("Bloqué"),
     "bluetoothUnavailable": MessageLookupByLibrary.simpleMessage(
       "Le Bluetooth est désactivé ou non autorisé. Activez-le et autorisez les appareils à proximité pour cette application.",
+    ),
+    "bookingCancelledBySaimpex": MessageLookupByLibrary.simpleMessage(
+      "Annulée par SAIMPEX",
     ),
     "bookingHash": m8,
     "bookingSlots": MessageLookupByLibrary.simpleMessage(

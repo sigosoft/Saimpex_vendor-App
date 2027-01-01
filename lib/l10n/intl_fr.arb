@@ -3959,5 +3959,7 @@
   "carWashStatusArrived": "ARRIVÉ",
   "getDirections": "Itinéraire",
   "callCustomer": "Appeler le client",
-  "mapsOpenFailed": "Impossible d'ouvrir l'application de cartes."
+  "mapsOpenFailed": "Impossible d'ouvrir l'application de cartes.",
+  "announcement": "Annonce",
+  "bookingCancelledBySaimpex": "Annulée par SAIMPEX"
 }

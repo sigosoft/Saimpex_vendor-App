@@ -21,6 +21,24 @@ class LoginController extends GetxController {
   final TextEditingController userNameController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   bool isPasswordVisible = false;
+
+  /// Why the last login failed, shown above the Login button. A toast at the
+  /// bottom of the screen covered that button.
+  String? loginError;
+
+  void _showLoginError(String message) {
+    FocusManager.instance.primaryFocus?.unfocus();
+    loginError = message;
+    update();
+  }
+
+  /// The user is correcting the username or password.
+  void clearLoginError() {
+    if (loginError == null) return;
+    loginError = null;
+    update();
+  }
+
   VendorAppType selectedAppType = VendorAppType.groceryRestaurant;
 
   void togglePasswordVisibility() {
@@ -43,13 +61,14 @@ class LoginController extends GetxController {
     userName = userName.replaceAll(RegExp(r'\s'), '');
     // Empty fields: say what is missing instead of doing nothing (VA-02).
     if (userName.isEmpty) {
-      showToast(context, S.of(context).loginEnterUsername);
+      _showLoginError(S.of(context).loginEnterUsername);
       return;
     }
     if (password.isEmpty) {
-      showToast(context, S.of(context).loginEnterPassword);
+      _showLoginError(S.of(context).loginEnterPassword);
       return;
     }
+    clearLoginError();
     try {
       showLoadingDialog(context);
       String? fcm_token;
@@ -93,11 +112,11 @@ class LoginController extends GetxController {
         // decides which section opens. Without one, nothing is guessed.
         final serverAppType = VendorAppTypeX.fromVendorType(apiVendorType);
         if (apiVendorType == null) {
-          showToast(context, S.of(context).loginFailed);
+          _showLoginError(S.of(context).loginFailed);
           return;
         }
         if (serverAppType == null) {
-          showToast(context, S.of(context).vendorTypeUseWebPanel);
+          _showLoginError(S.of(context).vendorTypeUseWebPanel);
           return;
         }
         selectedAppType = serverAppType;
@@ -126,18 +145,15 @@ class LoginController extends GetxController {
         await VendorAppRouter.goToSelectedApp(type: selectedAppType);
       } else {
         // Server text in the app language only (VA-03).
-        showToast(
-          context,
-          ApiMessage.local(response.data) ??
-              S.of(context).loginFailed,
+        _showLoginError(
+          ApiMessage.local(response.data) ?? S.of(context).loginFailed,
         );
       }
     } catch (error) {
       Get.back();
       debugPrint("Login Error: $error");
       // DioClient errors are already a message in the app language.
-      showToast(
-        context,
+      _showLoginError(
         error is String && error.isNotEmpty ? error : S.of(context).loginFailed,
       );
     }

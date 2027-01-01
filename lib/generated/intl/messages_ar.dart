@@ -373,6 +373,7 @@ class MessageLookup extends MessageLookupByLibrary {
           "تم تطبيق قسيمة واحدة بالفعل على هذا الطلب، إذا كنت ترغب في تطبيق هذه القسيمة يرجى إزالة القسيمة المطبقة حالياً",
         ),
     "amount": MessageLookupByLibrary.simpleMessage("مبلغ"),
+    "announcement": MessageLookupByLibrary.simpleMessage("إعلان"),
     "anonymous": MessageLookupByLibrary.simpleMessage("مجهول"),
     "applied": MessageLookupByLibrary.simpleMessage("تم التطبيق"),
     "apply": MessageLookupByLibrary.simpleMessage("تطبيق"),
@@ -493,6 +494,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "blocked": MessageLookupByLibrary.simpleMessage("محظور"),
     "bluetoothUnavailable": MessageLookupByLibrary.simpleMessage(
       "البلوتوث متوقف أو غير مسموح به. شغّله واسمح بالوصول إلى الأجهزة القريبة لهذا التطبيق.",
+    ),
+    "bookingCancelledBySaimpex": MessageLookupByLibrary.simpleMessage(
+      "تم الإلغاء من قبل SAIMPEX",
     ),
     "bookingHash": m8,
     "bookingSlots": MessageLookupByLibrary.simpleMessage("مواعيد الحجز"),

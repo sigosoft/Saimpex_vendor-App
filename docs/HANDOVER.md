@@ -570,6 +570,13 @@ The release keystore `playstore_key` isn't on the build PC, so test builds are d
 - [x] Leaving a quotation with unsent medicines asks first. "Edit Items" and "Suggest Substitute" are no longer cut off; Earnings shows the whole date, also for POS sales.
 - [x] Pushes `prescription_request`, `prescription_declined`, `prescription_cancelled` open the prescription and are never taken for a new order. Needs backend PR #448, which also keeps Android from hiding alerts after about 10 uncleared ones (server-side `tag`).
 
+### 4.11 Reopened bugs, check of 1 Jan 2027 (`fix/vendor-reopened-bugs`)
+
+- [x] **Login error over the Login button:** the reason is now shown in the form, above the button (`LoginController.loginError`), and goes away when the user types. The toast at the bottom covered the button.
+- [x] **HS-21, booking cancelled by Admin:** booking details (laundry, car wash, home cleaning) say "Cancelled by SAIMPEX" above the reason. Needs `cancelled_by` from backend PR #448.
+- [x] **BUG-081, announcements:** a notification without a `user_id` was sent to everyone and carries an "Announcement" label in all three notification lists (`AnnouncementTag`). No Figma screen; drawn like the app's other small labels.
+- [x] **Weekly off:** a closed day says "Closed" in the restaurant, grocery and local store working hours, not "-".
+
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.

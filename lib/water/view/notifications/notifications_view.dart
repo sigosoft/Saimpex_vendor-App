@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/utils/widgets/activity_notifications_section.dart';
+import 'package:saimpex_vendor/utils/widgets/announcement_tag.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:saimpex_vendor/water/core/constants/app_colors.dart';
@@ -18,6 +19,7 @@ class AppNotification {
     this.linkType,
     this.linkId,
     this.orderCode,
+    this.announcement = false,
   });
 
   final String title;
@@ -29,6 +31,9 @@ class AppNotification {
   final String? linkType;
   final String? linkId;
   final String? orderCode;
+
+  /// Sent by SAIMPEX to everyone, not to this store.
+  final bool announcement;
 
   bool get hasLink =>
       (linkType == 'order' || linkType == 'booking') &&
@@ -52,6 +57,7 @@ class AppNotification {
       linkType: json['link_type']?.toString(),
       linkId: json['link_id']?.toString(),
       orderCode: json['order_code']?.toString(),
+      announcement: isSentToEveryone(json['user_id']),
     );
   }
 }
@@ -347,6 +353,7 @@ class _NotificationCard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          if (item.announcement) const AnnouncementTag(),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [

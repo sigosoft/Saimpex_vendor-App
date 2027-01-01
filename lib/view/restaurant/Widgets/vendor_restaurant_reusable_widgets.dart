@@ -142,7 +142,9 @@ class VendorWorkingHoursList extends StatelessWidget {
     String dayLabel,
     ProfileController profileController,
   ) {
-    if (hour == null || hour.isClosed == true) {
+    if (hour == null || hour.isClosed == true || hour.status == 0) {
+      // "-" only while nothing is loaded; a day without hours is closed.
+      final notLoaded = hour == null && profileController.workingHours.isEmpty;
       return [
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -151,27 +153,7 @@ class VendorWorkingHoursList extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
           ),
           child: Text(
-            '-',
-            style: appFont('Rubik', 
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF6B7280),
-            ),
-          ),
-        ),
-      ];
-    }
-
-    if (hour.status != null && hour.status == 0) {
-      return [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(
-            color: const Color(0xFFF1F5F9),
-            borderRadius: BorderRadius.circular(999),
-          ),
-          child: Text(
-            '-',
+            notLoaded ? '-' : S.of(context).closed,
             style: appFont('Rubik', 
               fontSize: 12,
               fontWeight: FontWeight.w700,
