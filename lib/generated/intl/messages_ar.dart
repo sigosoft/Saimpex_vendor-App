@@ -2598,6 +2598,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteInStock": MessageLookupByLibrary.simpleMessage("متوفر"),
     "quoteItemTotal": MessageLookupByLibrary.simpleMessage("إجمالي المنتجات"),
     "quoteItemsTitle": MessageLookupByLibrary.simpleMessage("عناصر عرض السعر"),
+    "quoteLeaveBody": MessageLookupByLibrary.simpleMessage(
+      "الأدوية التي أضفتها لم تُرسل بعد وستُفقد.",
+    ),
+    "quoteLeaveConfirm": MessageLookupByLibrary.simpleMessage("مغادرة"),
+    "quoteLeaveStay": MessageLookupByLibrary.simpleMessage("متابعة التعديل"),
+    "quoteLeaveTitle": MessageLookupByLibrary.simpleMessage(
+      "مغادرة عرض السعر؟",
+    ),
     "quoteLimited": MessageLookupByLibrary.simpleMessage("محدود"),
     "quoteNoItems": MessageLookupByLibrary.simpleMessage(
       "لا توجد عناصر في عرض السعر هذا.",

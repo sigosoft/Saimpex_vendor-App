@@ -563,6 +563,14 @@ The release keystore `playstore_key` isn't on the build PC, so test builds are d
 
 ---
 
+### 4.10 Vendor and kitchen test, 1 Jan 2027 (`fix/vendor-test-bugs-jan`)
+
+- [x] A discount above the price is not shown as an offer (`isRealDiscount`) and is refused when saving (`isDiscountAbovePrice`).
+- [x] Accepting a food order starts on the store's own preparation time (Order rules), not always 15 min.
+- [x] An order that arrived before the first 30 s check after opening the app was taken as an old one and never opened the "New order!" popup.
+- [x] Leaving a quotation with unsent medicines asks first. "Edit Items" and "Suggest Substitute" are no longer cut off; Earnings shows the whole date, also for POS sales.
+- [x] Pushes `prescription_request`, `prescription_declined`, `prescription_cancelled` open the prescription and are never taken for a new order. Needs backend PR #448, which also keeps Android from hiding alerts after about 10 uncleared ones (server-side `tag`).
+
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
@@ -813,3 +821,4 @@ AC: `flutter analyze` clean of errors; `flutter test` passes; signed release AAB
 | 1 Nov 2026 | **Final (Praveen): every vendor type has both logins, this app and the web panel**, including laundry and car wash. The app gets a section for every type (laundry + car wash: V14, which removes the login block). | Backend `V2_DECISIONS_AND_PLAN.md` §18 |
 | 1 Nov 2026 | **Opened #137:** `groceryMenuItems` should return `stock` per item for the substitute picker. | Picker shows "N in stock" once the field arrives; nothing else to change. |
 | 23 Dec 2026 | **`GET vendorapp/orderBatch?order_id=`** (backend #384): the batch trip an order is delivered in, or `batch: null`. The store cannot mark an order delivered (422) while a batch driver has it. | Done: Batch trip card on every order details screen with a driver; laundry's "Mark as Delivered" is hidden then. No Figma screen: built in the style of the order details cards. |
+| 1 Jan 2027 | **Prescription pushes and notification tags** (backend #448): `prescription_request` / `prescription_declined` / `prescription_cancelled` with `prescription_id`; every push has an Android `tag`. | Done: a tap opens the prescription; no new-order popup for them. |

@@ -875,7 +875,7 @@ class FCM {
       // Common notification data keys to retrieve
       final keys = [
         'type', // Include type key for notification handling
-        'order_id', 'request_id',
+        'order_id', 'request_id', 'prescription_id',
         'order_code',
         'order_created_at_formatted',
         'vendor_name',
@@ -1120,7 +1120,8 @@ class FCM {
             notificationType == 'new_order_request' ||
             notificationType == 'other_order_request' ||
             notificationType == preorderReminderType ||
-            notificationType == adminMessageType;
+            notificationType == adminMessageType ||
+            prescriptionPushTypes.contains(notificationType);
         if (isOrderRequestType) {
           await navigateToAcceptOrderIfLoggedIn(notificationData: storedData);
         } else {

@@ -805,3 +805,20 @@ bool isStoreVendorType(Object? vendorType) {
   final t = vendorType?.toString().trim();
   return t == '2' || t == '11';
 }
+
+/// A discount price only counts when it is above 0 and below the price; the
+/// customer pays the normal price otherwise (an item with price 200 and
+/// discount 900 was shown as 900 with 200 crossed out).
+bool isRealDiscount(Object? price, Object? discount) {
+  final p = double.tryParse('${price ?? ''}'.trim());
+  final d = double.tryParse('${discount ?? ''}'.trim());
+  return p != null && d != null && d > 0 && d < p;
+}
+
+/// True when both are numbers and the discount is above the price, which the
+/// server refuses.
+bool isDiscountAbovePrice(Object? price, Object? discount) {
+  final p = double.tryParse('${price ?? ''}'.trim());
+  final d = double.tryParse('${discount ?? ''}'.trim());
+  return p != null && d != null && d > p;
+}

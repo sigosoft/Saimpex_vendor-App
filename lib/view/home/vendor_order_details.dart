@@ -1774,7 +1774,7 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
         style: OutlinedButton.styleFrom(
           foregroundColor: colorPrimary,
           side: const BorderSide(color: colorPrimary),
-          padding: const EdgeInsets.symmetric(vertical: 12),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),

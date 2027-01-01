@@ -109,7 +109,7 @@ class _EarningsScreenState extends State<EarningsScreen> {
 
         List<Map<String, dynamic>> parsedOrders = ordersData.map((order) {
           // Parse date
-          String rawDate = order['order_placed_at']?.toString() ?? '';
+          String rawDate = (order['order_placed_at'] ?? order['created_at'])?.toString() ?? '';
           DateTime? dt;
           if (rawDate.isNotEmpty) {
             dt = DateTime.tryParse(rawDate);
@@ -740,7 +740,10 @@ class _EarningsScreenState extends State<EarningsScreen> {
           ),
         ],
       ),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+      Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           // Left: ID + date
@@ -757,27 +760,33 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   ),
                 ),
                 SizedBox(height: screenHeight * 0.005),
-                Row(
-                  children: [
-                    Icon(
-                      Icons.access_time,
-                      size: screenWidth * 0.03,
-                      color: Colors.grey,
-                    ),
-                    SizedBox(width: screenWidth * 0.01),
-                    Expanded(
-                      child: Text(
-                        order['date'] as String,
-                        style: appFont('Rubik', 
-                          fontSize: screenWidth * 0.028,
+                // The whole date and time, on two lines when the amounts leave
+                // little room; no clock for a sale without a date.
+                if ((order['date'] as String).isNotEmpty)
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 1),
+                        child: Icon(
+                          Icons.access_time,
+                          size: screenWidth * 0.03,
                           color: Colors.grey,
-                          fontWeight: FontWeight.w400,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
-                    ),
-                  ],
-                ),
+                      SizedBox(width: screenWidth * 0.01),
+                      Expanded(
+                        child: Text(
+                          order['date'] as String,
+                          style: appFont('Rubik', 
+                            fontSize: screenWidth * 0.028,
+                            color: Colors.grey,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
               ],
             ),
           ),
@@ -803,12 +812,15 @@ class _EarningsScreenState extends State<EarningsScreen> {
                   color: const Color(0xFF333E63),
                 ),
               ),
-              // SAIMPEX commission and the vendor's net (VA-12).
-              EarningsBreakdown(
-                commission: order['commission'],
-                net: order['net'],
-              ),
             ],
+          ),
+        ],
+      ),
+          // SAIMPEX commission and the vendor's net (VA-12), on their own
+          // line: next to the order number they squeezed it and the date.
+          EarningsBreakdown(
+            commission: order['commission'],
+            net: order['net'],
           ),
         ],
       ),

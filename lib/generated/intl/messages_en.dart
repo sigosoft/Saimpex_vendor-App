@@ -2631,6 +2631,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteInStock": MessageLookupByLibrary.simpleMessage("In Stock"),
     "quoteItemTotal": MessageLookupByLibrary.simpleMessage("Item total"),
     "quoteItemsTitle": MessageLookupByLibrary.simpleMessage("Quotation Items"),
+    "quoteLeaveBody": MessageLookupByLibrary.simpleMessage(
+      "The medicines you added have not been sent and will be lost.",
+    ),
+    "quoteLeaveConfirm": MessageLookupByLibrary.simpleMessage("Leave"),
+    "quoteLeaveStay": MessageLookupByLibrary.simpleMessage("Keep editing"),
+    "quoteLeaveTitle": MessageLookupByLibrary.simpleMessage(
+      "Leave the quotation?",
+    ),
     "quoteLimited": MessageLookupByLibrary.simpleMessage("Limited"),
     "quoteNoItems": MessageLookupByLibrary.simpleMessage(
       "No items in this quotation.",

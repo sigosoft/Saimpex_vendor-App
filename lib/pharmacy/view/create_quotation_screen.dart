@@ -109,6 +109,16 @@ class _PharmacyCreateQuotationScreenState
     }
   }
 
+  /// Medicines added but not sent would be lost: ask before leaving.
+  Future<void> _confirmLeave() async {
+    final leave = await showDialog<bool>(
+      context: context,
+      barrierColor: Colors.black.withValues(alpha: 0.45),
+      builder: (_) => const _LeaveQuotationDialog(),
+    );
+    if (leave == true && mounted) Navigator.of(context).pop();
+  }
+
   Future<void> _send() async {
     if (controller.lines.isEmpty) return;
     if (_isSending || controller.isSubmitting) return;
@@ -196,7 +206,12 @@ class _PharmacyCreateQuotationScreenState
                 : (rawRequestMeta.isNotEmpty ? rawRequestMeta : ''));
         final editing = controller.draft != null;
 
-        return AnnotatedRegion<SystemUiOverlayStyle>(
+        return PopScope(
+      canPop: controller.lines.isEmpty && !editing,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && !_isSending) _confirmLeave();
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark.copyWith(
         statusBarColor: Colors.transparent,
       ),
@@ -400,6 +415,7 @@ class _PharmacyCreateQuotationScreenState
               ),
           ],
         ),
+      ),
       ),
     );
       },
@@ -1952,6 +1968,54 @@ class _QuoteActionBar extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _LeaveQuotationDialog extends StatelessWidget {
+  const _LeaveQuotationDialog();
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      title: Text(
+        s.quoteLeaveTitle,
+        style: appFont('Inter', 
+          color: const Color(0xFF1A1A1A),
+          fontWeight: FontWeight.w700,
+          fontSize: 18,
+        ),
+      ),
+      content: Text(
+        s.quoteLeaveBody,
+        style: appFont('Inter', 
+          color: const Color(0xFF4B5563),
+          fontWeight: FontWeight.w500,
+          fontSize: 14.5,
+          height: 1.4,
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(true),
+          child: Text(
+            s.quoteLeaveConfirm,
+            style: const TextStyle(color: Color(0xFFE53935)),
+          ),
+        ),
+        ElevatedButton(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: const Color(0xFFFF5216),
+            foregroundColor: Colors.white,
+            elevation: 0,
+          ),
+          onPressed: () => Navigator.of(context).pop(false),
+          child: Text(s.quoteLeaveStay),
+        ),
+      ],
     );
   }
 }

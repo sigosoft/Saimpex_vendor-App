@@ -2788,6 +2788,10 @@
   "quoteTypeMedicine": "Type medicine name...",
   "quoteSummary": "QUOTATION SUMMARY",
   "quoteTotalAmount": "Total Amount",
+  "quoteLeaveTitle": "Leave the quotation?",
+  "quoteLeaveBody": "The medicines you added have not been sent and will be lost.",
+  "quoteLeaveConfirm": "Leave",
+  "quoteLeaveStay": "Keep editing",
   "quoteDeleteTitle": "Delete medicine?",
   "quoteDeleteBody": "Are you sure you want to remove {name} from the quotation?",
   "@quoteDeleteBody": {

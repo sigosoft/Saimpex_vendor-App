@@ -656,7 +656,7 @@ class _EditItemsViewState extends State<EditItemsView> with WidgetsBindingObserv
           ),
         if (!pending && !removed) ...[
           const SizedBox(height: 12),
-          Row(children: [
+          IntrinsicHeight(child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             _action(Icons.delete_outline, s.substitutionRemoveItem, _red, () => _remove(line)),
             const SizedBox(width: 8),
             _action(Icons.hourglass_empty, s.substitutionChangeQty, _ink, line.quantity > 1
@@ -666,7 +666,7 @@ class _EditItemsViewState extends State<EditItemsView> with WidgetsBindingObserv
                 : () => _snack(s.substitutionChangeQtyOnlyOne)),
             const SizedBox(width: 8),
             _action(Icons.swap_horiz, s.substitutionSuggest, Colors.white, () => _suggest(line), filled: true),
-          ]),
+          ])),
         ],
       ]),
     );
@@ -687,7 +687,8 @@ class _EditItemsViewState extends State<EditItemsView> with WidgetsBindingObserv
             child: Column(children: [
               Icon(icon, size: 18, color: enabled ? color : const Color(0xFF9CA3AF)),
               const SizedBox(height: 4),
-              Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+              // Two lines: "Suggest Substitute" was cut off on a small phone.
+              Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                   style: appFont('Inter', fontSize: 12, color: enabled ? color : const Color(0xFF9CA3AF))),
             ]),
           ),

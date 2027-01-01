@@ -283,7 +283,7 @@ class _ViewItemDetailsState extends State<ViewItemDetails> {
     final discountStr = cleanMoney(rawDiscount);
 
     final hasDiscount =
-        discountStr.isNotEmpty && (double.tryParse(discountStr) ?? 0) > 0;
+        isRealDiscount(rawPrice, rawDiscount);
 
     final String boldPrice;
     final String? strikePrice;

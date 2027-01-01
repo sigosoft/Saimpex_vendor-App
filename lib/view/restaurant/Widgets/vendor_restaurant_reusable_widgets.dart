@@ -2075,42 +2075,35 @@ class VendorRichCard extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(height: 6),
+                          // Wraps: a discounted item's price was cut off
+                          // ("150.00 M…") on a small phone.
                           if (!isMenu)
-                            Row(
+                            Wrap(
+                              spacing: 8,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
-                                Flexible(
-                                  child: Text(
-                                    price,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: appFont('Rubik', 
-                                      fontSize: 14,
-                                      fontWeight: FontWeight.bold,
-                                      color: const Color(0xFF1F1F1F),
-                                    ),
+                                Text(
+                                  price,
+                                  style: appFont('Rubik', 
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                    color: const Color(0xFF1F1F1F),
                                   ),
                                 ),
-                                if (originalPrice != null) ...[
-                                  const SizedBox(width: 8),
-                                  Flexible(
-                                    child: Text(
-                                      originalPrice!,
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: appFont('Rubik', 
-                                        fontSize: 11,
-                                        color: const Color(0xFF94A3B8),
-                                        decoration: TextDecoration.lineThrough,
-                                      ),
+                                if (originalPrice != null)
+                                  Text(
+                                    originalPrice!,
+                                    style: appFont('Rubik', 
+                                      fontSize: 11,
+                                      color: const Color(0xFF94A3B8),
+                                      decoration: TextDecoration.lineThrough,
                                     ),
                                   ),
-                                ],
-                                if (availabilityStatus != null) ...[
-                                  const SizedBox(width: 12),
+                                if (availabilityStatus != null)
                                   _AvailabilityChip(
                                     status: availabilityStatus!,
                                   ),
-                                ],
                               ],
                             ),
                         ],

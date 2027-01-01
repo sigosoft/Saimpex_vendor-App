@@ -136,6 +136,10 @@ class _VendorHomeScreenState extends State<VendorHomeScreen>
       maintenance(context);
     });
     _startPolling();
+    // Record the orders already there now, not after [_pollEvery]: an order
+    // that came in before the first look was taken as an old one and never
+    // opened the "New order!" popup (phone test, 1 Jan 2027).
+    _pollNewOrders();
   }
 
   @override
