@@ -1451,10 +1451,7 @@ class _VendorRestaurantScreenState extends State<VendorRestaurantScreen> {
               profileController.localization.currentLocale?.languageCode;
           final name = pickLang(lang, item.nameEn, item.nameFr, item.nameAr);
           final category = pickLang(lang, item.categoryNameEn, item.categoryNameFr, item.categoryNameAr);
-          final hasDiscount =
-              item.discountPrice != null &&
-              item.discountPrice!.isNotEmpty &&
-              item.discountPrice != item.price;
+          final hasDiscount = isRealDiscount(item.price, item.discountPrice);
           final displayPrice = hasDiscount
               ? "${item.discountPrice} MRU"
               : "${item.price} MRU";

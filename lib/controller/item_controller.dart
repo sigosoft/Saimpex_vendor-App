@@ -519,6 +519,11 @@ class ItemController extends GetxController {
         showToast(context, S.of(context).itemValidationEnterPrice);
         return false;
       }
+      if (variants.isEmpty &&
+          isDiscountAbovePrice(priceCtrl.text, discountPriceCtrl.text)) {
+        showToast(context, S.of(context).quickEditOfferAbovePrice);
+        return false;
+      }
       return true;
     }
 
@@ -537,6 +542,9 @@ class ItemController extends GetxController {
       return false;
     } else if (discountPriceCtrl.text.trim().isEmpty) {
       showToast(context, S.of(context).itemValidationEnterDiscountPrice);
+      return false;
+    } else if (isDiscountAbovePrice(priceCtrl.text, discountPriceCtrl.text)) {
+      showToast(context, S.of(context).quickEditOfferAbovePrice);
       return false;
     } else if (!isStoreVendorType(Get.find<ProfileController>().vendorType) &&
         prepTimeCtrl.text.trim().isEmpty) {

@@ -27,6 +27,16 @@ const Set<String> _notNewOrderTypes = {
   orderUpdatePushType,
   'order_status_changed',
   'chat_message',
+  ...prescriptionPushTypes,
+};
+
+/// A customer sent a prescription, declined its quotation or withdrew it
+/// (backend PharmacyPrescriptionAlert, Jan 2027). Carry `prescription_id`; a
+/// tap opens that prescription.
+const Set<String> prescriptionPushTypes = {
+  'prescription_request',
+  'prescription_declined',
+  'prescription_cancelled',
 };
 
 /// True for a push the server marks `silent = "1"`: the restaurant's delivery

@@ -11983,6 +11983,41 @@ class S {
     );
   }
 
+  /// `Leave the quotation?`
+  String get quoteLeaveTitle {
+    return Intl.message(
+      'Leave the quotation?',
+      name: 'quoteLeaveTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The medicines you added have not been sent and will be lost.`
+  String get quoteLeaveBody {
+    return Intl.message(
+      'The medicines you added have not been sent and will be lost.',
+      name: 'quoteLeaveBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Leave`
+  String get quoteLeaveConfirm {
+    return Intl.message('Leave', name: 'quoteLeaveConfirm', desc: '', args: []);
+  }
+
+  /// `Keep editing`
+  String get quoteLeaveStay {
+    return Intl.message(
+      'Keep editing',
+      name: 'quoteLeaveStay',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Delete medicine?`
   String get quoteDeleteTitle {
     return Intl.message(

@@ -2889,6 +2889,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "quoteItemsTitle": MessageLookupByLibrary.simpleMessage(
       "Articles du devis",
     ),
+    "quoteLeaveBody": MessageLookupByLibrary.simpleMessage(
+      "Les médicaments ajoutés n\'ont pas été envoyés et seront perdus.",
+    ),
+    "quoteLeaveConfirm": MessageLookupByLibrary.simpleMessage("Quitter"),
+    "quoteLeaveStay": MessageLookupByLibrary.simpleMessage("Continuer"),
+    "quoteLeaveTitle": MessageLookupByLibrary.simpleMessage(
+      "Quitter le devis ?",
+    ),
     "quoteLimited": MessageLookupByLibrary.simpleMessage("Limité"),
     "quoteNoItems": MessageLookupByLibrary.simpleMessage(
       "Aucun article dans ce devis.",

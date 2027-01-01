@@ -576,6 +576,12 @@ class MenuController extends GetxController {
     if (discountPriceCtrl.text.trim().isEmpty) {
       return S.current.itemValidationEnterDiscountPrice;
     }
+    if (isDiscountAbovePrice(
+      _cleanPrice(priceCtrl.text),
+      _cleanPrice(discountPriceCtrl.text),
+    )) {
+      return S.current.quickEditOfferAbovePrice;
+    }
     if (quantityAllowedCtrl.text.trim().isEmpty) {
       return S.current.rmEnterMaxQuantity;
     }

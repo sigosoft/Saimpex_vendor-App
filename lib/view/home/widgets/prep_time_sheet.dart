@@ -25,7 +25,9 @@ class _PrepTimeSheet extends StatefulWidget {
 }
 
 class _PrepTimeSheetState extends State<_PrepTimeSheet> {
-  static const _choices = [5, 10, 15, 20, 30, 45, 60];
+  late final List<int> _choices = {
+    5, 10, 15, 20, 30, 45, 60, widget.initial,
+  }.toList()..sort();
   late int _minutes = widget.initial;
 
   @override

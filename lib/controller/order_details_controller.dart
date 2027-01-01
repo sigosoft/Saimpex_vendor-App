@@ -296,6 +296,25 @@ class OrderDetailsController extends GetxController {
     );
   }
 
+  /// The store's preparation time from Order rules; null when it can't be read
+  /// quickly, so accepting never waits on it.
+  Future<int?> _usualPrepMinutes() async {
+    try {
+      DioClient().updateToken((await getSavedObject('token'))?.toString() ?? '');
+      final res = await DioClient()
+          .get(ApiEndPoints.orderRules)
+          .timeout(const Duration(seconds: 3));
+      final data = res.data is Map ? res.data['data'] : null;
+      if (data is! Map) return null;
+      final m = int.tryParse(
+        '${data['default_preparation_time'] ?? data['effective_preparation_time'] ?? ''}',
+      );
+      return m != null && m > 0 && m <= 240 ? m : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Returns true when the server accepted the order.
   Future<bool> acceptRestaurantOrder(
     BuildContext context,
@@ -303,7 +322,10 @@ class OrderDetailsController extends GetxController {
     bool printAfter = false,
   }) async {
     // R2-BUG-059: the restaurant sets the preparation time at Accept.
-    final minutes = await askPrepTime(context);
+    // Starts on the store's own preparation time (Order rules).
+    final usual = await _usualPrepMinutes();
+    if (!context.mounted) return false;
+    final minutes = await askPrepTime(context, initial: usual ?? 15);
     if (minutes == null) return false;
     if (!context.mounted) return false;
     return _acceptOrder(
