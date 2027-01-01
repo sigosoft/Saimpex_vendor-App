@@ -70,8 +70,13 @@ class DashboardController extends GetxController {
     final endDate = dashboardData?.subscriptionDetails?.subscriptionEndDate;
     if (endDate == null) return 0;
     try {
+      // Count calendar days (not elapsed 24h blocks) so the number matches
+      // the vendor web panel and only changes at midnight.
       final end = DateTime.parse(endDate);
-      final diff = end.difference(mauritaniaNow()).inDays;
+      final now = mauritaniaNow();
+      final diff = DateTime.utc(end.year, end.month, end.day)
+          .difference(DateTime.utc(now.year, now.month, now.day))
+          .inDays;
       return diff < 0 ? 0 : diff;
     } catch (_) {
       return 0;
