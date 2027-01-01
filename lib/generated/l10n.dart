@@ -9483,6 +9483,31 @@ class S {
     );
   }
 
+  /// `Paper size`
+  String get paperSize {
+    return Intl.message('Paper size', name: 'paperSize', desc: '', args: []);
+  }
+
+  /// `If receipts come out long or with broken lines, choose the size of your paper roll.`
+  String get paperSizeHint {
+    return Intl.message(
+      'If receipts come out long or with broken lines, choose the size of your paper roll.',
+      name: 'paperSizeHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `58 mm`
+  String get paper58mm {
+    return Intl.message('58 mm', name: 'paper58mm', desc: '', args: []);
+  }
+
+  /// `80 mm`
+  String get paper80mm {
+    return Intl.message('80 mm', name: 'paper80mm', desc: '', args: []);
+  }
+
   /// `Print test page`
   String get printTestPage {
     return Intl.message(

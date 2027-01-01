@@ -32,6 +32,7 @@ class _PrinterPickerDialogState extends State<_PrinterPickerDialog> {
   final _printer = BluetoothEscPosPrinter();
   List<PairedPrinter> _devices = const [];
   String _selected = '';
+  String _paper = '';
   bool _loading = true;
   bool _printing = false;
   String? _error;
@@ -48,6 +49,7 @@ class _PrinterPickerDialogState extends State<_PrinterPickerDialog> {
       _error = null;
     });
     final saved = (await getSavedObject(kPrinterAddressPref))?.toString();
+    final paper = (await getSavedObject(kPrinterPaperPref))?.toString();
     var devices = const <PairedPrinter>[];
     String? error;
     try {
@@ -60,6 +62,7 @@ class _PrinterPickerDialogState extends State<_PrinterPickerDialog> {
     setState(() {
       _devices = devices;
       _selected = (saved == null || saved == 'null') ? '' : saved.trim();
+      _paper = (paper == '58' || paper == '80') ? paper! : '';
       _error = error;
       _loading = false;
     });
@@ -68,6 +71,48 @@ class _PrinterPickerDialogState extends State<_PrinterPickerDialog> {
   Future<void> _select(String address) async {
     setState(() => _selected = address);
     await savename(kPrinterAddressPref, address);
+  }
+
+  Future<void> _selectPaper(String paper) async {
+    setState(() => _paper = paper);
+    await savename(kPrinterPaperPref, paper);
+  }
+
+  Widget _paperSize(BuildContext context) {
+    final sizes = {
+      '': S.of(context).automaticPrinter,
+      '58': S.of(context).paper58mm,
+      '80': S.of(context).paper80mm,
+    };
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            S.of(context).paperSize,
+            style: appFont('Rubik', fontSize: 16, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final size in sizes.entries)
+                ChoiceChip(
+                  label: Text(size.value),
+                  selected: _paper == size.key,
+                  onSelected: (_) => _selectPaper(size.key),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(
+            S.of(context).paperSizeHint,
+            style: appFont('Rubik', fontSize: 13, color: mutedTextColor),
+          ),
+        ],
+      ),
+    );
   }
 
   Future<void> _testPrint() async {
@@ -148,6 +193,7 @@ class _PrinterPickerDialogState extends State<_PrinterPickerDialog> {
                             ),
                           ),
                         ),
+                      _paperSize(context),
                     ],
                   ),
                 ),

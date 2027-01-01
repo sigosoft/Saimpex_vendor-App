@@ -1944,6 +1944,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ownerName": MessageLookupByLibrary.simpleMessage("اسم المالك"),
     "ownerPhone": MessageLookupByLibrary.simpleMessage("هاتف المالك"),
     "packagingCost": MessageLookupByLibrary.simpleMessage("تكلفة التغليف"),
+    "paper58mm": MessageLookupByLibrary.simpleMessage("58 مم"),
+    "paper80mm": MessageLookupByLibrary.simpleMessage("80 مم"),
+    "paperSize": MessageLookupByLibrary.simpleMessage("حجم الورق"),
+    "paperSizeHint": MessageLookupByLibrary.simpleMessage(
+      "إذا خرجت الإيصالات طويلة أو بأسطر مقطوعة، فاختر حجم لفة الورق لديك.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("كلمة المرور"),
     "pay": MessageLookupByLibrary.simpleMessage("ادفع"),
     "payAfterDelivery": MessageLookupByLibrary.simpleMessage(
