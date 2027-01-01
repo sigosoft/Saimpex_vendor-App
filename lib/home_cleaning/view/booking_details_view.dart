@@ -211,6 +211,7 @@ class _BookingDetailsViewState extends State<BookingDetailsView> {
     final b = _booking;
     final notes = b.notes?.trim();
     final cancelText = [
+      if (b.isCancelledByAdmin) S.of(context).bookingCancelledBySaimpex,
       if (b.rejectReason != null) ServiceKinds.rejectReasonLabel(context, b.rejectReason!),
       b.rejectNote,
     ]

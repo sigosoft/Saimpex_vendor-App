@@ -4060,5 +4060,7 @@
   "carWashStatusArrived": "ARRIVED",
   "getDirections": "Get Directions",
   "callCustomer": "Call Customer",
-  "mapsOpenFailed": "Could not open the maps app."
+  "mapsOpenFailed": "Could not open the maps app.",
+  "announcement": "Announcement",
+  "bookingCancelledBySaimpex": "Cancelled by SAIMPEX"
 }

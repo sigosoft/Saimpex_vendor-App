@@ -1,6 +1,7 @@
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/view/home/vendor_order_details.dart';
 import 'package:saimpex_vendor/utils/widgets/activity_notifications_section.dart';
+import 'package:saimpex_vendor/utils/widgets/announcement_tag.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localization/flutter_localization.dart';
@@ -133,6 +134,7 @@ class _NotificationsState extends State<Notifications> {
                     notification.date.toString(),
                   ),
                   onOpen: open,
+                  announcement: isSentToEveryone(notification.userId),
                 );
               },
             );
@@ -257,6 +259,7 @@ class _NotificationsState extends State<Notifications> {
     required String time,
     required IconData icon,
     VoidCallback? onOpen,
+    bool announcement = false,
   }) {
     return Material(
       color: Colors.white,
@@ -278,13 +281,18 @@ class _NotificationsState extends State<Notifications> {
                   color: colorPrimary.withValues(alpha: 0.10),
                   shape: BoxShape.circle,
                 ),
-                child: Icon(icon, size: 18, color: colorPrimary),
+                child: Icon(
+                  announcement ? Icons.campaign_outlined : icon,
+                  size: 18,
+                  color: colorPrimary,
+                ),
               ),
               const SizedBox(width: 10),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (announcement) const AnnouncementTag(),
                     Text(
                       message ?? '',
                       style: appFont('Rubik', fontSize: 13, color: Colors.black),

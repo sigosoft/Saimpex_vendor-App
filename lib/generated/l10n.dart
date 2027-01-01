@@ -17322,6 +17322,26 @@ class S {
       args: [],
     );
   }
+
+  /// `Announcement`
+  String get announcement {
+    return Intl.message(
+      'Announcement',
+      name: 'announcement',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Cancelled by SAIMPEX`
+  String get bookingCancelledBySaimpex {
+    return Intl.message(
+      'Cancelled by SAIMPEX',
+      name: 'bookingCancelledBySaimpex',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

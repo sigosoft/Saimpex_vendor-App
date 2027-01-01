@@ -81,6 +81,7 @@ class LoginFormCard extends StatelessWidget {
             const SizedBox(height: 8),
             TextField(
               controller: loginController.userNameController,
+              onChanged: (_) => loginController.clearLoginError(),
               // Usernames are emails or ids: no spaces. The phone keyboard
               // added one after each "." ("grocery. 08"), see K-B1.
               keyboardType: TextInputType.emailAddress,
@@ -118,6 +119,7 @@ class LoginFormCard extends StatelessWidget {
             const SizedBox(height: 8),
             TextField(
               controller: loginController.passwordController,
+              onChanged: (_) => loginController.clearLoginError(),
               obscureText: !loginController.isPasswordVisible,
               decoration: InputDecoration(
                 hintText: S.of(context).enterYourPassword,
@@ -147,7 +149,35 @@ class LoginFormCard extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: 32),
+            if (loginController.loginError != null) ...[
+              const SizedBox(height: 14),
+              Semantics(
+                liveRegion: true,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.error_outline,
+                      size: 18,
+                      color: Color(0xFFBA1B1B),
+                    ),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Text(
+                        loginController.loginError!,
+                        style: appFont('Rubik',
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          color: const Color(0xFFBA1B1B),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 14),
+            ] else
+              const SizedBox(height: 32),
             SizedBox(
               width: size.width,
               height: size.height * 0.065,

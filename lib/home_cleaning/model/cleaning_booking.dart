@@ -217,6 +217,10 @@ class CleaningBooking {
   bool get isInProgress => status == CleaningStatus.inProgress;
   bool get isCompleted => status == CleaningStatus.completed;
   bool get isCancelled => status == CleaningStatus.cancelled;
+
+  /// Cancelled from the Admin panel, not by this store or the customer.
+  bool get isCancelledByAdmin =>
+      isCancelled && raw['cancelled_by']?.toString() == 'admin';
   bool get isPaid => paymentStatus == 2;
 
   /// Car wash at the customer's home, workplace or another address: the

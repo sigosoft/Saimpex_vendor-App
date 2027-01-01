@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/utils/widgets/activity_notifications_section.dart';
+import 'package:saimpex_vendor/utils/widgets/announcement_tag.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -58,6 +59,8 @@ class _NotificationItemData {
   final String? time;
   final String? createdAt;
   final dynamic raw;
+
+  bool get isAnnouncement => raw is Map && isSentToEveryone(raw['user_id']);
 
   factory _NotificationItemData.fromMap(Map<String, dynamic> map) {
     return _NotificationItemData(
@@ -519,6 +522,7 @@ class _NotificationItemCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (item.isAnnouncement) const AnnouncementTag(),
                   Row(
                     children: [
                       Expanded(
