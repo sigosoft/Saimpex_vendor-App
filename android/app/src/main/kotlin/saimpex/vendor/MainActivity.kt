@@ -201,9 +201,7 @@ class MainActivity : FlutterActivity() {
         try {
             connection.claimInterface(intf, true)
 
-            val dName = device.productName?.lowercase() ?: ""
-            val is58mm = dName.contains("58") || dName.contains("mtp") || dName.contains("rp58") || dName.contains("pos-58")
-            val payloadToPrint = if (is58mm) payload58 else payload80
+            val payloadToPrint = if (is58mmPrinter(device.productName)) payload58 else payload80
 
             // Chunk the payload for USB bulk transfer
             val chunkSize = 16384
@@ -220,6 +218,13 @@ class MainActivity : FlutterActivity() {
             connection.releaseInterface(intf)
             connection.close()
         }
+    }
+
+    // Automatic paper size, from the printer's USB or Bluetooth name. The size
+    // chosen in Settings > Printer is applied in Dart before the bytes get here.
+    private fun is58mmPrinter(name: String?): Boolean {
+        val n = name?.lowercase() ?: return false
+        return listOf("58", "mtp", "innerprinter", "sunmi").any { n.contains(it) }
     }
 
     @SuppressLint("MissingPermission")
@@ -279,15 +284,7 @@ class MainActivity : FlutterActivity() {
 
                 val output = socket?.outputStream ?: throw IOException("Unable to get output stream")
                 
-                val dName = device.name?.lowercase() ?: ""
-                val is58mm = dName.contains("58") || 
-                             dName.contains("mtp") || 
-                             dName.contains("innerprinter") || 
-                             dName.contains("sunmi") || 
-                             dName.contains("rp58") || 
-                             dName.contains("pos-58")
-                             
-                val payloadToPrint = if (is58mm) payload58 else payload80
+                val payloadToPrint = if (is58mmPrinter(device.name)) payload58 else payload80
                 
                 output.write(payloadToPrint)
                 output.flush()

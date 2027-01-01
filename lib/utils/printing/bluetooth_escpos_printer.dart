@@ -2,6 +2,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:saimpex_vendor/utils/utils.dart';
+
+/// Paper width chosen in Settings → Printer: '58', '80', or empty = automatic
+/// (by the printer's name, 80 mm when the name is unknown).
+const String kPrinterPaperPref = 'printerPaperMm';
 
 class BluetoothEscPosPrinter {
   static const MethodChannel _channel = MethodChannel(
@@ -21,10 +26,13 @@ class BluetoothEscPosPrinter {
     }
     await _ensureBluetoothPermissions();
 
+    // A chosen paper size wins over the native guess from the printer's name.
+    final paper = (await getSavedObject(kPrinterPaperPref))?.toString();
+
     await _channel.invokeMethod('printEscPos', <String, dynamic>{
       'address': printerAddress?.trim(),
-      'bytes80mm': bytes80mm,
-      'bytes58mm': bytes58mm,
+      'bytes80mm': paper == '58' ? bytes58mm : bytes80mm,
+      'bytes58mm': paper == '80' ? bytes80mm : bytes58mm,
     });
   }
 
@@ -44,17 +52,22 @@ class BluetoothEscPosPrinter {
         .toList();
   }
 
-  /// Short ticket to check the chosen printer (same bytes for 58/80 mm).
+  /// Short ticket to check the chosen printer. It names the paper size used;
+  /// its dashed line fills the paper exactly once when the size is right.
   Future<void> printTestPage({
     String? printerAddress,
     required String title,
     required String printerLabel,
   }) {
-    final bytes = buildTestPageBytes(title: title, printerLabel: printerLabel);
+    List<int> page(int paperMm) => buildTestPageBytes(
+      title: title,
+      printerLabel: printerLabel,
+      paperMm: paperMm,
+    );
     return printBytes(
       printerAddress: printerAddress,
-      bytes80mm: bytes,
-      bytes58mm: bytes,
+      bytes80mm: page(80),
+      bytes58mm: page(58),
     );
   }
 
@@ -63,6 +76,7 @@ class BluetoothEscPosPrinter {
   static List<int> buildTestPageBytes({
     required String title,
     required String printerLabel,
+    int paperMm = 80,
   }) {
     List<int> text(String s) =>
         s.codeUnits.map((c) => c < 128 ? c : 0x3F).toList();
@@ -74,7 +88,8 @@ class BluetoothEscPosPrinter {
       0x1D, 0x21, 0x00, // normal size
       ...text(title), 0x0A,
       ...text(printerLabel), 0x0A,
-      ...text('--------------------------------'), 0x0A,
+      ...text('$paperMm mm'), 0x0A,
+      ...text('-' * (paperMm == 58 ? 32 : 48)), 0x0A,
       0x1B, 0x64, 0x05, // feed 5 lines
       0x1D, 0x56, 0x42, 0x00, // partial cut (ignored by printers without a cutter)
     ];

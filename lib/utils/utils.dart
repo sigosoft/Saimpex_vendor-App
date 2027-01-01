@@ -42,10 +42,13 @@ getSavedObject(String key) async {
 /// Clears the session but keeps the chosen language. A plain clear() on
 /// logout dropped it, so the next login came back in English and Settings
 /// highlighted English while the app was Arabic (test day V-B3).
+/// The printer's paper size stays too: it belongs to the device, not the login.
 Future<void> clearPrefsKeepLanguage(SharedPreferences prefs) async {
   final lang = prefs.getString('selected_locale');
   final translator = prefs.getString('translator_locale_key');
+  final paper = prefs.getString('printerPaperMm');
   await prefs.clear();
+  if (paper != null) await prefs.setString('printerPaperMm', paper);
   if (lang != null) await prefs.setString('selected_locale', lang);
   if (translator != null) {
     await prefs.setString('translator_locale_key', translator);

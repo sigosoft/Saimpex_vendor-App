@@ -301,6 +301,7 @@ Figma "V2 Additions (1 Nov)": My Cleaners 10868:11391, Add Cleaner 10868:11643, 
 - `lib/utils/printing/esc_pos_receipt_builder.dart` builds ESC/POS bytes (tested).
 - `lib/utils/printing/bluetooth_escpos_printer.dart` sends bytes through the method channel `saimpex.vendor/escpos_printer`.
 - Native side: `android/app/src/main/kotlin/saimpex/vendor/MainActivity.kt` (Bluetooth SPP). No iOS implementation.
+- **Paper size** (`fix/receipt-58mm-layout`, 1 Jan 2027): Settings → Printer → **Paper size**: Automatic / 58 mm / 80 mm, saved as `printerPaperMm` (kept on logout). Automatic goes by the printer's USB/Bluetooth name (`is58mmPrinter` in `MainActivity.kt`) and uses 80 mm when the name is unknown, which is why a handheld with a built-in 58 mm printer printed long, broken receipts: choose 58 mm there. The same change removed most blank lines, wraps long item names, never cuts amounts, and prints the logo on white (its transparent background printed as a black square). The test page shows the size used. Built without a Figma screen. **Not yet confirmed on the client's device.**
 - `lib/utils/printing/order_print_service.dart` fetches order details and prints. Used from `lib/controller/order_details_controller.dart`, `lib/view/home/vendor_home_screen.dart`, `lib/view/home/orders_view_all.dart`, `lib/view/home/vendor_order_details.dart` (Grocery/Restaurant only).
 
 ---

@@ -1955,6 +1955,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "ownerName": MessageLookupByLibrary.simpleMessage("Owner Name"),
     "ownerPhone": MessageLookupByLibrary.simpleMessage("Owner Phone"),
     "packagingCost": MessageLookupByLibrary.simpleMessage("Packaging Cost"),
+    "paper58mm": MessageLookupByLibrary.simpleMessage("58 mm"),
+    "paper80mm": MessageLookupByLibrary.simpleMessage("80 mm"),
+    "paperSize": MessageLookupByLibrary.simpleMessage("Paper size"),
+    "paperSizeHint": MessageLookupByLibrary.simpleMessage(
+      "If receipts come out long or with broken lines, choose the size of your paper roll.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("Password"),
     "pay": MessageLookupByLibrary.simpleMessage("Pay"),
     "payAfterDelivery": MessageLookupByLibrary.simpleMessage(

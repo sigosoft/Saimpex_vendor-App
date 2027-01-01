@@ -27,7 +27,7 @@ class EscPosReceiptBuilder {
 
   // Logo print width in pixels
   static const int _logoWidth80mm = 220;
-  static const int _logoWidth58mm = 140;
+  static const int _logoWidth58mm = 180;
 
   Future<EscPosReceiptBuildResult> buildReceipt(
     Data data, {
@@ -54,6 +54,10 @@ class EscPosReceiptBuilder {
         if (!is58mm) previewLines.add(text);
       }
 
+      // Break on words here; the printer itself breaks in the middle of one.
+      void addWrapped(String text, [int? width]) =>
+          _wrap(text, width ?? lineWidth).forEach(addText);
+
       void center() => addBytes(const [0x1B, 0x61, 0x01]);
       void left() => addBytes(const [0x1B, 0x61, 0x00]);
       void bold(bool on) => addBytes([0x1B, 0x45, on ? 0x01 : 0x00]);
@@ -71,7 +75,6 @@ class EscPosReceiptBuilder {
         addBytes(logoBytes);
         addText(''); // newline after logo
       }
-      addText(''); // blank line
 
       // ── VENDOR / RESTAURANT NAME ───────────────────────────────────────
       final vName = (vendorName?.trim().isNotEmpty == true)
@@ -81,10 +84,10 @@ class EscPosReceiptBuilder {
         center();
         bold(true);
         if (!is58mm) doubleSize(true);
-        addText(vName);
+        // Double-width characters take two columns.
+        addWrapped(vName, is58mm ? lineWidth : lineWidth ~/ 2);
         if (!is58mm) doubleSize(false);
         bold(false);
-        addText(''); // blank line
       }
 
       // ── ORDER CODE ────────────────────────────────────────────────────
@@ -93,7 +96,6 @@ class EscPosReceiptBuilder {
           ? data.orderCode!.trim()
           : '#${data.id ?? '-'}';
       addText(orderCode);
-      addText(''); // blank line
 
       // ── ORDER TYPE BADGE (inverted / black box) ────────────────────────
       center();
@@ -108,44 +110,35 @@ class EscPosReceiptBuilder {
       addText(badge);
       reverseVideo(false);
       bold(false);
-      addText(''); // blank line
 
       // ── DATE & TIME ───────────────────────────────────────────────────
       center();
       addText(_formattedDate(data.placedAt));
-      addText(''); // blank line
 
       // ── DIVIDER ───────────────────────────────────────────────────────
       left();
       addText(_solidLine(lineWidth));
 
       // ── CUSTOMER NAME ─────────────────────────────────────────────────
-      addText('Name: ${_clean(data.userName)}');
-      addText(''); // blank line
+      addWrapped('Name: ${_clean(data.userName)}');
       addText(_solidLine(lineWidth));
 
       // ── ITEMS HEADER ──────────────────────────────────────────────────
-      addText(_itemHeader(lineWidth, is58mm));
-      addText(''); // blank line
+      addText(_itemHeader(is58mm));
       addText(_solidLine(lineWidth));
 
       // ── ITEM ROWS ─────────────────────────────────────────────────────
       final items = _extractItems(data);
       if (items.isEmpty) {
-        addText('');
         addText('No items');
-        addText('');
       } else {
         for (final item in items) {
-          addText('');
-          addText(_itemRow(item, lineWidth, is58mm));
-          addText('');
+          _itemRow(item, lineWidth, is58mm).forEach(addText);
         }
       }
 
       // ── DIVIDER ───────────────────────────────────────────────────────
       addText(_solidLine(lineWidth));
-      addText(''); // blank line
 
       // ── SUBTOTAL / DELIVERY FEE / TAX ─────────────────────────────────
       left();
@@ -173,7 +166,7 @@ class EscPosReceiptBuilder {
       // ── DELIVERY NOTES ────────────────────────────────────────────────
       final note = data.customerNote?.toString().trim() ?? '';
       if (note.isNotEmpty) {
-        addText('Delivery Notes: $note');
+        addWrapped('Delivery Notes: $note');
       } else {
         addText('Delivery Notes: -');
       }
@@ -183,13 +176,12 @@ class EscPosReceiptBuilder {
 
       // ── THANK YOU ─────────────────────────────────────────────────────
       center();
-      addText('');
       addText('Thank you for choosing Saimpex!');
       addText('We appreciate your order');
-      addText('');
 
       // ── FEED & CUT ────────────────────────────────────────────────────
-      final safeFeed = feedLines < 4 ? 4 : feedLines;
+      // 58 mm printers have no cutter: 4 lines clear the tear bar.
+      final safeFeed = is58mm || feedLines < 4 ? 4 : feedLines;
       addBytes([0x1B, 0x64, safeFeed]);
       if (withCut && !is58mm) {
         addBytes(const [0x1D, 0x56, 0x00]); // GS V 0 : full cut
@@ -216,6 +208,8 @@ class EscPosReceiptBuilder {
 
       img.Image? image = img.decodeImage(pngBytes);
       if (image == null) return [];
+
+      image = _flattenAndCrop(image);
 
       // Resize maintaining aspect ratio
       final targetHeight = (image.height * targetWidth / image.width).round();
@@ -263,6 +257,33 @@ class EscPosReceiptBuilder {
     } catch (_) {
       return []; // Skip logo gracefully if loading fails
     }
+  }
+
+  /// Puts the logo on white and trims the empty margin. Its transparent pixels
+  /// are black underneath, so they used to print as a solid black square.
+  img.Image _flattenAndCrop(img.Image source) {
+    final flat = img.Image(width: source.width, height: source.height);
+    var minX = source.width, minY = source.height, maxX = -1, maxY = -1;
+    for (final p in source.convert(numChannels: 4)) {
+      final a = p.a / 255;
+      int onWhite(num c) => (c * a + 255 * (1 - a)).round();
+      final r = onWhite(p.r), g = onWhite(p.g), b = onWhite(p.b);
+      flat.setPixelRgb(p.x, p.y, r, g, b);
+      if (r < 250 || g < 250 || b < 250) {
+        if (p.x < minX) minX = p.x;
+        if (p.x > maxX) maxX = p.x;
+        if (p.y < minY) minY = p.y;
+        if (p.y > maxY) maxY = p.y;
+      }
+    }
+    if (maxX < 0) return flat;
+    return img.copyCrop(
+      flat,
+      x: minX,
+      y: minY,
+      width: maxX - minX + 1,
+      height: maxY - minY + 1,
+    );
   }
 
   // ── Helpers ───────────────────────────────────────────────────────────────
@@ -336,58 +357,59 @@ class EscPosReceiptBuilder {
     return sb.toString().substring(0, width);
   }
 
-  String _amountRow(String label, String amount, int width) {
-    // label left, amount right
-    final amtWidth = 10;
-    final labelWidth = width - amtWidth;
-    final l = _fit(label, labelWidth);
-    final r = _fitRight(amount, amtWidth);
-    return '$l$r';
+  /// Label left, amount right. The amount is never cut.
+  String _amountRow(String label, String amount, int width) =>
+      '$label${amount.padLeft(width - label.length)}';
+
+  // Columns, Items | Qty | Amount: 18 + 5 + 9 = 32 and 28 + 8 + 12 = 48.
+  static (int, int, int) _columns(bool is58mm) =>
+      is58mm ? (18, 5, 9) : (28, 8, 12);
+
+  String _itemHeader(bool is58mm) {
+    final (name, qty, amount) = _columns(is58mm);
+    return '${'Items'.padRight(name)}${'Qty'.padRight(qty)}'
+        '${'Amount'.padLeft(amount)}';
   }
 
-  // 3-column: Items | Qty | Amount
-  String _itemHeader(int width, bool is58mm) {
-    if (is58mm) {
-      // 32 chars: Items(18) Qty(6) Amount(8)
-      final name = _fit('Items', 18);
-      final qty = _fit('Qty', 6);
-      final amt = _fitRight('Amount', 8);
-      return '$name$qty$amt';
-    } else {
-      // 48 chars: Items(28) Qty(8) Amount(12)
-      final name = _fit('Items', 28);
-      final qty = _fit('Qty', 8);
-      final amt = _fitRight('Amount', 12);
-      return '$name$qty$amt';
+  /// A long name continues on the next lines under the name column.
+  List<String> _itemRow(_ReceiptItem item, int width, bool is58mm) {
+    final (nameWidth, qtyWidth, amountWidth) = _columns(is58mm);
+    final qty = 'x ${item.qty}';
+    if (qty.length >= qtyWidth || item.total.length >= amountWidth) {
+      // Too wide for the columns: quantity and amount get their own line.
+      return [
+        ..._wrap(item.name, width),
+        _amountRow(qty, item.total, width),
+      ];
     }
+    final names = _wrap(item.name, nameWidth - 1);
+    return [
+      '${names.first.padRight(nameWidth)}${qty.padRight(qtyWidth)}'
+          '${item.total.padLeft(amountWidth)}',
+      ...names.skip(1),
+    ];
   }
 
-  String _itemRow(_ReceiptItem item, int width, bool is58mm) {
-    final qtyStr = 'x ${item.qty}';
-    if (is58mm) {
-      final name = _fit(item.name, 18);
-      final qty = _fit(qtyStr, 6);
-      final amt = _fitRight(item.total, 8);
-      return '$name$qty$amt';
-    } else {
-      final name = _fit(item.name, 28);
-      final qty = _fit(qtyStr, 8);
-      final amt = _fitRight(item.total, 12);
-      return '$name$qty$amt';
+  /// Splits [value] into lines of at most [width] characters, on words where
+  /// possible. Always returns at least one line.
+  List<String> _wrap(String value, int width) {
+    final lines = <String>[];
+    var line = '';
+    // latin1Safe first: it can make the text longer ('…' becomes '...').
+    for (var word in latin1Safe(value).trim().split(RegExp(r'\s+'))) {
+      if (line.isNotEmpty && line.length + 1 + word.length <= width) {
+        line = '$line $word';
+        continue;
+      }
+      if (line.isNotEmpty) lines.add(line);
+      while (word.length > width) {
+        lines.add(word.substring(0, width));
+        word = word.substring(width);
+      }
+      line = word;
     }
-  }
-
-  String _fit(String value, int width) {
-    final sanitized = value.replaceAll('\n', ' ').trim();
-    if (sanitized.length >= width) return sanitized.substring(0, width);
-    return sanitized.padRight(width);
-  }
-
-  String _fitRight(String value, int width) {
-    final sanitized = value.replaceAll('\n', ' ').trim();
-    if (sanitized.length >= width)
-      return sanitized.substring(sanitized.length - width);
-    return sanitized.padLeft(width);
+    if (line.isNotEmpty || lines.isEmpty) lines.add(line);
+    return lines;
   }
 
   List<_ReceiptItem> _extractItems(Data data) {

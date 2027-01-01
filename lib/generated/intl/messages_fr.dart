@@ -2187,6 +2187,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Téléphone du propriétaire",
     ),
     "packagingCost": MessageLookupByLibrary.simpleMessage("Coût d\'emballage"),
+    "paper58mm": MessageLookupByLibrary.simpleMessage("58 mm"),
+    "paper80mm": MessageLookupByLibrary.simpleMessage("80 mm"),
+    "paperSize": MessageLookupByLibrary.simpleMessage("Taille du papier"),
+    "paperSizeHint": MessageLookupByLibrary.simpleMessage(
+      "Si les tickets sont trop longs ou si les lignes sont coupées, choisissez la taille de votre rouleau.",
+    ),
     "password": MessageLookupByLibrary.simpleMessage("Mot de passe"),
     "pay": MessageLookupByLibrary.simpleMessage("Payer"),
     "payAfterDelivery": MessageLookupByLibrary.simpleMessage(
