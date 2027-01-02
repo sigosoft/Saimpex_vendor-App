@@ -583,6 +583,7 @@ The release keystore `playstore_key` isn't on the build PC, so test builds are d
 ### 4.12 Prescription notifications (`fix/prescription-notification-tap`, 2 Jan 2027)
 
 - [x] Tapping a prescription in the pharmacy's Notifications list opens it (it did nothing). Needs `prescription_id` from the backend branch `fix/prescription-notification-link`; on an older server the row stays not tappable.
+- [x] Three finished fixes that were never merged are now in (`fix/vendor-open-fixes`): the customer's note under each dish in Order Details (#174), "READY AT" time on the Ready tab and View All under the order list (#166), and the warning when a dish's options share one photo (#213). From #193 only what was still missing: the iPhone crop no longer forces a square, and category photo previews show the whole photo.
 
 ### 4.8 DEV QA report 24-26 Dec
 

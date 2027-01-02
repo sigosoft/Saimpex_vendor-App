@@ -4064,5 +4064,9 @@
   "announcement": "Announcement",
   "bookingCancelledBySaimpex": "Cancelled by SAIMPEX",
   "readyAtLabel": "READY AT",
-  "@readyAtLabel": {}
+  "@readyAtLabel": {},
+  "repeatedPhotoTitle": "Same photo used twice?",
+  "repeatedPhotoMessage": "{names} have the same photo. Check that each one has the right photo.",
+  "repeatedPhotoSaveAnyway": "Save anyway",
+  "repeatedPhotoCheck": "Check photos"
 }
