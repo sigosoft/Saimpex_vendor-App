@@ -1409,13 +1409,12 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                               await OrderPrintService()
                                                   .printOrder(
                                                     orderId: widget.orderId,
-                                                    orderType: widget.orderType,
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
                                               // A failed print said nothing; now it says why (test report).
                                               if (context.mounted) {
-                                                showToast(context, S.of(context).printFailed);
+                                                showToast(context, printErrorText(e));
                                               }
                                             }
                                           },
@@ -1497,14 +1496,12 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                                   await OrderPrintService()
                                                       .printOrder(
                                                         orderId: widget.orderId,
-                                                        orderType:
-                                                            widget.orderType,
                                                       );
                                                 } catch (e) {
                                                   debugPrint("Print error: $e");
                                                   // A failed print said nothing; now it says why (test report).
                                                   if (context.mounted) {
-                                                    showToast(context, S.of(context).printFailed);
+                                                    showToast(context, printErrorText(e));
                                                   }
                                                 }
                                               },
@@ -1596,13 +1593,12 @@ class _VendorOrderDetailsState extends State<VendorOrderDetails> {
                                               await OrderPrintService()
                                                   .printOrder(
                                                     orderId: widget.orderId,
-                                                    orderType: widget.orderType,
                                                   );
                                             } catch (e) {
                                               debugPrint("Print error: $e");
                                               // A failed print said nothing; now it says why (test report).
                                               if (context.mounted) {
-                                                showToast(context, S.of(context).printFailed);
+                                                showToast(context, printErrorText(e));
                                               }
                                             }
                                           },

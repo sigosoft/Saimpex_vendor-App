@@ -58,6 +58,8 @@ class ApiEndPoints {
   static String home = "home";
 
   static String restaurantOrderDetails = "restaurantOrderDetail";
+  /// The order's invoice as a PDF, every vendor type (`paper` = 58 or 80).
+  static String orderInvoice = "orderInvoice";
   static String preorders = "preorders";
   /// GET ?order_id=: the batch trip an order is delivered in, else null.
   static String orderBatch = "orderBatch";

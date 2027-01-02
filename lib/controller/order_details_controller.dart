@@ -244,12 +244,12 @@ class OrderDetailsController extends GetxController {
         homeCtrl?.triggerFullRefresh();
         if (printAfter) {
           OrderPrintService()
-              .printOrder(orderId: orderid, orderType: orderType)
+              .printOrder(orderId: orderid)
               .catchError((e) {
                 debugPrint("Print error: $e");
                 // Accepted, but the ticket did not print: say so.
                 final ctx = Get.overlayContext;
-                if (ctx != null) showToast(ctx, S.current.printFailed);
+                if (ctx != null) showToast(ctx, printErrorText(e));
               });
         }
         return true;

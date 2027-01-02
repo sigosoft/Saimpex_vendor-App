@@ -123,7 +123,11 @@ class DioClient {
         return handler.next(options);
       },
       onResponse: (response, handler) {
-        log("⬅️ RESPONSE: ${response.statusCode} ${response.data}");
+        final isFile = response.requestOptions.responseType == ResponseType.bytes;
+        log(
+          "⬅️ RESPONSE: ${response.statusCode} "
+          "${isFile ? '(file)' : response.data}",
+        );
         final apiName = response.requestOptions.path;
         debugPrint(
           "✅ API SUCCESS: ${response.requestOptions.method} "
@@ -189,6 +193,20 @@ class DioClient {
   Future<Response> get(String path, {Map<String, dynamic>? query}) async {
     try {
       return await dio.get(_resolvePath(path), queryParameters: query);
+    } on DioException catch (e) {
+      throw _handleError(e);
+    }
+  }
+
+  /// GET for a file (a PDF): the raw bytes of the reply.
+  Future<Uint8List> getBytes(String path, {Map<String, dynamic>? query}) async {
+    try {
+      final response = await dio.get<List<int>>(
+        _resolvePath(path),
+        queryParameters: query,
+        options: Options(responseType: ResponseType.bytes),
+      );
+      return Uint8List.fromList(response.data ?? const []);
     } on DioException catch (e) {
       throw _handleError(e);
     }

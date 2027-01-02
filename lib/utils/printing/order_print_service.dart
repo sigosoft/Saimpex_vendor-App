@@ -1,122 +1,69 @@
+import 'dart:typed_data';
+
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
-import 'package:saimpex_vendor/model/OrderDetailsModel.dart';
+import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/printing/bluetooth_escpos_printer.dart';
-import 'package:saimpex_vendor/utils/printing/esc_pos_receipt_builder.dart';
-import 'package:saimpex_vendor/utils/printing/vertical_order_ticket.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
+/// What to tell the vendor when a print fails: the server or connection problem
+/// ([DioClient] throws it as text in the app's language), else the printer one.
+String printErrorText(Object error) =>
+    error is String && error != kUnauthorizedError
+    ? error
+    : S.current.printFailed;
+
+/// Prints an order's invoice. The invoice is the PDF the backend makes
+/// (`orderInvoice`, the same Blade template as the vendor web panel), so its
+/// design and fields change on the server, without a new app build.
 class OrderPrintService {
-  final EscPosReceiptBuilder _receiptBuilder;
-  final BluetoothEscPosPrinter _printer;
-
   OrderPrintService({
-    EscPosReceiptBuilder? receiptBuilder,
     BluetoothEscPosPrinter? printer,
-  }) : _receiptBuilder = receiptBuilder ?? EscPosReceiptBuilder(),
-       _printer = printer ?? BluetoothEscPosPrinter();
+    Future<Uint8List> Function(String orderId, int paperMm)? fetchInvoice,
+  }) : _printer = printer ?? BluetoothEscPosPrinter(),
+       _fetchInvoice = fetchInvoice ?? _download;
 
-  Future<EscPosReceiptBuildResult> generateOrderPrintPayload({
-    required String orderId,
-    String? orderType,
-  }) async {
-    final data = await _fetchOrderDetails(orderId: orderId, orderType: orderType);
+  final BluetoothEscPosPrinter _printer;
+  final Future<Uint8List> Function(String orderId, int paperMm) _fetchInvoice;
 
-    // Resolve vendor/store name from saved preferences
-    final vendorName =
-        (await getSavedObject('storeName'))?.toString().trim() ??
-        (await getSavedObject('vendorName'))?.toString().trim() ??
-        (await getSavedObject('restaurantName'))?.toString().trim() ??
-        '';
-
-    return _receiptBuilder.buildReceipt(
-      data,
-      vendorName: vendorName.isNotEmpty ? vendorName : null,
-      feedLines: 6, // ensures full feed before cutter
-      withCut: true, // explicit cut command
+  Future<void> printOrder({required String orderId}) async {
+    final address = await _resolvePrinterAddressOrNull();
+    final papers = await _printer.paperSizes();
+    final pdfs = await Future.wait(
+      papers.map((mm) => _fetchInvoice(orderId, mm)),
+    );
+    await _printer.printPdfs(
+      printerAddress: address,
+      pdfs: Map.fromIterables(papers, pdfs),
     );
   }
 
-  Future<EscPosReceiptBuildResult> printOrder({
-    required String orderId,
-    String? orderType,
-    String? printerAddress,
-  }) async {
-    final payload = await generateOrderPrintPayload(
-      orderId: orderId,
-      orderType: orderType,
+  static Future<Uint8List> _download(String orderId, int paperMm) async {
+    final bytes = await DioClient().getBytes(
+      ApiEndPoints.orderInvoice,
+      query: {'order_id': orderId, 'paper': paperMm},
     );
-
-    await _printer.printBytes(
-      printerAddress: printerAddress ?? await _resolvePrinterAddressOrNull(),
-      bytes80mm: payload.bytes80mm,
-      bytes58mm: payload.bytes58mm,
-    );
-    return payload;
+    if (!isPdf(bytes)) throw Exception('The server did not send an invoice PDF');
+    return bytes;
   }
 
-  Future<Data> _fetchOrderDetails({
-    required String orderId,
-    String? orderType,
-  }) async {
-    final token = await getSavedObject('token');
-    DioClient().updateToken(token);
-
-    final vendorType = (await getSavedObject('vendorType'))?.toString() ?? '1';
-
-    // Pharmacy (3) and water (4) details come back as {order, items}.
-    final kind = orderType?.toLowerCase() ?? '';
-    final vertical = kind.contains('pharmacy') || (kind.isEmpty && vendorType == '3')
-        ? ApiEndPoints.pharmacyOrderDetail
-        : kind.contains('water') || (kind.isEmpty && vendorType == '4')
-        ? ApiEndPoints.getWaterOrderDetail
-        : null;
-    if (vertical != null) {
-      final res = await DioClient().get(vertical, query: {'order_id': orderId});
-      final body = res.data;
-      if (body is! Map || body['status']?.toString() != 'true' || body['data'] is! Map) {
-        throw Exception('Unable to load order details for printing');
-      }
-      return ticketDataFromVerticalDetail(Map<String, dynamic>.from(body['data'] as Map));
-    }
-
-    final isRestaurant =
-        orderType?.toLowerCase().contains('restaurant') == true ||
-        (orderType?.toLowerCase().contains('grocery') != true && vendorType == '1');
-
-    final endpoint = isRestaurant
-        ? ApiEndPoints.restaurantOrderDetails
-        : ApiEndPoints.groceryOrderDetails;
-
-    final response = await DioClient().get(
-      endpoint,
-      query: {'order_id': orderId},
-    );
-    final raw = response.data;
-    if (raw is! Map<String, dynamic>) {
-      throw Exception('Invalid order details response');
-    }
-
-    final model = OrderDetailsModel.fromJson(raw);
-    if (model.status?.toString() != 'true' || model.data == null) {
-      throw Exception('Unable to load order details for printing');
-    }
-
-    return model.data!;
-  }
+  /// A PDF starts with "%PDF"; an error page or JSON must not reach the printer.
+  static bool isPdf(List<int> bytes) =>
+      bytes.length > 4 &&
+      bytes[0] == 0x25 &&
+      bytes[1] == 0x50 &&
+      bytes[2] == 0x44 &&
+      bytes[3] == 0x46;
 
   Future<String?> _resolvePrinterAddressOrNull() async {
-    final candidates = <String?>[
-      (await getSavedObject('printerAddress'))?.toString(),
-      (await getSavedObject('printerMacAddress'))?.toString(),
-      (await getSavedObject('bluetoothPrinterAddress'))?.toString(),
-    ];
-    final picked = candidates
-        .map((e) => e?.trim())
-        .firstWhere(
-          (e) => e != null && e.isNotEmpty && e.toLowerCase() != 'null',
-          orElse: () => null,
-        );
-    return picked;
+    for (final key in const [
+      'printerAddress',
+      'printerMacAddress',
+      'bluetoothPrinterAddress',
+    ]) {
+      final value = (await getSavedObject(key))?.toString().trim() ?? '';
+      if (value.isNotEmpty && value.toLowerCase() != 'null') return value;
+    }
+    return null;
   }
 }

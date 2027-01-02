@@ -697,7 +697,6 @@ class _OtcDetailsHeader extends StatelessWidget {
                     onTap: () => printOrderTicket(
                       context,
                       orderId: printOrderId,
-                      orderType: 'pharmacy',
                     ),
                     borderRadius: BorderRadius.circular(12),
                     child: Container(

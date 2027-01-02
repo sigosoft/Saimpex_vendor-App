@@ -28,6 +28,10 @@ import java.util.concurrent.TimeUnit
 
 class MainActivity : FlutterActivity() {
     private val channelName = "saimpex.vendor/escpos_printer"
+    private companion object {
+        const val BT_CHUNK = 4096
+    }
+
     private val sppUuid: UUID = UUID.fromString("00001101-0000-1000-8000-00805F9B34FB")
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
@@ -37,10 +41,10 @@ class MainActivity : FlutterActivity() {
             when (call.method) {
                 "printEscPos" -> {
                     val address = call.argument<String>("address")
-                    val data80 = call.argument<List<Int>>("bytes80mm")
-                    val data58 = call.argument<List<Int>>("bytes58mm")
+                    val data80 = call.argument<ByteArray>("bytes80mm")
+                    val data58 = call.argument<ByteArray>("bytes58mm")
 
-                    if (data80.isNullOrEmpty() || data58.isNullOrEmpty()) {
+                    if (data80 == null || data80.isEmpty() || data58 == null || data58.isEmpty()) {
                         result.error("INVALID_ARGS", "Print bytes are empty", null)
                         return@setMethodCallHandler
                     }
@@ -49,19 +53,32 @@ class MainActivity : FlutterActivity() {
                         return@setMethodCallHandler
                     }
 
-                    val bytes80 = ByteArray(data80.size)
-                    data80.forEachIndexed { index, value -> bytes80[index] = value.toByte() }
-                    
-                    val bytes58 = ByteArray(data58.size)
-                    data58.forEachIndexed { index, value -> bytes58[index] = value.toByte() }
-
                     Thread {
                         try {
-                            val connectedAddress = printEscPos(address, bytes80, bytes58)
+                            val connectedAddress = printEscPos(address, data80, data58)
                             runOnUiThread { result.success(connectedAddress) }
                         } catch (e: Exception) {
                             runOnUiThread {
                                 result.error("PRINT_FAILED", e.message ?: "Print failed", null)
+                            }
+                        }
+                    }.start()
+                }
+                // The backend's invoice PDF as printer dots, one byte array per page.
+                "renderPdf" -> {
+                    val pdf = call.argument<ByteArray>("pdf")
+                    val widthDots = call.argument<Int>("widthDots") ?: 0
+                    if (pdf == null || pdf.isEmpty() || widthDots <= 0) {
+                        result.error("INVALID_ARGS", "No PDF to print", null)
+                        return@setMethodCallHandler
+                    }
+                    Thread {
+                        try {
+                            val pages = InvoiceRenderer.render(pdf, widthDots, cacheDir)
+                            runOnUiThread { result.success(pages) }
+                        } catch (e: Exception) {
+                            runOnUiThread {
+                                result.error("RENDER_FAILED", e.message ?: "Could not read the PDF", null)
                             }
                         }
                     }.start()
@@ -286,10 +303,15 @@ class MainActivity : FlutterActivity() {
                 
                 val payloadToPrint = if (is58mmPrinter(device.name)) payload58 else payload80
                 
-                output.write(payloadToPrint)
-                output.flush()
-                
-                Thread.sleep(200)
+                // An invoice is an image of 50 KB or more. Small pieces keep a slow
+                // printer's buffer from overflowing, and closing the connection
+                // too early would cut the end of the receipt.
+                for (offset in payloadToPrint.indices step BT_CHUNK) {
+                    output.write(payloadToPrint, offset, minOf(BT_CHUNK, payloadToPrint.size - offset))
+                    output.flush()
+                    Thread.sleep(20)
+                }
+                Thread.sleep(200L + minOf(3000, payloadToPrint.size / 50))
                 
                 return device.address
             } catch (e: Exception) {

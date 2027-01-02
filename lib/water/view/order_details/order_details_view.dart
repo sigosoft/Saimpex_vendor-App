@@ -429,7 +429,6 @@ class _OrderDetailsViewState extends State<OrderDetailsView> {
                       : () => printOrderTicket(
                           context,
                           orderId: _apiOrderId,
-                          orderType: 'water',
                         ),
                 ),
                 const SizedBox(height: 12),
