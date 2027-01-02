@@ -39,6 +39,16 @@ const Set<String> prescriptionPushTypes = {
   'prescription_cancelled',
 };
 
+/// Prescription a row of the notification list is about, or null (backend:
+/// `link_type` "prescription" with `link_id`, and `prescription_id`).
+int? notificationPrescriptionId(Map<dynamic, dynamic> row) {
+  final id = int.tryParse(row['prescription_id']?.toString() ?? '') ??
+      (row['link_type']?.toString() == 'prescription'
+          ? int.tryParse(row['link_id']?.toString() ?? '')
+          : null);
+  return id != null && id > 0 ? id : null;
+}
+
 /// True for a push the server marks `silent = "1"`: the restaurant's delivery
 /// updates after pickup (picked up, delivery started, delivery completed).
 /// They get no sound and no pop-up; the vendor reads them only in the in-app

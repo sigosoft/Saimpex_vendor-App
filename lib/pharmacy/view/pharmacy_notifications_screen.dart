@@ -10,6 +10,7 @@ import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/pharmacy/model/pharmacy_order.dart';
 import 'package:saimpex_vendor/pharmacy/view/order_details_screen.dart';
+import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 import 'package:saimpex_vendor/utils/vendor_app_router.dart';
 import 'package:saimpex_vendor/utils/widgets/no_data_widget.dart';
@@ -59,6 +60,9 @@ class _NotificationItemData {
   final String? time;
   final String? createdAt;
   final dynamic raw;
+
+  int? get prescriptionId =>
+      raw is Map ? notificationPrescriptionId(raw as Map) : null;
 
   bool get isAnnouncement => raw is Map && isSentToEveryone(raw['user_id']);
 
@@ -377,7 +381,14 @@ class _PharmacyNotificationsScreenState
                                     item: item,
                                     onTap: item.orderId != null
                                         ? () => _openOrder(context, item)
-                                        : null,
+                                        : item.prescriptionId != null
+                                            ? () => PharmacyOrderDetailsScreen
+                                                    .openById(
+                                                  context,
+                                                  prescriptionId:
+                                                      item.prescriptionId,
+                                                )
+                                            : null,
                                   );
                                 },
                               ),

@@ -580,6 +580,10 @@ The release keystore `playstore_key` isn't on the build PC, so test builds are d
 - [x] **BUG-081, announcements:** a notification without a `user_id` was sent to everyone and carries an "Announcement" label in all three notification lists (`AnnouncementTag`). No Figma screen; drawn like the app's other small labels.
 - [x] **Weekly off:** a closed day says "Closed" in the restaurant, grocery and local store working hours, not "-".
 
+### 4.12 Prescription notifications (`fix/prescription-notification-tap`, 2 Jan 2027)
+
+- [x] Tapping a prescription in the pharmacy's Notifications list opens it (it did nothing). Needs `prescription_id` from the backend branch `fix/prescription-notification-link`; on an older server the row stays not tappable.
+
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
