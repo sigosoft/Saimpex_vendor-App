@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/configs/app_environment.dart';
 import 'package:saimpex_vendor/utils/open_over_home.dart';
 import 'package:saimpex_vendor/utils/push_kind.dart';
 import 'package:saimpex_vendor/calls/call_manager.dart';
@@ -95,6 +96,7 @@ bool _isCallPush(Map<String, dynamic> data) =>
 /// Background handler
 @pragma('vm:entry-point')
 Future<void> onBackgroundMessage(RemoteMessage message) async {
+  await AppEnvironment.loadForBackground();
   await Firebase.initializeApp();
   // Calls: awaited, since Android may stop this isolate as soon as the
   // handler returns, before the system call screen is shown.

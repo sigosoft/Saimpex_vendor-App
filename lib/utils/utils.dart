@@ -47,7 +47,17 @@ Future<void> clearPrefsKeepLanguage(SharedPreferences prefs) async {
   final lang = prefs.getString('selected_locale');
   final translator = prefs.getString('translator_locale_key');
   final paper = prefs.getString('printerPaperMm');
+  // `env_` keys: the server choice and the other environments' sessions.
+  final environment = {
+    for (final key in prefs.getKeys().where((k) => k.startsWith('env_')))
+      key: prefs.get(key),
+  };
   await prefs.clear();
+  for (final entry in environment.entries) {
+    final value = entry.value;
+    if (value is bool) await prefs.setBool(entry.key, value);
+    if (value is String) await prefs.setString(entry.key, value);
+  }
   if (paper != null) await prefs.setString('printerPaperMm', paper);
   if (lang != null) await prefs.setString('selected_locale', lang);
   if (translator != null) {
