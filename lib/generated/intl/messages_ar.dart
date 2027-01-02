@@ -170,112 +170,115 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m67(reason) => "السبب: ${reason}";
 
-  static String m68(file) => "تم الحفظ: ${file}";
+  static String m68(names) =>
+      "الصورة نفسها مستخدمة لكل من: ${names}. تأكد من أن لكل واحد صورته الصحيحة.";
 
-  static String m69(date) => "تاريخ الإضافة: ${date}";
+  static String m69(file) => "تم الحفظ: ${file}";
 
-  static String m70(name) => "بواسطة ${name}";
+  static String m70(date) => "تاريخ الإضافة: ${date}";
 
-  static String m71(name) => "هل أنت متأكد من حذف \"${name}\"؟";
+  static String m71(name) => "بواسطة ${name}";
 
-  static String m72(id) => "رقم المخزون: #${id}";
+  static String m72(name) => "هل أنت متأكد من حذف \"${name}\"؟";
 
-  static String m73(time) => "مجدول في ${time}";
+  static String m73(id) => "رقم المخزون: #${id}";
 
-  static String m74(code) => "هل تؤكد هذه الخطوة للحجز ${code}؟";
+  static String m74(time) => "مجدول في ${time}";
 
-  static String m75(date) => "هذا الحجز مقرر في ${date} وليس اليوم.";
+  static String m75(code) => "هل تؤكد هذه الخطوة للحجز ${code}؟";
 
-  static String m76(count) => "يمكن إزالة ${count} عناصر فقط";
+  static String m76(date) => "هذا الحجز مقرر في ${date} وليس اليوم.";
 
-  static String m77(count) => "${count} متوفر";
+  static String m77(count) => "يمكن إزالة ${count} عناصر فقط";
 
-  static String m78(minutes) =>
+  static String m78(count) => "${count} متوفر";
+
+  static String m79(minutes) =>
       "يُرسل كل تغيير إلى العميل للموافقة. إذا لم يرد خلال ${minutes} دقيقة يُقبل تلقائياً، باستثناء البديل الأغلى سعراً فيُزال. يُعاد احتساب الإجماليات تلقائياً.";
 
-  static String m79(qty, amount) => "المطلوب: ${qty} · ${amount}";
+  static String m80(qty, amount) => "المطلوب: ${qty} · ${amount}";
 
-  static String m80(max) => "أدخل كمية من 1 إلى ${max}.";
+  static String m81(max) => "أدخل كمية من 1 إلى ${max}.";
 
-  static String m81(name) => "سيتم إبلاغ العميل بأن ${name} غير متوفر.";
+  static String m82(name) => "سيتم إبلاغ العميل بأن ${name} غير متوفر.";
 
-  static String m82(qty, amount) => "المحدَّث: ${qty} · ${amount}";
+  static String m83(qty, amount) => "المحدَّث: ${qty} · ${amount}";
 
-  static String m83(time) => "بانتظار العميل · ${time}";
+  static String m84(time) => "بانتظار العميل · ${time}";
 
-  static String m84(code) => "الطلب #${code}";
+  static String m85(code) => "الطلب #${code}";
 
-  static String m85(count) => "الطلبات المسبقة القادمة (${count})";
+  static String m86(count) => "الطلبات المسبقة القادمة (${count})";
 
-  static String m86(count) => "${count} قارورة";
+  static String m87(count) => "${count} قارورة";
 
-  static String m87(count) => "متبقي ${count} قارورة";
+  static String m88(count) => "متبقي ${count} قارورة";
 
-  static String m88(reason) => "السبب: ${reason}";
+  static String m89(reason) => "السبب: ${reason}";
 
-  static String m89(name) => "هل أنت متأكد من أنك تريد حذف \"${name}\"؟";
+  static String m90(name) => "هل أنت متأكد من أنك تريد حذف \"${name}\"؟";
 
-  static String m90(min, max) => "من ${min} إلى ${max} كم";
+  static String m91(min, max) => "من ${min} إلى ${max} كم";
 
-  static String m91(error) => "خطأ أثناء قبول الطلب: ${error}";
+  static String m92(error) => "خطأ أثناء قبول الطلب: ${error}";
 
-  static String m92(error) => "خطأ أثناء قبول الاشتراك: ${error}";
+  static String m93(error) => "خطأ أثناء قبول الاشتراك: ${error}";
 
-  static String m93(error) => "خطأ في إضافة المنتج: ${error}";
+  static String m94(error) => "خطأ في إضافة المنتج: ${error}";
 
-  static String m94(error) => "خطأ أثناء إلغاء الطلب: ${error}";
+  static String m95(error) => "خطأ أثناء إلغاء الطلب: ${error}";
 
-  static String m95(error) => "خطأ في حذف المنتج: ${error}";
+  static String m96(error) => "خطأ في حذف المنتج: ${error}";
 
-  static String m96(error) => "خطأ أثناء تحديد الطلب كجاهز: ${error}";
+  static String m97(error) => "خطأ أثناء تحديد الطلب كجاهز: ${error}";
 
-  static String m97(error) => "خطأ أثناء إيقاف الاشتراك مؤقتًا: ${error}";
+  static String m98(error) => "خطأ أثناء إيقاف الاشتراك مؤقتًا: ${error}";
 
-  static String m98(error) => "خطأ أثناء تحضير الطلب: ${error}";
+  static String m99(error) => "خطأ أثناء تحضير الطلب: ${error}";
 
-  static String m99(error) => "خطأ أثناء رفض الاشتراك: ${error}";
+  static String m100(error) => "خطأ أثناء رفض الاشتراك: ${error}";
 
-  static String m100(error) => "خطأ أثناء استئناف الاشتراك: ${error}";
+  static String m101(error) => "خطأ أثناء استئناف الاشتراك: ${error}";
 
-  static String m101(error) => "خطأ في تحديث حالة المنتج: ${error}";
+  static String m102(error) => "خطأ في تحديث حالة المنتج: ${error}";
 
-  static String m102(error) => "خطأ في تحديث السعر: ${error}";
+  static String m103(error) => "خطأ في تحديث السعر: ${error}";
 
-  static String m103(error) => "خطأ في تحديث المخزون: ${error}";
+  static String m104(error) => "خطأ في تحديث المخزون: ${error}";
 
-  static String m104(days) => "كل ${days} أيام";
+  static String m105(days) => "كل ${days} أيام";
 
-  static String m105(count) => "الكل ${count}";
+  static String m106(count) => "الكل ${count}";
 
-  static String m106(count) => "متوفر ${count}";
+  static String m107(count) => "متوفر ${count}";
 
-  static String m107(count) => "مخزون منخفض ${count}";
+  static String m108(count) => "مخزون منخفض ${count}";
 
-  static String m108(id) => "الرقم: ${id}";
+  static String m109(id) => "الرقم: ${id}";
 
-  static String m109(count) => "تم اختيار ${count} صور";
+  static String m110(count) => "تم اختيار ${count} صور";
 
-  static String m110(date) => "آخر بيع: ${date}";
+  static String m111(date) => "آخر بيع: ${date}";
 
-  static String m111(count) => "+${count} منتجات أخرى";
+  static String m112(count) => "+${count} منتجات أخرى";
 
-  static String m112(count) => "عناصر الطلب (${count})";
+  static String m113(count) => "عناصر الطلب (${count})";
 
-  static String m113(date) => "أُوقف في: ${date}";
+  static String m114(date) => "أُوقف في: ${date}";
 
-  static String m114(start) => "البداية ${start}";
+  static String m115(start) => "البداية ${start}";
 
-  static String m115(start, end) => "البداية ${start} - النهاية ${end}";
+  static String m116(start, end) => "البداية ${start} - النهاية ${end}";
 
-  static String m116(count) => "(${count} تقييم)";
+  static String m117(count) => "(${count} تقييم)";
 
-  static String m117(count) => "${count} توصيلات مجدولة";
+  static String m118(count) => "${count} توصيلات مجدولة";
 
-  static String m118(id) => "رقم المخزون: ${id}";
+  static String m119(id) => "رقم المخزون: ${id}";
 
-  static String m119(open, close) => "اليوم: ${open} - ${close}";
+  static String m120(open, close) => "اليوم: ${open} - ${close}";
 
-  static String m120(name) => "مرحبًا بك في ${name}!";
+  static String m121(name) => "مرحبًا بك في ${name}!";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -2695,6 +2698,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "reachedStore": MessageLookupByLibrary.simpleMessage("وصل إلى المتجر"),
     "ready": MessageLookupByLibrary.simpleMessage("جاهز"),
+    "readyAtLabel": MessageLookupByLibrary.simpleMessage("وقت الجاهزية"),
     "reasonColonLabel": m67,
     "reasonForLeave": MessageLookupByLibrary.simpleMessage("سبب الإجازة"),
     "reasonLabel": MessageLookupByLibrary.simpleMessage("السبب"),
@@ -2736,6 +2740,14 @@ class MessageLookup extends MessageLookupByLibrary {
       "لا يمكن القبول في الوقت المحدد",
     ),
     "remove": MessageLookupByLibrary.simpleMessage("إزالة"),
+    "repeatedPhotoCheck": MessageLookupByLibrary.simpleMessage("تحقق من الصور"),
+    "repeatedPhotoMessage": m68,
+    "repeatedPhotoSaveAnyway": MessageLookupByLibrary.simpleMessage(
+      "احفظ على أي حال",
+    ),
+    "repeatedPhotoTitle": MessageLookupByLibrary.simpleMessage(
+      "هل استُخدمت الصورة نفسها مرتين؟",
+    ),
     "replace": MessageLookupByLibrary.simpleMessage("استبدال"),
     "replaceCartItem": MessageLookupByLibrary.simpleMessage(
       "هل تريد استبدال عنصر السلة؟",
@@ -2831,7 +2843,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rmTemplateDownloadFailed": MessageLookupByLibrary.simpleMessage(
       "تعذر تنزيل النموذج",
     ),
-    "rmTemplateSaved": m68,
+    "rmTemplateSaved": m69,
     "rmUploadOneImage": MessageLookupByLibrary.simpleMessage(
       "الرجاء رفع صورة واحدة على الأقل",
     ),
@@ -2844,12 +2856,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "يرجى إضافة فترة زمنية صالحة واحدة على الأقل.",
     ),
     "rsAdded": MessageLookupByLibrary.simpleMessage("الإضافات"),
-    "rsAddedOn": m69,
+    "rsAddedOn": m70,
     "rsAddressMin3": MessageLookupByLibrary.simpleMessage(
       "يجب أن يتكون العنوان من 3 أحرف على الأقل",
     ),
     "rsBasketOrder": MessageLookupByLibrary.simpleMessage("طلب سلة"),
-    "rsByUser": m70,
+    "rsByUser": m71,
     "rsChooseFromGallery": MessageLookupByLibrary.simpleMessage(
       "الاختيار من المعرض",
     ),
@@ -2860,7 +2872,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsConfirmDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من حذف عامل التوصيل هذا؟",
     ),
-    "rsConfirmDeleteDeliveryBoyNamed": m71,
+    "rsConfirmDeleteDeliveryBoyNamed": m72,
     "rsCountry": MessageLookupByLibrary.simpleMessage("الدولة"),
     "rsDeleteDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "حذف عامل التوصيل",
@@ -2992,7 +3004,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "rsSelectProfileImage": MessageLookupByLibrary.simpleMessage(
       "يرجى اختيار الصورة الشخصية",
     ),
-    "rsStockId": m72,
+    "rsStockId": m73,
     "rsUpdateDeliveryBoy": MessageLookupByLibrary.simpleMessage(
       "تعديل عامل التوصيل",
     ),
@@ -3017,7 +3029,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "saveCleaner": MessageLookupByLibrary.simpleMessage("حفظ العامل"),
     "scanBarcode": MessageLookupByLibrary.simpleMessage("مسح الرمز الشريطي"),
     "scheduled": MessageLookupByLibrary.simpleMessage("مجدول"),
-    "scheduledForTime": m73,
+    "scheduledForTime": m74,
     "search": MessageLookupByLibrary.simpleMessage("بحث"),
     "searchAmountOrTransactionId": MessageLookupByLibrary.simpleMessage(
       "ابحث عن المبلغ أو رقم المعاملة",
@@ -3082,8 +3094,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "serviceKindLaundry": MessageLookupByLibrary.simpleMessage("مغسلة"),
     "serviceStepConfirm": MessageLookupByLibrary.simpleMessage("تأكيد"),
-    "serviceStepConfirmBody": m74,
-    "serviceStepFutureWarning": m75,
+    "serviceStepConfirmBody": m75,
+    "serviceStepFutureWarning": m76,
     "serviceTypeLabel": MessageLookupByLibrary.simpleMessage("نوع الخدمة"),
     "serviceTypeName": MessageLookupByLibrary.simpleMessage("اسم نوع الخدمة"),
     "settings": MessageLookupByLibrary.simpleMessage("الإعدادات"),
@@ -3113,7 +3125,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "أدخل كمية صحيحة",
     ),
     "stockMovementType": MessageLookupByLibrary.simpleMessage("النوع"),
-    "stockOnlyAvailableToRemove": m76,
+    "stockOnlyAvailableToRemove": m77,
     "stockRemovedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تمت إزالة المخزون بنجاح",
     ),
@@ -3156,21 +3168,21 @@ class MessageLookup extends MessageLookupByLibrary {
     "substitutionEditItems": MessageLookupByLibrary.simpleMessage(
       "تعديل المنتجات",
     ),
-    "substitutionInStock": m77,
-    "substitutionInfo": m78,
+    "substitutionInStock": m78,
+    "substitutionInfo": m79,
     "substitutionItemRemoved": MessageLookupByLibrary.simpleMessage(
       "تمت إزالة المنتج",
     ),
-    "substitutionOrdered": m79,
+    "substitutionOrdered": m80,
     "substitutionOrderedQuantity": MessageLookupByLibrary.simpleMessage(
       "الكمية المطلوبة",
     ),
     "substitutionQuantityChanged": MessageLookupByLibrary.simpleMessage(
       "تم تغيير الكمية",
     ),
-    "substitutionQuantityHint": m80,
+    "substitutionQuantityHint": m81,
     "substitutionRejected": MessageLookupByLibrary.simpleMessage("رفضه العميل"),
-    "substitutionRemoveBody": m81,
+    "substitutionRemoveBody": m82,
     "substitutionRemoveItem": MessageLookupByLibrary.simpleMessage(
       "إزالة المنتج",
     ),
@@ -3196,19 +3208,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "substitutionUpdateQuantity": MessageLookupByLibrary.simpleMessage(
       "تحديث الكمية",
     ),
-    "substitutionUpdated": m82,
+    "substitutionUpdated": m83,
     "substitutionUpdatedTotal": MessageLookupByLibrary.simpleMessage(
       "إجمالي المنتج المحدَّث:",
     ),
     "substitutionWaiting": MessageLookupByLibrary.simpleMessage(
       "بانتظار العميل",
     ),
-    "substitutionWaitingFor": m83,
+    "substitutionWaitingFor": m84,
     "substitutionWithdrawn": MessageLookupByLibrary.simpleMessage("تم السحب"),
     "subtotal": MessageLookupByLibrary.simpleMessage("المجموع الفرعي"),
     "sunday": MessageLookupByLibrary.simpleMessage("الأحد"),
     "supportMessages": MessageLookupByLibrary.simpleMessage("رسائل الدعم"),
-    "supportOrderCode": m84,
+    "supportOrderCode": m85,
     "sushiPlatter": MessageLookupByLibrary.simpleMessage("طبق سوشي"),
     "swiftCode": MessageLookupByLibrary.simpleMessage("رمز SWIFT"),
     "tags": MessageLookupByLibrary.simpleMessage("الوسوم"),
@@ -3291,7 +3303,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "unknownDriver": MessageLookupByLibrary.simpleMessage("سائق غير معروف"),
     "unknownVendor": MessageLookupByLibrary.simpleMessage("بائع غير معروف"),
     "upcomingLeaves": MessageLookupByLibrary.simpleMessage("الإجازات القادمة"),
-    "upcomingPreordersCount": m85,
+    "upcomingPreordersCount": m86,
     "update": MessageLookupByLibrary.simpleMessage("تحديث"),
     "updateCoupon": MessageLookupByLibrary.simpleMessage("تحديث القسيمة"),
     "updateCouponStatus": MessageLookupByLibrary.simpleMessage(
@@ -3386,8 +3398,8 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "waterBottleSize": MessageLookupByLibrary.simpleMessage("حجم القارورة"),
     "waterBottles": MessageLookupByLibrary.simpleMessage("قوارير"),
-    "waterBottlesCount": m86,
-    "waterBottlesLeft": m87,
+    "waterBottlesCount": m87,
+    "waterBottlesLeft": m88,
     "waterBrand": MessageLookupByLibrary.simpleMessage("العلامة التجارية"),
     "waterBrandName": MessageLookupByLibrary.simpleMessage(
       "اسم العلامة التجارية",
@@ -3415,7 +3427,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterCancelLeaveConfirm": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من إلغاء هذه الإجازة؟",
     ),
-    "waterCancelReason": m88,
+    "waterCancelReason": m89,
     "waterCertificate": MessageLookupByLibrary.simpleMessage("الشهادة"),
     "waterChatWithCustomer": MessageLookupByLibrary.simpleMessage(
       "مراسلة العميل",
@@ -3424,7 +3436,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterConfirmDeleteItem": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من أنك تريد حذف هذا المنتج؟",
     ),
-    "waterConfirmDeleteNamedItem": m89,
+    "waterConfirmDeleteNamedItem": m90,
     "waterConfirmMarkAvailable": MessageLookupByLibrary.simpleMessage(
       "هل أنت متأكد من أنك تريد تحديد هذا المنتج كمتوفر؟",
     ),
@@ -3469,7 +3481,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "نوع التوصيل",
     ),
     "waterDescription": MessageLookupByLibrary.simpleMessage("الوصف"),
-    "waterDistanceRangeKm": m90,
+    "waterDistanceRangeKm": m91,
     "waterEditDistanceRange": MessageLookupByLibrary.simpleMessage(
       "تعديل نطاق المسافة",
     ),
@@ -3488,25 +3500,25 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterEnterPrice": MessageLookupByLibrary.simpleMessage("أدخل السعر"),
     "waterEnterQuantity": MessageLookupByLibrary.simpleMessage("أدخل الكمية"),
     "waterEnterReason": MessageLookupByLibrary.simpleMessage("أدخل السبب"),
-    "waterErrorAcceptingOrder": m91,
-    "waterErrorAcceptingSubscription": m92,
-    "waterErrorAddingProduct": m93,
-    "waterErrorCancellingOrder": m94,
-    "waterErrorDeletingProduct": m95,
-    "waterErrorMarkingOrderAsReady": m96,
-    "waterErrorPausingSubscription": m97,
-    "waterErrorPreparingOrder": m98,
-    "waterErrorRejectingSubscription": m99,
-    "waterErrorResumingSubscription": m100,
-    "waterErrorUpdatingItemStatus": m101,
-    "waterErrorUpdatingPrice": m102,
-    "waterErrorUpdatingStock": m103,
+    "waterErrorAcceptingOrder": m92,
+    "waterErrorAcceptingSubscription": m93,
+    "waterErrorAddingProduct": m94,
+    "waterErrorCancellingOrder": m95,
+    "waterErrorDeletingProduct": m96,
+    "waterErrorMarkingOrderAsReady": m97,
+    "waterErrorPausingSubscription": m98,
+    "waterErrorPreparingOrder": m99,
+    "waterErrorRejectingSubscription": m100,
+    "waterErrorResumingSubscription": m101,
+    "waterErrorUpdatingItemStatus": m102,
+    "waterErrorUpdatingPrice": m103,
+    "waterErrorUpdatingStock": m104,
     "waterEstValue": MessageLookupByLibrary.simpleMessage("القيمة التقديرية"),
     "waterEstimatedDeliveryFee": MessageLookupByLibrary.simpleMessage(
       "رسوم التوصيل التقديرية",
     ),
     "waterEvening": MessageLookupByLibrary.simpleMessage("المساء"),
-    "waterEveryNDays": m104,
+    "waterEveryNDays": m105,
     "waterExpressDelivery": MessageLookupByLibrary.simpleMessage(
       "التوصيل السريع",
     ),
@@ -3573,20 +3585,20 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterFillInEveryField": MessageLookupByLibrary.simpleMessage(
       "يرجى ملء جميع الحقول",
     ),
-    "waterFilterAllCount": m105,
+    "waterFilterAllCount": m106,
     "waterFilterByCategory": MessageLookupByLibrary.simpleMessage(
       "تصفية حسب الفئة",
     ),
-    "waterFilterInStockCount": m106,
-    "waterFilterLowStockCount": m107,
+    "waterFilterInStockCount": m107,
+    "waterFilterLowStockCount": m108,
     "waterFlat": MessageLookupByLibrary.simpleMessage("مبلغ ثابت"),
     "waterFrequency": MessageLookupByLibrary.simpleMessage("التكرار"),
-    "waterIdLabel": m108,
+    "waterIdLabel": m109,
     "waterImage": MessageLookupByLibrary.simpleMessage("صورة"),
     "waterImageFormatHint": MessageLookupByLibrary.simpleMessage(
       "PNG أو JPG حتى 5 ميغابايت",
     ),
-    "waterImagesSelected": m109,
+    "waterImagesSelected": m110,
     "waterInProgress": MessageLookupByLibrary.simpleMessage("قيد التنفيذ"),
     "waterInStock": MessageLookupByLibrary.simpleMessage("متوفر"),
     "waterInventory": MessageLookupByLibrary.simpleMessage("المخزون"),
@@ -3600,7 +3612,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterItemMarkedOutOfStock": MessageLookupByLibrary.simpleMessage(
       "تم تحديد المنتج كغير متوفر بنجاح",
     ),
-    "waterLastSold": m110,
+    "waterLastSold": m111,
     "waterLeaveCancelledSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تم إلغاء الإجازة بنجاح",
     ),
@@ -3642,7 +3654,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterMonth": MessageLookupByLibrary.simpleMessage("الشهر"),
     "waterMonthly": MessageLookupByLibrary.simpleMessage("شهري"),
     "waterMore": MessageLookupByLibrary.simpleMessage("المزيد"),
-    "waterMoreProducts": m111,
+    "waterMoreProducts": m112,
     "waterMorning": MessageLookupByLibrary.simpleMessage("الصباح"),
     "waterNewBadge": MessageLookupByLibrary.simpleMessage("جديد"),
     "waterNewOrders": MessageLookupByLibrary.simpleMessage("طلبات جديدة"),
@@ -3704,7 +3716,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterOrderDelivered": MessageLookupByLibrary.simpleMessage(
       "تم توصيل الطلب",
     ),
-    "waterOrderItemsCount": m112,
+    "waterOrderItemsCount": m113,
     "waterOrderMarkedAsReady": MessageLookupByLibrary.simpleMessage(
       "تم تحديد الطلب كجاهز بنجاح",
     ),
@@ -3734,7 +3746,7 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "waterPaused": MessageLookupByLibrary.simpleMessage("متوقف مؤقتًا"),
     "waterPausedByLabel": MessageLookupByLibrary.simpleMessage("أوقفه:"),
-    "waterPausedOn": m113,
+    "waterPausedOn": m114,
     "waterPausedOnLabel": MessageLookupByLibrary.simpleMessage(
       "تاريخ الإيقاف:",
     ),
@@ -3757,8 +3769,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "استلمها المندوب",
     ),
     "waterPlan": MessageLookupByLibrary.simpleMessage("الخطة"),
-    "waterPlanRangeStart": m114,
-    "waterPlanRangeStartEnd": m115,
+    "waterPlanRangeStart": m115,
+    "waterPlanRangeStartEnd": m116,
     "waterPlanSummary": MessageLookupByLibrary.simpleMessage("ملخص الخطة"),
     "waterPleaseEnterAvailableStock": MessageLookupByLibrary.simpleMessage(
       "يرجى إدخال المخزون المتاح",
@@ -3852,7 +3864,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterRevenueSummary": MessageLookupByLibrary.simpleMessage(
       "ملخص الإيرادات",
     ),
-    "waterReviewsCount": m116,
+    "waterReviewsCount": m117,
     "waterSalesPerformance": MessageLookupByLibrary.simpleMessage(
       "أداء المبيعات",
     ),
@@ -3860,7 +3872,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterScanOrEnterBarcode": MessageLookupByLibrary.simpleMessage(
       "امسح الباركود أو أدخله",
     ),
-    "waterScheduledDeliveries": m117,
+    "waterScheduledDeliveries": m118,
     "waterSearchBySubscriptionIdName": MessageLookupByLibrary.simpleMessage(
       "ابحث برقم الاشتراك أو الاسم",
     ),
@@ -3895,7 +3907,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "تمت إضافة المخزون",
     ),
     "waterStockHistory": MessageLookupByLibrary.simpleMessage("سجل المخزون"),
-    "waterStockIdLabel": m118,
+    "waterStockIdLabel": m119,
     "waterStockRemoved": MessageLookupByLibrary.simpleMessage("تم سحب المخزون"),
     "waterStockUpdatedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "تم تحديث المخزون بنجاح",
@@ -3950,7 +3962,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterToDateAfterFromDate": MessageLookupByLibrary.simpleMessage(
       "يجب أن يكون تاريخ النهاية بعد تاريخ البداية",
     ),
-    "waterTodayTimings": m119,
+    "waterTodayTimings": m120,
     "waterTomorrow": MessageLookupByLibrary.simpleMessage("غدًا"),
     "waterTotalHeader": MessageLookupByLibrary.simpleMessage("الإجمالي"),
     "waterTotalPaid": MessageLookupByLibrary.simpleMessage("إجمالي المدفوع"),
@@ -3982,7 +3994,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "waterWeeklySchedule": MessageLookupByLibrary.simpleMessage(
       "الجدول الأسبوعي",
     ),
-    "waterWelcomeToShop": m120,
+    "waterWelcomeToShop": m121,
     "waterWorkingHoursUpdated": MessageLookupByLibrary.simpleMessage(
       "تم تحديث ساعات العمل بنجاح",
     ),

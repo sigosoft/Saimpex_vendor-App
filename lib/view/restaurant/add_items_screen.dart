@@ -1,4 +1,5 @@
 import 'package:saimpex_vendor/utils/photo_flow.dart';
+import 'package:saimpex_vendor/utils/repeated_photo.dart';
 import 'package:saimpex_vendor/resources/fonts.dart';
 import 'dart:io';
 import 'package:flutter/material.dart';
@@ -1678,7 +1679,7 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
             extraSelectionRequirement = 'Optional';
           });
         },
-        onSubmit: () {
+        onSubmit: () async {
           final c = Get.find<ItemController>();
           if (c.serialNumberCtrl.text.trim().isEmpty &&
               itemNameCtrl.text.trim().isNotEmpty) {
@@ -1742,8 +1743,16 @@ class _AddItemsScreenState extends State<AddItemsScreen> {
                   ))
               .toList();
 
+          // Same photo on two options or extras is usually a wrong pick: ask first.
+          final photosOk = await confirmRepeatedPhotos(context, [
+            for (final g in validGroups)
+              for (final o in g.options) (name: o.name, imagePath: o.imagePath),
+            for (final e in validExtras) (name: e.name, imagePath: e.imagePath),
+          ]);
+          if (!photosOk || !mounted) return;
+
           c.addItem(
-            context,
+            this.context,
             menuId: c.selectedMenuId?.toString() ?? '',
             menuItemId: c.serialNumberCtrl.text.trim(),
             restaurantAttributeId:

@@ -580,6 +580,12 @@ The release keystore `playstore_key` isn't on the build PC, so test builds are d
 - [x] **BUG-081, announcements:** a notification without a `user_id` was sent to everyone and carries an "Announcement" label in all three notification lists (`AnnouncementTag`). No Figma screen; drawn like the app's other small labels.
 - [x] **Weekly off:** a closed day says "Closed" in the restaurant, grocery and local store working hours, not "-".
 
+### 4.12 Prescription notifications (`fix/prescription-notification-tap`, 2 Jan 2027)
+
+- [x] Tapping a prescription in the pharmacy's Notifications list opens it (it did nothing). Needs `prescription_id` from the backend branch `fix/prescription-notification-link`; on an older server the row stays not tappable.
+- [x] Prescription details: a declined or rejected prescription says REJECTED and one the customer withdrew says CANCELLED (both said NEW). A cancelled one no longer offers Reject / Review.
+- [x] Three finished fixes that were never merged are now in (`fix/vendor-open-fixes`): the customer's note under each dish in Order Details (#174), "READY AT" time on the Ready tab and View All under the order list (#166), and the warning when a dish's options share one photo (#213). From #193 only what was still missing: the iPhone crop no longer forces a square, and category photo previews show the whole photo.
+
 ### 4.8 DEV QA report 24-26 Dec
 
 - [x] **APP-VND-01** "ProfileController not found" on Home after a preorder reminder (`fix/home-after-reminder`). Use `openOverHome` (`lib/utils/open_over_home.dart`) to open a page over a fresh Home; Home's shared controllers live as long as a Home is open (`lib/utils/shared_controllers.dart`). Covered by `test/open_over_home_test.dart`; retest on a phone with a real reminder.
@@ -832,3 +838,4 @@ AC: `flutter analyze` clean of errors; `flutter test` passes; signed release AAB
 | 23 Dec 2026 | **`GET vendorapp/orderBatch?order_id=`** (backend #384): the batch trip an order is delivered in, or `batch: null`. The store cannot mark an order delivered (422) while a batch driver has it. | Done: Batch trip card on every order details screen with a driver; laundry's "Mark as Delivered" is hidden then. No Figma screen: built in the style of the order details cards. |
 | 1 Jan 2027 | **Prescription pushes and notification tags** (backend #448): `prescription_request` / `prescription_declined` / `prescription_cancelled` with `prescription_id`; every push has an Android `tag`. | Done: a tap opens the prescription; no new-order popup for them. |
 | 1 Jan 2027 | **`GET vendorapp/orderInvoice?order_id=&paper=58\|80`**: the web panel's invoice as a PDF, laid out for the receipt printer. Product names now come from the order type's own catalogue. | Done: every Print button prints it (§3.7). The backend must be deployed first. |
+| 4 Dec 2026 | **Dish note (#192, BUG-002):** restaurant and grocery order details return `item_note` per line (backend PR #250, on `main`; **not yet on dev**: it needs the hPanel deploy and the `add_item_note_to_cart_and_order_items` migration). | ✅ `fix/item-note-order-details`: Order Details shows the note under the dish. Nothing shows until dev runs #250. |

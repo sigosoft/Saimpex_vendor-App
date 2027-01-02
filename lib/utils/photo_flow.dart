@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:saimpex_vendor/configs/Dioclient.dart';
 import 'package:saimpex_vendor/generated/l10n.dart';
 import 'package:saimpex_vendor/utils/photo_quality.dart';
+import 'package:saimpex_vendor/utils/repeated_photo.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 /// What to do with a photo after it is cropped.
@@ -114,6 +115,27 @@ Future<XFile?> cropAndEnhance(
   bool enhance = true,
   PhotoEnhanceChoice? choice,
 }) async {
+  final result = await _cropAndEnhance(
+    context,
+    picked,
+    enhance: enhance,
+    choice: choice,
+  );
+  if (result != null) {
+    await rememberPickedPhoto(
+      pickedPath: picked.path,
+      uploadPath: result.path,
+    );
+  }
+  return result;
+}
+
+Future<XFile?> _cropAndEnhance(
+  BuildContext context,
+  XFile picked, {
+  bool enhance = true,
+  PhotoEnhanceChoice? choice,
+}) async {
   // Warn about a blurry, dark, overexposed or small photo before cropping it.
   if (!context.mounted || !await confirmPhotoQuality(context, picked)) {
     return null;
@@ -129,7 +151,7 @@ Future<XFile?> cropAndEnhance(
         initAspectRatio: CropAspectRatioPreset.original,
         lockAspectRatio: false,
       ),
-      IOSUiSettings(title: S.current.cropImage, minimumAspectRatio: 1.0),
+      IOSUiSettings(title: S.current.cropImage),
     ],
   );
   if (cropped == null) return null;

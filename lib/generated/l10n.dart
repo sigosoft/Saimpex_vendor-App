@@ -17342,6 +17342,51 @@ class S {
       args: [],
     );
   }
+
+  /// `READY AT`
+  String get readyAtLabel {
+    return Intl.message('READY AT', name: 'readyAtLabel', desc: '', args: []);
+  }
+
+  /// `Same photo used twice?`
+  String get repeatedPhotoTitle {
+    return Intl.message(
+      'Same photo used twice?',
+      name: 'repeatedPhotoTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{names} have the same photo. Check that each one has the right photo.`
+  String repeatedPhotoMessage(Object names) {
+    return Intl.message(
+      '$names have the same photo. Check that each one has the right photo.',
+      name: 'repeatedPhotoMessage',
+      desc: '',
+      args: [names],
+    );
+  }
+
+  /// `Save anyway`
+  String get repeatedPhotoSaveAnyway {
+    return Intl.message(
+      'Save anyway',
+      name: 'repeatedPhotoSaveAnyway',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Check photos`
+  String get repeatedPhotoCheck {
+    return Intl.message(
+      'Check photos',
+      name: 'repeatedPhotoCheck',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {

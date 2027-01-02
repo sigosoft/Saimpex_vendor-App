@@ -181,7 +181,7 @@ class ItemController extends GetxController {
             initAspectRatio: CropAspectRatioPreset.original,
             lockAspectRatio: false,
           ),
-          IOSUiSettings(title: S.current.cropImage, minimumAspectRatio: 1.0),
+          IOSUiSettings(title: S.current.cropImage),
         ],
       );
       if (cropped == null) return;

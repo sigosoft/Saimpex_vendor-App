@@ -359,6 +359,9 @@ class OrderItem {
   final String? price;
   final dynamic image;
 
+  /// The customer's note for this dish (backend #192), or null.
+  final String? itemNote;
+
   OrderItem({
     this.orderItemId,
     this.productId,
@@ -367,6 +370,7 @@ class OrderItem {
     this.quantity,
     this.price,
     this.image,
+    this.itemNote,
   });
 
   factory OrderItem.fromJson(Map<String, dynamic> json) => OrderItem(
@@ -381,6 +385,10 @@ class OrderItem {
         : int.tryParse(json["quantity"]?.toString() ?? ''),
     price: json["price"]?.toString(),
     image: json["image"],
+    itemNote: () {
+      final s = json["item_note"]?.toString().trim() ?? '';
+      return s.isEmpty || s == 'null' ? null : s;
+    }(),
   );
 
   Map<String, dynamic> toJson() => {
@@ -391,6 +399,7 @@ class OrderItem {
     "quantity": quantity,
     "price": price,
     "image": image,
+    "item_note": itemNote,
   };
 }
 

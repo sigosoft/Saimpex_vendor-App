@@ -13,6 +13,7 @@ class VendorOrderListItem extends StatelessWidget {
     required this.itemsCount,
     required this.price,
     required this.dateTime,
+    this.dateLabel,
     required this.status,
     required this.onAccept,
     required this.onReject,
@@ -36,6 +37,8 @@ class VendorOrderListItem extends StatelessWidget {
   final int itemsCount;
   final double price;
   final String dateTime;
+  /// Label above [dateTime]; "DATE & TIME" when null.
+  final String? dateLabel;
   final String status;
   final VoidCallback onAccept;
   final VoidCallback onReject;
@@ -63,6 +66,7 @@ class VendorOrderListItem extends StatelessWidget {
         itemsCount: itemsCount,
         price: price,
         dateTime: dateTime,
+        dateLabel: dateLabel,
         status: status,
         onReject: onReject,
         onAccept: onAccept,

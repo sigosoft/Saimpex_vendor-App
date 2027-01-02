@@ -3968,5 +3968,11 @@
   "callCustomer": "اتصل بالعميل",
   "mapsOpenFailed": "تعذر فتح تطبيق الخرائط.",
   "announcement": "إعلان",
-  "bookingCancelledBySaimpex": "تم الإلغاء من قبل SAIMPEX"
+  "bookingCancelledBySaimpex": "تم الإلغاء من قبل SAIMPEX",
+  "readyAtLabel": "وقت الجاهزية",
+  "@readyAtLabel": {},
+  "repeatedPhotoTitle": "هل استُخدمت الصورة نفسها مرتين؟",
+  "repeatedPhotoMessage": "الصورة نفسها مستخدمة لكل من: {names}. تأكد من أن لكل واحد صورته الصحيحة.",
+  "repeatedPhotoSaveAnyway": "احفظ على أي حال",
+  "repeatedPhotoCheck": "تحقق من الصور"
 }

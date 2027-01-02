@@ -5,3 +5,15 @@ bool isReadyStage(int? status) => status != null && status >= 4 && status <= 8;
 
 /// The rider has left with the order.
 bool isPickedUpStage(int? status) => status == 7 || status == 8;
+
+/// `prescriptions.status` of a request that ended without an order: "rejected"
+/// (by the pharmacy, or the customer declined the quotation, or it expired) or
+/// "cancelled" (withdrawn by the customer). Nothing can be done with it.
+enum EndedPrescription { rejected, cancelled }
+
+EndedPrescription? endedPrescription(String? status) =>
+    switch (status?.trim().toLowerCase()) {
+      'rejected' => EndedPrescription.rejected,
+      'cancelled' => EndedPrescription.cancelled,
+      _ => null,
+    };
