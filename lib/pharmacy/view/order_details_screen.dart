@@ -1113,10 +1113,11 @@ class _PharmacyOrderDetailsScreenState
                 statusStr == 'awaiting_payment' ||
                 statusStr == 'quoted');
         // Paid, but no longer open for review / quote actions.
+        final ended = paidStage ? null : endedPrescription(statusStr);
         final isClosedPrescription = !paidStage &&
             (statusStr == 'accepted' ||
                 statusStr == 'ordered' ||
-                statusStr == 'rejected');
+                ended != null);
 
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.dark.copyWith(
@@ -1254,6 +1255,7 @@ class _PharmacyOrderDetailsScreenState
                                     reviewing: isEffectiveReviewing && statusStr != 'uploaded',
                                     reviewCompleted: isEffectiveReviewCompleted,
                                     awaitingPayment: isEffectiveAwaitingPayment,
+                                    ended: ended,
                                     onChatTap: () => _openCustomerChat(
                                       context,
                                       customerName: effectiveCustomerName,
@@ -1430,6 +1432,7 @@ class _CustomerCard extends StatelessWidget {
     this.reviewing = false,
     this.reviewCompleted = false,
     this.awaitingPayment = false,
+    this.ended,
     this.onChatTap,
   });
 
@@ -1442,6 +1445,7 @@ class _CustomerCard extends StatelessWidget {
   final bool reviewing;
   final bool reviewCompleted;
   final bool awaitingPayment;
+  final EndedPrescription? ended;
   final VoidCallback? onChatTap;
 
   static const Color _accent = Color(0xFFFF5216);
@@ -1451,6 +1455,7 @@ class _CustomerCard extends StatelessWidget {
   static const Color _reviewingBadge = Color(0xFF7B61FF);
   static const Color _completedBadge = Color(0xFF22C55E);
   static const Color _awaitingBadge = Color(0xFFF5C400);
+  static const Color _endedBadge = Color(0xFFE11D48);
 
   @override
   Widget build(BuildContext context) {
@@ -1501,7 +1506,9 @@ class _CustomerCard extends StatelessWidget {
                     vertical: reviewing ? 6 : 5,
                   ),
                   decoration: BoxDecoration(
-                    color: awaitingPayment
+                    color: ended != null
+                        ? _endedBadge
+                        : awaitingPayment
                         ? _awaitingBadge
                         : reviewCompleted
                         ? _completedBadge
@@ -1511,7 +1518,11 @@ class _CustomerCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    awaitingPayment
+                    ended == EndedPrescription.cancelled
+                        ? S.of(context).cancelled.toUpperCase()
+                        : ended == EndedPrescription.rejected
+                        ? S.of(context).requestRejected.toUpperCase()
+                        : awaitingPayment
                         ? S.of(context).pharmacyDetailBadgeAwaitingPayment
                         : reviewCompleted
                         ? S.of(context).pharmacyDetailBadgeReviewCompleted
