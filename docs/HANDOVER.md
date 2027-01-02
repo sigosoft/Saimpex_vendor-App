@@ -839,3 +839,18 @@ AC: `flutter analyze` clean of errors; `flutter test` passes; signed release AAB
 | 1 Jan 2027 | **Prescription pushes and notification tags** (backend #448): `prescription_request` / `prescription_declined` / `prescription_cancelled` with `prescription_id`; every push has an Android `tag`. | Done: a tap opens the prescription; no new-order popup for them. |
 | 1 Jan 2027 | **`GET vendorapp/orderInvoice?order_id=&paper=58\|80`**: the web panel's invoice as a PDF, laid out for the receipt printer. Product names now come from the order type's own catalogue. | Done: every Print button prints it (§3.7). The backend must be deployed first. |
 | 4 Dec 2026 | **Dish note (#192, BUG-002):** restaurant and grocery order details return `item_note` per line (backend PR #250, on `main`; **not yet on dev**: it needs the hPanel deploy and the `add_item_note_to_cart_and_order_items` migration). | ✅ `fix/item-note-order-details`: Order Details shows the note under the dish. Nothing shows until dev runs #250. |
+
+## Server environment (2 Jan 2027, replaces any hard-coded base URL notes above)
+
+The app asks `https://api.saimpexenterprise.com/api/appConfig` at startup which server to use (Admin → Settings → App environment). Order: that answer, then the last saved answer, then the build default. A change applies at the next cold start. Each server keeps its own saved login on the phone.
+
+| Build | Flag |
+|---|---|
+| Follows Admin (test builds) | none |
+| Store build | `--dart-define=SAIMPEX_DEFAULT_ENV=live` |
+| Pinned to one server, ignores Admin (local work, QA) | `--dart-define=SAIMPEX_ENV=dev\|staging\|live` |
+
+**Updating phones that already have the app:** their saved login is treated as `staging`. If those installs used another server, add `--dart-define=SAIMPEX_PREVIOUS_ENV=<dev|staging|live>`.
+
+Code: `app_environment.dart`; tests: `test/app_environment_test.dart`. A new preference that belongs to the phone, not the account, must be added to `_deviceKeys`.
+Native code changed nowhere, but startup did: ship as a store build.

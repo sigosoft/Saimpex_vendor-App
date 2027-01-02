@@ -1,3 +1,4 @@
+import 'package:saimpex_vendor/configs/app_environment.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io' show Platform;
@@ -364,6 +365,7 @@ Future<void> callSystemBackgroundHandler(CallEvent event) async {
   final id = int.tryParse('${event.callKitParams.extra?['call_id'] ?? ''}');
   if (id == null) return;
   try {
+    if (!await AppEnvironment.loadForBackground()) return;
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString('token');
     if (raw == null || raw.isEmpty) return;

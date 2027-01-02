@@ -13,6 +13,8 @@ import 'package:get/route_manager.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:saimpex_vendor/configs/ApiConfigs.dart';
+import 'package:saimpex_vendor/configs/app_environment.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:saimpex_vendor/utils/friendly_error_box.dart';
 import 'package:saimpex_vendor/resources/colors.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
@@ -37,8 +39,13 @@ void main() {
 Future<void> _main() async {
   WidgetsFlutterBinding.ensureInitialized();
   _installErrorHandlers();
+  // Which server, and that server's saved session: before any API call.
+  await AppEnvironment.init();
   await Firebase.initializeApp();
   await _startCrashlytics();
+  await AppEnvironment.resetPushTokenIfSwitched(
+    FirebaseMessaging.instance.deleteToken,
+  );
   await FlutterLocalization.instance.ensureInitialized();
 
   if (Platform.isAndroid && (await Permission.notification.isDenied)) {
