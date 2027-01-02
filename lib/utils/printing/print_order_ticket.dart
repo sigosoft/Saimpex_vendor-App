@@ -8,16 +8,15 @@ import 'package:saimpex_vendor/utils/utils.dart';
 Future<void> printOrderTicket(
   BuildContext context, {
   required dynamic orderId,
-  required String orderType,
 }) async {
   final id = orderId?.toString().trim() ?? '';
   if (id.isEmpty || id == 'null') return;
   showToast(context, S.of(context).sendingToPrinter);
   try {
-    await OrderPrintService().printOrder(orderId: id, orderType: orderType);
+    await OrderPrintService().printOrder(orderId: id);
     if (context.mounted) showToast(context, S.of(context).ticketSentToPrinter);
   } catch (e) {
-    debugPrint('Print $orderType order $id failed: $e');
-    if (context.mounted) showToast(context, S.of(context).printFailed);
+    debugPrint('Print order $id failed: $e');
+    if (context.mounted) showToast(context, printErrorText(e));
   }
 }

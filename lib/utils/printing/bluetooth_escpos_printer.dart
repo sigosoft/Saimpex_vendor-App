@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:saimpex_vendor/utils/printing/raster_receipt.dart';
 import 'package:saimpex_vendor/utils/utils.dart';
 
 /// Paper width chosen in Settings → Printer: '58', '80', or empty = automatic
@@ -12,6 +14,48 @@ class BluetoothEscPosPrinter {
   static const MethodChannel _channel = MethodChannel(
     'saimpex.vendor/escpos_printer',
   );
+
+  /// Paper sizes to prepare a print for: the chosen one, or both when it is
+  /// automatic, because the size is known only once the printer is connected.
+  Future<List<int>> paperSizes() async {
+    final paper = (await getSavedObject(kPrinterPaperPref))?.toString();
+    return switch (paper) {
+      '58' => const [58],
+      '80' => const [80],
+      _ => const [58, 80],
+    };
+  }
+
+  /// Prints PDFs made for each of [paperSizes] (paper in mm → PDF).
+  Future<void> printPdfs({
+    String? printerAddress,
+    required Map<int, Uint8List> pdfs,
+  }) async {
+    if (!Platform.isAndroid) {
+      throw Exception('Bluetooth ESC/POS printing is currently Android-only');
+    }
+    final bytes = <int, Uint8List>{};
+    for (final MapEntry(key: mm, value: pdf) in pdfs.entries) {
+      bytes[mm] = buildRasterReceipt(await renderPdf(pdf, mm), paperMm: mm);
+    }
+    await printBytes(
+      printerAddress: printerAddress,
+      bytes80mm: bytes[80] ?? bytes[58] ?? const [],
+      bytes58mm: bytes[58] ?? bytes[80] ?? const [],
+    );
+  }
+
+  /// The pages of [pdf] as black and white dots, as wide as the paper.
+  @visibleForTesting
+  static Future<List<RasterPage>> renderPdf(Uint8List pdf, int paperMm) async {
+    final width = paperDots(paperMm);
+    final pages = await _channel.invokeListMethod<Uint8List>('renderPdf', {
+      'pdf': pdf,
+      'widthDots': width,
+    });
+    if (pages == null || pages.isEmpty) throw Exception('Empty invoice');
+    return [for (final bits in pages) RasterPage(widthDots: width, bits: bits)];
+  }
 
   Future<void> printBytes({
     String? printerAddress,
@@ -31,8 +75,12 @@ class BluetoothEscPosPrinter {
 
     await _channel.invokeMethod('printEscPos', <String, dynamic>{
       'address': printerAddress?.trim(),
-      'bytes80mm': paper == '58' ? bytes58mm : bytes80mm,
-      'bytes58mm': paper == '80' ? bytes80mm : bytes58mm,
+      'bytes80mm': Uint8List.fromList(
+        paper == '58' ? bytes58mm : bytes80mm,
+      ),
+      'bytes58mm': Uint8List.fromList(
+        paper == '80' ? bytes80mm : bytes58mm,
+      ),
     });
   }
 

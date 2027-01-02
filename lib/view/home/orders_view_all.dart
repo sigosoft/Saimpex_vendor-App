@@ -272,22 +272,17 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
     detailsController.markSelfPickupCompleted(context, orderId);
   }
 
-  Future<void> _handlePrintOrder(String orderId, String? orderType) async {
+  Future<void> _handlePrintOrder(String orderId) async {
     try {
-      final payload = await OrderPrintService().printOrder(
-        orderId: orderId,
-        orderType: orderType,
-      );
-      debugPrint('ESC/POS bytes generated: ${payload.bytes80mm.length}');
+      await OrderPrintService().printOrder(orderId: orderId);
       if (!mounted) return;
       showToast(context, S.of(context).rsPrintedSuccessfully);
-      debugPrint(payload.preview);
     } catch (error) {
       // No printer, no Bluetooth permission… : one clear message (it showed
       // the raw "PlatformException(…)" text, test report 1 Dec 2026).
       debugPrint('Print error: $error');
       if (!mounted) return;
-      showToast(context, S.of(context).printFailed);
+      showToast(context, printErrorText(error));
     }
   }
 
@@ -459,10 +454,7 @@ class _OrdersViewAllState extends State<OrdersViewAll> {
                                       onMarkAsReady: () => _handleMarkAsReady(
                                         order.id?.toString() ?? "",
                                       ),
-                                      onPrint: () => _handlePrintOrder(
-                                        order.id?.toString() ?? "",
-                                        order.type,
-                                      ),
+                                      onPrint: () => _handlePrintOrder(order.id?.toString() ?? ""),
                                     ),
                                   );
                                 },
