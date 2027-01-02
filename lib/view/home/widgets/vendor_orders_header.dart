@@ -6,11 +6,13 @@ class VendorOrdersHeader extends StatelessWidget {
   const VendorOrdersHeader({
     super.key,
     required this.horizontalPadding,
-    required this.onViewAllPressed,
+    this.onViewAllPressed,
   });
 
   final double horizontalPadding;
-  final VoidCallback onViewAllPressed;
+  /// Shows "View All" on the right when set. The home puts it under the
+  /// order list instead (owner, 3 Dec 2026).
+  final VoidCallback? onViewAllPressed;
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -26,6 +28,7 @@ class VendorOrdersHeader extends StatelessWidget {
               color: const Color(0xFF1F1F1F),
             ),
           ),
+          if (onViewAllPressed != null)
           TextButton(
             onPressed: onViewAllPressed,
             child: Text(

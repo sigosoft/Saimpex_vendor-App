@@ -4062,5 +4062,7 @@
   "callCustomer": "Call Customer",
   "mapsOpenFailed": "Could not open the maps app.",
   "announcement": "Announcement",
-  "bookingCancelledBySaimpex": "Cancelled by SAIMPEX"
+  "bookingCancelledBySaimpex": "Cancelled by SAIMPEX",
+  "readyAtLabel": "READY AT",
+  "@readyAtLabel": {}
 }

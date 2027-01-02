@@ -3968,5 +3968,7 @@
   "callCustomer": "اتصل بالعميل",
   "mapsOpenFailed": "تعذر فتح تطبيق الخرائط.",
   "announcement": "إعلان",
-  "bookingCancelledBySaimpex": "تم الإلغاء من قبل SAIMPEX"
+  "bookingCancelledBySaimpex": "تم الإلغاء من قبل SAIMPEX",
+  "readyAtLabel": "وقت الجاهزية",
+  "@readyAtLabel": {}
 }

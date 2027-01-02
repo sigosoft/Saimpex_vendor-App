@@ -3969,5 +3969,7 @@
   "callCustomer": "Appeler le client",
   "mapsOpenFailed": "Impossible d'ouvrir l'application de cartes.",
   "announcement": "Annonce",
-  "bookingCancelledBySaimpex": "Annulée par SAIMPEX"
+  "bookingCancelledBySaimpex": "Annulée par SAIMPEX",
+  "readyAtLabel": "PRÊTE LE",
+  "@readyAtLabel": {}
 }
